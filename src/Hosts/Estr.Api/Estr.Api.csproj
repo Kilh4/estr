@@ -8,5 +8,6 @@
     <ProjectReference Include="..\..\Platform\Organization\Estr.Platform.Organization\Estr.Platform.Organization.csproj" />
     <ProjectReference Include="..\..\Platform\Access\Estr.Platform.Access\Estr.Platform.Access.csproj" />
     <ProjectReference Include="..\..\Platform\Audit\Estr.Platform.Audit\Estr.Platform.Audit.csproj" />
+    <ProjectReference Include="..\..\Platform\Lists\Estr.Platform.Lists\Estr.Platform.Lists.csproj" />
   </ItemGroup>
 </Project>

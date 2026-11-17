@@ -39,8 +39,10 @@ public sealed class WalkingSkeletonTests(DatabaseFixture fx)
         var dispatcher = fx.Api.Services.GetRequiredService<OutboxDispatcher>();
         var delivered = await dispatcher.DispatchOnceAsync(fx.Pg.Shabeel, 100, Ct);
         Assert.True(delivered >= 1);
-        await using (var pending = fx.Pg.Admin.CreateCommand("SELECT count(*) FROM t_shabeel.outbox WHERE dispatched_at IS NULL"))
+        // This ping's event, not the whole outbox: other test classes write to the same tenant in parallel (found 2026-11-17).
+        await using (var pending = fx.Pg.Admin.CreateCommand("SELECT count(*) FROM t_shabeel.outbox WHERE dispatched_at IS NULL AND payload->>'pingId' = @id"))
         {
+            pending.Parameters.AddWithValue("id", created.Id.ToString());
             Assert.Equal(0L, await pending.ExecuteScalarAsync(Ct));
         }
 

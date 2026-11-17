@@ -35,33 +35,66 @@
               Command="{Binding SendCommand}" Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.Name="أرسل الإشارة" />
     </StackPanel>
 
-    <!-- The company tree, read only (slice 9). Changing it comes with permissions in slice 10. -->
-    <DockPanel Grid.Row="4" Margin="0,24,0,0" Visibility="{Binding PingVisibility}">
-      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-        <Button DockPanel.Dock="Left" Padding="14,6" Content="حدّث الشجرة" Command="{Binding RefreshTreeCommand}"
-                Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.Name="حدّث الشجرة" />
-        <TextBlock Text="هيكل الشركة" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Estr.Ink}" VerticalAlignment="Center" />
-      </DockPanel>
-      <TextBlock DockPanel.Dock="Top" Text="{Binding RecentActivity}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{Binding RecentActivityBrush}" AutomationProperties.AutomationId="RecentActivity" />
-      <TextBlock DockPanel.Dock="Top" Text="{Binding MyAccess}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Muted}" AutomationProperties.AutomationId="MyAccess" />
-      <TextBlock DockPanel.Dock="Top" Text="{Binding TreeWarning}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Danger}" AutomationProperties.AutomationId="TreeWarning" />
-      <TreeView ItemsSource="{Binding Tree}" BorderBrush="{StaticResource Estr.Line}" Padding="4" AutomationProperties.AutomationId="OrgTree">
-        <TreeView.ItemContainerStyle>
-          <Style TargetType="TreeViewItem">
-            <Setter Property="IsExpanded" Value="True" />
-            <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
-          </Style>
-        </TreeView.ItemContainerStyle>
-        <TreeView.ItemTemplate>
-          <HierarchicalDataTemplate ItemsSource="{Binding Children}">
-            <StackPanel Margin="0,3">
-              <TextBlock Text="{Binding Title}" Foreground="{StaticResource Estr.Ink}" />
-              <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{StaticResource Estr.Muted}" />
-            </StackPanel>
-          </HierarchicalDataTemplate>
-        </TreeView.ItemTemplate>
-      </TreeView>
-    </DockPanel>
+    <!-- The company tree (slice 9) and the choice lists (slice 12), read only. -->
+    <TabControl Grid.Row="4" Margin="0,24,0,0" Visibility="{Binding PingVisibility}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.AutomationId="MainTabs">
+      <TabItem Header="هيكل الشركة" AutomationProperties.AutomationId="TreeTab">
+        <DockPanel Margin="0,12,0,0">
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Button DockPanel.Dock="Left" Padding="14,6" Content="حدّث الشجرة" Command="{Binding RefreshTreeCommand}"
+                    Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.Name="حدّث الشجرة" />
+            <TextBlock Text="هيكل الشركة" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Estr.Ink}" VerticalAlignment="Center" />
+          </DockPanel>
+          <TextBlock DockPanel.Dock="Top" Text="{Binding RecentActivity}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{Binding RecentActivityBrush}" AutomationProperties.AutomationId="RecentActivity" />
+          <TextBlock DockPanel.Dock="Top" Text="{Binding MyAccess}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Muted}" AutomationProperties.AutomationId="MyAccess" />
+          <TextBlock DockPanel.Dock="Top" Text="{Binding TreeWarning}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Danger}" AutomationProperties.AutomationId="TreeWarning" />
+          <TreeView ItemsSource="{Binding Tree}" BorderBrush="{StaticResource Estr.Line}" Padding="4" AutomationProperties.AutomationId="OrgTree">
+            <TreeView.ItemContainerStyle>
+              <Style TargetType="TreeViewItem">
+                <Setter Property="IsExpanded" Value="True" />
+                <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+              </Style>
+            </TreeView.ItemContainerStyle>
+            <TreeView.ItemTemplate>
+              <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                <StackPanel Margin="0,3">
+                  <TextBlock Text="{Binding Title}" Foreground="{StaticResource Estr.Ink}" />
+                  <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{StaticResource Estr.Muted}" />
+                </StackPanel>
+              </HierarchicalDataTemplate>
+            </TreeView.ItemTemplate>
+          </TreeView>
+        </DockPanel>
+      </TabItem>
+      <TabItem Header="القوائم" AutomationProperties.AutomationId="ListsTab">
+        <DockPanel Margin="0,12,0,0">
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Button DockPanel.Dock="Left" Padding="14,6" Content="حدّث القوائم" Command="{Binding RefreshListsCommand}"
+                    Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.Name="حدّث القوائم" />
+            <TextBlock Text="القائمة" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource Estr.Muted}" />
+            <ComboBox ItemsSource="{Binding Lists}" SelectedItem="{Binding SelectedList}" DisplayMemberPath="Title" Padding="8,6"
+                      AutomationProperties.Name="القائمة" AutomationProperties.AutomationId="ListPicker" />
+          </DockPanel>
+          <CheckBox DockPanel.Dock="Top" Margin="0,0,0,8" Content="اعرض المنتهية والقادمة أيضًا" IsChecked="{Binding ShowAllItems}"
+                    Foreground="{StaticResource Estr.Ink}" AutomationProperties.AutomationId="ShowAllItems" />
+          <TextBlock DockPanel.Dock="Top" Text="{Binding ListNote}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Muted}" AutomationProperties.AutomationId="ListNote" />
+          <ListBox ItemsSource="{Binding Items}" BorderBrush="{StaticResource Estr.Line}" Padding="4" AutomationProperties.AutomationId="ListItems">
+            <ListBox.ItemContainerStyle>
+              <Style TargetType="ListBoxItem">
+                <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+              </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Margin="0,4">
+                  <TextBlock Text="{Binding Title}" Foreground="{StaticResource Estr.Ink}" />
+                  <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{StaticResource Estr.Muted}" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </TabItem>
+    </TabControl>
 
     <TextBlock Grid.Row="5" Margin="0,20,0,0" TextWrapping="Wrap" Text="{Binding Status}" Foreground="{Binding StatusBrush}" AutomationProperties.AutomationId="Status" />
   </Grid>

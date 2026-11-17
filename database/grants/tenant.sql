@@ -23,3 +23,7 @@ GRANT SELECT, INSERT ON role_assignments TO {{app_role}};
 GRANT UPDATE (revoked_at, revoked_by) ON role_assignments TO {{app_role}};
 GRANT EXECUTE ON FUNCTION unit_visible(text, uuid) TO {{app_role}};
 GRANT SELECT, INSERT ON integrity_runs TO {{app_role}};
+-- Lists (slice 12): nothing is deleted; an item's code, origin, start and behaviour never change (choice_item_identity); product rows only by migration (choice_product_guard).
+GRANT SELECT, INSERT ON choice_lists TO {{app_role}};
+GRANT SELECT, INSERT ON choice_items TO {{app_role}};
+GRANT UPDATE (name, description, sort_order, valid_to, changed_at, changed_by) ON choice_items TO {{app_role}};

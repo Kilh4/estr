@@ -30,6 +30,34 @@ public sealed record OrgTreeItem(string Title, string Detail, IReadOnlyList<OrgT
     }
 }
 
+/// <summary>A list in the picker.</summary>
+public sealed record ListChoice(string Code, string Title, string Note)
+{
+    public static ListChoice From(ChoiceListSummary s)
+    {
+        var adding = s.List.CanAddItems ? string.Empty : " لا تُضاف لها عناصر لأن البرنامج يعمل على عناصرها.";
+        return new ListChoice(s.List.Code, $"{s.List.Name} — {s.List.LevelName}", $"{s.List.Description} {s.InForce} عنصرًا ساريًا من {s.Items}.{adding}".Trim());
+    }
+}
+
+/// <summary>One item of a list as the window shows it.</summary>
+public sealed record ChoiceItemRow(string Title, string Detail)
+{
+    public static ChoiceItemRow From(ChoiceItemInfo i, IReadOnlyDictionary<string, string> names)
+    {
+        static string Day(DateOnly d) => d.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+        var origin = i.IsProduct ? "من البرنامج" : "أضافته المنشأة";
+        var state = i.State switch
+        {
+            "upcoming" => $"يبدأ في {Day(i.ValidFrom)}",
+            "ended" => $"انتهى في {Day(i.ValidTo!.Value)}",
+            _ => i.ValidTo is { } end ? $"سارٍ حتى {Day(end)}" : "سارٍ",
+        };
+        var like = i.BehavesLike is { } b ? $" · يُعامَل مثل «{names.GetValueOrDefault(b, b)}»" : string.Empty;
+        return new ChoiceItemRow(i.Name, $"{i.Code} · {origin} · {state}{like}");
+    }
+}
+
 public sealed partial class MainViewModel : ObservableObject, IDisposable
 {
     private readonly HttpClient http;
@@ -75,6 +103,23 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     public ObservableCollection<OrgTreeItem> Tree { get; } = [];
 
+    public ObservableCollection<ListChoice> Lists { get; } = [];
+
+    public ObservableCollection<ChoiceItemRow> Items { get; } = [];
+
+    [ObservableProperty]
+    private ListChoice? selectedList;
+
+    [ObservableProperty]
+    private bool showAllItems;
+
+    [ObservableProperty]
+    private string listNote = string.Empty;
+
+    partial void OnSelectedListChanged(ListChoice? value) => _ = LoadItemsCommand.ExecuteAsync(null);
+
+    partial void OnShowAllItemsChanged(bool value) => _ = LoadItemsCommand.ExecuteAsync(null);
+
     public MainViewModel(ServerSettings settings)
     {
         http = new HttpClient { BaseAddress = settings.BaseAddress, Timeout = TimeSpan.FromSeconds(15) };
@@ -94,6 +139,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             PingVisibility = Visibility.Visible;
             Status = string.Empty;
             await RefreshTreeAsync(cancellationToken);
+            await RefreshListsAsync(cancellationToken);
         }
         catch (EstrApiException ex)
         {
@@ -197,6 +243,74 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
         {
             Status = "تعذّر تحميل هيكل الشركة. تأكد أن الخادم يعمل ثم اضغط «حدّث الشجرة».";
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+        }
+    }
+
+    /// <summary>Loads the lists. Never throws: a failure becomes the status line.</summary>
+    [RelayCommand]
+    private async Task RefreshListsAsync(CancellationToken cancellationToken)
+    {
+        await GuardAsync(async () =>
+        {
+            var keep = SelectedList?.Code;
+            var lists = await client.GetListsAsync(cancellationToken);
+            Lists.Clear();
+            foreach (var l in lists)
+            {
+                Lists.Add(ListChoice.From(l));
+            }
+
+            SelectedList = Lists.FirstOrDefault(l => l.Code == keep) ?? Lists.FirstOrDefault();
+        }, "تعذّر تحميل القوائم. تأكد أن الخادم يعمل ثم اضغط «حدّث القوائم».");
+    }
+
+    [RelayCommand]
+    private async Task LoadItemsAsync(CancellationToken cancellationToken)
+    {
+        if (SelectedList is not { } list)
+        {
+            Items.Clear();
+            ListNote = string.Empty;
+            return;
+        }
+
+        await GuardAsync(async () =>
+        {
+            var detail = await client.GetListAsync(list.Code, ShowAllItems, cancellationToken);
+            var names = detail.Items.ToDictionary(i => i.Code, i => i.Name, StringComparer.Ordinal);
+            Items.Clear();
+            foreach (var item in detail.Items)
+            {
+                Items.Add(ChoiceItemRow.From(item, names));
+            }
+
+            ListNote = Items.Count == 0 ? list.Note + " لا عناصر سارية اليوم." : list.Note;
+        }, "تعذّر تحميل عناصر القائمة. اضغط «حدّث القوائم» وأعد المحاولة.");
+    }
+
+    /// <summary>Runs a read; a failure becomes an Arabic status line, a lost session shows the sign-in again.</summary>
+    private async Task GuardAsync(Func<Task> read, string unreachable)
+    {
+        try
+        {
+            await read();
+        }
+        catch (EstrApiException ex) when (ex.Status == 401)
+        {
+            Status = ex.Message;
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+            SignInVisibility = Visibility.Visible;
+            PingVisibility = Visibility.Collapsed;
+        }
+        catch (EstrApiException ex)
+        {
+            Status = ex.Message;
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+        {
+            Status = unreachable;
             StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
         }
     }

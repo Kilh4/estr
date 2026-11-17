@@ -7,6 +7,8 @@ using Estr.Platform.Access.Api;
 using Estr.Platform.Audit;
 using Estr.Platform.Audit.Api;
 using Estr.Platform.Identity.Api;
+using Estr.Platform.Lists;
+using Estr.Platform.Lists.Api;
 using Estr.Platform.Organization;
 using Estr.Platform.Organization.Api;
 using Estr.Web;
@@ -22,6 +24,7 @@ builder.Services.AddDiagnosticsModule();
 builder.Services.AddOrganizationModule();
 builder.Services.AddAccessModule();
 builder.Services.AddAuditModule(builder.Configuration);
+builder.Services.AddListsModule();
 if (builder.Configuration.GetValue("Estr:Outbox:Worker", defaultValue: true))
 {
     builder.Services.AddHostedService<OutboxWorker>();
@@ -48,6 +51,7 @@ app.MapDiagnostics();
 app.MapOrganization();
 app.MapAccess();
 app.MapAudit();
+app.MapLists();
 
 await app.RunAsync();
 

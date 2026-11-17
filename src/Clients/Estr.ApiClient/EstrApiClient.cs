@@ -24,6 +24,20 @@ public sealed record MyAccess(IReadOnlyList<MyAssignment> Assignments, IReadOnly
 /// <summary>What was done in the signed-in user's name over the last days (counts only; the lines stay on the server).</summary>
 public sealed record MyActivity(int Days, int SignIns, int FailedSignIns, int Lockouts, int Changes);
 
+/// <summary>A choice list: system (the program acts on its items), extensible, or the tenant's own (slice 12).</summary>
+public sealed record ChoiceListInfo(
+    string Code, string Name, string Description, string Level, string LevelName, string Module, bool IsProduct,
+    bool BehaviorRequired, int MaxItems, bool CanAddItems);
+
+public sealed record ChoiceListSummary(ChoiceListInfo List, int Items, int InForce);
+
+/// <summary>An item; <c>State</c> on the day asked is in_force, upcoming or ended.</summary>
+public sealed record ChoiceItemInfo(
+    string Code, string Name, string Description, int SortOrder, bool IsProduct, string? BehavesLike, string? Behavior,
+    DateOnly ValidFrom, DateOnly? ValidTo, string State, bool Editable);
+
+public sealed record ChoiceListDetail(ChoiceListInfo List, DateOnly Day, IReadOnlyList<ChoiceItemInfo> Items);
+
 /// <summary>An error the server answered with: stable code and an Arabic message that says what to do.</summary>
 public sealed class EstrApiException(int status, string code, string message) : Exception(message)
 {
@@ -147,6 +161,26 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
             ?? throw new EstrApiException((int)response.StatusCode, "client.empty_response", "ردّ الخادم فارغ. أعد المحاولة.");
     }
 
+    public async Task<IReadOnlyList<ChoiceListSummary>> GetListsAsync(CancellationToken cancellationToken) =>
+        (await GetAsync<ListsBody>("v1/lists", cancellationToken).ConfigureAwait(false)).Lists;
+
+    /// <summary>The list's items in force today, or every item (ended and upcoming too) when <paramref name="all"/>.</summary>
+    public Task<ChoiceListDetail> GetListAsync(string code, bool all, CancellationToken cancellationToken) =>
+        GetAsync<ChoiceListDetail>("v1/lists/" + Uri.EscapeDataString(code) + (all ? "?all=true" : string.Empty), cancellationToken);
+
+    private async Task<T> GetAsync<T>(string path, CancellationToken cancellationToken)
+    {
+        using var request = Request(HttpMethod.Get, path);
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw await ErrorAsync(response, cancellationToken).ConfigureAwait(false);
+        }
+
+        return await response.Content.ReadFromJsonAsync<T>(Json, cancellationToken).ConfigureAwait(false)
+            ?? throw new EstrApiException((int)response.StatusCode, "client.empty_response", "ردّ الخادم فارغ. أعد المحاولة.");
+    }
+
     private static async Task<EstrApiException> ErrorAsync(HttpResponseMessage response, CancellationToken cancellationToken)
     {
         try
@@ -165,6 +199,8 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
     private sealed record SignInBody(SignInUserBody User, Guid SessionId, string? DeviceToken);
 
     private sealed record PingBody(Guid Id, string Message, string CreatedBy, string CreatedAt, long AuditSeq);
+
+    private sealed record ListsBody(IReadOnlyList<ChoiceListSummary> Lists);
 
     private sealed record Problem(string? Title, string? Detail, string? Code);
 }
