@@ -1,8 +1,9 @@
-# حالة بانتظار مثال: صيغة تجزئة أول فاتورة تُحسم من SDK الهيئة في تجربة المرحلة 0.
-# المرشحان (محسوبان بـ estr_ref.py pih_candidates):
-#   Base64 لبايتات SHA-256("0")      = X+zrZv/IbzjZUnhsbWlsecLbwjndTpG0ZynXOif7V+k=
+# صيغة تجزئة أول فاتورة حُسمت من SDK الهيئة 3.0.8 (ADR-zatca-egs-units، «نتائج التجربة»):
 #   Base64 لسلسلة hex لـ SHA-256("0") = NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ==
+#   وهي محتوى Data/PIH/pih.txt في الـSDK، والـSDK قبل بها فاتورة أولى ([PIH] PASSED).
+# المرشح المرفوض: Base64 لبايتات SHA-256("0") = X+zrZv/IbzjZUnhsbWlsecLbwjndTpG0ZynXOif7V+k=
 # خطأ معروف: 47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU= هي تجزئة النص الفارغ.
+# تبقى «بحاجة إلى مثال» لسبب واحد: توقع الفاتورة الثانية (تجزئة الأولى) يحتاج صيغة مرجع في الحالات الذهبية لم تُعرَّف بعد.
 id: BR-ZTC01
 title: أول فاتورة لوحدة EGS تحمل تجزئة البداية، والعدّاد يتتابع بلا فجوة
 status: needs_example
@@ -25,7 +26,7 @@ then:
   - as: accountant
     query: zatca.invoice.get
     with: { document: $inv1 }
-    expect: { icv: 1, pih: "<SEED_FROM_SDK>" }
+    expect: { icv: 1, pih: "NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ==" }
   - as: accountant
     query: zatca.invoice.get
     with: { document: $inv2 }

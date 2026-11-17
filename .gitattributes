@@ -3,3 +3,5 @@
 *.jpg binary
 *.ttf binary
 *.woff2 binary
+# ZATCA evidence is hashed byte for byte: never touch its line ends.
+golden/zatca/**/*.xml -text

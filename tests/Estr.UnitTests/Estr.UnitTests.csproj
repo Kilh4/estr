@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Fast tests of pure code (kernel values, policies). No database. -->
+  <!-- Fast tests of pure code (kernel values, policies) and the ZATCA spike evidence. No database. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
@@ -10,7 +10,9 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit.v3" />
     <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="System.Security.Cryptography.Xml" />
     <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Testing\Estr.Testing.csproj" />
     <ProjectReference Include="..\..\src\Platform\Identity\Estr.Platform.Identity\Estr.Platform.Identity.csproj" />
   </ItemGroup>
 </Project>
