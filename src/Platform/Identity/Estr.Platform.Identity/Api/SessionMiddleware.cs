@@ -43,7 +43,7 @@ public sealed class SessionMiddleware(RequestDelegate next)
                     }
                 }
 
-                EstrUserAccessor.Set(http, new EstrUser(valid.Session.UserId, valid.Session.Username, valid.Session.DisplayName, valid.Session.Id, tenant.Id));
+                EstrUserAccessor.Set(http, new EstrUser(valid.Session.UserId, valid.Session.Username, valid.Session.DisplayName, valid.Session.Id, tenant.Id, valid.Session.IsSystemAdmin));
                 break;
             case SessionCheck.Expired expired:
                 EstrUserAccessor.SetProblem(http, "session." + expired.Reason);

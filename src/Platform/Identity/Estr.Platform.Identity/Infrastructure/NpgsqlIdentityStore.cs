@@ -61,14 +61,15 @@ public sealed class NpgsqlIdentityStore : IIdentityStore
     public Task<UserRecord?> FindUserByIdForUpdateAsync(IUnitOfWork unit, Guid userId, CancellationToken cancellationToken) =>
         FindUserAsync(unit, "id = @v", userId, forUpdate: true, cancellationToken);
 
-    public async Task InsertUserAsync(IUnitOfWork unit, UserRecord user, DateTime at, string createdBy, CancellationToken cancellationToken)
+    public async Task InsertUserAsync(IUnitOfWork unit, UserRecord user, bool isSystemAdmin, DateTime at, string createdBy, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
         await using var cmd = s.Command(
             """
-            INSERT INTO users (id, tenant_id, username, username_key, display_name, password_hash, password_changed_at, status, created_at, created_by)
-            VALUES (@id, @t, @u, @k, @d, @h, @at, @st, @at, @by)
+            INSERT INTO users (id, tenant_id, username, username_key, display_name, password_hash, password_changed_at, status, created_at, created_by, is_system_admin)
+            VALUES (@id, @t, @u, @k, @d, @h, @at, @st, @at, @by, @admin)
             """);
+        cmd.Parameters.AddWithValue("admin", isSystemAdmin);
         cmd.Parameters.AddWithValue("id", user.Id);
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("u", user.Username);
@@ -79,6 +80,16 @@ public sealed class NpgsqlIdentityStore : IIdentityStore
         cmd.Parameters.AddWithValue("at", at);
         cmd.Parameters.AddWithValue("by", createdBy);
         await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    public async Task<bool> SetSystemAdminAsync(IUnitOfWork unit, string usernameKey, bool isSystemAdmin, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command("UPDATE users SET is_system_admin = @a WHERE tenant_id = @t AND username_key = @k");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("k", usernameKey);
+        cmd.Parameters.AddWithValue("a", isSystemAdmin);
+        return await cmd.ExecuteNonQueryAsync(cancellationToken) == 1;
     }
 
     public async Task<IReadOnlyList<string>> PreviousHashesAsync(IUnitOfWork unit, Guid userId, int count, CancellationToken cancellationToken)
@@ -215,13 +226,13 @@ public sealed class NpgsqlIdentityStore : IIdentityStore
 
     private const string SessionSelect =
         """
-        SELECT s.id, s.user_id, s.csrf_hash, s.kind, s.created_at, s.last_seen_at, s.revoked_at, u.username, u.display_name, u.status, s.user_agent, s.ip
+        SELECT s.id, s.user_id, s.csrf_hash, s.kind, s.created_at, s.last_seen_at, s.revoked_at, u.username, u.display_name, u.status, s.user_agent, s.ip, u.is_system_admin
         FROM sessions s JOIN users u ON u.id = s.user_id AND u.tenant_id = s.tenant_id
         """;
 
     private static SessionRecord ReadSession(NpgsqlDataReader r) => new(
         r.GetGuid(0), r.GetGuid(1), r.GetString(2), r.GetString(3), r.GetDateTime(4), r.GetDateTime(5), r.IsDBNull(6) ? null : r.GetDateTime(6),
-        r.GetString(7), r.GetString(8), r.GetString(9), r.IsDBNull(10) ? null : r.GetString(10), r.IsDBNull(11) ? null : r.GetString(11));
+        r.GetString(7), r.GetString(8), r.GetString(9), r.IsDBNull(10) ? null : r.GetString(10), r.IsDBNull(11) ? null : r.GetString(11), r.GetBoolean(12));
 
     private static async Task<UserRecord?> FindUserAsync(IUnitOfWork unit, string where, object value, bool forUpdate, CancellationToken cancellationToken)
     {

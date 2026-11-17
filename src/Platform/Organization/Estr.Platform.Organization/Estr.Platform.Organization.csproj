@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Company structure on three axes: legal, administrative, functional (target-architecture §17.2.1; slice 9). -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Application\Estr.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Persistence\Estr.Persistence.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Web\Estr.Web.csproj" />
+    <ProjectReference Include="..\Estr.Platform.Organization.Contracts\Estr.Platform.Organization.Contracts.csproj" />
+  </ItemGroup>
+</Project>

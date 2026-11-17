@@ -26,6 +26,7 @@ public static class IdentityModule
         services.AddSingleton<SessionsHandler>();
         services.AddSingleton<ChangePasswordHandler>();
         services.AddSingleton<CreateUserHandler>();
+        services.AddSingleton<SetSystemAdminHandler>();
         return services;
     }
 

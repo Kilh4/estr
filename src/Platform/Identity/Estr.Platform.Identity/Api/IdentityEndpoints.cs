@@ -61,7 +61,7 @@ public static class IdentityEndpoints
         group.MapGet("/me", (HttpContext http) =>
         {
             var user = EstrUserAccessor.Get(http)!;
-            return Results.Ok(new { id = user.UserId, username = user.Username, displayName = user.DisplayName, sessionId = user.SessionId });
+            return Results.Ok(new { id = user.UserId, username = user.Username, displayName = user.DisplayName, sessionId = user.SessionId, isSystemAdmin = user.IsSystemAdmin });
         }).RequireEstrUser();
 
         group.MapGet("/sessions", async (HttpContext http, SessionsHandler handler, CancellationToken cancellationToken) =>

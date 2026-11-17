@@ -12,5 +12,6 @@
   <ItemGroup>
     <EmbeddedResource Include="$(RepoRoot)database\migrations\**\*.sql" LogicalName="migrations/%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="$(RepoRoot)database\grants\*.sql" LogicalName="grants/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(RepoRoot)database\invariants\**\*.sql" LogicalName="invariants/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

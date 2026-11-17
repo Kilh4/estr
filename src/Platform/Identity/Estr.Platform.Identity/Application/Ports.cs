@@ -21,7 +21,7 @@ public sealed record UserRecord(Guid Id, string Username, string UsernameKey, st
 
 public sealed record SessionRecord(
     Guid Id, Guid UserId, string CsrfHash, string Kind, DateTime CreatedAt, DateTime LastSeenAt, DateTime? RevokedAt,
-    string Username, string DisplayName, string UserStatus, string? UserAgent, string? Ip);
+    string Username, string DisplayName, string UserStatus, string? UserAgent, string? Ip, bool IsSystemAdmin);
 
 public sealed record NewSession(Guid Id, Guid UserId, string TokenHash, string CsrfHash, string Kind, string? UserAgent, string? Ip, DateTime At);
 
@@ -39,7 +39,10 @@ public interface IIdentityStore
 
     Task<UserRecord?> FindUserByIdForUpdateAsync(IUnitOfWork unit, Guid userId, CancellationToken cancellationToken);
 
-    Task InsertUserAsync(IUnitOfWork unit, UserRecord user, DateTime at, string createdBy, CancellationToken cancellationToken);
+    Task InsertUserAsync(IUnitOfWork unit, UserRecord user, bool isSystemAdmin, DateTime at, string createdBy, CancellationToken cancellationToken);
+
+    /// <summary>Sets the system-administrator flag; false when no such user.</summary>
+    Task<bool> SetSystemAdminAsync(IUnitOfWork unit, string usernameKey, bool isSystemAdmin, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<string>> PreviousHashesAsync(IUnitOfWork unit, Guid userId, int count, CancellationToken cancellationToken);
 

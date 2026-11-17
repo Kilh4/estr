@@ -1,7 +1,7 @@
 <Window x:Class="Estr.Desktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="إستر — فحص الاتصال" Width="560" Height="520"
+        Title="إستر — فحص الاتصال" Width="760" Height="720"
         FlowDirection="RightToLeft" FontFamily="Segoe UI" FontSize="14"
         Background="{StaticResource Estr.Surface}" WindowStartupLocation="CenterScreen">
   <Grid Margin="32">
@@ -11,6 +11,7 @@
       <RowDefinition Height="Auto" />
       <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
     <TextBlock Text="فحص الاتصال بالخادم" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource Estr.Ink}" />
     <TextBlock Grid.Row="1" Margin="0,6,0,20" TextWrapping="Wrap" Foreground="{StaticResource Estr.Muted}"
@@ -34,6 +35,32 @@
               Command="{Binding SendCommand}" Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.Name="أرسل الإشارة" />
     </StackPanel>
 
-    <TextBlock Grid.Row="4" Margin="0,20,0,0" TextWrapping="Wrap" Text="{Binding Status}" Foreground="{Binding StatusBrush}" AutomationProperties.AutomationId="Status" />
+    <!-- The company tree, read only (slice 9). Changing it comes with permissions in slice 10. -->
+    <DockPanel Grid.Row="4" Margin="0,24,0,0" Visibility="{Binding PingVisibility}">
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <Button DockPanel.Dock="Left" Padding="14,6" Content="حدّث الشجرة" Command="{Binding RefreshTreeCommand}"
+                Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.Name="حدّث الشجرة" />
+        <TextBlock Text="هيكل الشركة" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Estr.Ink}" VerticalAlignment="Center" />
+      </DockPanel>
+      <TextBlock DockPanel.Dock="Top" Text="{Binding TreeWarning}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Danger}" AutomationProperties.AutomationId="TreeWarning" />
+      <TreeView ItemsSource="{Binding Tree}" BorderBrush="{StaticResource Estr.Line}" Padding="4" AutomationProperties.AutomationId="OrgTree">
+        <TreeView.ItemContainerStyle>
+          <Style TargetType="TreeViewItem">
+            <Setter Property="IsExpanded" Value="True" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+          </Style>
+        </TreeView.ItemContainerStyle>
+        <TreeView.ItemTemplate>
+          <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+            <StackPanel Margin="0,3">
+              <TextBlock Text="{Binding Title}" Foreground="{StaticResource Estr.Ink}" />
+              <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{StaticResource Estr.Muted}" />
+            </StackPanel>
+          </HierarchicalDataTemplate>
+        </TreeView.ItemTemplate>
+      </TreeView>
+    </DockPanel>
+
+    <TextBlock Grid.Row="5" Margin="0,20,0,0" TextWrapping="Wrap" Text="{Binding Status}" Foreground="{Binding StatusBrush}" AutomationProperties.AutomationId="Status" />
   </Grid>
 </Window>

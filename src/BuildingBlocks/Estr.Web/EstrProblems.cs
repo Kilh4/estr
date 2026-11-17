@@ -23,3 +23,27 @@ public static class EstrProblems
         "request.idempotency_key_missing",
         "كل طلب كتابة يحتاج ترويسة Idempotency-Key فريدة. أنشئ مفتاحًا جديدًا (UUID) لهذا الطلب وأعد الإرسال.");
 }
+
+/// <summary>How a write endpoint answers: the stored response as-is, marked when it is a replay.</summary>
+public static class CommandResults
+{
+    /// <summary>The request's Idempotency-Key, or null when missing or blank.</summary>
+    public static string? IdempotencyKey(this HttpContext http)
+    {
+        ArgumentNullException.ThrowIfNull(http);
+        var key = http.Request.Headers["Idempotency-Key"].ToString();
+        return string.IsNullOrWhiteSpace(key) ? null : key;
+    }
+
+    public static IResult Answer(this HttpContext http, Estr.Application.CommandResult result)
+    {
+        ArgumentNullException.ThrowIfNull(http);
+        ArgumentNullException.ThrowIfNull(result);
+        if (result.Replayed)
+        {
+            http.Response.Headers["Idempotent-Replayed"] = "true";
+        }
+
+        return Results.Content(result.Response.Body, "application/json", System.Text.Encoding.UTF8, result.Response.StatusCode);
+    }
+}

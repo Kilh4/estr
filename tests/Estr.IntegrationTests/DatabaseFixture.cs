@@ -38,7 +38,7 @@ public sealed class DatabaseFixture : IAsyncLifetime
     }
 
     /// <summary>Creates a user in the tenant of <paramref name="host"/> unless it exists.</summary>
-    public async Task EnsureUserAsync(string host, string username, string password, IServiceProvider? services = null)
+    public async Task EnsureUserAsync(string host, string username, string password, IServiceProvider? services = null, bool systemAdmin = false)
     {
         var sp = services ?? Api.Services;
         var tenant = await sp.GetRequiredService<TenantDirectory>().FindByHostAsync(host, TestContext.Current.CancellationToken)
@@ -46,7 +46,7 @@ public sealed class DatabaseFixture : IAsyncLifetime
         try
         {
             await sp.GetRequiredService<CreateUserHandler>().HandleAsync(
-                new IdentityContext(tenant.Id, "system:test", "test-setup"), new CreateUser(username, "مستخدم الاختبار " + username, password), TestContext.Current.CancellationToken);
+                new IdentityContext(tenant.Id, "system:test", "test-setup"), new CreateUser(username, "مستخدم الاختبار " + username, password, systemAdmin), TestContext.Current.CancellationToken);
         }
         catch (DomainException ex) when (ex.Code == "identity.username_taken")
         {
@@ -55,9 +55,22 @@ public sealed class DatabaseFixture : IAsyncLifetime
     }
 
     /// <summary>A device token of the shared test user of this host's tenant (signed in once per host).</summary>
-    public async Task<string> TokenAsync(string host)
+    public Task<string> TokenAsync(string host) => TokenAsync(host, "tester", systemAdmin: false);
+
+    /// <summary>A device token of the tenant's test system administrator.</summary>
+    public Task<string> AdminTokenAsync(string host) => TokenAsync(host, "sysadmin", systemAdmin: true);
+
+    public async Task<HttpClient> AdminHttpAsync(string host)
     {
-        if (tokens.TryGetValue(host, out var cached))
+        var http = Client(host);
+        http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", await AdminTokenAsync(host));
+        return http;
+    }
+
+    private async Task<string> TokenAsync(string host, string username, bool systemAdmin)
+    {
+        var slot = host + "|" + username;
+        if (tokens.TryGetValue(slot, out var cached))
         {
             return cached;
         }
@@ -65,15 +78,15 @@ public sealed class DatabaseFixture : IAsyncLifetime
         await setup.WaitAsync(TestContext.Current.CancellationToken);
         try
         {
-            if (tokens.TryGetValue(host, out cached))
+            if (tokens.TryGetValue(slot, out cached))
             {
                 return cached;
             }
 
-            await EnsureUserAsync(host, "tester", TestPassword);
+            await EnsureUserAsync(host, username, TestPassword, systemAdmin: systemAdmin);
             var client = new EstrApiClient(Client(host));
-            await client.SignInAsync("tester", TestPassword, TestContext.Current.CancellationToken);
-            tokens[host] = client.DeviceToken!;
+            await client.SignInAsync(username, TestPassword, TestContext.Current.CancellationToken);
+            tokens[slot] = client.DeviceToken!;
             return client.DeviceToken!;
         }
         finally

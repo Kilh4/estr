@@ -150,8 +150,41 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
             findings.AddRange(await VerifyScopeAsync("tenant", schema, cancellationToken));
             findings.AddRange(await VerifyRlsAsync(schema, cancellationToken));
             findings.AddRange(await VerifyAuditChainAsync(schema, cancellationToken));
+            findings.AddRange(await VerifyInvariantsAsync(schema, cancellationToken));
         }
 
+        return findings;
+    }
+
+    /// <summary>
+    /// Runs every <c>database/invariants/tenant/*.sql</c> in the schema. A module states its data invariants there as a query
+    /// whose rows (subject, problem) are findings, so this building block checks them without knowing the module's tables.
+    /// </summary>
+    public async Task<IReadOnlyList<VerifyFinding>> VerifyInvariantsAsync(string schema, CancellationToken cancellationToken)
+    {
+        var findings = new List<VerifyFinding>();
+        var prefix = "invariants/tenant/";
+        var scripts = Self.GetManifestResourceNames().Select(n => n.Replace('\\', '/')).Where(n => n.StartsWith(prefix, StringComparison.Ordinal)).Order(StringComparer.Ordinal).ToList();
+        await using var connection = await admin.OpenConnectionAsync(cancellationToken);
+        await using var snapshot = await connection.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead, cancellationToken);
+        await using (var path = new NpgsqlCommand("SELECT set_config('search_path', @p, true)", connection, snapshot))
+        {
+            path.Parameters.AddWithValue("p", Identifiers.Quote(schema));
+            await path.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        foreach (var script in scripts)
+        {
+            var area = "invariant " + script[prefix.Length..];
+            await using var cmd = new NpgsqlCommand(Normalise(Read(script)), connection, snapshot);
+            await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                findings.Add(new VerifyFinding(area, $"{schema}: {reader.GetString(0)}", reader.GetString(1)));
+            }
+        }
+
+        await snapshot.RollbackAsync(cancellationToken);
         return findings;
     }
 

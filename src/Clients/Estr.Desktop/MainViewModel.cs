@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Net.Http;
 using System.Windows;
 using System.Windows.Media;
@@ -13,6 +14,20 @@ public sealed record ServerSettings(Uri BaseAddress, string TenantHost)
     public static ServerSettings FromEnvironment() => new(
         new Uri(Environment.GetEnvironmentVariable("ESTR_API_URL") ?? "http://localhost:5080/"),
         Environment.GetEnvironmentVariable("ESTR_TENANT_HOST") ?? "shabeel.localhost");
+}
+
+/// <summary>One line of the company tree as the window shows it.</summary>
+public sealed record OrgTreeItem(string Title, string Detail, IReadOnlyList<OrgTreeItem> Children)
+{
+    public static OrgTreeItem From(OrgTreeNode node)
+    {
+        var entity = node.LegalEntity is null
+            ? "بلا كيان قانوني"
+            : node.LegalEntityInherited ? $"يتبع {node.LegalEntity.Name} (موروث)" : $"يتبع {node.LegalEntity.Name}";
+        var function = node.FunctionName is null ? string.Empty : $" · {node.FunctionName}";
+        var closed = node.Status == "closed" ? " · مغلقة" : string.Empty;
+        return new OrgTreeItem($"{node.Code} — {node.Name}", $"{node.KindName}{function} · {entity}{closed}", node.Children.Select(From).ToList());
+    }
 }
 
 public sealed partial class MainViewModel : ObservableObject, IDisposable
@@ -46,6 +61,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private Brush statusBrush = Brushes.Black;
 
+    [ObservableProperty]
+    private string treeWarning = string.Empty;
+
+    public ObservableCollection<OrgTreeItem> Tree { get; } = [];
+
     public MainViewModel(ServerSettings settings)
     {
         http = new HttpClient { BaseAddress = settings.BaseAddress, Timeout = TimeSpan.FromSeconds(15) };
@@ -64,6 +84,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             SignInVisibility = Visibility.Collapsed;
             PingVisibility = Visibility.Visible;
             Status = string.Empty;
+            await RefreshTreeAsync(cancellationToken);
         }
         catch (EstrApiException ex)
         {
@@ -126,6 +147,36 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         catch (HttpRequestException)
         {
             Status = "تعذّر الوصول إلى الخادم. تأكد أن خادم إستر يعمل وأن عنوانه صحيح ثم أعد المحاولة.";
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+        }
+    }
+
+    /// <summary>Loads the company tree. Never throws: a failure becomes the status line.</summary>
+    [RelayCommand]
+    private async Task RefreshTreeAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var tree = await client.GetOrganizationTreeAsync(cancellationToken);
+            Tree.Clear();
+            Tree.Add(OrgTreeItem.From(tree.Root));
+            TreeWarning = string.Join(Environment.NewLine, tree.Warnings);
+        }
+        catch (EstrApiException ex) when (ex.Status == 401)
+        {
+            Status = ex.Message;
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+            SignInVisibility = Visibility.Visible;
+            PingVisibility = Visibility.Collapsed;
+        }
+        catch (EstrApiException ex)
+        {
+            Status = ex.Message;
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+        {
+            Status = "تعذّر تحميل هيكل الشركة. تأكد أن الخادم يعمل ثم اضغط «حدّث الشجرة».";
             StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
         }
     }

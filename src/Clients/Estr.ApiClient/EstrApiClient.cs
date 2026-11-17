@@ -7,6 +7,15 @@ public sealed record PingResult(Guid Id, string Message, string CreatedBy, strin
 
 public sealed record SignedInUser(Guid Id, string Username, string DisplayName, Guid SessionId);
 
+public sealed record OrgLegalEntityRef(Guid Id, string Code, string Name);
+
+/// <summary>One unit of the company tree. <c>LegalEntityInherited</c>: the entity comes from an ancestor.</summary>
+public sealed record OrgTreeNode(
+    Guid Id, string Code, string Name, string Kind, string KindName, string Status, string? FunctionCode, string? FunctionName,
+    OrgLegalEntityRef? LegalEntity, bool LegalEntityInherited, IReadOnlyList<OrgTreeNode> Children);
+
+public sealed record OrgTree(OrgTreeNode Root, int Units, IReadOnlyList<string> Warnings);
+
 /// <summary>An error the server answered with: stable code and an Arabic message that says what to do.</summary>
 public sealed class EstrApiException(int status, string code, string message) : Exception(message)
 {
@@ -89,6 +98,19 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
             ?? throw new EstrApiException((int)response.StatusCode, "client.empty_response", "ردّ الخادم فارغ. أعد المحاولة.");
         var replayed = response.Headers.TryGetValues("Idempotent-Replayed", out var v) && v.Contains("true", StringComparer.Ordinal);
         return new PingResult(body.Id, body.Message, body.CreatedBy, body.CreatedAt, body.AuditSeq, replayed);
+    }
+
+    public async Task<OrgTree> GetOrganizationTreeAsync(CancellationToken cancellationToken)
+    {
+        using var request = Request(HttpMethod.Get, "v1/organization/tree");
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw await ErrorAsync(response, cancellationToken).ConfigureAwait(false);
+        }
+
+        return await response.Content.ReadFromJsonAsync<OrgTree>(Json, cancellationToken).ConfigureAwait(false)
+            ?? throw new EstrApiException((int)response.StatusCode, "client.empty_response", "ردّ الخادم فارغ. أعد المحاولة.");
     }
 
     private static async Task<EstrApiException> ErrorAsync(HttpResponseMessage response, CancellationToken cancellationToken)
