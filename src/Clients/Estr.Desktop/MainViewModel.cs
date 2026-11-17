@@ -67,6 +67,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private string myAccess = string.Empty;
 
+    [ObservableProperty]
+    private string recentActivity = string.Empty;
+
+    [ObservableProperty]
+    private Brush recentActivityBrush = Brushes.Black;
+
     public ObservableCollection<OrgTreeItem> Tree { get; } = [];
 
     public MainViewModel(ServerSettings settings)
@@ -162,6 +168,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         {
             var tree = await client.GetOrganizationTreeAsync(cancellationToken);
             var access = await client.GetMyAccessAsync(cancellationToken);
+            var activity = await client.GetMyActivityAsync(7, cancellationToken);
+            RecentActivity = activity.FailedSignIns > 0 || activity.Lockouts > 0
+                ? $"تنبيه: خلال {activity.Days} أيام جرت {activity.FailedSignIns} محاولة دخول فاشلة على اسمك. إن لم تكن أنت فغيّر كلمة المرور وأبلغ مسؤول النظام."
+                : $"خلال آخر {activity.Days} أيام باسمك: {activity.SignIns} دخول، و{activity.Changes} عملية، ولا محاولات دخول فاشلة.";
+            RecentActivityBrush = (Brush)Application.Current.Resources[activity.FailedSignIns > 0 || activity.Lockouts > 0 ? "Estr.Danger" : "Estr.Muted"];
             MyAccess = access.Assignments.Count == 0
                 ? "لا أدوار لك بعد. اطلبها ممن يدير الصلاحيات في مشروعك."
                 : "أدوارك: " + string.Join("، ", access.Assignments.Select(a => a.ValidTo is { } end

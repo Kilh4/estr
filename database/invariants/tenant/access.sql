@@ -10,13 +10,16 @@ JOIN pg_namespace n ON n.oid = c.relnamespace AND n.nspname = current_schema()
 JOIN pg_attribute a ON a.attrelid = c.oid AND a.attname = 'unit_id' AND NOT a.attisdropped
 WHERE c.relkind IN ('r', 'p')
   AND c.relname NOT IN ('role_assignments', 'org_unit_moves')
-  AND NOT EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = c.oid AND p.polname = 'unit_scope' AND NOT p.polpermissive)
+  -- The policy must be restrictive, cover every command, and actually call unit_visible: a unit_scope USING (true) would
+  -- pass a name-only check (review finding 15).
+  AND NOT EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = c.oid AND p.polname = 'unit_scope' AND NOT p.polpermissive
+                  AND p.polcmd = '*' AND pg_get_expr(p.polqual, p.polrelid) LIKE '%unit_visible(%')
 UNION ALL
--- BR-ACC07: the company always keeps someone who can manage it.
-SELECT 'tenant', 'no live system_administrator at the head office'
+-- BR-ACC07: the company always keeps someone who can manage it, permanently (a temporary grant ends by itself).
+SELECT 'tenant', 'no permanent system_administrator at the head office'
 WHERE NOT EXISTS (
     SELECT 1 FROM role_assignments a JOIN org_units hq ON hq.id = a.unit_id AND hq.parent_id IS NULL
-    WHERE a.role_code = 'system_administrator' AND a.revoked_at IS NULL AND (a.valid_to IS NULL OR a.valid_to > now()))
+    WHERE a.role_code = 'system_administrator' AND a.revoked_at IS NULL AND a.valid_to IS NULL)
 UNION ALL
 -- BR-ACC04: a role that carries a company-wide permission sits only at the head office.
 SELECT 'role_assignments ' || a.id::text, 'role ' || a.role_code || ' carries company permission ' || rp.permission || ' below the head office'

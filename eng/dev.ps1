@@ -72,10 +72,26 @@ switch ($Command) {
             $admin = & $psql -h localhost -U postgres -d estr_dev -tAc "SELECT 1 FROM t_shabeel.users WHERE username_key = 'admin'"
             if (-not $admin) { dotnet run --project src/Hosts/Estr.Migrator -- create-user --connection $cs --code shabeel --username admin --name 'مدير النظام' --password-env ESTR_DEV_ADMIN_PASSWORD }
             dotnet run --project src/Hosts/Estr.Migrator -- grant-role --connection $cs --code shabeel --username admin --role system_administrator
-            dotnet run --project src/Hosts/Estr.Migrator -- verify --connection $cs
+            # Audit anchors (ADR-020). Development keeps the key and the anchors in the user's profile; production keeps the
+            # key in a secret store and the anchors on storage the database host cannot change.
+            $estrHome = Join-Path $env:LOCALAPPDATA 'Estr'
+            $anchors = Join-Path $estrHome 'audit-anchors'
+            $keyFile = Join-Path $estrHome 'audit-anchor-key.pem'
+            $pubFile = Join-Path $estrHome 'audit-anchor-key.pub.pem'
+            New-Item -ItemType Directory -Force -Path $anchors | Out-Null
+            if (-not (Test-Path $keyFile)) { dotnet run --project src/Hosts/Estr.Migrator -- audit-key-new --out $keyFile --public-out $pubFile }
+            [Environment]::SetEnvironmentVariable('Estr__Audit__AnchorDirectory', $anchors, 'User')
+            [Environment]::SetEnvironmentVariable('Estr__Audit__AnchorKeyFile', $keyFile, 'User')
+            dotnet run --project src/Hosts/Estr.Migrator -- audit-anchor --connection $cs --anchors $anchors --anchor-key $keyFile
+            dotnet run --project src/Hosts/Estr.Migrator -- verify --connection $cs --anchors $anchors --anchor-key $pubFile
         } | Out-Host
     }
-    'api' { $env:ESTR_APP_DB_PASSWORD = UserEnv 'ESTR_APP_DB_PASSWORD'; dotnet run --project src/Hosts/Estr.Api }
+    'api' {
+        $env:ESTR_APP_DB_PASSWORD = UserEnv 'ESTR_APP_DB_PASSWORD'
+        $env:Estr__Audit__AnchorDirectory = UserEnv 'Estr__Audit__AnchorDirectory'
+        $env:Estr__Audit__AnchorKeyFile = UserEnv 'Estr__Audit__AnchorKeyFile'
+        dotnet run --project src/Hosts/Estr.Api
+    }
     'desktop' { dotnet run --project src/Clients/Estr.Desktop }
     default { throw "unknown command '$Command'" }
 }

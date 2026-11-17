@@ -23,7 +23,7 @@ public sealed class NpgsqlAccessStore : IAccessStore
     {
         var s = Scope(unit);
         await using var cmd = s.Command("SELECT pg_advisory_xact_lock(hashtextextended(@k, 0))");
-        cmd.Parameters.AddWithValue("k", s.Tenant.Id + "|access.grants");
+        cmd.Parameters.AddWithValue("k", "lock|" + s.Tenant.Id + "|access.grants");
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
@@ -210,7 +210,7 @@ public sealed class NpgsqlAccessStore : IAccessStore
         await using var cmd = s.Command(
             $"""
             SELECT count(*) FROM role_assignments a JOIN org_units hq ON hq.tenant_id = a.tenant_id AND hq.id = a.unit_id AND hq.parent_id IS NULL
-            WHERE a.tenant_id = @t AND a.role_code = 'system_administrator' AND {Live}
+            WHERE a.tenant_id = @t AND a.role_code = 'system_administrator' AND a.valid_to IS NULL AND {Live}
             """);
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("now", now);
@@ -233,13 +233,12 @@ public sealed class NpgsqlAccessStore : IAccessStore
         var s = Scope(unit);
         await using var cmd = s.Command(
             $"""
-            SELECT {AssignmentColumns}, u.username, u.display_name, r.name, o.code, o.name
+            SELECT {AssignmentColumns}, r.name, o.code, o.name
             FROM role_assignments a
-            JOIN users u ON u.tenant_id = a.tenant_id AND u.id = a.user_id
             JOIN roles r ON r.tenant_id = a.tenant_id AND r.code = a.role_code
             JOIN org_units o ON o.tenant_id = a.tenant_id AND o.id = a.unit_id
             {where}
-            ORDER BY o.code, u.username, a.role_code, a.granted_at
+            ORDER BY o.code, a.user_id, a.role_code, a.granted_at
             """);
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("key", key);
@@ -248,7 +247,8 @@ public sealed class NpgsqlAccessStore : IAccessStore
         var list = new List<AssignmentRow>();
         while (await r.ReadAsync(cancellationToken))
         {
-            list.Add(new AssignmentRow(ReadAssignment(r), r.GetString(10), r.GetString(11), r.GetString(12), r.GetString(13), r.GetString(14)));
+            // Who the user is comes from Identity's directory, not its table (constitution 10; review finding 6).
+            list.Add(new AssignmentRow(ReadAssignment(r), string.Empty, string.Empty, r.GetString(10), r.GetString(11), r.GetString(12)));
         }
 
         return list;

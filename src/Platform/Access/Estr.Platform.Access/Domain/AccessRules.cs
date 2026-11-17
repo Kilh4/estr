@@ -39,14 +39,15 @@ public static partial class AccessRules
     }
 
     /// <summary>BR-ACC05: a temporary grant ends in the future, and not before it starts.</summary>
-    public static DateTime? ValidTo(DateTime? validTo, DateTime now)
+    public static DateTime? ValidTo(DateTimeOffset? validTo, DateTime now)
     {
         if (validTo is null)
         {
             return null;
         }
 
-        var end = DateTime.SpecifyKind(validTo.Value, DateTimeKind.Utc);
+        // An offset sent by the client is honoured, never relabelled (review finding 14).
+        var end = validTo.Value.UtcDateTime;
         if (end <= now)
         {
             throw new DomainException("access.valid_to_past", "تاريخ انتهاء الدور يجب أن يكون في المستقبل. صحّحه أو اتركه فارغًا لدور بلا انتهاء.");

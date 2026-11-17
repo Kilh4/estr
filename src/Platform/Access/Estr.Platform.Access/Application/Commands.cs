@@ -7,7 +7,7 @@ using Estr.Platform.Identity.Contracts;
 
 namespace Estr.Platform.Access.Application;
 
-public sealed record GrantRole(string? Username, string? RoleCode, Guid? UnitId, DateTime? ValidTo);
+public sealed record GrantRole(string? Username, string? RoleCode, Guid? UnitId, DateTimeOffset? ValidTo);
 
 public sealed record CreateRole(string? Code, string? Name, string? Description, IReadOnlyList<string>? Permissions);
 
@@ -41,29 +41,33 @@ public sealed class AccessCommands(IUnitOfWorkFactory units, IAccessStore store,
             var unitId = command.UnitId ?? throw new DomainException("access.unit_required", "حدّد الوحدة التي يسري فيها الدور.");
             await store.LockAsync(unit, cancellationToken);
 
+            // Roles and units are visible to every signed-in user; who may grant here is settled before anything about
+            // the grantee is looked up, so "no such user" is told only to someone allowed to grant here (finding 8).
             var role = await store.RoleAsync(unit, roleCode, cancellationToken)
                 ?? throw new DomainException("access.role_not_found", "الدور غير موجود. اختره من قائمة الأدوار.");
             var place = await ActiveUnitAsync(unit, unitId, cancellationToken);
+            var actor = Actors.UserId(context.Actor);
+            if (actor is { } grantor)
+            {
+                await WithinWhatTheyHoldAsync(unit, grantor, role, place, "تمنح", now, cancellationToken);
+            }
+            else if (!Actors.IsSystem(context.Actor))
+            {
+                throw new AccessDeniedException("access.denied", "لا يُعرف من يطلب هذا. سجّل الدخول.");
+            }
+
             var user = await users.FindByUsernameAsync(unit, command.Username ?? string.Empty, cancellationToken);
             if (user is not { IsActive: true })
             {
                 throw new DomainException("access.user_not_found", "لا يوجد مستخدم نشط بهذا الاسم في المنشأة.");
             }
 
-            await CompanyRolesStayAtHeadOfficeAsync(unit, role, place, cancellationToken);
-            if (Actors.UserId(context.Actor) is { } actor)
+            if (actor == user.Id)
             {
-                if (actor == user.Id)
-                {
-                    throw new AccessDeniedException("access.self_grant", "لا يمنح أحد نفسه دورًا. اطلبه ممن يدير الصلاحيات في هذه الوحدة.");
-                }
+                throw new AccessDeniedException("access.self_grant", "لا يمنح أحد نفسه دورًا. اطلبه ممن يدير الصلاحيات في هذه الوحدة.");
+            }
 
-                await WithinWhatTheyHoldAsync(unit, actor, role, place, "تمنح", now, cancellationToken);
-            }
-            else if (!Actors.IsSystem(context.Actor))
-            {
-                throw new AccessDeniedException("access.denied", "لا يُعرف من يطلب هذا. سجّل الدخول.");
-            }
+            await CompanyRolesStayAtHeadOfficeAsync(unit, role, place, cancellationToken);
 
             if (await store.LiveAssignmentExistsAsync(unit, user.Id, role.Code, place.Id, now, cancellationToken))
             {
@@ -86,19 +90,20 @@ public sealed class AccessCommands(IUnitOfWorkFactory units, IAccessStore store,
         {
             var now = Now();
             await store.LockAsync(unit, cancellationToken);
-            var assignment = await store.AssignmentAsync(unit, assignmentId, cancellationToken)
-                ?? throw new DomainException("access.assignment_not_found", "الإسناد غير موجود في منشأتك.");
-            if (assignment.RevokedAt is not null)
-            {
-                throw new DomainException("access.already_revoked", "هذا الإسناد مسحوب من قبل.");
-            }
-
+            // Not there, another tenant's, or outside the caller's place: the same 404 (finding 8).
+            var notFound = new NotFoundException("access.assignment_not_found", "الإسناد غير موجود في وحداتك.");
+            var assignment = await store.AssignmentAsync(unit, assignmentId, cancellationToken) ?? throw notFound;
             var role = await store.RoleAsync(unit, assignment.RoleCode, cancellationToken)
                 ?? throw new InvalidOperationException("An assignment's role always exists (foreign key).");
             var place = await store.UnitAsync(unit, assignment.UnitId, cancellationToken)
                 ?? throw new InvalidOperationException("An assignment's unit always exists (foreign key).");
             if (Actors.UserId(context.Actor) is { } actor)
             {
+                if (!await store.HoldsOverUnitAsync(unit, actor, Permissions.GrantsManage, place.Id, now, cancellationToken))
+                {
+                    throw notFound;
+                }
+
                 await WithinWhatTheyHoldAsync(unit, actor, role, place, "تسحب", now, cancellationToken);
             }
             else if (!Actors.IsSystem(context.Actor))
@@ -106,7 +111,13 @@ public sealed class AccessCommands(IUnitOfWorkFactory units, IAccessStore store,
                 throw new AccessDeniedException("access.denied", "لا يُعرف من يطلب هذا. سجّل الدخول.");
             }
 
-            if (role.Code == AccessRules.SystemAdministrator && place.IsHeadOffice && assignment.IsLive(now)
+            if (assignment.RevokedAt is not null)
+            {
+                throw new DomainException("access.already_revoked", "هذا الإسناد مسحوب من قبل.");
+            }
+
+            // Only a permanent administrator keeps the company managed: a temporary one ends by itself (finding 3).
+            if (role.Code == AccessRules.SystemAdministrator && place.IsHeadOffice && assignment.IsLive(now) && assignment.ValidTo is null
                 && await store.LiveAdministratorsAsync(unit, now, cancellationToken) <= 1)
             {
                 throw new DomainException("access.last_administrator", "هذا آخر مسؤول نظام للمنشأة. أسند الدور لشخص آخر في المركز الرئيسي أولًا، ثم اسحبه.");

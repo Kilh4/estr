@@ -140,6 +140,7 @@ public sealed class DatabaseFixture : IAsyncLifetime
         {
             b.UseSetting("ConnectionStrings:App", pg.AppConnectionString);
             b.UseSetting("Estr:Outbox:Worker", "false");
+            b.UseSetting("Estr:Audit:Worker", "false");
             b.UseSetting("Estr:Identity:Pbkdf2Iterations", TestIterations);
             b.UseEnvironment("Testing");
         });

@@ -71,4 +71,7 @@ public sealed class IdentityContext(TenantId tenant, string actor, string correl
     public string? OnBehalfOf => null;
 
     public string CorrelationId { get; } = correlationId;
+
+    /// <summary>Set by sign-in once the session exists, so the sign-in line names it.</summary>
+    public Guid? SessionId { get; set; }
 }

@@ -22,3 +22,4 @@ GRANT SELECT, INSERT ON role_permissions TO {{app_role}};
 GRANT SELECT, INSERT ON role_assignments TO {{app_role}};
 GRANT UPDATE (revoked_at, revoked_by) ON role_assignments TO {{app_role}};
 GRANT EXECUTE ON FUNCTION unit_visible(text, uuid) TO {{app_role}};
+GRANT SELECT, INSERT ON integrity_runs TO {{app_role}};

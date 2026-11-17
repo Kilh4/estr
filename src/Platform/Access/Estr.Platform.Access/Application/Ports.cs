@@ -6,7 +6,7 @@ namespace Estr.Platform.Access.Application;
 /// <summary>An organization unit as access needs it. Read from Organization's published tables (org_units, org_unit_paths).</summary>
 public sealed record UnitRef(Guid Id, string Code, string Name, bool IsActive, bool IsHeadOffice);
 
-/// <summary>An assignment with the names a person reads.</summary>
+/// <summary>An assignment with the names a person reads. The store fills role and unit; the user's names come from Identity.</summary>
 public sealed record AssignmentRow(Assignment Assignment, string Username, string DisplayName, string RoleName, string UnitCode, string UnitName);
 
 /// <summary>Access tables of the current tenant, inside the caller's unit of work. "Now" is passed in: the server's clock decides.</summary>

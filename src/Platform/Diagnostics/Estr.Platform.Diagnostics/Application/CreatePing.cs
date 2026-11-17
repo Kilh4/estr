@@ -31,7 +31,7 @@ public sealed class CreatePingHandler(IUnitOfWorkFactory units, IPingStore store
 
     public async Task<CommandOutcome> HandleAsync(ICommandContext context, CreatePing command, string idempotencyKey, CancellationToken cancellationToken)
     {
-        var fingerprint = RequestFingerprint.Of(command);
+        var fingerprint = RequestFingerprint.ForActor(context.Actor, RequestFingerprint.Of(command));
         await using var unit = await units.BeginAsync(context, cancellationToken);
         var previous = await unit.ClaimIdempotencyKeyAsync(idempotencyKey, Operation, fingerprint, cancellationToken);
         if (previous is not null)

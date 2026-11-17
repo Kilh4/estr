@@ -11,6 +11,9 @@ using Npgsql;
 //   Estr.Migrator verify        --connection ".."
 //   Estr.Migrator create-user   --connection ".." --code shabeel --username admin --name "مدير النظام" --password-env ESTR_DEV_ADMIN_PASSWORD
 //   Estr.Migrator grant-role    --connection ".." --code shabeel --username admin --role system_administrator
+//   Estr.Migrator audit-key-new --out key.pem --public-out key.pub.pem          (no database needed)
+//   Estr.Migrator audit-anchor  --connection ".." --anchors <dir> --anchor-key key.pem
+//   Estr.Migrator verify        --connection ".." [--anchors <dir> --anchor-key key.pem|key.pub.pem]
 // The owner password is read from PGPASSWORD (or the variable named by --owner-password-env).
 var command = args.Length > 0 ? args[0] : "help";
 var options = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -24,7 +27,28 @@ string Option(string name, string? fallback = null) =>
 
 if (command is "help" or "--help")
 {
-    Console.WriteLine("commands: apply | create-tenant | create-user | grant-role | verify");
+    Console.WriteLine("commands: apply | create-tenant | create-user | grant-role | audit-key-new | audit-anchor | verify");
+    return 0;
+}
+
+if (command == "audit-key-new")
+{
+    // A new anchor signing key (ADR-020). Refuses to overwrite: replacing a key would orphan every anchor it signed.
+    using var key = AuditAnchorKey.Create();
+    await using (var priv = new FileStream(Option("out"), FileMode.CreateNew, FileAccess.Write))
+    await using (var w = new StreamWriter(priv))
+    {
+        await w.WriteAsync(key.ExportPrivatePem());
+    }
+
+    if (options.TryGetValue("public-out", out var pub))
+    {
+        await using var pubStream = new FileStream(pub, FileMode.CreateNew, FileAccess.Write);
+        await using var w = new StreamWriter(pubStream);
+        await w.WriteAsync(key.ExportPublicPem());
+    }
+
+    Console.WriteLine($"audit-key-new: key {key.KeyId} written to {Option("out")}");
     return 0;
 }
 
@@ -87,15 +111,35 @@ switch (command)
         return 0;
     }
 
-    case "verify":
+    case "audit-anchor":
     {
-        var findings = await migrator.VerifyAsync(cts.Token);
+        using var key = AuditAnchorKey.FromPemFile(Option("anchor-key"));
+        var findings = await migrator.VerifyAnchorsAsync(new AuditAnchorDirectory(Option("anchors")), key, anchorWhenClean: true, DateTime.SpecifyKind(TimeProvider.System.GetUtcNow().UtcDateTime, DateTimeKind.Utc), Console.Out, cts.Token);
         foreach (var f in findings)
         {
             Console.WriteLine($"FAIL {f.Area} {f.Subject}: {f.Problem}");
         }
 
-        Console.WriteLine(findings.Count == 0 ? "verify: ok (migrations, RLS, audit chains, invariants)" : $"verify: {findings.Count} finding(s)");
+        Console.WriteLine(findings.Count == 0 ? "audit-anchor: ok" : $"audit-anchor: {findings.Count} finding(s)");
+        return findings.Count == 0 ? 0 : 1;
+    }
+
+    case "verify":
+    {
+        var findings = (await migrator.VerifyAsync(cts.Token)).ToList();
+        var anchored = options.ContainsKey("anchors");
+        if (anchored)
+        {
+            using var key = AuditAnchorKey.FromPemFile(Option("anchor-key"));
+            findings.AddRange(await migrator.VerifyAnchorsAsync(new AuditAnchorDirectory(Option("anchors")), key, anchorWhenClean: false, default, TextWriter.Null, cts.Token));
+        }
+
+        foreach (var f in findings)
+        {
+            Console.WriteLine($"FAIL {f.Area} {f.Subject}: {f.Problem}");
+        }
+
+        Console.WriteLine(findings.Count == 0 ? $"verify: ok (migrations, RLS, audit chains, invariants{(anchored ? ", anchors" : string.Empty)})" : $"verify: {findings.Count} finding(s)");
         return findings.Count == 0 ? 0 : 1;
     }
 

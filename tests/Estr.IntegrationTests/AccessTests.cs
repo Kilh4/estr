@@ -48,17 +48,17 @@ public sealed class AccessTests(DatabaseFixture fx)
         SendAsync(by, HttpMethod.Post, "v1/organization/units", new { code, name = "إدارة " + code, kind = "department", parentId = parent, functionCode = "procurement" });
 
     [Fact]
-    public async Task A_new_tenant_has_the_catalog_the_three_system_roles_and_its_administrator()
+    public async Task A_new_tenant_has_the_catalog_the_system_roles_and_its_administrator()
     {
         var w = await WorldAsync();
         var permissions = (await SendAsync(w.Admin, HttpMethod.Get, "v1/access/permissions")).Body.GetProperty("permissions").EnumerateArray().ToList();
-        Assert.Equal(5, permissions.Count);
+        Assert.Equal(7, permissions.Count);
         Assert.Equal("company", permissions.Single(p => p.GetProperty("code").GetString() == "organization.legal_entity.manage").GetProperty("scope").GetString());
 
         var roles = (await SendAsync(w.Admin, HttpMethod.Get, "v1/access/roles")).Body.GetProperty("roles").EnumerateArray().ToList();
-        Assert.Equal(["access_manager", "structure_manager", "system_administrator"], roles.Select(r => r.GetProperty("code").GetString()));
+        Assert.Equal(["access_manager", "auditor", "structure_manager", "system_administrator"], roles.Select(r => r.GetProperty("code").GetString()));
         Assert.All(roles, r => Assert.True(r.GetProperty("isSystem").GetBoolean()));
-        Assert.Equal(5, roles[2].GetProperty("permissions").GetArrayLength());
+        Assert.Equal(7, roles[3].GetProperty("permissions").GetArrayLength());
 
         var me = (await SendAsync(w.Admin, HttpMethod.Get, "v1/access/me")).Body;
         var mine = Assert.Single(me.GetProperty("assignments").EnumerateArray());
@@ -209,6 +209,93 @@ public sealed class AccessTests(DatabaseFixture fx)
     }
 
     [Fact]
+    public async Task Moving_needs_the_permission_over_the_old_parent_too_and_legal_entities_need_the_company_permission()
+    {
+        var w = await WorldAsync();
+        var west = (await SendAsync(w.Admin, HttpMethod.Post, "v1/organization/units", new { code = "DIR-W", name = "الغربية", kind = "directorate", parentId = w.Root })).Id;
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(w.Admin, HttpMethod.Post, $"v1/organization/units/{w.Project}/move", new { newParentId = west })).Status);
+        await GrantAsync(w, w.Admin, "movx", "structure_manager", w.Project);
+        await GrantAsync(w, w.Admin, "movx", "structure_manager", w.Directorate);
+        using var mover = await fx.UserHttpAsync(Host(w.Tenant), "movx");
+
+        // He holds the project and the target directorate, not the directorate the project sits in now.
+        var move = await SendAsync(mover, HttpMethod.Post, $"v1/organization/units/{w.Project}/move", new { newParentId = w.Directorate });
+        Assert.Equal("access.denied", move.Code);
+        Assert.Contains("DIR-W", move.Body.GetProperty("detail").GetString(), StringComparison.Ordinal);
+
+        var entity = (await SendAsync(w.Admin, HttpMethod.Post, "v1/organization/legal-entities", new { code = "JV-9", name = "تحالف" })).Id;
+        Assert.Equal("access.denied", (await SendAsync(mover, HttpMethod.Put, $"v1/organization/units/{w.Project}/legal-entity", new { legalEntityId = entity })).Code);
+        Assert.Equal("access.denied", (await SendAsync(mover, HttpMethod.Post, "v1/organization/units", new { code = "P-1-J", name = "فرعي", kind = "department", parentId = w.Project, functionCode = "finance", legalEntityId = entity })).Code);
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(w.Admin, HttpMethod.Put, $"v1/organization/units/{w.Project}/legal-entity", new { legalEntityId = entity })).Status);
+        Assert.Equal("organization.unit_not_found", (await SendAsync(w.Admin, HttpMethod.Post, $"v1/organization/units/{Guid.NewGuid()}/close")).Code);
+        Assert.Equal(HttpStatusCode.NotFound, (await SendAsync(w.Admin, HttpMethod.Post, $"v1/organization/units/{Guid.NewGuid()}/close")).Status);
+    }
+
+    [Fact]
+    public async Task A_temporary_administrator_does_not_keep_the_company_managed()
+    {
+        var w = await WorldAsync();
+        var until = TimeProvider.System.GetUtcNow().AddDays(1);
+        Assert.Equal(HttpStatusCode.Created, (await GrantAsync(w, w.Admin, "tempx", "system_administrator", w.Root, until.UtcDateTime)).Status);
+        var mine = (await SendAsync(w.Admin, HttpMethod.Get, "v1/access/me")).Body.GetProperty("assignments")[0].GetProperty("id").GetGuid();
+        Assert.Equal("access.last_administrator", (await SendAsync(w.Admin, HttpMethod.Post, $"v1/access/assignments/{mine}/revoke")).Code);
+    }
+
+    [Fact]
+    public async Task Out_of_place_and_foreign_assignments_answer_404_and_nobody_learns_who_exists_without_the_right()
+    {
+        var w = await WorldAsync();
+        var other = await WorldAsync();
+        await GrantAsync(w, w.Admin, "pmx", "access_manager", w.Project);
+        var atDirectorate = await GrantAsync(w, w.Admin, "dirx", "structure_manager", w.Directorate);
+        var foreign = await GrantAsync(other, other.Admin, "farx", "structure_manager", other.Project);
+        using var pm = await fx.UserHttpAsync(Host(w.Tenant), "pmx");
+
+        var outside = await SendAsync(pm, HttpMethod.Post, $"v1/access/assignments/{atDirectorate.Id}/revoke");
+        Assert.Equal(HttpStatusCode.NotFound, outside.Status);
+        Assert.Equal("access.assignment_not_found", outside.Code);
+        Assert.Equal(HttpStatusCode.NotFound, (await SendAsync(w.Admin, HttpMethod.Post, $"v1/access/assignments/{foreign.Id}/revoke")).Status);
+        Assert.Equal(HttpStatusCode.NotFound, (await SendAsync(w.Admin, HttpMethod.Get, $"v1/access/units/{other.Project}/assignments")).Status);
+
+        // Granting where he has no say is refused before the name is looked up, so an unknown name and a known one look alike.
+        Assert.Equal("access.denied", (await PostGrantAsync(pm, "nobodyx", "access_manager", w.Directorate)).Code);
+        Assert.Equal("access.denied", (await PostGrantAsync(pm, "dirx", "access_manager", w.Directorate)).Code);
+        Assert.Equal("access.user_not_found", (await PostGrantAsync(pm, "nobodyx", "access_manager", w.Project)).Code);
+    }
+
+    [Fact]
+    public async Task A_repeated_grant_answers_once_and_another_user_cannot_replay_someone_elses_key()
+    {
+        var w = await WorldAsync();
+        await GrantAsync(w, w.Admin, "pmx", "access_manager", w.Project);
+        await fx.EnsureUserAsync(Host(w.Tenant), "engx", DatabaseFixture.TestPassword);
+        var key = Guid.NewGuid().ToString();
+        var body = new { username = "engx", roleCode = "structure_manager", unitId = w.Project };
+        var first = await SendAsync(w.Admin, HttpMethod.Post, "v1/access/assignments", body, key);
+        var again = await SendAsync(w.Admin, HttpMethod.Post, "v1/access/assignments", body, key);
+        Assert.Equal(HttpStatusCode.Created, first.Status);
+        Assert.True(again.Replayed);
+        Assert.Equal(first.Id, again.Id);
+
+        using var pm = await fx.UserHttpAsync(Host(w.Tenant), "pmx");
+        Assert.Equal("idempotency.key_reused", (await SendAsync(pm, HttpMethod.Post, "v1/access/assignments", body, key)).Code);
+    }
+
+    [Fact]
+    public async Task An_auditor_reads_and_checks_but_cannot_grant_revoke_or_define_roles()
+    {
+        var w = await WorldAsync();
+        var granted = await GrantAsync(w, w.Admin, "audx", "auditor", w.Root);
+        Assert.Equal(HttpStatusCode.Created, granted.Status);
+        using var auditor = await fx.UserHttpAsync(Host(w.Tenant), "audx");
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(auditor, HttpMethod.Get, $"v1/access/units/{w.Root}/assignments")).Status);
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(auditor, HttpMethod.Post, "v1/audit/integrity/checks")).Status);
+        Assert.Equal("access.denied", (await GrantAsync(w, auditor, "engx", "structure_manager", w.Project)).Code);
+        Assert.Equal("access.denied", (await SendAsync(auditor, HttpMethod.Post, $"v1/access/assignments/{granted.Id}/revoke")).Code);
+        Assert.Equal("access.denied", (await SendAsync(auditor, HttpMethod.Post, "v1/access/roles", new { code = "aud_copy", name = "نسخة", permissions = GrantsViewOnly })).Code);
+    }
+
+    [Fact]
     public async Task A_temporary_role_ends_by_itself()
     {
         var t = await NewTenantAsync(fx, "exp");
@@ -218,6 +305,7 @@ public sealed class AccessTests(DatabaseFixture fx)
         {
             b.UseSetting("ConnectionStrings:App", fx.Pg.AppConnectionString);
             b.UseSetting("Estr:Outbox:Worker", "false");
+            b.UseSetting("Estr:Audit:Worker", "false");
             b.UseSetting("Estr:Identity:Pbkdf2Iterations", DatabaseFixture.TestIterations);
             b.UseEnvironment("Testing");
             b.ConfigureTestServices(s => s.AddSingleton<TimeProvider>(clock));

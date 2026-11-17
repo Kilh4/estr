@@ -75,7 +75,8 @@ public sealed class LoginHandler(IUnitOfWorkFactory units, IIdentityStore store,
         var csrf = Tokens.New();
         var sessionId = Guid.CreateVersion7(new DateTimeOffset(now));
         await store.InsertSessionAsync(unit, new NewSession(sessionId, user.Id, Tokens.HashOf(token), Tokens.HashOf(csrf), kind, Trim(userAgent, 300), Trim(ip, 64), now), cancellationToken);
-        await unit.AuditAsync(new AuditEntry("identity.login.succeeded", "session", sessionId.ToString(), new { kind, ip }), cancellationToken);
+        context.SessionId = sessionId;
+        await unit.AuditAsync(new AuditEntry("identity.login.succeeded", "session", sessionId.ToString(), new { kind, ip, agent = Trim(userAgent, 300) }), cancellationToken);
         await unit.CommitAsync(cancellationToken);
         return new LoginOutcome.Success(new SignedIn(user.Id, user.Username, user.DisplayName, sessionId, token, csrf, kind, policy.IdleMinutes, now.AddHours(policy.AbsoluteHours)));
     }

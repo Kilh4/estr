@@ -21,6 +21,9 @@ public sealed record MyAssignment(string RoleCode, string RoleName, string UnitC
 
 public sealed record MyAccess(IReadOnlyList<MyAssignment> Assignments, IReadOnlyList<string> Permissions);
 
+/// <summary>What was done in the signed-in user's name over the last days (counts only; the lines stay on the server).</summary>
+public sealed record MyActivity(int Days, int SignIns, int FailedSignIns, int Lockouts, int Changes);
+
 /// <summary>An error the server answered with: stable code and an Arabic message that says what to do.</summary>
 public sealed class EstrApiException(int status, string code, string message) : Exception(message)
 {
@@ -128,6 +131,19 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
         }
 
         return await response.Content.ReadFromJsonAsync<MyAccess>(Json, cancellationToken).ConfigureAwait(false)
+            ?? throw new EstrApiException((int)response.StatusCode, "client.empty_response", "ردّ الخادم فارغ. أعد المحاولة.");
+    }
+
+    public async Task<MyActivity> GetMyActivityAsync(int days, CancellationToken cancellationToken)
+    {
+        using var request = Request(HttpMethod.Get, "v1/audit/mine?days=" + days.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw await ErrorAsync(response, cancellationToken).ConfigureAwait(false);
+        }
+
+        return await response.Content.ReadFromJsonAsync<MyActivity>(Json, cancellationToken).ConfigureAwait(false)
             ?? throw new EstrApiException((int)response.StatusCode, "client.empty_response", "ردّ الخادم فارغ. أعد المحاولة.");
     }
 

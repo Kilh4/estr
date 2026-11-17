@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Reading the audit log, "what was done in your name", and the daily integrity check with anchors (slice 11, ADR-020). -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Application\Estr.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Persistence\Estr.Persistence.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Web\Estr.Web.csproj" />
+    <ProjectReference Include="..\Estr.Platform.Audit.Contracts\Estr.Platform.Audit.Contracts.csproj" />
+    <ProjectReference Include="..\..\Identity\Estr.Platform.Identity.Contracts\Estr.Platform.Identity.Contracts.csproj" />
+  </ItemGroup>
+</Project>

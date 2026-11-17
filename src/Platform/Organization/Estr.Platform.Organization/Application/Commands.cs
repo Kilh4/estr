@@ -81,6 +81,8 @@ public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganization
 
             if (command.LegalEntityId is { } le)
             {
+                // Which company issues the invoices is a company-wide decision (review finding 4).
+                await access.DemandCompanyAsync(unit, context, OrganizationPermissions.LegalEntityManage, cancellationToken);
                 await ActiveLegalEntityAsync(unit, le, cancellationToken);
             }
 
@@ -106,7 +108,7 @@ public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganization
         {
             var toId = command.NewParentId ?? throw new DomainException("organization.parent_required", "حدّد الوحدة الأم الجديدة.");
             await store.LockTreeAsync(unit, cancellationToken);
-            var moving = await ActiveUnitAsync(unit, unitId, "الوحدة", cancellationToken);
+            var moving = await ActiveUnitAsync(unit, unitId, "الوحدة", cancellationToken, fromRoute: true);
             var fromId = moving.ParentId ?? throw new DomainException("organization.root_fixed", "المركز الرئيسي جذر الشجرة ولا يُنقل.");
             if (fromId == toId)
             {
@@ -114,6 +116,9 @@ public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganization
             }
 
             var target = await ActiveUnitAsync(unit, toId, "الوحدة الأم الجديدة", cancellationToken);
+            // A move changes whose roles reach the unit, so both ends must agree: the old parent, the unit, the new parent
+            // (review finding 1).
+            await access.DemandAsync(unit, context, OrganizationPermissions.StructureManage, fromId, cancellationToken);
             await access.DemandAsync(unit, context, OrganizationPermissions.StructureManage, moving.Id, cancellationToken);
             await access.DemandAsync(unit, context, OrganizationPermissions.StructureManage, target.Id, cancellationToken);
             if (await store.IsInSubtreeAsync(unit, moving.Id, target.Id, cancellationToken))
@@ -138,7 +143,7 @@ public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganization
         return IdempotentCommand.RunAsync(units, context, idempotencyKey, operation, RequestFingerprint.Of(new { unitId }), async unit =>
         {
             await store.LockTreeAsync(unit, cancellationToken);
-            var closing = await ActiveUnitAsync(unit, unitId, "الوحدة", cancellationToken);
+            var closing = await ActiveUnitAsync(unit, unitId, "الوحدة", cancellationToken, fromRoute: true);
             await access.DemandAsync(unit, context, OrganizationPermissions.StructureManage, closing.Id, cancellationToken);
             if (closing.Kind == OrgUnitKind.HeadOffice)
             {
@@ -159,15 +164,19 @@ public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganization
         }, cancellationToken);
     }
 
-    /// <summary>BR-ORG03: a unit acts for its own legal entity, or else for its nearest ancestor's. The head office must have one.</summary>
+    /// <summary>
+    /// BR-ORG03: a unit acts for its own legal entity, or else for its nearest ancestor's. The head office must have one.
+    /// Changing it needs the structure permission over the unit and the legal-entity permission over the company.
+    /// </summary>
     public Task<CommandResult> SetLegalEntityAsync(ICommandContext context, Guid unitId, SetUnitLegalEntity command, string idempotencyKey, CancellationToken cancellationToken)
     {
         const string operation = "organization.unit.set_legal_entity";
         return IdempotentCommand.RunAsync(units, context, idempotencyKey, operation, RequestFingerprint.Of(new { unitId, command }), async unit =>
         {
             await store.LockTreeAsync(unit, cancellationToken);
-            var target = await ActiveUnitAsync(unit, unitId, "الوحدة", cancellationToken);
+            var target = await ActiveUnitAsync(unit, unitId, "الوحدة", cancellationToken, fromRoute: true);
             await access.DemandAsync(unit, context, OrganizationPermissions.StructureManage, target.Id, cancellationToken);
+            await access.DemandCompanyAsync(unit, context, OrganizationPermissions.LegalEntityManage, cancellationToken);
             if (command.LegalEntityId is { } le)
             {
                 await ActiveLegalEntityAsync(unit, le, cancellationToken);
@@ -184,10 +193,16 @@ public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganization
         }, cancellationToken);
     }
 
-    private async Task<OrgUnit> ActiveUnitAsync(IUnitOfWork unit, Guid id, string what, CancellationToken cancellationToken)
+    /// <summary>A unit named in the URL that does not exist answers 404; one named in the body is a business refusal (422).</summary>
+    private async Task<OrgUnit> ActiveUnitAsync(IUnitOfWork unit, Guid id, string what, CancellationToken cancellationToken, bool fromRoute = false)
     {
-        var found = await store.FindUnitAsync(unit, id, cancellationToken)
-            ?? throw new DomainException("organization.unit_not_found", $"{what} غير موجودة في منشأتك. تأكد من اختيارها من الشجرة.");
+        var found = await store.FindUnitAsync(unit, id, cancellationToken);
+        if (found is null)
+        {
+            var message = $"{what} غير موجودة في منشأتك. تأكد من اختيارها من الشجرة.";
+            throw fromRoute ? new NotFoundException("organization.unit_not_found", message) : new DomainException("organization.unit_not_found", message);
+        }
+
         if (!found.IsActive)
         {
             throw new DomainException("organization.unit_closed", $"{what} ({found.Code}) مغلقة. اختر وحدة نشطة.");

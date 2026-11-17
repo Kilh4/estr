@@ -14,4 +14,11 @@ public static class RequestFingerprint
         var json = JsonSerializer.Serialize(command, Options);
         return Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(json)));
     }
+
+    /// <summary>
+    /// The fingerprint bound to who sent it, still 64 hex characters: another user who reuses a key with the same body is
+    /// refused (<c>idempotency.key_reused</c>) instead of being handed the first user's answer (review finding 7).
+    /// </summary>
+    public static string ForActor(string actor, string fingerprint) =>
+        Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(actor.Length + ":" + actor + "|" + fingerprint)));
 }

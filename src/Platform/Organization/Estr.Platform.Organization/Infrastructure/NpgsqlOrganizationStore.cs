@@ -22,7 +22,7 @@ public sealed class NpgsqlOrganizationStore : IOrganizationStore
     {
         var s = Scope(unit);
         await using var cmd = s.Command("SELECT pg_advisory_xact_lock(hashtextextended(@k, 0))");
-        cmd.Parameters.AddWithValue("k", s.Tenant.Id + "|organization.tree");
+        cmd.Parameters.AddWithValue("k", "lock|" + s.Tenant.Id + "|organization.tree");
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 

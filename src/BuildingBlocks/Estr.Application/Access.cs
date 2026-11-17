@@ -6,6 +6,15 @@ public sealed class AccessDeniedException(string code, string message) : Excepti
     public string Code { get; } = code;
 }
 
+/// <summary>
+/// A record the caller may not know exists: missing, in another tenant, or outside the caller's place. Answered 404, so
+/// "not yours" and "not there" look the same (AGENTS.md: out of place is 404).
+/// </summary>
+public sealed class NotFoundException(string code, string message) : Exception(message)
+{
+    public string Code { get; } = code;
+}
+
 /// <summary>Who an actor string names (constitution 9: the audit records the real actor).</summary>
 public static class Actors
 {

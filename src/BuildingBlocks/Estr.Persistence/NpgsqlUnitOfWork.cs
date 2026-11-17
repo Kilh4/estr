@@ -51,7 +51,7 @@ public sealed class NpgsqlUnitOfWork : IUnitOfWork, INpgsqlTransactionScope
 
     public static async Task<NpgsqlUnitOfWork> BeginAsync(
         NpgsqlDataSource dataSource, TenantInfo tenant, ICommandContext context, TimeProvider clock,
-        IsolationLevel isolation, CancellationToken cancellationToken)
+        IsolationLevel isolation, CancellationToken cancellationToken, bool readOnly = false)
     {
         if (tenant.Id != context.Tenant)
         {
@@ -62,6 +62,13 @@ public sealed class NpgsqlUnitOfWork : IUnitOfWork, INpgsqlTransactionScope
         try
         {
             var transaction = await connection.BeginTransactionAsync(isolation, cancellationToken);
+            if (readOnly)
+            {
+                // Must be the transaction's first statement.
+                await using var ro = new NpgsqlCommand("SET TRANSACTION READ ONLY", connection, transaction);
+                await ro.ExecuteNonQueryAsync(cancellationToken);
+            }
+
             // app.user_id feeds the unit-scope RLS policies (slice 10): a user id, 'system' for a server process, or empty
             // (an actor that is neither, which those policies treat as seeing nothing).
             var userSetting = Actors.UserId(context.Actor)?.ToString() ?? (Actors.IsSystem(context.Actor) ? "system" : string.Empty);
@@ -102,7 +109,8 @@ public sealed class NpgsqlUnitOfWork : IUnitOfWork, INpgsqlTransactionScope
         // Same key from two requests at once: the second waits here until the first commits, then sees its answer.
         await using (var lockCmd = Command("SELECT pg_advisory_xact_lock(hashtextextended(@k, 0))"))
         {
-            lockCmd.Parameters.AddWithValue("k", Tenant.Id + "|" + key);
+            // "idem|" keeps a client's key from naming a module's lock ("lock|…"): review finding 12.
+            lockCmd.Parameters.AddWithValue("k", "idem|" + Tenant.Id + "|" + key);
             await lockCmd.ExecuteNonQueryAsync(cancellationToken);
         }
 
@@ -170,12 +178,14 @@ public sealed class NpgsqlUnitOfWork : IUnitOfWork, INpgsqlTransactionScope
         var seq = lastSeq + 1;
         var at = AuditChain.TruncateToMicroseconds(clock.GetUtcNow());
         var data = JsonSerializer.Serialize(entry.Data, entry.Data.GetType(), Json);
-        var hash = AuditChain.Hash(lastHash, Tenant.Id.Value, seq, at, Context.Actor, Context.OnBehalfOf, Context.CorrelationId, entry.Action, entry.Entity, entry.EntityId, data);
+        var line = new AuditLine(Tenant.Id.Value, seq, at, Context.Actor, Context.OnBehalfOf, Context.CorrelationId, entry.Action, entry.Entity, entry.EntityId, data,
+            lastHash, string.Empty, AuditChain.CurrentVersion, Context.SessionId);
+        var hash = AuditChain.Hash(line);
 
         await using (var insert = Command(
             """
-            INSERT INTO audit_log (tenant_id, seq, occurred_at, actor, on_behalf_of, correlation_id, action, entity, entity_id, data, prev_hash, hash)
-            VALUES (@t, @seq, @at, @actor, @obo, @corr, @action, @entity, @eid, @data, @prev, @hash)
+            INSERT INTO audit_log (tenant_id, seq, occurred_at, actor, on_behalf_of, correlation_id, action, entity, entity_id, data, prev_hash, hash, hash_version, session_id)
+            VALUES (@t, @seq, @at, @actor, @obo, @corr, @action, @entity, @eid, @data, @prev, @hash, @v, @session)
             """))
         {
             insert.Parameters.AddWithValue("t", Tenant.Id.Value);
@@ -190,6 +200,8 @@ public sealed class NpgsqlUnitOfWork : IUnitOfWork, INpgsqlTransactionScope
             insert.Parameters.AddWithValue("data", data);
             insert.Parameters.AddWithValue("prev", lastHash);
             insert.Parameters.AddWithValue("hash", hash);
+            insert.Parameters.AddWithValue("v", AuditChain.CurrentVersion);
+            insert.Parameters.Add(new NpgsqlParameter("session", NpgsqlDbType.Uuid) { Value = Context.SessionId is { } sid ? sid : DBNull.Value });
             await insert.ExecuteNonQueryAsync(cancellationToken);
         }
 
@@ -234,5 +246,12 @@ public sealed class NpgsqlUnitOfWorkFactory(NpgsqlDataSource dataSource, TenantD
         var tenant = await tenants.FindByIdAsync(context.Tenant, cancellationToken)
             ?? throw new InvalidOperationException($"Unknown tenant {context.Tenant}.");
         return await NpgsqlUnitOfWork.BeginAsync(dataSource, tenant, context, clock, IsolationLevel.ReadCommitted, cancellationToken);
+    }
+
+    public async Task<IUnitOfWork> BeginSnapshotAsync(ICommandContext context, CancellationToken cancellationToken)
+    {
+        var tenant = await tenants.FindByIdAsync(context.Tenant, cancellationToken)
+            ?? throw new InvalidOperationException($"Unknown tenant {context.Tenant}.");
+        return await NpgsqlUnitOfWork.BeginAsync(dataSource, tenant, context, clock, IsolationLevel.RepeatableRead, cancellationToken, readOnly: true);
     }
 }

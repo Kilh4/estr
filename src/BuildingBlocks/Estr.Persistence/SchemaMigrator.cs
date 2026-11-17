@@ -173,6 +173,8 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
             await path.ExecuteNonQueryAsync(cancellationToken);
         }
 
+        await ActAsTenantAsync(connection, snapshot, schema, cancellationToken);
+
         foreach (var script in scripts)
         {
             var area = "invariant " + script[prefix.Length..];
@@ -185,6 +187,52 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
         }
 
         await snapshot.RollbackAsync(cancellationToken);
+        return findings;
+    }
+
+    /// <summary>
+    /// Compares every tenant's audit chain with its anchors outside the database (ADR-020) and returns the anchor findings
+    /// (the chain's own findings come from <see cref="VerifyAuditChainAsync"/>). With <paramref name="anchorWhenClean"/>, a
+    /// tenant whose chain and anchors all agree and whose head moved gets a new anchor.
+    /// </summary>
+    public async Task<IReadOnlyList<VerifyFinding>> VerifyAnchorsAsync(
+        AuditAnchorDirectory directory, AuditAnchorKey key, bool anchorWhenClean, DateTime now, TextWriter log, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(directory);
+        ArgumentNullException.ThrowIfNull(key);
+        ArgumentNullException.ThrowIfNull(log);
+        var findings = new List<VerifyFinding>();
+        foreach (var tenant in await new TenantDirectory(admin).ListAsync(cancellationToken))
+        {
+            List<AuditLine> lines;
+            AuditHead? head;
+            await using (var connection = await admin.OpenConnectionAsync(cancellationToken))
+            await using (var snapshot = await connection.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead, cancellationToken))
+            {
+                await ActAsTenantAsync(connection, snapshot, tenant.Schema, cancellationToken);
+                (lines, head) = await AuditLog.ReadChainAsync(connection, snapshot, Identifiers.Quote(tenant.Schema) + ".", tenant.Id.Value, cancellationToken);
+            }
+
+            var chain = AuditChainVerifier.Verify(tenant.Schema, tenant.Id.Value, lines, head);
+            var anchors = await directory.ReadAsync(tenant.Code, cancellationToken);
+            var anchorFindings = AuditAnchors.Check(tenant.Schema, tenant, lines, anchors, key);
+            findings.AddRange(anchorFindings);
+            var last = AuditAnchors.Verified(tenant, anchors, key).Select(a => a.Seq).DefaultIfEmpty(0).Max();
+            if (anchorWhenClean && !key.CanSign)
+            {
+                findings.Add(new VerifyFinding("anchor", tenant.Schema, "the anchor key has no private part: give the signing key to write anchors"));
+            }
+            else if (anchorWhenClean && chain.Count == 0 && anchorFindings.Count == 0 && head is { Seq: > 0 } && head.Seq > last)
+            {
+                var path = await directory.WriteAsync(AuditAnchors.Create(key, tenant, head, now), cancellationToken);
+                await log.WriteLineAsync($"{tenant.Schema}: anchored line {head.Seq} -> {path}");
+            }
+            else if (anchorWhenClean)
+            {
+                await log.WriteLineAsync($"{tenant.Schema}: not anchored (chain findings {chain.Count}, anchor findings {anchorFindings.Count}, head {head?.Seq ?? 0}, last anchor {last})");
+            }
+        }
+
         return findings;
     }
 
@@ -208,61 +256,9 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
                 : throw new InvalidOperationException($"Schema '{schema}' is not a registered tenant.");
         }
 
-        var expectedPrev = AuditChain.Genesis;
-        long expectedSeq = 1;
-        await using (var cmd = new NpgsqlCommand(
-            $"SELECT tenant_id, seq, occurred_at, actor, on_behalf_of, correlation_id, action, entity, entity_id, data, prev_hash, hash FROM {q}.audit_log ORDER BY seq, tenant_id",
-            connection, snapshot))
-        await using (var reader = await cmd.ExecuteReaderAsync(cancellationToken))
-        {
-            while (await reader.ReadAsync(cancellationToken))
-            {
-                var t = reader.GetGuid(0);
-                var seq = reader.GetInt64(1);
-                if (t != tenant)
-                {
-                    findings.Add(new VerifyFinding("audit", $"{schema}#{seq}", "line belongs to another tenant"));
-                    continue;
-                }
-
-                var prev = reader.GetString(10);
-                var stored = reader.GetString(11);
-                var recomputed = AuditChain.Hash(prev, t, seq, reader.GetDateTime(2), reader.GetString(3), reader.IsDBNull(4) ? null : reader.GetString(4),
-                    reader.GetString(5), reader.GetString(6), reader.GetString(7), reader.GetString(8), reader.GetString(9));
-                if (seq != expectedSeq)
-                {
-                    findings.Add(new VerifyFinding("audit", $"{schema}#{seq}", $"sequence gap: expected {expectedSeq}"));
-                }
-
-                if (!string.Equals(prev, expectedPrev, StringComparison.Ordinal))
-                {
-                    findings.Add(new VerifyFinding("audit", $"{schema}#{seq}", "prev_hash does not match the previous line"));
-                }
-
-                if (!string.Equals(recomputed, stored, StringComparison.Ordinal))
-                {
-                    findings.Add(new VerifyFinding("audit", $"{schema}#{seq}", "hash does not match the line's content"));
-                }
-
-                expectedPrev = stored;
-                expectedSeq = seq + 1;
-            }
-        }
-
-        await using (var head = new NpgsqlCommand($"SELECT last_seq, last_hash FROM {q}.audit_chain_head WHERE tenant_id = @t", connection, snapshot))
-        {
-            head.Parameters.AddWithValue("t", tenant);
-            await using var reader = await head.ExecuteReaderAsync(cancellationToken);
-            if (!await reader.ReadAsync(cancellationToken))
-            {
-                findings.Add(new VerifyFinding("audit", $"{schema}#head", "no chain head"));
-            }
-            else if (reader.GetInt64(0) != expectedSeq - 1 || !string.Equals(reader.GetString(1), expectedPrev, StringComparison.Ordinal))
-            {
-                findings.Add(new VerifyFinding("audit", $"{schema}#head", $"chain head says line {reader.GetInt64(0)}, the log ends at line {expectedSeq - 1}"));
-            }
-        }
-
+        await ActAsTenantAsync(connection, snapshot, schema, cancellationToken);
+        var (lines, head) = await AuditLog.ReadChainAsync(connection, snapshot, q + ".", tenant, cancellationToken);
+        findings.AddRange(AuditChainVerifier.Verify(schema, tenant, lines, head));
         return findings;
     }
 
@@ -335,6 +331,24 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
         return findings;
     }
 
+    /// <summary>
+    /// Every tenant table forces RLS, which binds the table owner too. Migrations and checks therefore set the schema's
+    /// tenant (and the system actor) for their transaction, so they see and write that tenant's rows even when the
+    /// migrator is not a superuser (independent review 2026-11-17, finding 2).
+    /// </summary>
+    private static async Task ActAsTenantAsync(NpgsqlConnection connection, NpgsqlTransaction tx, string schema, CancellationToken cancellationToken)
+    {
+        await using var cmd = new NpgsqlCommand(
+            "SELECT set_config('app.tenant_id', id::text, true), set_config('app.user_id', 'system', true) FROM platform.tenants WHERE schema_name = @s",
+            connection, tx);
+        cmd.Parameters.AddWithValue("s", schema);
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        if (!await r.ReadAsync(cancellationToken))
+        {
+            throw new InvalidOperationException($"Schema '{schema}' is not a registered tenant.");
+        }
+    }
+
     private static async Task RunScopeAsync(NpgsqlConnection connection, NpgsqlTransaction tx, string scope, string schema, TextWriter log, CancellationToken cancellationToken)
     {
         var q = Identifiers.Quote(schema);
@@ -363,6 +377,11 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
             }
 
             await ExecAsync(connection, tx, $"SET LOCAL search_path TO {q}", cancellationToken);
+            if (scope == "tenant")
+            {
+                await ActAsTenantAsync(connection, tx, schema, cancellationToken);
+            }
+
             await ExecAsync(connection, tx, script.Sql, cancellationToken);
             await using (var record = new NpgsqlCommand($"INSERT INTO {q}.schema_migrations (version, name, checksum) VALUES (@v, @n, @c)", connection, tx))
             {

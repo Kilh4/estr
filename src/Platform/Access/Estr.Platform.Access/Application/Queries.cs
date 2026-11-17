@@ -11,7 +11,7 @@ public sealed record RoleView(string Code, string Name, string Description, bool
 /// <summary>What the signed-in user holds: each live assignment and the permissions it brings.</summary>
 public sealed record MyAccessView(IReadOnlyList<AssignmentView> Assignments, IReadOnlyList<string> Permissions);
 
-public sealed class AccessQueries(IUnitOfWorkFactory units, IAccessStore store, IAccessGuard guard, TimeProvider clock)
+public sealed class AccessQueries(IUnitOfWorkFactory units, IAccessStore store, IAccessGuard guard, Estr.Platform.Identity.Contracts.IUserDirectory users, TimeProvider clock)
 {
     public async Task<IReadOnlyList<PermissionView>> PermissionsAsync(ICommandContext context, CancellationToken cancellationToken)
     {
@@ -31,7 +31,7 @@ public sealed class AccessQueries(IUnitOfWorkFactory units, IAccessStore store, 
         var userId = Actors.UserId(context.Actor) ?? throw new AccessDeniedException("access.denied", "سجّل الدخول لترى صلاحياتك.");
         await using var unit = await units.BeginAsync(context, cancellationToken);
         var now = clock.GetUtcNow().UtcDateTime;
-        var rows = await store.AssignmentsOfAsync(unit, userId, now, cancellationToken);
+        var rows = await NamedAsync(unit, await store.AssignmentsOfAsync(unit, userId, now, cancellationToken), cancellationToken);
         var roles = (await store.RolesAsync(unit, cancellationToken)).ToDictionary(r => r.Code, StringComparer.Ordinal);
         var live = rows.Where(r => r.Assignment.IsLive(now)).ToList();
         var permissions = live.SelectMany(r => roles[r.Assignment.RoleCode].Permissions).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
@@ -44,11 +44,24 @@ public sealed class AccessQueries(IUnitOfWorkFactory units, IAccessStore store, 
         await using var unit = await units.BeginAsync(context, cancellationToken);
         if (await store.UnitAsync(unit, orgUnitId, cancellationToken) is null)
         {
-            throw new Estr.Kernel.DomainException("access.unit_not_found", "الوحدة غير موجودة في منشأتك.");
+            throw new NotFoundException("access.unit_not_found", "الوحدة غير موجودة في منشأتك.");
         }
 
         await guard.DemandAsync(unit, context, Permissions.GrantsView, orgUnitId, cancellationToken);
         var now = clock.GetUtcNow().UtcDateTime;
-        return (await store.AssignmentsUnderAsync(unit, orgUnitId, history, now, cancellationToken)).Select(r => AssignmentView.From(r, now)).ToList();
+        var rows = await NamedAsync(unit, await store.AssignmentsUnderAsync(unit, orgUnitId, history, now, cancellationToken), cancellationToken);
+        return rows.Select(r => AssignmentView.From(r, now)).ToList();
+    }
+
+    private async Task<IReadOnlyList<AssignmentRow>> NamedAsync(IUnitOfWork unit, IReadOnlyList<AssignmentRow> rows, CancellationToken cancellationToken)
+    {
+        var names = new Dictionary<Guid, (string Username, string DisplayName)>();
+        foreach (var id in rows.Select(r => r.Assignment.UserId).Distinct())
+        {
+            var user = await users.FindByIdAsync(unit, id, cancellationToken);
+            names[id] = user is null ? (string.Empty, string.Empty) : (user.Username, user.DisplayName);
+        }
+
+        return rows.Select(r => r with { Username = names[r.Assignment.UserId].Username, DisplayName = names[r.Assignment.UserId].DisplayName }).ToList();
     }
 }

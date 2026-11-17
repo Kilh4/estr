@@ -17,6 +17,10 @@ public static partial class Identifiers
 
     public static bool IsSafe(string identifier) => SafeIdentifier().IsMatch(identifier);
 
+    /// <summary>The identifier itself once checked: for a file or folder name built from a tenant code.</summary>
+    public static string Name(string identifier) =>
+        SafeIdentifier().IsMatch(identifier) ? identifier : throw new ArgumentException($"Unsafe identifier: '{identifier}'.", nameof(identifier));
+
     [GeneratedRegex("^[a-z_][a-z0-9_]{0,62}$", RegexOptions.CultureInvariant)]
     private static partial Regex SafeIdentifier();
 }

@@ -7,7 +7,10 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Estr.Web;
 
-public sealed record HttpCommandContext(TenantId Tenant, string Actor, string? OnBehalfOf, string CorrelationId) : ICommandContext;
+public sealed record HttpCommandContext(TenantId Tenant, string Actor, string? OnBehalfOf, string CorrelationId) : ICommandContext
+{
+    public Guid? SessionId { get; init; }
+}
 
 /// <summary>Resolves the tenant from the request host (target-architecture §5). Unknown host answers 404 and nothing else runs.</summary>
 public sealed class TenantResolutionMiddleware(RequestDelegate next)
@@ -52,7 +55,7 @@ public static class WebExtensions
             throw new InvalidOperationException("Session tenant does not match the request tenant.");
         }
 
-        return new HttpCommandContext(tenant.Id, user.Actor, null, http.TraceIdentifier);
+        return new HttpCommandContext(tenant.Id, user.Actor, null, http.TraceIdentifier) { SessionId = user.SessionId };
     }
 
     public static IApplicationBuilder UseEstrTenancy(this IApplicationBuilder app) => app.UseMiddleware<TenantResolutionMiddleware>();
@@ -68,6 +71,10 @@ public static class WebExtensions
             catch (DomainException ex) when (!http.Response.HasStarted)
             {
                 await EstrProblems.Problem(StatusCodes.Status422UnprocessableEntity, ex.Code, ex.Message).ExecuteAsync(http);
+            }
+            catch (NotFoundException ex) when (!http.Response.HasStarted)
+            {
+                await EstrProblems.Problem(StatusCodes.Status404NotFound, ex.Code, ex.Message).ExecuteAsync(http);
             }
             catch (AccessDeniedException ex) when (!http.Response.HasStarted)
             {
