@@ -1,0 +1,760 @@
+﻿المسار,اللغة أو الصيغة,المسؤولية,الجزء,الوحدة,المرحلة,مصدره في إستر الحالي
+tools/catalog-converter/convert.ts,TypeScript,يحوّل data.js إلى تعريفات شاشات ومسرد,الأدوات,tools,0,"data.js, model.js"
+tools/golden-extractor/extract.cjs,JavaScript (Node),يشغّل إستر القديم ويسجل مدخلات ونتائج كل اختبار,الأدوات,tools,0,test/helpers.cjs
+tools/legacy-oracle/run.cjs,JavaScript (Node),يجيب «ماذا كان يعطي النظام القديم» لحالة معينة,الأدوات,tools,0,server/app.cjs
+contracts/README.md,Markdown,قواعد إصدار العقود والقارئ المتسامح والإيقاف,التوثيق والحوكمة,docs,0,جديد (API Design Patterns، Building Microservices)
+docs/adr/ADR-ui-stack-review.md,Markdown,مراجعة ثلاث واجهات: هل يصير برنامج ويندوز غلافًا لواجهة Angular؛ مفتوح للمالك,التوثيق والحوكمة,docs,0,جديد (NotebookLM review)
+docs/adr/TEMPLATE.md,Markdown,قالب ADR: السياق، الخيارات، القرار، العواقب، متى يُعاد النظر,التوثيق والحوكمة,docs,0,جديد
+docs/architecture/viewpoints.md,Markdown,وجهات نظر أصحاب المصلحة وتتبّع المتطلب إلى الوحدة,التوثيق والحوكمة,docs,0,جديد (Enterprise Architecture at Work)
+docs/books-lessons.md,Markdown,ما استُفيد من المراجع الهندسية وما لم يُقرأ منها,التوثيق والحوكمة,docs,0,جديد
+docs/engineering/evolvability.md,Markdown,نقاط الامتداد، توسيع ثم تقليص، تطور العقود، المفاتيح، هرم الاختبارات، ضبط الدَّين (موجود في الحزمة),التوثيق والحوكمة,docs,0,جديد (Building Evolutionary Architectures)
+docs/engineering/fitness-functions.md,Markdown,دوال اللياقة الست عشرة بحدودها ومراحلها (موجود في الحزمة),التوثيق والحوكمة,docs,0,جديد (Building Evolutionary Architectures)
+docs/plan/delivery-plan.md,Markdown,خطة التسليم التفصيلية: الشرائح لكل مرحلة، تعريف الانتهاء، التقدير، سجل المخاطر، المؤشرات (موجود في الحزمة),التوثيق والحوكمة,docs,0,جديد (Agile Estimating، Enterprise Systems for Management)
+docs/rebuild/STATE.md,Markdown,حالة إعادة البناء: كل شريحة بأمرها ونتيجتها، والبوابات، والسرعة المقيسة (قالب في الحزمة),التوثيق والحوكمة,docs,0,جديد
+docs/rebuild/readiness-assessment.md,Markdown,تقييم الجاهزية قبل كل مرحلة: الموارد المتفرغة، الراعي، التدريب,التوثيق والحوكمة,docs,0,جديد
+docs/rebuild/steering-and-change-control.md,Markdown,لجنة التوجيه ومجلس التغيير وشرط ADR لأي نطاق بعد بوابة مرحلة,التوثيق والحوكمة,docs,0,جديد (Motiwalla)
+docs/rebuild/tech-debt-register.md,Markdown,سجل الدَّين التقني و10% من كل دورة لسداده,التوثيق والحوكمة,docs,0,جديد
+docs/rebuild/traceability.csv,CSV,المتطلب ← BR ← الوحدة ← الحالة الذهبية ← الاختبار ← المرحلة,التوثيق والحوكمة,docs,0,جديد
+docs/references/book-notes/10-oracle-common-features.md,Markdown,ملاحظات كتاب أوراكل الميزات المشتركة مع نسبة المقروء,التوثيق والحوكمة,docs,0,جديد
+docs/references/book-notes/11-sap-enterprise-services.md,Markdown,ملاحظات فهرس خدمات SAP (أسماء فقط),التوثيق والحوكمة,docs,0,جديد
+docs/references/book-notes/12-sap-pp.md,Markdown,ملاحظات مقتطف SAP PP,التوثيق والحوكمة,docs,0,جديد
+docs/references/book-notes/13-gbi-and-oracle-brochure.md,Markdown,ملاحظات شرائح GBI وقائمة فصول أوراكل,التوثيق والحوكمة,docs,0,جديد
+docs/references/book-notes/14-notebooklm-50-books.md,Markdown,إجابات دفتر NotebookLM (50 مصدرًا) مع الأخطاء المصححة,التوثيق والحوكمة,docs,0,جديد
+templates/module/README.md,Markdown,قالب وحدة جديدة بهيكلها وقائمة «قبل الكود»,التوثيق والحوكمة,docs,0,جديد (Clean Architecture)
+tools/reference-calcs/estr_ref.py,Python,حاسبة مرجعية مستقلة للحالات الذهبية: CPM، EVM، المستخلص، سعر المعدة، تجزئة الهيئة,التوثيق والحوكمة,docs,0,جديد
+.editorconfig,EditorConfig,قواعد التنسيق والتسمية,الجذر والحوكمة,المستودع,0,—
+.github/workflows/ci.yml,YAML,البناء، الاختبارات، الحالات الذهبية، فحص حدود الوحدات,الجذر والحوكمة,المستودع,0,—
+AGENTS.md,Markdown,تعليمات ملزمة لكل وكيل ذكاء اصطناعي: القواعد، الأوامر، ما يُمنع,الجذر والحوكمة,المستودع,0,CLAUDE.md
+CLAUDE.md,Markdown,يحيل إلى AGENTS.md ويذكر المهارات,الجذر والحوكمة,المستودع,0,CLAUDE.md
+Directory.Build.props,MSBuild XML,إعدادات مشتركة: nullable، التحذير خطأ، المحللات,الجذر والحوكمة,المستودع,0,—
+Directory.Packages.props,MSBuild XML,إصدار كل حزمة في مكان واحد,الجذر والحوكمة,المستودع,0,—
+Estr.sln,Solution,حل .NET يجمع كل المشاريع,الجذر والحوكمة,المستودع,0,—
+docs/adr/ADR-015-rebuild-stack.md,Markdown,قرار إعادة البناء والتقنيات وأسبابه,الجذر والحوكمة,المستودع,0,docs/adr/
+docs/business-rules/<domain>.md,Markdown,قواعد العمل بمعرّفاتها BR، ملف لكل مجال,الجذر والحوكمة,المستودع,0,docs/business-rules.md
+docs/constitution.md,Markdown,الدستور v2: المبادئ التي تُفحص بها كل خطة,الجذر والحوكمة,المستودع,0,.specify/memory/constitution.md
+docs/glossary.md,Markdown,مسرد: المصطلح العربي، الاسم في الكود، معناه,الجذر والحوكمة,المستودع,0,data.js (التسميات)
+global.json,JSON,يثبّت إصدار .NET SDK لكل من يبني,الجذر والحوكمة,المستودع,0,package.json engines
+golden/<domain>/<BR-id>.case.yaml,YAML,حالة ذهبية: مدخلات، خطوات، نتيجة متوقعة بالأرقام,الجذر والحوكمة,المستودع,0,test/*.test.cjs
+golden/schema/case.schema.json,JSON Schema,شكل ملف الحالة الذهبية,الجذر والحوكمة,المستودع,0,—
+eng/analyzers.props,XML,Nullable مفعّل، تحذيرات كأخطاء، منع .Result و.Wait() وasync void، ومنع default(Money),الجودة,build,0,جديد (C# in Depth، More Effective C#)
+tests/Estr.ArchitectureTests/ComponentMetricsTests.cs,C#,لا دوائر بين الوحدات، وI وA وD لكل وحدة وتنبيه عند D فوق 0.2,الجودة,tests,0,جديد (Clean Architecture)
+tests/Estr.ArchitectureTests/DesktopNativeOnlyTests.cs,C#,لا WebView2 ولا متصفح مضمّن في برنامج ويندوز (FF-17، قرار المالك),الجودة,tests,0,جديد (ADR-ui-stack-review)
+tests/Estr.GoldenTests/GoldenSuite.cs,C#,يشغّل كل ملفات golden/,الجودة,tests,0,test/*.test.cjs
+src/BuildingBlocks/Estr.Testing/GoldenCaseRunner.cs,C#,يشغّل ملفات الحالات الذهبية عبر الخدمات الفعلية,اللبنات المشتركة,Estr.Testing,0,test/helpers.cjs
+src/BuildingBlocks/Estr.Testing/PostgresFixture.cs,C#,PostgreSQL حقيقي لكل تشغيل اختبار,اللبنات المشتركة,Estr.Testing,0,scripts/pg-suite.cjs
+src/BuildingBlocks/Estr.Testing/TestHost.cs,C#,خادم اختبار بمستخدمين ووظائف جاهزة,اللبنات المشتركة,Estr.Testing,0,test/helpers.cjs boot
+contracts/tests/README.md,Markdown,عقود يقودها المستهلك تُشغَّل في CI المنتِج,التوثيق والحوكمة,docs,1,جديد (Building Microservices)
+docs/adr/ADR-password-hashing.md,Markdown,Argon2id أو PBKDF2 بتكرارات عالية وملح لكل مستخدم,التوثيق والحوكمة,docs,1,جديد (Cryptography Engineering)
+docs/engineering/desktop-custom-screens.md,Markdown,شاشات WPF المرسومة يدويًا خارج المحرك وسبب كل واحدة,التوثيق والحوكمة,docs,1,جديد
+docs/engineering/feature-toggles.md,Markdown,سجل المفاتيح بنوعها ومالكها وتاريخ إزالتها,التوثيق والحوكمة,docs,1,جديد
+tests/Estr.ArchitectureTests/ExplainedResultTests.cs,C#,كل ناتج قرار يرجع ExplainedResult (FF-09),التوثيق والحوكمة,docs,1,جديد (constitution 18)
+tests/Estr.ArchitectureTests/FeatureToggleExpiryTests.cs,C#,يفشل إن تجاوز مفتاح إطلاق تاريخ إزالته (FF-10),التوثيق والحوكمة,docs,1,جديد (Building Evolutionary Architectures)
+tests/Estr.ArchitectureTests/NoHardcodedPolicyTests.cs,C#,لا عتبة اعتماد ولا نسبة مالية حرفية في كود النطاق (FF-07),التوثيق والحوكمة,docs,1,جديد (constitution 17)
+contracts/events/<event>.schema.json,JSON Schema,شكل كل حدث يخرج من وحدة,الجذر والحوكمة,المستودع,1,automation.cjs (الأحداث)
+contracts/openapi/estr.v1.yaml,OpenAPI YAML,عقد الخدمات، يُولَّد من الكود ويُراجع عند كل تغيير,الجذر والحوكمة,المستودع,1,docs/API.md
+contracts/screens/<module>/<screen>.screen.json,JSON,تعريف شاشة واحدة: حقول، جداول، إجراءات، صلاحيات,الجذر والحوكمة,المستودع,1,data.js
+contracts/screens/screen.schema.json,JSON Schema,شكل تعريف الشاشة الذي يقرؤه محركا Angular وWPF,الجذر والحوكمة,المستودع,1,model.js
+tests/Estr.ArchitectureTests/ModuleBoundaryTests.cs,C#,وحدة لا تلمس جداول أو كود وحدة أخرى,الجودة,tests,1,—
+tests/Estr.ArchitectureTests/OutboxSameTransactionTests.cs,C#,كل أمر عابر للوحدات يكتب سجل الصادر في المعاملة نفسها,الجودة,tests,1,جديد (Building Evolutionary Architectures)
+tests/Estr.ArchitectureTests/RlsCoverageTests.cs,C#,يفشل البناء إن وُجد جدول مشروع أو إدارة أو سري بلا سياسة RLS,الجودة,tests,1,جديد
+tests/Estr.ArchitectureTests/ScreenParityTests.cs,C#,كل شاشة قياسية في محرك WPF ومحرك Angular أو مسجلة استثناءً (FF-18),الجودة,tests,1,جديد (ADR-ui-stack-review)
+tests/Estr.TenantIsolationTests/IsolationTests.cs,C#,مشترك لا يرى بيانات مشترك آخر بأي مسار,الجودة,tests,1,test/hub4.test.cjs
+tests/Estr.TenantIsolationTests/RlsDirectConnectionTests.cs,C#,اتصال مباشر بدور مستخدم لا يرى صفوف مشروع آخر,الجودة,tests,1,جديد
+src/BuildingBlocks/Estr.Application/Behaviors/AuditBehavior.cs,C#,يسجل من فعل ماذا على أي سجل,اللبنات المشتركة,Estr.Application,1,store.cjs audit
+src/BuildingBlocks/Estr.Application/Behaviors/AuthorizationBehavior.cs,C#,يفحص الصلاحية والمكان وحد الاعتماد لكل أمر,اللبنات المشتركة,Estr.Application,1,"perms.assert, access.assert"
+src/BuildingBlocks/Estr.Application/Behaviors/IdempotencyBehavior.cs,C#,مفتاح منع التكرار ببصمة المحتوى,اللبنات المشتركة,Estr.Application,1,app.cjs idempotency_keys
+src/BuildingBlocks/Estr.Application/Behaviors/IsolationBehavior.cs,C#,يطبق مستوى العزل المعلن على كل أمر,اللبنات المشتركة,Estr.Application,1,جديد
+src/BuildingBlocks/Estr.Application/Behaviors/TransactionBehavior.cs,C#,معاملة واحدة لكل أمر مع صندوق الصادر,اللبنات المشتركة,Estr.Application,1,common.cjs tx
+src/BuildingBlocks/Estr.Application/Behaviors/ValidationBehavior.cs,C#,يتحقق من شكل الطلب قبل وصوله للمعالج,اللبنات المشتركة,Estr.Application,1,store.cjs snapshot
+src/BuildingBlocks/Estr.Application/ICommand.cs,C#,عقد الأمر الذي يغيّر حالة,اللبنات المشتركة,Estr.Application,1,—
+src/BuildingBlocks/Estr.Application/ICurrentUser.cs,C#,المستخدم الحالي ووظائفه وأماكنه,اللبنات المشتركة,Estr.Application,1,access.mine
+src/BuildingBlocks/Estr.Application/IQuery.cs,C#,عقد الاستعلام الذي يقرأ فقط,اللبنات المشتركة,Estr.Application,1,—
+src/BuildingBlocks/Estr.Application/ITenantContext.cs,C#,المشترك والشركة النشطة للطلب,اللبنات المشتركة,Estr.Application,1,org.active
+src/BuildingBlocks/Estr.Kernel/AggregateRoot.cs,C#,أساس الكيان: معرّف، إصدار للقفل التفاؤلي، أحداث,اللبنات المشتركة,Estr.Kernel,1,records.version
+src/BuildingBlocks/Estr.Kernel/ArabicText.cs,C#,توحيد النص العربي والأرقام للبحث والمطابقة,اللبنات المشتركة,Estr.Kernel,1,links.cjs fold
+src/BuildingBlocks/Estr.Kernel/BusinessRuleAttribute.cs,C#,يربط الكود والاختبار بمعرّف القاعدة BR,اللبنات المشتركة,Estr.Kernel,1,docs/business-rules.md
+src/BuildingBlocks/Estr.Kernel/DomainEvent.cs,C#,أساس الحدث الداخلي,اللبنات المشتركة,Estr.Kernel,1,—
+src/BuildingBlocks/Estr.Kernel/IClock.cs,C#,الوقت قابل للاستبدال في الاختبار؛ منطقة الرياض,اللبنات المشتركة,Estr.Kernel,1,store.cjs today
+src/BuildingBlocks/Estr.Kernel/Result.cs,C#,نتيجة عملية: نجاح أو خطأ برمز ورسالة عربية,اللبنات المشتركة,Estr.Kernel,1,common.cjs fail
+src/BuildingBlocks/Estr.Kernel/StronglyTypedId.cs,C#,معرّف بنوع لكل كيان يمنع خلط المعرّفات,اللبنات المشتركة,Estr.Kernel,1,—
+src/BuildingBlocks/Estr.Messaging/DeadLetterStore.cs,C#,الرسائل التي فشلت نهائيًا مع السبب,اللبنات المشتركة,Estr.Messaging,1,webhook_deliveries.state
+src/BuildingBlocks/Estr.Messaging/InboxStore.cs,C#,يمنع معالجة الرسالة نفسها مرتين,اللبنات المشتركة,Estr.Messaging,1,—
+src/BuildingBlocks/Estr.Messaging/OutboxDispatcher.cs,C#,يرسل الأحداث المحفوظة ويعيد المحاولة,اللبنات المشتركة,Estr.Messaging,1,automation.cjs attempt
+src/BuildingBlocks/Estr.Messaging/RetryPolicy.cs,C#,إعادة محاولة متدرجة,اللبنات المشتركة,Estr.Messaging,1,automation.cjs RETRY_DELAYS
+src/BuildingBlocks/Estr.Messaging/SchemaVersionPolicy.cs,C#,قبول الأحداث بإصدارات N وN-1 وN-2,اللبنات المشتركة,Estr.Messaging,1,جديد
+src/BuildingBlocks/Estr.Persistence/ConcurrencyConventions.cs,C#,قفل تفاؤلي بعمود الإصدار,اللبنات المشتركة,Estr.Persistence,1,records.version
+src/BuildingBlocks/Estr.Persistence/MigrationRunner.cs,C#,يطبق الترحيلات لكل مخطط ويتحقق من المجاميع,اللبنات المشتركة,Estr.Persistence,1,migrations.cjs
+src/BuildingBlocks/Estr.Persistence/ModuleDbContext.cs,C#,أساس سياق البيانات لكل وحدة,اللبنات المشتركة,Estr.Persistence,1,db/index.cjs
+src/BuildingBlocks/Estr.Persistence/NumericConventions.cs,C#,"كل مبلغ numeric(19,4) وكل كمية numeric(19,6)",اللبنات المشتركة,Estr.Persistence,1,ledger.cjs (REAL)
+src/BuildingBlocks/Estr.Persistence/Outbox/OutboxInterceptor.cs,C#,يكتب أحداث الكيانات في صندوق الصادر عند الحفظ,اللبنات المشتركة,Estr.Persistence,1,automation.emit
+src/BuildingBlocks/Estr.Persistence/Outbox/OutboxMessage.cs,C#,حدث محفوظ مع العملية نفسها,اللبنات المشتركة,Estr.Persistence,1,"hub_outbox, webhook_deliveries"
+src/BuildingBlocks/Estr.Persistence/Temporal/TemporalPolicy.cs,C#,المساعد الوحيد للبيانات المؤرخة: valid_during وrecorded_at وas_of,اللبنات المشتركة,Estr.Persistence,1,جديد
+src/BuildingBlocks/Estr.Persistence/TenantSchemaInterceptor.cs,C#,يوجّه كل اتصال إلى مخطط المشترك,اللبنات المشتركة,Estr.Persistence,1,hub.cjs tenant_<slug>
+src/BuildingBlocks/Estr.Web/EndpointConventions.cs,C#,شكل المسارات والإصدارات والترقيم بالصفحات,اللبنات المشتركة,Estr.Web,1,common.cjs paging
+src/BuildingBlocks/Estr.Web/MoneyShieldFilter.cs,C#,يحجب المبالغ التي لا تشملها فئات المستخدم قبل خروج الرد,اللبنات المشتركة,Estr.Web,1,money.cjs shield
+src/BuildingBlocks/Estr.Web/NotFoundOutsidePlaceFilter.cs,C#,السجل خارج مكان المستخدم يرجع 404 لا 403,اللبنات المشتركة,Estr.Web,1,DEVELOPER.md §9
+src/BuildingBlocks/Estr.Web/ProblemDetailsMapper.cs,C#,الأخطاء بصيغة واحدة ورسالة عربية تقول ما العمل,اللبنات المشتركة,Estr.Web,1,common.cjs HttpError
+src/BuildingBlocks/Estr.Web/RateLimitPolicies.cs,C#,حد الطلبات لكل عنوان ومستخدم ومشترك,اللبنات المشتركة,Estr.Web,1,security.cjs rate
+src/BuildingBlocks/Estr.Web/SecurityHeaders.cs,C#,ترويسات الأمان وCSP,اللبنات المشتركة,Estr.Web,1,app.cjs handle
+src/Hosts/Estr.Api/ModuleCatalog.cs,C#,قائمة الوحدات وترتيب تحميلها حسب الترخيص,المضيفات,Hosts,1,app.cjs (ترتيب الإنشاء)
+src/Hosts/Estr.Api/Program.cs,C#,نقطة الإقلاع: يسجل الوحدات وخط معالجة الطلب,المضيفات,Hosts,1,app.cjs createApp
+src/Hosts/Estr.Api/appsettings.json,JSON,الإعدادات غير السرية,المضيفات,Hosts,1,start.cjs (متغيرات البيئة)
+src/Hosts/Estr.Migrator/Program.cs,C#,يطبق الترحيلات ويتحقق قبل أن يقبل الخادم طلبات,المضيفات,Hosts,1,"migrations.cjs, scripts/db-verify.cjs"
+src/Hosts/Estr.Worker/Program.cs,C#,العامل: صندوق الصادر، المهام المجدولة، المستندات,المضيفات,Hosts,1,runtime.cjs
+src/Hosts/Estr.Worker/Scheduler.cs,C#,النسخ المجدولة، التنبيهات، الاتصال الدوري للترخيص,المضيفات,Hosts,1,"runtime.cjs, license.startCheckIns"
+deploy/caddy/Caddyfile,Caddyfile,HTTPS تلقائي,النشر والتشغيل,deploy,1,deploy/Caddyfile
+deploy/docker/Dockerfile.api,Dockerfile,صورة الخادم,النشر والتشغيل,deploy,1,Dockerfile
+deploy/docker/docker-compose.yml,YAML,الخادم والعامل وPostgreSQL والوكيل العكسي,النشر والتشغيل,deploy,1,docker-compose.yml
+ops/backup/backup.ps1,PowerShell,نسخ احتياطي مجدول مع تجربة استعادة,النشر والتشغيل,deploy,1,"db/backup.cjs, scripts/restore.cjs"
+ops/otel-collector.yaml,YAML,جمع السجلات والمقاييس والتتبع,النشر والتشغيل,deploy,1,runtime.cjs metrics
+database/checks/verify_totals.sql,SQL,مجاميع وأعداد تُقارن قبل الترحيل وبعده,قاعدة البيانات,database,1,migrations.cjs verify
+database/roles.sql,SQL,أدوار القاعدة: التطبيق، المرحِّل، القراءة فقط,قاعدة البيانات,database,1,—
+database/tenant_schema_template.sql,SQL,ما يُنشأ لكل مشترك قبل ترحيلات الوحدات,قاعدة البيانات,database,1,hub.cjs
+database/policies/rls_policies.sql,SQL,سياسات أمان الصفوف لكل جدول مشروع أو إدارة أو سري,نواة المنصة,Access,1,جديد (Silberschatz)
+src/Platform/Access/Api/AccessEndpoints.cs,C#,إدارة الوظائف والإسناد والمبالغ,نواة المنصة,Access,1,/api/access/*
+src/Platform/Access/Application/EffectivePermissionsQuery.cs,C#,الخريطة الفعلية التي تُخفي بها الواجهات ما لا يُسمح,نواة المنصة,Access,1,perms.summary
+src/Platform/Access/Application/GrantPermissionHandler.cs,C#,منح وسحب الصلاحية مع فحص عدم التصعيد وسجل لا يُحذف,نواة المنصة,Access,1,جديد (req §19)
+src/Platform/Access/Application/PermissionEvaluator.cs,C#,القرار: من، ماذا، أين، حتى أي مبلغ,نواة المنصة,Access,1,"perms.assert, access.assertLimit"
+src/Platform/Access/Application/PlaceQueryFilter.cs,C#,يرشّح كل استعلام بأماكن المستخدم داخل SQL,نواة المنصة,Access,1,access.cjs (ترشيح القوائم)
+src/Platform/Access/Domain/Assignment.cs,C#,وظيفة في مكان مع حد اعتماد,نواة المنصة,Access,1,role_assignments
+src/Platform/Access/Domain/ConfidentialityLevel.cs,C#,عادي، سري، سري جدًا؛ يُفحص مع المشروع والإدارة,نواة المنصة,Access,1,جديد (req §18)
+src/Platform/Access/Domain/DelegatedAdministration.cs,C#,كل شخص يدير صلاحيات من تحته: لا يمنح أكثر مما يملك ولا خارج نطاقه,نواة المنصة,Access,1,جديد (req §19)
+src/Platform/Access/Domain/JobTemplate.cs,C#,الوظيفة: مستوى لكل وحدة ونوع شاشة، وفئات مبالغها,نواة المنصة,Access,1,access.cjs TEMPLATES
+src/Platform/Access/Domain/MoneyClass.cs,C#,الفئات الست: أسعار، فوترة، تكاليف، أجور، نقدية، قيود,نواة المنصة,Access,1,access.cjs MONEY
+src/Platform/Access/Domain/Place.cs,C#,شجرة الأماكن: شركة ← فرع ← مشروع,نواة المنصة,Access,1,access.cjs unit_tree
+src/Platform/Access/Domain/SodRule.cs,C#,أزواج الوظائف المتعارضة,نواة المنصة,Access,1,approvals.cjs sod_rules
+src/Platform/Access/Infrastructure/RlsSessionContext.cs,C#,يضبط app.user_id وapp.org_scope وapp.confidentiality بـSET LOCAL في كل معاملة,نواة المنصة,Access,1,جديد
+src/Platform/Audit/Application/ImpersonationAudit.cs,C#,الفعل بالنيابة يُسجَّل باسم الفاعل الحقيقي وصاحب الصلاحية، والتدقيق لا يُعطَّل,نواة المنصة,Audit,1,جديد (Oracle Audit)
+src/Platform/Audit/Application/MyRecentActivityQuery.cs,C#,«ما فُعل باسمك آخر 7 أيام» عند الدخول,نواة المنصة,Audit,1,جديد (Silberschatz)
+src/Platform/Audit/Domain/AuditEntry.cs,C#,سطر تدقيق لا يُعدَّل: من، ماذا، قبل وبعد,نواة المنصة,Audit,1,audit table
+src/Platform/Audit/Domain/HashChain.cs,C#,تجزئة السطر السابق في كل قيد وسطر تدقيق لكشف التلاعب,نواة المنصة,Audit,1,جديد (DDIA: trust but verify)
+src/Platform/Audit/Domain/SecurityEvent.cs,C#,السجل الأمني والتنبيهات,نواة المنصة,Audit,1,security.cjs sec_events
+src/Platform/Automation/Domain/ExplainedResult.cs,C#,ناتج كل حساب قرار: القيمة والمدخلات والمعادلة والقاعدة وإصدارها,نواة المنصة,Automation,1,جديد (constitution 18)
+src/Platform/Configuration/Application/BatchControlTotals.cs,C#,عدد السجلات والمجموع ومجموع التجزئة لكل استيراد ومزامنة ورفع رواتب,نواة المنصة,Configuration,1,جديد (Accounting Information Systems)
+src/Platform/Configuration/Application/StagedImportPipeline.cs,C#,قالب ← جدول تجهيز ← تحقق ← استيراد؛ صف خاطئ يُرفض وحده وتقرير رفض محفوظ,نواة المنصة,Configuration,1,جديد (Oracle FBDI)
+src/Platform/Configuration/Domain/LookupType.cs,C#,قائمة بمستوى تهيئة نظام أو قابل للتوسيع أو مستخدم، وعناصر بتفعيل مؤرخ,نواة المنصة,Configuration,1,جديد (Oracle Lookups)
+src/Platform/Files/Application/FileIntakePolicy.cs,C#,الحجم والنوع والفحص قبل القبول,نواة المنصة,Files,1,app.cjs MAX_FILE
+src/Platform/Files/Domain/Attachment.cs,C#,المرفق وصلاحيته من صلاحية سجله,نواة المنصة,Files,1,attachments
+src/Platform/Files/Infrastructure/ObjectStore.cs,C#,تخزين الملفات خارج قاعدة البيانات,نواة المنصة,Files,1,store.cjs addFile
+src/Platform/Identity/Api/AuthEndpoints.cs,C#,مسارات الدخول والخروج وصفحة «أماني»,نواة المنصة,Identity,1,"/api/login, /api/security/me"
+src/Platform/Identity/Application/ApiTokenService.cs,C#,مفاتيح API شخصية بصلاحيات صاحبها,نواة المنصة,Identity,1,automation.cjs api_tokens
+src/Platform/Identity/Application/DeviceTokenService.cs,C#,رموز الجوال وبرنامج ويندوز بدل الكوكي,نواة المنصة,Identity,1,mobile.cjs
+src/Platform/Identity/Application/LoginHandler.cs,C#,الدخول والخطوات الإلزامية قبل أي صفحة,نواة المنصة,Identity,1,"auth.login, security.assertGate"
+src/Platform/Identity/Application/TotpService.cs,C#,التحقق بخطوتين ورموز الاسترداد,نواة المنصة,Identity,1,security.cjs BR-SEC04
+src/Platform/Identity/Domain/AccountLockout.cs,C#,قفل متضاعف، والاسم غير الموجود يُقفل مثل الموجود,نواة المنصة,Identity,1,security.cjs BR-SEC02/03
+src/Platform/Identity/Domain/PasswordPolicy.cs,C#,الطول والأنواع والشائع والتاريخ والعمر,نواة المنصة,Identity,1,security.cjs BR-SEC05
+src/Platform/Identity/Domain/Session.cs,C#,الجلسة: الجهاز، العنوان، انتهاء بعدم النشاط وبحد أقصى,نواة المنصة,Identity,1,security.cjs sec_sessions
+src/Platform/Identity/Domain/User.cs,C#,الحساب وحالته,نواة المنصة,Identity,1,auth.cjs
+src/Platform/Identity/Infrastructure/PasswordHasher.cs,C#,تجزئة كلمات المرور وترقية القديمة عند الدخول,نواة المنصة,Identity,1,auth.cjs scrypt
+src/Platform/Notifications/Application/LiveEventsHub.cs,C#,التحديث المباشر لكل الشاشات المفتوحة,نواة المنصة,Notifications,1,app.cjs /api/events (SSE)
+src/Platform/Notifications/Application/NotificationFeed.cs,C#,صندوق الإشعارات مع السجل الهدف,نواة المنصة,Notifications,1,mobile.cjs notifications
+src/Platform/Numbering/Application/SequenceAllocator.cs,C#,يحجز الرقم التالي بلا فجوة ولا تكرار تحت التزامن,نواة المنصة,Numbering,1,document_book_counters
+src/Platform/Numbering/Domain/DocumentBook.cs,C#,دفتر الترقيم: بادئة، بداية، نهاية، يدوي أو آلي,نواة المنصة,Numbering,1,books.cjs
+src/Platform/Organization/Domain/Branch.cs,C#,الفرع,نواة المنصة,Organization,1,org.cjs
+src/Platform/Organization/Domain/BusinessUnit.cs,C#,وحدة أعمال تعالج معاملات كيان قانوني؛ ثلاثة محاور قانوني وإداري ووظيفي,نواة المنصة,Organization,1,جديد (Oracle Enterprise Structures)
+src/Platform/Organization/Domain/Company.cs,C#,الكيان القانوني وعملته وسنته المالية,نواة المنصة,Organization,1,org.cjs
+src/Platform/Organization/Domain/Department.cs,C#,إدارات المشروع: مشتريات، معدات وصيانة، كميات ومساحة، سلامة، موارد بشرية، إدارة,نواة المنصة,Organization,1,جديد (req §1)
+src/Platform/Organization/Domain/JobPosition.cs,C#,الوظيفة داخل إدارة في مشروع؛ الصلاحية تُمنح للوظيفة لا للشخص,نواة المنصة,Organization,1,جديد (req §1)
+src/Platform/Organization/Domain/LegalEntity.cs,C#,الكيان القانوني (محور قانوني) المستقل عن شجرة المشاريع الإدارية,نواة المنصة,Organization,1,جديد (Oracle Enterprise Structures)
+src/Platform/Organization/Domain/OrgUnit.cs,C#,شجرة الشركة: مركز ← مديرية إقليمية (اختيارية) ← مشروع ← إدارة؛ المستوى الإقليمي يُضاف دون إعادة بناء,نواة المنصة,Organization,1,"جديد (req §1, §19)"
+src/Platform/Organization/Domain/Party.cs,C#,الهوية الواحدة خلف المورد والعميل ومقاول الباطن,نواة المنصة,Organization,1,org.cjs parties
+src/Platform/Organization/Domain/PartyRole.cs,C#,دور الطرف وبياناته الخاصة بالدور,نواة المنصة,Organization,1,party_roles
+src/Platform/Organization/Domain/ReferenceDataSet.cs,C#,مجموعة مشتركة ومجموعات خاصة بوحدة وافتراضية مع تجاوز لكل نوع بيانات,نواة المنصة,Organization,1,جديد (Oracle Reference Data Sets)
+src/Platform/Screens/Application/PickerQuery.cs,C#,المختار الموحد: بحث بالاسمين والكود والضريبي والباركود,نواة المنصة,Screens,1,links.cjs picker
+src/Platform/Screens/Application/ReferenceResolver.cs,C#,المرجع رابط بمعرّف السجل أو يُرفض؛ لا مطابقة بالاسم,نواة المنصة,Screens,1,links.resolve
+src/Platform/Screens/Application/ScreenRegistry.cs,C#,يحمّل التعريفات ويتحقق منها عند الإقلاع,نواة المنصة,Screens,1,store.cjs screens
+src/Platform/Screens/Domain/CustomField.cs,C#,حقل يضيفه العميل دون كسر الترقية,نواة المنصة,Screens,1,—
+src/Platform/Screens/Domain/DefaultTemplate.cs,C#,قوالب القيم الافتراضية بالأولوية والنطاق,نواة المنصة,Screens,1,templates.cjs
+src/Platform/Screens/Domain/ScreenDefinition.cs,C#,تعريف الشاشة كما يُخزَّن ويُخدَّم للواجهات,نواة المنصة,Screens,1,"data.js, model.js"
+src/Platform/Screens/Domain/SimpleMaster.cs,C#,ملف رئيسي بسيط: كود، اسمان، مجموعة، وحقول إضافية jsonb,نواة المنصة,Screens,1,records (النوع M بلا منطق)
+src/Platform/Tenancy/Application/LicenseVerifier.cs,C#,يتحقق من توقيع Ed25519 بالمفتاح العام فقط,نواة المنصة,Tenancy,1,"license.cjs, license-keys.cjs"
+src/Platform/Tenancy/Application/ReadOnlyModeGuard.cs,C#,ترخيص منتهٍ يجعل النظام للقراءة ولا يحجب البيانات,نواة المنصة,Tenancy,1,license.assertWritable
+src/Platform/Tenancy/Application/TenantProvisioner.cs,C#,ينشئ مخطط مشترك جديد ويطبق الترحيلات والبيانات الأولى,نواة المنصة,Tenancy,1,"hub.cjs, blueprints.cjs"
+src/Platform/Tenancy/Application/TenantResolver.cs,C#,يحدد المشترك من اسم المضيف,نواة المنصة,Tenancy,1,hub.cjs (التوجيه بالمضيف)
+src/Platform/Tenancy/Domain/Edition.cs,C#,باقات الأنشطة ووحداتها,نواة المنصة,Tenancy,1,editions.cjs
+src/Platform/Tenancy/Domain/License.cs,C#,الباقة والوحدات والمقاعد والتواريخ والجهاز,نواة المنصة,Tenancy,1,license.cjs
+src/Platform/Tenancy/Domain/Tenant.cs,C#,المشترك ومخططه وحالته,نواة المنصة,Tenancy,1,hub.cjs tenants
+contracts/choice-lists/<list>.json,JSON,محتوى قوائم الخيارات وحقولها الإلزامية لكل خيار,نواة المنصة,Workflow,1,جديد (req §9)
+docs/adr/ADR-approval-auto-and-postpone.md,Markdown,قرار الاعتماد الآلي للمبالغ الصغيرة وقرار التأجيل وتفويض الإجازة، مفتوح,نواة المنصة,Workflow,1,جديد
+src/Platform/Workflow/Application/ApprovalInboxQuery.cs,C#,«بانتظار قراري»,نواة المنصة,Workflow,1,/api/approvals/inbox
+src/Platform/Workflow/Application/ApprovalPreflightCheck.cs,C#,مدقق قبل الإرسال يعرض مسار الاعتماد المتوقع ويكشف «لا معتمد» قبل الإرسال,نواة المنصة,Workflow,1,جديد (Oracle Approvals)
+src/Platform/Workflow/Application/DecideHandler.cs,C#,اعتماد أو رفض؛ لا خطوتان لشخص واحد,نواة المنصة,Workflow,1,approvals.cjs BR-P04
+src/Platform/Workflow/Application/RespondToReturnHandler.cs,C#,رد صاحب الاعتماد الأصلي على سبب الإرجاع,نواة المنصة,Workflow,1,جديد
+src/Platform/Workflow/Application/ReturnWithReasonHandler.cs,C#,الإرجاع يتطلب سببًا مكتوبًا من قائمة أو نص,نواة المنصة,Workflow,1,جديد
+src/Platform/Workflow/Application/SelfApprovalReroute.cs,C#,منع اعتماد المنشئ أو من اعتمد سابقًا وتحويله إلى مدير من تُخطّي بسبب مسجل,نواة المنصة,Workflow,1,جديد (Oracle Approvals، constitution 6)
+src/Platform/Workflow/Application/SubmitDocumentHandler.cs,C#,ينسخ خطة المسار على المستند ويفتح أول خطوة,نواة المنصة,Workflow,1,store.action submit
+src/Platform/Workflow/Domain/ApprovalAuthority.cs,C#,تفويض اعتماد موقّع: شخص، فئة مال، حد، تاريخ انتهاء؛ يعمل في الموقع بلا شبكة,نواة المنصة,Workflow,1,جديد (req: تفويض مدير المشروع)
+src/Platform/Workflow/Domain/ApprovalPath.cs,C#,مسار اعتماد: مراحل متسلسلة أو متوازية ومشاركون (فرد، متوازٍ، متسلسل، للعلم) بقواعد مؤرخة,نواة المنصة,Workflow,1,جديد (Oracle Approvals)
+src/Platform/Workflow/Domain/ApprovalRoute.cs,C#,مسار اعتماد بخطوات ونطاقات مبالغ,نواة المنصة,Workflow,1,approvals.cjs BR-P01
+src/Platform/Workflow/Domain/ApprovalRuleSet.cs,C#,قواعد إذا/إذن مؤرخة الفعالية بنسخ وفرق مقروء، لا استبدال كامل,نواة المنصة,Workflow,1,جديد (Oracle Approvals)
+src/Platform/Workflow/Domain/ApprovalTask.cs,C#,الخطوة المفتوحة ومن يحق له قرارها,نواة المنصة,Workflow,1,approval_tasks
+src/Platform/Workflow/Domain/ApproverListBuilder.cs,C#,بناة القوائم: سلسلة الإدارة بمستوى سلطة والمبلغ وسقف التفويض ومجموعة اعتماد ووظيفة,نواة المنصة,Workflow,1,جديد (Oracle Approvals)
+src/Platform/Workflow/Domain/Delegation.cs,C#,تفويض لفترة محددة يُسجَّل «نيابة عن»,نواة المنصة,Workflow,1,approvals.cjs BR-P05
+src/Platform/Workflow/Domain/DocumentState.cs,C#,آلة الحالات: مسودة، بانتظار، معتمد، مرفوض، ملغى، مراجَع,نواة المنصة,Workflow,1,store.cjs STATUSES
+src/Platform/Workflow/Domain/ReturnCycle.cs,C#,دورة الإرجاع: معتمد محليًا ← مرسل ← مُرجَع بسبب ← رد ← قرار (قبول، رفض، جزئي),نواة المنصة,Workflow,1,جديد (constitution §12)
+src/Platform/Workflow/Domain/ScenarioChoiceList.cs,C#,قوائم خيارات السيناريوهات (أسباب التوقف، الإرجاع، الإلغاء) مع حقول تفصيل لكل خيار,نواة المنصة,Workflow,1,جديد (req §9)
+web/libs/feature-admin/src/access-tree.page.ts,TypeScript,الأدوار والمواقع وشجرة الشركة,واجهة الويب,web,1,admin4-ui.js access
+web/libs/feature-admin/src/security-centre.page.ts,TypeScript,مركز الأمان وصفحة «أماني»,واجهة الويب,web,1,security-ui.js
+web/libs/feature-approvals/src/return-cycle.component.ts,TypeScript,الإرجاع والرد والقرار الجزئي,واجهة الويب,web,1,جديد
+contracts/events/posting-requested.v1.schema.json,JSON Schema,اللغة المنشورة للأستاذ العام: طلب ترحيل بأدوار محاسبية لا بأرقام حسابات,التوثيق والحوكمة,docs,2,جديد (DDD Open Host Service)
+tests/Estr.ArchitectureTests/QueryPlanTests.cs,C#,أعلى الاستعلامات تستعمل الفهرس المتوقع (FF-11),التوثيق والحوكمة,docs,2,جديد (High Performance MySQL، DB Concepts)
+golden/workflow/partial-decision.case.yaml,YAML,قبول جزئي وقيد عكسي للجزء المرفوض,الجودة,tests,2,جديد
+tests/Estr.ArchitectureTests/MoneyTypeTests.cs,C#,لا double ولا float في أي مبلغ أو كمية,الجودة,tests,2,—
+tests/Estr.IntegrityTests/HashChainTamperTests.cs,C#,تعديل خارج التطبيق يُكتشف في فحص السلسلة,الجودة,tests,2,جديد
+src/BuildingBlocks/Estr.Kernel/Currency.cs,C#,العملة ودقتها العشرية,اللبنات المشتركة,Estr.Kernel,2,—
+src/BuildingBlocks/Estr.Kernel/Money.cs,C#,مبلغ وعملة معًا؛ جمع وطرح وتوزيع بلا فقد هللة,اللبنات المشتركة,Estr.Kernel,2,calc.js
+src/BuildingBlocks/Estr.Kernel/Percentage.cs,C#,نسبة بدقة ثابتة,اللبنات المشتركة,Estr.Kernel,2,calc.js percent
+src/BuildingBlocks/Estr.Kernel/Quantity.cs,C#,كمية ووحدة قياس وتحويل بين الوحدات,اللبنات المشتركة,Estr.Kernel,2,calc.js (Q=6)
+src/BuildingBlocks/Estr.Kernel/RoundingPolicy.cs,C#,سياسة التقريب الوحيدة: نصف لأعلى لكل سطر,اللبنات المشتركة,Estr.Kernel,2,calc.js div
+src/BuildingBlocks/Estr.Persistence/Snapshot/SnapshotReadScope.cs,C#,معاملة REPEATABLE READ READ ONLY للتقارير والإقفال,اللبنات المشتركة,Estr.Persistence,2,جديد
+src/BuildingBlocks/Estr.Persistence/Sql/append_only_guard.sql,SQL,يمنع تعديل أو حذف سطور القيود والحركات المرحّلة,اللبنات المشتركة,Estr.Persistence,2,ledger.unpost (يُلغى)
+src/Modules/Finance.GeneralLedger/Api/LedgerEndpoints.cs,C#,مسارات القيود والتقارير ومركز الترحيل,النواة المحاسبية,GeneralLedger,2,"/api/ledger/*, /api/gl/*"
+src/Modules/Finance.GeneralLedger/Application/NeedsMappingPolicy.cs,C#,حساب ناقص يعطي «بحاجة لربط الحسابات» ولا يُخمَّن,النواة المحاسبية,GeneralLedger,2,vouchers.cjs needs_mapping
+src/Modules/Finance.GeneralLedger/Application/PostJournalHandler.cs,C#,الترحيل: الفترة، الحسابات، التوازن، منع التكرار,النواة المحاسبية,GeneralLedger,2,"ledger.cjs, gl.cjs"
+src/Modules/Finance.GeneralLedger/Application/PostingEngine.cs,C#,يحوّل حدث المستند إلى قيد متوازن مرة واحدة,النواة المحاسبية,GeneralLedger,2,ledger.post
+src/Modules/Finance.GeneralLedger/Application/ReverseJournalHandler.cs,C#,العكس بصورة مرآة مؤرخة، مرة واحدة,النواة المحاسبية,GeneralLedger,2,gl.cjs gl_reversals
+src/Modules/Finance.GeneralLedger/Application/TrialBalanceQuery.cs,C#,ميزان المراجعة,النواة المحاسبية,GeneralLedger,2,ledger.cjs
+src/Modules/Finance.GeneralLedger/Contracts/IPostingGateway.cs,C#,الباب الوحيد الذي ترحّل منه بقية الوحدات,النواة المحاسبية,GeneralLedger,2,vouchers.post
+src/Modules/Finance.GeneralLedger/Domain/Account.cs,C#,الحساب: رئيسي يجمع أو تفصيلي يقبل الترحيل,النواة المحاسبية,GeneralLedger,2,accounts.cjs
+src/Modules/Finance.GeneralLedger/Domain/AccountCombinationRule.cs,C#,قاعدة تركيب حساب تبني الحساب من المعاملة (قطعة من العقد وقطعة من المشروع وقطعة من نوع المصروف),النواة المحاسبية,GeneralLedger,2,جديد (Oracle SLA، قائمة فصول)
+src/Modules/Finance.GeneralLedger/Domain/Dimensions.cs,C#,الفرع، المشروع، بند التكلفة، مركز التكلفة,النواة المحاسبية,GeneralLedger,2,model.js STD_DIM
+src/Modules/Finance.GeneralLedger/Domain/ExchangeRate.cs,C#,أسعار الصرف بتاريخها ومصدرها,النواة المحاسبية,GeneralLedger,2,جديد (remaining.md)
+src/Modules/Finance.GeneralLedger/Domain/FiscalPeriod.cs,C#,حالة الفترة: مفتوحة، مقفلة، مقفلة انتقائيًا,النواة المحاسبية,GeneralLedger,2,"fiscal.cjs, close.cjs"
+src/Modules/Finance.GeneralLedger/Domain/FiscalYear.cs,C#,السنة المالية وفتراتها,النواة المحاسبية,GeneralLedger,2,fiscal.cjs
+src/Modules/Finance.GeneralLedger/Domain/JournalEntry.cs,C#,القيد: متوازن، بمصدر واحد، لا يُعدَّل بعد الترحيل,النواة المحاسبية,GeneralLedger,2,"journal_lines, vouchers.cjs"
+src/Modules/Finance.GeneralLedger/Domain/JournalLine.cs,C#,سطر بمبلغين: عملة المعاملة وعملة الشركة، وأبعاده,النواة المحاسبية,GeneralLedger,2,journal_lines
+src/Modules/Finance.GeneralLedger/Domain/MappingSet.cs,C#,مجموعة ربط قيمة مصدر بقيمة حساب (نوع معدة إلى حساب إيراد) بتاريخ سريان,النواة المحاسبية,GeneralLedger,2,جديد (Oracle SLA، قائمة فصول)
+src/Modules/Finance.GeneralLedger/Domain/PostingDescriptionRule.cs,C#,قاعدة وصف القيد من حقول المستند، وتُبنى مع PostingProfile,النواة المحاسبية,GeneralLedger,2,جديد (Oracle SLA، قائمة فصول)
+src/Modules/Finance.GeneralLedger/Domain/PostingProfile.cs,C#,قاعدة ترحيل متعددة السطور لكل نوع عملية,النواة المحاسبية,GeneralLedger,2,posting_rules
+src/Modules/Finance.GeneralLedger/Domain/SystemAccountGuard.cs,C#,حسابات يملكها النظام لا يُرحَّل إليها يدويًا إلا باستثناء,النواة المحاسبية,GeneralLedger,2,gl.cjs gl_system_accounts
+src/Modules/Finance.GeneralLedger/Domain/TaxCode.cs,C#,رموز الضريبة ونسبها وحساباتها,النواة المحاسبية,GeneralLedger,2,ct_tax_map
+src/Modules/Finance.GeneralLedger/Infrastructure/Migrations/0001_GeneralLedger.cs,C# (EF Core),جداول الدليل والفترات والقيود وقيودها,النواة المحاسبية,GeneralLedger,2,ledger.cjs CREATE TABLE
+src/Modules/Finance.GeneralLedger/Infrastructure/Sql/balanced_entry_check.sql,SQL,قيد مؤجل في القاعدة: مجموع المدين يساوي الدائن,النواة المحاسبية,GeneralLedger,2,ledger.post balance
+src/Platform/Audit/Application/DailyIntegrityJob.cs,C#,مدين = دائن، الأرصدة = الحركات، القيود = المستندات، سلامة السلسلة؛ الفشل استثناء عاجل,نواة المنصة,Audit,2,جديد
+contracts/screens/field-rules.schema.json,JSON,مخطط fieldRules داخل تعريف الشاشة,نواة المنصة,Configuration,2,جديد (SAP Field Selection)
+src/Platform/Configuration/Domain/CheckDigit.cs,C#,رقم تحقق للأرقام المطبوعة باركودًا (موظف، معدة، صنف),نواة المنصة,Configuration,2,جديد (Accounting Information Systems)
+src/Platform/Configuration/Domain/CrossValidationRule.cs,C#,قواعد تمنع تركيب حساب ومركز تكلفة ومشروع غير مقبول عند الترحيل,نواة المنصة,Configuration,2,جديد (Oracle Cross-Validation)
+src/Platform/Configuration/Domain/CustomAttributeDefinition.cs,C#,سمات مخصصة بإدارة المسؤول (وصفية وممتدة بسياق) بدل أعمدة مخصصة,نواة المنصة,Configuration,2,جديد (Oracle Flexfields)
+src/Platform/Configuration/Domain/ScreenFieldRules.cs,C#,حالة الحقل (إدخال، إلزامي، عرض، مخفي، مميز) بحسب حقل مؤثر,نواة المنصة,Configuration,2,جديد (SAP Field Selection)
+src/Platform/Configuration/Domain/ValueSet.cs,C#,مجموعة قيم لسمة: قائمة أو نطاق أو جدول,نواة المنصة,Configuration,2,جديد (Oracle Flexfields)
+src/Platform/Organization/Domain/ProcurementRoles.cs,C#,جهة الشراء وجهة الاستلام والكيان الدافع ثلاثة مفاتيح مستقلة على أمر الشراء,نواة المنصة,Organization,2,جديد (GBI)
+src/Platform/Workflow/Application/PartialDecisionHandler.cs,C#,القبول الجزئي بمبلغ أو كمية؛ الجزء المرفوض يُعكس بقيد ولا يُحذف,نواة المنصة,Workflow,2,جديد
+src/Platform/Workflow/Contracts/IPostable.cs,C#,واجهة ينفذها كل مستند له أثر عند الاعتماد,نواة المنصة,Workflow,2,store.action approve
+web/libs/feature-finance/src/posting-centre.page.ts,TypeScript,مركز الترحيل وضوابط الأستاذ,واجهة الويب,web,2,finance7-ui.js
+src/Modules/Inventory/Domain/GoodsReceiptNotInvoiced.cs,C#,حساب استلام غير مفوتر يُقفل عند الفاتورة مع تقرير أعمار,وحدات الأعمال,Inventory,2,جديد (GBI)
+src/Modules/Inventory/Domain/StockMovementType.cs,C#,أنواع الحركة بمصفوفة أثر: كمية وقيمة وقيد وتاريخ أمر الشراء,وحدات الأعمال,Inventory,2,جديد (GBI)
+src/Modules/Inventory/Domain/StockStatus.cs,C#,حر، تحت الفحص، محجوز مرفوض,وحدات الأعمال,Inventory,2,جديد (GBI)
+src/Modules/Procurement/Domain/SourceList.cs,C#,قائمة مصادر مسموحة لصنف في مشروع بفترة صلاحية,وحدات الأعمال,Procurement,2,جديد (GBI)
+src/Modules/Procurement/Domain/SourceOfSupplyResolver.cs,C#,مصدر التوريد بالترتيب: فائض مشروع آخر، قائمة مصادر، اتفاقية إطارية، منافسة,وحدات الأعمال,Procurement,2,جديد (GBI)
+src/Modules/Procurement/Domain/SupplierItemTerms.cs,C#,مورّد×صنف: آخر سعر ومهلة وحدود تسامح التسليم بالزيادة والنقص,وحدات الأعمال,Procurement,2,جديد (GBI)
+src/Modules/Procurement/Domain/ThreeWayMatch.cs,C#,مطابقة أمر × استلام × فاتورة بتحذير أو خطأ أو حجب بحسب سياسة,وحدات الأعمال,Procurement,2,جديد (GBI)
+web/libs/feature-procurement/src/document-flow.component.ts,TypeScript,تدفق المستند: سلف وخلف من طلب الشراء إلى القيد في كل شاشة,وحدات الأعمال,Procurement,2,جديد (GBI)
+tools/openapi-codegen/generate.ps1,PowerShell,يولّد عميلي TypeScript وC# من العقد,الأدوات,tools,3,—
+golden/procurement/overrun-thresholds.case.yaml,YAML,تحت العتبة تنبيه، فوقها منع، والاعتماد يفك,الجودة,tests,3,جديد
+golden/tendering/award-to-project.case.yaml,YAML,المناقصة تتحول لعقد ومشروع وخطة تكلفة بالأرقام نفسها,الجودة,tests,3,جديد
+tests/Estr.ConcurrencyTests/DoubleSubmitTests.cs,C#,حفظ مرتين، اعتماد متزامن، انقطاع بعد الحفظ,الجودة,tests,3,test/links3.test.cjs
+tests/Estr.ConcurrencyTests/WriteSkewTests.cs,C#,عمليتان على الحد نفسه على PostgreSQL فعلي: تنجح واحدة,الجودة,tests,3,جديد
+tests/Estr.Desktop.UiTests/PurchaseOrderTests.cs,C#,دورة الشراء من برنامج ويندوز,الجودة,tests,3,test/desktop4.test.cjs
+tests/Estr.ParityTests/ScreenParityTests.cs,C#,الشاشة نفسها في Angular وWPF بالحقول نفسها,الجودة,tests,3,—
+tests/e2e/purchase-cycle.spec.ts,TypeScript (Playwright),دورة الشراء من المتصفح,الجودة,tests,3,e2e/mobile.e2e.cjs
+tests/load/purchase-cycle.k6.js,JavaScript (k6),حمل متزامن يقيس P95 وP99,الجودة,tests,3,scripts/perf.cjs
+src/BuildingBlocks/Estr.Persistence/Commitments/CommitmentRow.cs,C#,صف التزام مقفل لحماية الحدود من write skew,اللبنات المشتركة,Estr.Persistence,3,جديد
+src/Modules/Documents/Domain/DocumentTemplate.cs,C#,قالب مستند بإصدارات,المستندات والتقارير,Documents,3,docs/index.cjs doc_templates
+src/Modules/Documents/Domain/IssuedDocument.cs,C#,أرشيف النسخ الصادرة كما صدرت,المستندات والتقارير,Documents,3,issued_documents
+src/Modules/Documents/Infrastructure/DocxRenderer.cs,C#,Word حقيقي بأنماط وترويسة واتجاه عربي,المستندات والتقارير,Documents,3,docs/docx.cjs
+src/Modules/Documents/Infrastructure/PdfRenderer.cs,C#,PDF بنص قابل للبحث وخطوط مضمّنة,المستندات والتقارير,Documents,3,docs/pdf.cjs
+src/Modules/Documents/Infrastructure/XlsxRenderer.cs,C#,Excel بأنواع صحيحة وصيغ,المستندات والتقارير,Documents,3,docs/xlsx.cjs
+src/Modules/Tendering/Application/AwardTenderHandler.cs,C#,«رسا علينا»: تتحول المناقصة إلى عقد ومشروع وPO وخطة تكلفة بالبنود نفسها,المناقصات,Tendering,3,جديد (req §16)
+src/Modules/Tendering/Application/BoqExcelImportHandler.cs,C#,رفع جدول الكميات من Excel بمعاينة الأخطاء,المناقصات,Tendering,3,جديد
+src/Modules/Tendering/Application/TenderMarginQuery.cs,C#,الفرق بين السعر المعروض والتكلفة المقدرة لكل بند وللعرض,المناقصات,Tendering,3,جديد
+src/Modules/Tendering/Domain/CostIndexEscalation.cs,C#,تحديث السعر التاريخي بالمؤشر وعامل كفاءة الموقع,المناقصات,Tendering,3,جديد (Construction Management)
+src/Modules/Tendering/Domain/PriceBuildUp.cs,C#,تحليل سعر البند: مواد، عمالة، معدات، غير مباشرة، احتياطي، هامش,المناقصات,Tendering,3,contracting.cjs ct_analysis
+src/Modules/Tendering/Domain/SupplierQuoteForTender.cs,C#,عروض الموردين لكل بند تغذي التسعير,المناقصات,Tendering,3,جديد (req §17)
+src/Modules/Tendering/Domain/Tender.cs,C#,المناقصة قبل العقد: العميل، المواعيد، الحالة، سبب الخسارة,المناقصات,Tendering,3,جديد (req §16)
+src/Modules/Tendering/Domain/TenderBoqLine.cs,C#,بند جدول كميات المناقصة بكميته ووحدته,المناقصات,Tendering,3,جديد
+src/Modules/Tendering/Domain/UnitRateEstimator.cs,C#,تكلفة الوحدة من تكلفة الطاقم ومعدل الإنتاج، والمدة من الكمية والأطقم,المناقصات,Tendering,3,جديد (Construction Management)
+src/Modules/Finance.GeneralLedger/Domain/BudgetEncumbrance.cs,C#,ارتباط موازنة من طلب الشراء إلى الفاتورة وأثره على المتاح,النواة المحاسبية,GeneralLedger,3,جديد (Oracle Encumbrance، قائمة فصول)
+src/Clients/Estr.ApiClient/EstrClient.g.cs,C# (مولَّد),عميل الخدمات مولَّد من OpenAPI,برنامج ويندوز,Estr.Desktop,3,—
+src/Clients/Estr.Desktop/App.xaml,XAML,موارد التطبيق والسمات,برنامج ويندوز,Estr.Desktop,3,desktop/launcher.cjs
+src/Clients/Estr.Desktop/App.xaml.cs,C#,الإقلاع وحقن الاعتماديات,برنامج ويندوز,Estr.Desktop,3,desktop/launcher.cjs
+src/Clients/Estr.Desktop/Auth/LoginWindow.xaml,XAML,الدخول والتحقق بخطوتين,برنامج ويندوز,Estr.Desktop,3,app.js login
+src/Clients/Estr.Desktop/Auth/SessionStore.cs,C#,رمز الجلسة محفوظ بحماية ويندوز DPAPI,برنامج ويندوز,Estr.Desktop,3,—
+src/Clients/Estr.Desktop/Centres/ApprovalInboxView.xaml,XAML,صندوق الموافقات,برنامج ويندوز,Estr.Desktop,3,app.js
+src/Clients/Estr.Desktop/Offline/DraftStore.cs,C#,مسودات محلية مشفرة عند انقطاع الشبكة,برنامج ويندوز,Estr.Desktop,3,—
+src/Clients/Estr.Desktop/Offline/PendingCommandQueue.cs,C#,يعيد إرسال الأمر بالمفتاح نفسه ويستعلم عن نتيجته,برنامج ويندوز,Estr.Desktop,3,Idempotency-Key
+src/Clients/Estr.Desktop/Printing/PrintService.cs,C#,الطباعة المباشرة واختيار الطابعة,برنامج ويندوز,Estr.Desktop,3,—
+src/Clients/Estr.Desktop/Resources/Strings.ar.resx,RESX,نصوص الواجهة بالعربية,برنامج ويندوز,Estr.Desktop,3,app.js
+src/Clients/Estr.Desktop/Resources/Strings.en.resx,RESX,نصوص الواجهة بالإنجليزية,برنامج ويندوز,Estr.Desktop,3,data.js (e)
+src/Clients/Estr.Desktop/ScreenEngine/FieldTemplates.xaml,XAML,قالب لكل نوع حقل: نص، رقم، تاريخ، مرجع، اختيار,برنامج ويندوز,Estr.Desktop,3,app.js
+src/Clients/Estr.Desktop/ScreenEngine/GridEditor.xaml,XAML,جدول السطور بإدخال كثيف من لوحة المفاتيح,برنامج ويندوز,Estr.Desktop,3,app.js grids
+src/Clients/Estr.Desktop/ScreenEngine/PickerControl.xaml,XAML,المختار الموحد,برنامج ويندوز,Estr.Desktop,3,picker.js
+src/Clients/Estr.Desktop/ScreenEngine/RecordViewModel.cs,C#,حالة السجل: تحميل، حفظ، تعارض، مسودة,برنامج ويندوز,Estr.Desktop,3,app.js
+src/Clients/Estr.Desktop/ScreenEngine/ScreenRenderer.cs,C#,يرسم أي شاشة قياسية من تعريفها,برنامج ويندوز,Estr.Desktop,3,app.js (رسم النماذج)
+src/Clients/Estr.Desktop/Shell/MainWindow.xaml,XAML,الهيكل: قائمة جانبية، تبويبات، بحث Ctrl+K,برنامج ويندوز,Estr.Desktop,3,"index.html, app.js"
+src/Clients/Estr.Desktop/Shell/NavigationService.cs,C#,فتح الشاشات في تبويبات وحفظ ما فُتح,برنامج ويندوز,Estr.Desktop,3,app.js
+src/Clients/Estr.Desktop/Themes/Estr.Dark.xaml,XAML,السمة الداكنة,برنامج ويندوز,Estr.Desktop,3,app.css
+src/Clients/Estr.Desktop/Themes/Estr.Light.xaml,XAML,السمة الفاتحة من رموز التصميم,برنامج ويندوز,Estr.Desktop,3,"app.css, brand.css"
+src/Platform/Automation/Application/DailyWatchRunner.cs,C#,يشغّل كل قواعد المراقبة ويضع ما يجده في قائمة الاستثناءات,نواة المنصة,Automation,3,جديد (req §13)
+src/Platform/Automation/Application/ExceptionInboxQuery.cs,C#,قائمة الاستثناءات لكل مسؤول ولكل مدير فوقه,نواة المنصة,Automation,3,جديد
+src/Platform/Automation/Domain/ExceptionItem.cs,C#,استثناء بمالك ومهلة وحالة؛ لا يُغلق إلا بقرار مسجل,نواة المنصة,Automation,3,جديد (req §13)
+src/Platform/Automation/Domain/WatchRule.cs,C#,قاعدة مراقبة يومية بحدّها ومالكها ومرجع BR,نواة المنصة,Automation,3,جديد (req §13)
+src/Platform/Workflow/Application/ApprovalEscalationJob.cs,C#,موعد استحقاق وانتهاء بتقويم أيام العمل (الجمعة والسبت إجازة)، تصعيد أو تجديد أو رفض آلي,نواة المنصة,Workflow,3,جديد (Oracle Approvals)
+src/Platform/Workflow/Application/ClaimReleaseHandler.cs,C#,مطالبة بمستند اعتماد جماعي وتحرير آلي بعد مهلة بحسب الأولوية,نواة المنصة,Workflow,3,جديد (Oracle Approvals)
+src/Platform/Workflow/Application/PostponeDecisionHandler.cs,C#,قرار «تأجيل» بموعد؛ مفتوح بانتظار قرار المالك في ADR,نواة المنصة,Workflow,3,جديد (SAP Enterprise Services)
+src/Platform/Workflow/Application/TransactionConsoleQuery.cs,C#,وحدة تحكم لمسؤول النظام: الطلبات المعلقة، إعادة الإسناد، السحب، مع تسجيل كل ذلك,نواة المنصة,Workflow,3,جديد (Oracle Approvals)
+src/Platform/Workflow/Domain/ApprovalFailureModes.cs,C#,لا معتمد، لا إشعار، اكتمل بلا أثر مرحَّل: كلٌّ إلى استثناء بمالك ومهلة,نواة المنصة,Workflow,3,جديد (constitution 17)
+web/angular.json,JSON,إعداد مساحة العمل والتطبيقين,واجهة الويب,web,3,—
+web/apps/erp/src/app/app.config.ts,TypeScript,المزودات: الخدمات، المعترضات، اللغة,واجهة الويب,web,3,app.js
+web/apps/erp/src/app/app.routes.ts,TypeScript,المسارات بتحميل متأخر لكل مجال,واجهة الويب,web,3,app.js
+web/apps/erp/src/main.ts,TypeScript,إقلاع التطبيق,واجهة الويب,web,3,boot.js
+web/libs/api-client/src/generated/*,TypeScript (مولَّد),عميل الخدمات مولَّد من OpenAPI,واجهة الويب,web,3,—
+web/libs/auth/src/idempotency.interceptor.ts,TypeScript,مفتاح منع التكرار لكل طلب كاتب,واجهة الويب,web,3,app.js
+web/libs/auth/src/permission.directive.ts,TypeScript,يخفي ما لا يُسمح؛ الخادم هو الحكم,واجهة الويب,web,3,app.js
+web/libs/auth/src/session.store.ts,TypeScript,الجلسة والصلاحيات الفعلية,واجهة الويب,web,3,app.js
+web/libs/feature-approvals/src/inbox.page.ts,TypeScript,صندوق الموافقات ومسار المستند,واجهة الويب,web,3,admin4-ui.js chains
+web/libs/feature-exceptions/src/exceptions.page.ts,TypeScript,قائمة الاستثناءات لكل مسؤول,واجهة الويب,web,3,جديد
+web/libs/feature-procurement/src/purchase-order.page.ts,TypeScript,أمر الشراء: التنفيذ والمتبقي والخطوة التالية,واجهة الويب,web,3,app.js (لوحة التنفيذ)
+web/libs/feature-projects/src/cost-plan.page.ts,TypeScript,خطة التكلفة بالبنود والتنبيهات,واجهة الويب,web,3,جديد
+web/libs/feature-tendering/src/tender.page.ts,TypeScript,المناقصة: رفع جدول الكميات، التسعير، «رسا علينا»,واجهة الويب,web,3,جديد
+web/libs/i18n/src/ar.json,JSON,نصوص عربية,واجهة الويب,web,3,app.js
+web/libs/i18n/src/en.json,JSON,نصوص إنجليزية,واجهة الويب,web,3,data.js (e)
+web/libs/screen-engine/src/field-registry.ts,TypeScript,مكوّن لكل نوع حقل,واجهة الويب,web,3,app.js
+web/libs/screen-engine/src/grid-editor.component.ts,TypeScript,جدول السطور,واجهة الويب,web,3,app.js
+web/libs/screen-engine/src/picker/picker.component.ts,TypeScript,المختار الموحد,واجهة الويب,web,3,picker.js
+web/libs/screen-engine/src/record.store.ts,TypeScript,حالة السجل: تحميل، حفظ، تعارض إصدار,واجهة الويب,web,3,app.js
+web/libs/screen-engine/src/screen-renderer.component.html,HTML,تبويبات وأقسام وحقول وجداول,واجهة الويب,web,3,app.js
+web/libs/screen-engine/src/screen-renderer.component.ts,TypeScript,يرسم أي شاشة قياسية من تعريفها,واجهة الويب,web,3,"app.js, model.js"
+web/libs/screen-engine/src/totals-preview.ts,TypeScript,معاينة الإجماليات؛ الخادم يعيد الحساب,واجهة الويب,web,3,calc.js
+web/libs/shell/src/command-palette.component.ts,TypeScript,البحث الشامل Ctrl+K,واجهة الويب,web,3,app.js
+web/libs/shell/src/live-events.service.ts,TypeScript,التحديث المباشر,واجهة الويب,web,3,app.js EventSource
+web/libs/shell/src/shell.component.html,HTML,قالب الهيكل من اليمين لليسار,واجهة الويب,web,3,index.html
+web/libs/shell/src/shell.component.scss,SCSS,تنسيق الهيكل,واجهة الويب,web,3,app.css
+web/libs/shell/src/shell.component.ts,TypeScript,الهيكل: القائمة، التبويبات، الإشعارات,واجهة الويب,web,3,app.js navHTML
+web/libs/ui/src/data-table/data-table.component.ts,TypeScript,جدول بتحميل تدريجي وفرز وتصفية وتصدير,واجهة الويب,web,3,app.js lists
+web/libs/ui/src/dialog/dialog.service.ts,TypeScript,حوارات داخل التطبيق,واجهة الويب,web,3,app.js
+web/libs/ui/src/form-field/form-field.component.ts,TypeScript,حقل موحد بحالاته ورسائله,واجهة الويب,web,3,app.js
+web/libs/ui/src/motion.ts,TypeScript,الحركة مع احترام تقليل الحركة,واجهة الويب,web,3,motion.js
+web/libs/ui/src/tokens.scss,SCSS,رموز التصميم: ألوان، خطوط، مسافات، حركة,واجهة الويب,web,3,"brand.css, app4.css"
+web/package.json,JSON,حزم Angular وأوامر البناء,واجهة الويب,web,3,—
+web/tsconfig.base.json,JSON,TypeScript الصارم ومسارات المكتبات,واجهة الويب,web,3,—
+src/Modules/Inventory/Application/AvailabilityCheck.cs,C#,فحص إتاحة: مخزون ومستلمات متوقعة وحجوزات، وسجل نقص يتحول إلى طلب شراء,وحدات الأعمال,Inventory,3,جديد (GBI)
+src/Modules/Inventory/Application/IssueStockHandler.cs,C#,الصرف على مشروع وبند تكلفة,وحدات الأعمال,Inventory,3,data.js «سند صرف مخزني»
+src/Modules/Inventory/Application/ReceiveStockHandler.cs,C#,الاستلام يرفع الرصيد ويرحّل قيده,وحدات الأعمال,Inventory,3,ledger.stockPlan
+src/Modules/Inventory/Application/ReorderPointPlanner.cs,C#,نقطة إعادة طلب ومخزون أمان لأصناف الاستهلاك تولّد طلب شراء,وحدات الأعمال,Inventory,3,جديد (GBI)
+src/Modules/Inventory/Application/TransferStockHandler.cs,C#,التحويل حركتان في معاملة واحدة,وحدات الأعمال,Inventory,3,ledger.cjs transfer
+src/Modules/Inventory/Domain/MovingAverageCost.cs,C#,متوسط التكلفة المتحرك بأرقام عشرية دقيقة,وحدات الأعمال,Inventory,3,ledger.averageCost
+src/Modules/Inventory/Domain/SiteDirectDelivery.cs,C#,تسليم المورد مباشرة للموقع باستلام بصورة وكمية,وحدات الأعمال,Inventory,3,جديد (req: ضبط كامل)
+src/Modules/Inventory/Domain/StockLedger.cs,C#,رصيد الصنف في المخزن بالمعرّف,وحدات الأعمال,Inventory,3,stock_moves
+src/Modules/Inventory/Domain/StockMove.cs,C#,حركة مخزون بنوع صريح: وارد، صادر، تحويل، تسوية,وحدات الأعمال,Inventory,3,ledger.cjs stockKind
+database/reference/<pack>.csv,CSV,910 سجلات مرجعية: عملات، مدن، وحدات، مواد، بنود,وحدات الأعمال,MasterData,3,reference-data.cjs
+src/Modules/MasterData/Application/ExcelImportHandler.cs,C#,استيراد من Excel بمعاينة الأخطاء قبل الحفظ,وحدات الأعمال,MasterData,3,docs/index.cjs import
+src/Modules/MasterData/Application/ReferencePackApplier.cs,C#,يطبق حزم البيانات المرجعية دون تكرار,وحدات الأعمال,MasterData,3,seed.cjs
+src/Modules/MasterData/Domain/Item.cs,C#,الصنف: وحدة أساسية، باركود، ضريبة، نوعه,وحدات الأعمال,MasterData,3,data.js «صنف»
+src/Modules/MasterData/Domain/UnitOfMeasure.cs,C#,وحدات القياس وتحويلاتها,وحدات الأعمال,MasterData,3,BASICS في app.cjs
+src/Modules/MasterData/Domain/Warehouse.cs,C#,المخزن ومواقعه,وحدات الأعمال,MasterData,3,data.js «مخزن»
+src/Modules/Procurement/Api/ProcurementEndpoints.cs,C#,مسارات دورة الشراء,وحدات الأعمال,Procurement,3,/api/screens/*/records
+src/Modules/Procurement/Application/CreateFromSourceHandler.cs,C#,إنشاء مستند من سابقه بالمتبقي فقط,وحدات الأعمال,Procurement,3,flow.createFrom
+src/Modules/Procurement/Application/PriceMatchPolicy.cs,C#,مطابقة سعر الفاتورة بالأمر مع سماح وتجاوز مفوَّض,وحدات الأعمال,Procurement,3,matching.cjs
+src/Modules/Procurement/Contracts/PurchaseOrderApproved.cs,C#,حدث يلتزم به ProjectControl بالموازنة,وحدات الأعمال,Procurement,3,"costs.check, costs.post"
+src/Modules/Procurement/Domain/EmergencyPurchase.cs,C#,شراء طارئ حسب التفويض، وتبرير إلزامي خلال مهلة وإلا استثناء,وحدات الأعمال,Procurement,3,جديد (req §17)
+src/Modules/Procurement/Domain/FrameworkAgreement.cs,C#,اتفاقية إطارية مع مورد معتمد بأسعار ثابتة,وحدات الأعمال,Procurement,3,جديد
+src/Modules/Procurement/Domain/FulfilmentLedger.cs,C#,كل سطر لاحق يشير إلى سطر مصدره؛ منع التجاوز,وحدات الأعمال,Procurement,3,flow.cjs doc_line_links
+src/Modules/Procurement/Domain/GoodsReceipt.cs,C#,الاستلام الجزئي مقابل أمر الشراء,وحدات الأعمال,Procurement,3,data.js «مستند استلام»
+src/Modules/Procurement/Domain/PurchaseOrder.cs,C#,أمر الشراء وسطوره وما نُفّذ وما بقي,وحدات الأعمال,Procurement,3,"data.js «أمر شراء», flow.cjs"
+src/Modules/Procurement/Domain/PurchaseOrderLine.cs,C#,السطر: صنف، كمية، سعر، خصم، ضريبة، بند تكلفة,وحدات الأعمال,Procurement,3,calc.js row
+src/Modules/Procurement/Domain/PurchaseRequisition.cs,C#,طلب الشراء,وحدات الأعمال,Procurement,3,data.js «طلب شراء»
+src/Modules/Procurement/Domain/PurchaseReturn.cs,C#,مردود المشتريات,وحدات الأعمال,Procurement,3,data.js «مردود مشتريات»
+src/Modules/Procurement/Domain/PurchasingPolicy.cs,C#,سياسة لكل فئة: ثلاثة عروض، عروض فوق مبلغ، مورد معتمد بسعر متفق، طارئ يُبرَّر,وحدات الأعمال,Procurement,3,جديد (req §16)
+src/Modules/Procurement/Domain/SupplierBlock.cs,C#,مورد محظور أو موقوف بسبب؛ لا يُنشأ له أمر شراء,وحدات الأعمال,Procurement,3,جديد (req §19)
+src/Modules/Procurement/Domain/SupplierInvoice.cs,C#,فاتورة المورد؛ لا تتكرر ولا تتجاوز المستلم,وحدات الأعمال,Procurement,3,flow.cjs
+src/Modules/Procurement/Domain/SupplyType.cs,C#,شراء، أمانة، توريد مواد لمقاول باطن، نقل بين مشاريع، حزمة منطقية,وحدات الأعمال,Procurement,3,جديد (SAP Special Procurement)
+src/Modules/ProjectControl/Application/BudgetCheckOnSubmit.cs,C#,فحص التجاوز عند إرسال الطلب لا بعد الاعتماد، والتنبيه لمن تحدده الشدة,وحدات الأعمال,ProjectControl,3,جديد (req §2)
+src/Modules/ProjectControl/Application/DecideCustodyExpenseHandler.cs,C#,لا يعتمد صاحب العهدة مصروفه,وحدات الأعمال,ProjectControl,3,costs.cjs BR-F07
+src/Modules/ProjectControl/Application/ForecastQuery.cs,C#,ETC وEAC والانحراف لكل بند,وحدات الأعمال,ProjectControl,3,costs.cjs BR-F01
+src/Modules/ProjectControl/Application/MaterialReservationOnApproval.cs,C#,حجز المواد على البند عند اعتماده، والصرف مشروط بحالة «مُطلق»,وحدات الأعمال,ProjectControl,3,جديد (GBI)
+src/Modules/ProjectControl/Application/ProjectCentreQuery.cs,C#,المشروع في صفحة واحدة بضوء لكل بُعد,وحدات الأعمال,ProjectControl,3,control.cjs
+src/Modules/ProjectControl/Application/WipReportQuery.cs,C#,الإنجاز بالتكلفة، المكتسب مقابل المفوتر,وحدات الأعمال,ProjectControl,3,costs.cjs BR-F02/F03
+src/Modules/ProjectControl/Domain/CashCustody.cs,C#,العهدة النقدية: فتح، صرف، مصروف، رد، إغلاق,وحدات الأعمال,ProjectControl,3,costs.cjs custody_accounts
+src/Modules/ProjectControl/Domain/Commitment.cs,C#,أمر الشراء المعتمد يلتزم، والاستلام يفك,وحدات الأعمال,ProjectControl,3,costs.cjs BR-F06
+src/Modules/ProjectControl/Domain/CostCode.cs,C#,بند التكلفة,وحدات الأعمال,ProjectControl,3,costs.cjs
+src/Modules/ProjectControl/Domain/CostLine.cs,C#,سطر تكلفة: التزام، فعلي، عهدة,وحدات الأعمال,ProjectControl,3,cost_lines
+src/Modules/ProjectControl/Domain/CostPlanItemKind.cs,C#,مخزني، شراء مباشر للمشروع، كمية بمعادلة، وصفي، حزمة منطقية,وحدات الأعمال,ProjectControl,3,جديد (SAP item categories)
+src/Modules/ProjectControl/Domain/CostPlanItemStatus.cs,C#,مسودة ثم تسعير ثم معتمد للتنفيذ؛ بعد الاعتماد لا تعديل إلا بأمر تغيير مرقّم,وحدات الأعمال,ProjectControl,3,جديد (SAP BOM status)
+src/Modules/ProjectControl/Domain/CostPlanLine.cs,C#,خطة التكلفة: بند جدول كميات × نوع تكلفة (مواد، عمالة، معدات، باطن، إدارة),وحدات الأعمال,ProjectControl,3,جديد (req §16)
+src/Modules/ProjectControl/Domain/CostPlanVersion.cs,C#,إصدارات خطة التكلفة (أساس، معدل، سيناريو) وإصدار نشط واحد تُقاس عليه التجاوزات,وحدات الأعمال,ProjectControl,3,جديد (SAP S&OP)
+src/Modules/ProjectControl/Domain/OverrunPolicy.cs,C#,عتبتان لكل إدارة: تحت الأولى تنبيه، فوق الثانية منع حتى الاعتماد,وحدات الأعمال,ProjectControl,3,جديد (req §16)
+src/Modules/ProjectControl/Domain/ProjectBudget.cs,C#,موازنة المشروع بإصدارات مرقمة بأسبابها,وحدات الأعمال,ProjectControl,3,costs.cjs BR-F04
+src/Modules/ProjectControl/Domain/QuantityFormula.cs,C#,مكتبة معادلات مسماة بوحدات قياس (أبعاد ← مساحة أو حجم),وحدات الأعمال,ProjectControl,3,جديد (SAP variable-size item)
+src/Modules/ProjectControl/Domain/SeverityPolicy.cs,C#,درجات صرامة لكل نوع مستند: تنبيه عند الإنشاء، منع عند الإرسال، منع عند الصرف,وحدات الأعمال,ProjectControl,3,جديد (SAP PP)
+src/Modules/ProjectControl/Domain/Wbs/ControlAccount.cs,C#,حساب التحكم = تقاطع WBS مع المسؤول، مستوى الميزانية وEVM,وحدات الأعمال,ProjectControl,3,جديد (Construction Management)
+src/Modules/ProjectControl/Domain/Wbs/CostCodeStructure.cs,C#,قطع رمز التكلفة: مشروع ومنطقة ونوع عمل ورمز توزيع، بإعداد الشركة,وحدات الأعمال,ProjectControl,3,جديد (Construction Management)
+src/Modules/ProjectControl/Domain/Wbs/WbsNode.cs,C#,هيكل تقسيم العمل حتى حزمة العمل والنشاط,وحدات الأعمال,ProjectControl,3,جديد (Construction Management)
+golden/project-control/evm-control-account.case.yaml,YAML,مؤشرات القيمة المكتسبة والجدول المكتسب لحساب تحكم (موجود في الحزمة),التوثيق والحوكمة,docs,4,جديد
+golden/contracting/certificate-netting.case.yaml,YAML,مستخلص بمحتجز واسترداد دفعة وغرامة تراكميًا,الجودة,tests,4,جديد
+golden/contracting/po-cancellation.case.yaml,YAML,إلغاء PO: الفوترة والالتزامات والتسوية,الجودة,tests,4,جديد
+golden/equipment/hourly-rate.case.yaml,YAML,سعر ساعة معدة: ملكية وتشغيل بمدخلات حقيقية,الجودة,tests,4,جديد
+golden/equipment/lessor-downtime-deduction.case.yaml,YAML,خصم أيام العطل من فاتورة المؤجر,الجودة,tests,4,جديد
+golden/project-control/cpm-six-activity-network.case.yaml,YAML,شبكة ستة أنشطة بعلاقات SS وFF وتأخير سالب محسوبة يدويًا,الجودة,tests,4,جديد
+tests/Estr.ScheduleTests/CpmPropertyTests.cs,C#,اختبارات خاصية: زيادة نشاط حرج تزيد المدة، وغير الحرج يمتص حتى عائمه,الجودة,tests,4,جديد
+src/Modules/Equipment/Application/ChargeEquipmentToControlAccount.cs,C#,تحميل ساعات المعدة بسعرها الداخلي على حساب التحكم من ورقة التشغيل,المعدات والصيانة,Equipment,4,جديد (Construction Management)
+src/Modules/Equipment/Application/ConsumptionVarianceQuery.cs,C#,الانحراف بين الاستهلاك المعياري والفعلي من ورقة التشغيل والوقود,المعدات والصيانة,Equipment,4,جديد (SAP standard value key)
+src/Modules/Equipment/Application/DowntimeDecisionHandler.cs,C#,المشرف يسجل، مدير المشروع يبرر، المشتريات تقرر: موافقة، رفض، جزئي بأيام,المعدات والصيانة,Equipment,4,جديد (req §4)
+src/Modules/Equipment/Application/EquipmentProfitQuery.cs,C#,ربح أو خسارة كل معدة: الإيراد مقابل الديزل والسائق والصيانة والإهلاك أو القسط,المعدات والصيانة,Equipment,4,fleet.cjs BR-FL
+src/Modules/Equipment/Application/FinancingScheduleImport.cs,C#,استيراد جدول أقساط جاهز وإدخال الباقي يدويًا بالمدة والتكلفة,المعدات والصيانة,Equipment,4,جديد (req §14)
+src/Modules/Equipment/Application/FuelConsumptionQuery.cs,C#,استهلاك اللتر لكل ساعة أو كيلومتر وكشف الهدر,المعدات والصيانة,Equipment,4,جديد (req §20)
+src/Modules/Equipment/Application/LessorDeductionCalculator.cs,C#,خصم أيام العطل من فاتورة المؤجر حين تكون الصيانة عليه,المعدات والصيانة,Equipment,4,جديد (req §17)
+src/Modules/Equipment/Domain/ConsumptionStandard.cs,C#,معايير استهلاك للمعدة حتى ستة (وقود، ساعات مشغل، ساعات صيانة),المعدات والصيانة,Equipment,4,جديد (SAP standard value key)
+src/Modules/Equipment/Domain/CostUnitPolicy.cs,C#,متى تصير المعدة وحدة تكلفة مستقلة (إن لزم قياس ربحها),المعدات والصيانة,Equipment,4,جديد (SAP work center)
+src/Modules/Equipment/Domain/DailyOperationSheet.cs,C#,ورقة التشغيل اليومية بالساعات يكتبها المشرف,المعدات والصيانة,Equipment,4,workforce.cjs timesheets
+src/Modules/Equipment/Domain/DowntimeEvent.cs,C#,توقف بسبب من قائمة (عطل، انتظار قطع، لا عمل، المؤجر، طقس) وتبرير فوق يوم,المعدات والصيانة,Equipment,4,جديد (req §4)
+src/Modules/Equipment/Domain/EquipmentOwnership.cs,C#,ملك مدفوع، ملك بأقساط (تمويل أو وكالة)، مستأجر؛ ولكل نوع طريقة تحميل التكلفة,المعدات والصيانة,Equipment,4,fleet.cjs fleet_units
+src/Modules/Equipment/Domain/FinancingSchedule.cs,C#,جدول الأقساط والفوائد والمتبقي والقسط القادم,المعدات والصيانة,Equipment,4,bankops.cjs bk_loans
+src/Modules/Equipment/Domain/FuelFill.cs,C#,تعبئة بسند ولتر وعداد,المعدات والصيانة,Equipment,4,جديد (req §20)
+src/Modules/Equipment/Domain/FuelPolicy.cs,C#,لكل معدة: صهريج الموقع، مورد يوصّل باللتر، على المؤجر أو المستأجر,المعدات والصيانة,Equipment,4,جديد (req §20)
+src/Modules/Equipment/Domain/HandoverCondition.cs,C#,قراءة العداد والصور عند التسليم والاستلام، والضرر يفتح مطالبة,المعدات والصيانة,Equipment,4,جديد (req §11)
+src/Modules/Equipment/Domain/HourlyRateModel.cs,C#,تكلفة الملكية (إهلاك وفائدة وتأمين ورسوم) والتشغيل للساعة وسعر الإيجار الداخلي,المعدات والصيانة,Equipment,4,جديد (Construction Management)
+src/Modules/Equipment/Domain/RentOutContract.cs,C#,تأجير معداتنا للغير بمصفوفة مسؤوليات: صيانة، ديزل، سائق، نقل، تأمين,المعدات والصيانة,Equipment,4,جديد (req §11)
+src/Modules/Equipment/Domain/RentalPricing.cs,C#,شهري ثابت، شهري بحد أدنى ساعات، بالساعة، يومي مع انتظار,المعدات والصيانة,Equipment,4,جديد (req §17)
+src/Modules/Maintenance/Domain/EquipmentModel.cs,C#,النوع والطراز ومرجع القطع المشترك بين المعدات المتشابهة,المعدات والصيانة,Maintenance,4,جديد (req §8)
+src/Modules/Maintenance/Domain/FaultReport.cs,C#,بلاغ عطل باختيار الجزء من الشجرة وصورة وتفاصيل، من الجوال,المعدات والصيانة,Maintenance,4,جديد (req §8)
+src/Modules/Maintenance/Domain/MissingPartsRecord.cs,C#,معدة في الورشة بقطع ناقصة أو مباعة؛ تاريخها يبقى كاملًا,المعدات والصيانة,Maintenance,4,جديد (req §8)
+src/Modules/Maintenance/Domain/PartsCatalogNode.cs,C#,شجرة أجزاء المعدة (المحرك ← ذراع الكرنك ← الكرنك) بصور,المعدات والصيانة,Maintenance,4,جديد (req §8)
+src/Modules/Maintenance/Domain/PartsRequest.cs,C#,الميكانيكي يطلب، مدير الصيانة يعتمد، المشتريات تنفذ,المعدات والصيانة,Maintenance,4,جديد (req §17)
+src/Modules/Maintenance/Domain/WorkOrder.cs,C#,أمر عمل من البلاغ: فني، ساعات، قطع، تكلفة,المعدات والصيانة,Maintenance,4,fleet.cjs maint_plans
+src/Clients/Estr.Desktop/Centres/ProjectCentreView.xaml,XAML,مركز المشاريع,برنامج ويندوز,Estr.Desktop,4,control-ui.js
+web/libs/feature-contracting/src/certificate.page.ts,TypeScript,المستخلص وكشفه,واجهة الويب,web,4,contracting-ui.js
+web/libs/feature-contracting/src/retention.page.ts,TypeScript,المحتجزات,واجهة الويب,web,4,admin4-ui.js retention
+web/libs/feature-equipment/src/equipment-centre.page.ts,TypeScript,مركز المعدات: ملكية، إيجار، تأجير، توقف، وقود، ربح,واجهة الويب,web,4,جديد
+web/libs/feature-maintenance/src/parts-tree.component.ts,TypeScript,شجرة الأجزاء بالصور للاختيار,واجهة الويب,web,4,جديد
+web/libs/feature-procurement/src/tracker.page.ts,TypeScript,متابعة المشتريات,واجهة الويب,web,4,control-ui.js ptrack
+web/libs/feature-projects/src/client-pos.page.ts,TypeScript,POs العميل داخل المشروع وربح كل واحد,واجهة الويب,web,4,جديد
+web/libs/feature-projects/src/costs.page.ts,TypeScript,تكاليف المشاريع والعُهد,واجهة الويب,web,4,"admin4-ui.js costs, custody"
+web/libs/feature-projects/src/project-centre.page.ts,TypeScript,مركز المشاريع,واجهة الويب,web,4,control-ui.js pcentre
+web/libs/feature-site/src/fleet.page.ts,TypeScript,إدارة المعدات,واجهة الويب,web,4,site-ui.js fleet
+web/libs/feature-site/src/timesheet.page.ts,TypeScript,كشوف الساعات والتوقيع على الشاشة,واجهة الويب,web,4,site-ui.js
+src/Modules/Contracting/Application/CertificateStatementQuery.cs,C#,كشف المستخلص الكامل,وحدات الأعمال,Contracting,4,contracting.cjs ct_cert
+src/Modules/Contracting/Application/OffContractWorkDetector.cs,C#,كميات منفذة خارج بنود العقد بلا أمر تغيير ← تنبيه واقتراح ملف مطالبة,وحدات الأعمال,Contracting,4,جديد (req §20)
+src/Modules/Contracting/Application/ReleaseRetentionHandler.cs,C#,الإفراج الجزئي عن المحتجز بقيده,وحدات الأعمال,Contracting,4,retention.cjs retention_moves
+src/Modules/Contracting/Application/ValueCertificateHandler.cs,C#,يقيّم المستخلص مرة: المحتجز واسترداد الدفعة المقدمة,وحدات الأعمال,Contracting,4,retention.cjs BR-RT
+src/Modules/Contracting/Domain/AdvancePaymentRecovery.cs,C#,استرداد الدفعة المقدمة بنسبة ونقطة بدء بلا تجاوز رصيدها,وحدات الأعمال,Contracting,4,جديد (Construction Contracts Law)
+src/Modules/Contracting/Domain/AnalysisCard.cs,C#,كارت تحليل البند: مواد، عمالة، باطن، أخرى,وحدات الأعمال,Contracting,4,contracting.cjs ct_analysis
+src/Modules/Contracting/Domain/BoqItem.cs,C#,بند جدول الكميات: متعاقد، سابق، حالي، متبقي,وحدات الأعمال,Contracting,4,flow.cjs BOQ
+src/Modules/Contracting/Domain/CertificateNetting.cs,C#,صافي المستخلص تراكميًا: منفذ ومواد في الموقع ناقص محتجز واسترداد وغرامات وسابق,وحدات الأعمال,Contracting,4,جديد (Construction Contracts Law)
+src/Modules/Contracting/Domain/ClientPoCancellation.cs,C#,إلغاء PO بسبب من قائمة وتسوية: ما نُفذ يُفوتر، الالتزامات تُلغى أو تُنقل، المطالبة,وحدات الأعمال,Contracting,4,جديد (req §12-ب)
+src/Modules/Contracting/Domain/ClientPurchaseOrder.cs,C#,PO العميل داخل المشروع بنطاقه وقيمته وخطة تكلفته وربحه؛ المشروع حاوية لعدة POs,وحدات الأعمال,Contracting,4,جديد (req §12-ب)
+src/Modules/Contracting/Domain/ClientSuspension.cs,C#,إيقاف من العميل بتاريخ وسبب ومستند؛ تكلفة التوقف قابلة للمطالبة,وحدات الأعمال,Contracting,4,جديد (req §12-ب)
+src/Modules/Contracting/Domain/ContractChange.cs,C#,أمر التغيير: المدة والمبلغ يُقرَّران كلٌ على حدة,وحدات الأعمال,Contracting,4,contracts.cjs BR-C01..C04
+src/Modules/Contracting/Domain/ContractNotice.cs,C#,الإشعار التعاقدي وموعده,وحدات الأعمال,Contracting,4,contracts.cjs
+src/Modules/Contracting/Domain/DailyQuantityReport.cs,C#,الكميات اليومية من المساح بالجوال على بنود العقد,وحدات الأعمال,Contracting,4,جديد (req §16)
+src/Modules/Contracting/Domain/DayWork.cs,C#,الأعمال باليومية,وحدات الأعمال,Contracting,4,contracting.cjs ct_dayworks
+src/Modules/Contracting/Domain/DeadlineCalculator.cs,C#,الموعد من قاعدة مكتملة فقط، وإلا «يتطلب تحققًا»,وحدات الأعمال,Contracting,4,contracts.cjs BR-C05
+src/Modules/Contracting/Domain/Deduction.cs,C#,الغرامات والدفعات والخامات المصروفة لمقاول الباطن,وحدات الأعمال,Contracting,4,contracting.cjs ct_deductions
+src/Modules/Contracting/Domain/ExtensionOfTime.cs,C#,تمديد مدة معتمد يحرك تاريخ الإنجاز ويعفي من الغرامة، محسوب من CPM,وحدات الأعمال,Contracting,4,جديد (Construction Contracts Law)
+src/Modules/Contracting/Domain/InspectionRequest.cs,C#,خطط وطلبات الفحص والاعتمادات الفنية,وحدات الأعمال,Contracting,4,"contracting.cjs ct_itp, ct_inspections"
+src/Modules/Contracting/Domain/ItemRecipe.cs,C#,وصفة البند القياسي وتفجيرها,وحدات الأعمال,Contracting,4,contracting.cjs ct_recipes
+src/Modules/Contracting/Domain/LiquidatedDamages.cs,C#,غرامة تأخير يومية بسقف بعد شهادة عدم الإنجاز,وحدات الأعمال,Contracting,4,جديد (Construction Contracts Law)
+src/Modules/Contracting/Domain/MeasurementMethod.cs,C#,طريقة القياس لكل عقد: كميات يومية، جرد شهري، قياس مشترك، مقطوع,وحدات الأعمال,Contracting,4,جديد (req §16)
+src/Modules/Contracting/Domain/MilestoneSchedule.cs,C#,جدول زمني بسيط بالمراحل والتواريخ,وحدات الأعمال,Contracting,4,جديد (req §18)
+src/Modules/Contracting/Domain/ProgressCertificate.cs,C#,مستخلص المشروع؛ لا يتجاوز المتبقي,وحدات الأعمال,Contracting,4,data.js «مستخلص مشروع»
+src/Modules/Contracting/Domain/Project.cs,C#,المشروع: تواريخه وقيمته ومكانه,وحدات الأعمال,Contracting,4,data.js «مشروع مقاولات»
+src/Modules/Contracting/Domain/ProjectContract.cs,C#,العقد وقيمته مع التغييرات المعتمدة,وحدات الأعمال,Contracting,4,data.js «عقد مشروع»
+src/Modules/Contracting/Domain/RetentionTerms.cs,C#,شروط المحتجزات لكل طرف ومشروع,وحدات الأعمال,Contracting,4,retention.cjs retention_terms
+src/Modules/Contracting/Domain/RevenueRecognitionPolicy.cs,C#,سياسة الإيراد لكل عقد: بالفوترة أو بنسبة الإنجاز؛ تُحسم مع المحاسب القانوني,وحدات الأعمال,Contracting,4,جديد (req §21)
+src/Modules/Contracting/Domain/SharedCostAllocation.cs,C#,توزيع البنود المشتركة على POs المشروع بالقيمة أو المدة أو يدويًا,وحدات الأعمال,Contracting,4,جديد
+src/Modules/Contracting/Domain/SubcontractAgreement.cs,C#,عقد الباطن: كميات، مقطوع، ساعة أو يوم، دفعة مقدمة؛ محتجز وغرامات,وحدات الأعمال,Contracting,4,جديد (req §17)
+src/Modules/Contracting/Domain/SubcontractCertificate.cs,C#,مستخلص مقاول الباطن,وحدات الأعمال,Contracting,4,data.js «مستخلص مقاول باطن»
+src/Modules/Contracting/Domain/VariationOrder.cs,C#,أمر تغيير بتقييم مرتب: سعر البند، سعر معدّل بسبب، أعمال يومية بالتكلفة والنسبة,وحدات الأعمال,Contracting,4,جديد (Construction Contracts Law)
+src/Modules/Inventory/Domain/InKindCustody.cs,C#,العهد العينية: تسليم، نقل، استرجاع، مخالصة,وحدات الأعمال,Inventory,4,equipment.cjs
+src/Modules/Inventory/Domain/StockCount.cs,C#,الجرد وتسوية فروقه,وحدات الأعمال,Inventory,4,data.js «إنهاء الجرد»
+src/Modules/Procurement/Application/PurchasingTrackerQuery.cs,C#,مرحلة كل أمر، المتأخر، تاريخ سعر الصنف,وحدات الأعمال,Procurement,4,control.cjs
+src/Modules/Procurement/Domain/RequestForQuotation.cs,C#,طلب عروض الأسعار ومقارنتها واختيار المورد,وحدات الأعمال,Procurement,4,جديد (remaining.md)
+src/Modules/ProjectControl/Application/ActualCostSettlement.cs,C#,تجميع التكلفة الفعلية (أولية وثانوية) ثم تسوية على مستلم وتقرير فعلي ومخطط وانحراف,وحدات الأعمال,ProjectControl,4,جديد (GBI)
+src/Modules/ProjectControl/Application/EarnedValueQuery.cs,C#,PV وEV وAC وCV وSV وCPI وSPI وETC وEAC وVAC وTCPI بمدخلاتها,وحدات الأعمال,ProjectControl,4,جديد (Construction Management)
+src/Modules/ProjectControl/Application/PoProfitabilityQuery.cs,C#,لكل PO: الأصلي، التغييرات، المفوتر، المحصل، المحتجز، التكلفة، الربح المتوقع والفعلي,وحدات الأعمال,ProjectControl,4,جديد (req §12-ب)
+src/Modules/ProjectControl/Domain/Progress/ProgressMeasurementMethod.cs,C#,وحدات منجزة، معالم بنسب، نسبة تكلفة أو ساعات، رأي مشرف بسقف,وحدات الأعمال,ProjectControl,4,جديد (Construction Management)
+src/Modules/ProjectControl/Domain/Schedule.cs,C#,البرنامج الزمني والقيمة المكتسبة بالخطة,وحدات الأعمال,ProjectControl,4,جديد (remaining.md)
+src/Modules/ProjectControl/Domain/Scheduling/ActivityNetwork.cs,C#,شبكة الأنشطة وعلاقاتها FS وSS وFF وSF بتأخير موجب أو سالب، ورفض الدوائر,وحدات الأعمال,ProjectControl,4,جديد (Construction Planning notes)
+src/Modules/ProjectControl/Domain/Scheduling/CpmCalculator.cs,C#,المسار الأمامي والخلفي والعوائم الكلي والحر والمستقل والمسار الحرج,وحدات الأعمال,ProjectControl,4,جديد (Construction Management)
+src/Modules/ProjectControl/Domain/Scheduling/ProjectCalendar.cs,C#,أيام العمل والعطل والجمعة والسبت وساعات رمضان، تحويل وحيد بين الأيام والتاريخ,وحدات الأعمال,ProjectControl,4,جديد
+src/Modules/ProjectControl/Domain/Scheduling/ScheduleBaseline.cs,C#,خط أساس معتمد لا يُعدَّل، ومراجعات بفرق,وحدات الأعمال,ProjectControl,4,جديد
+web/libs/feature-project-control/src/evm-dashboard.page.ts,TypeScript,لوحة القيمة المكتسبة لكل حساب تحكم ومشروع، بمعادلة كل رقم,وحدات الأعمال,ProjectControl,4,جديد
+web/libs/feature-project-control/src/schedule-gantt.page.ts,TypeScript,برنامج زمني بالمسار الحرج والعوائم وخط الأساس,وحدات الأعمال,ProjectControl,4,جديد
+src/Modules/SiteOperations/Application/ApproveTimesheetHandler.cs,C#,التسعير والتحميل على المشروع بقيد واحد,وحدات الأعمال,SiteOperations,4,workforce.cjs BR-TS
+src/Modules/SiteOperations/Application/EquipmentPaybackQuery.cs,C#,متى تغطي المعدة قيمتها وهل يغطي عملها قسطها,وحدات الأعمال,SiteOperations,4,fleet.cjs BR-FL
+src/Modules/SiteOperations/Domain/DailyConfirmation.cs,C#,تقرير الإنجاز اليومي: كمية وهالك وساعات معدة وأفراد وسبب انحراف,وحدات الأعمال,SiteOperations,4,جديد (GBI)
+src/Modules/SiteOperations/Domain/EmploymentTerms.cs,C#,كفالة، يومية، عمالة مورّدة؛ تكلفة الساعة,وحدات الأعمال,SiteOperations,4,workforce.cjs hr_terms
+src/Modules/SiteOperations/Domain/EquipmentUnit.cs,C#,المعدة: ملك، أقساط، إيجار,وحدات الأعمال,SiteOperations,4,fleet.cjs fleet_units
+src/Modules/SiteOperations/Domain/MaintenancePlan.cs,C#,الصيانة بساعات العداد أو الأيام,وحدات الأعمال,SiteOperations,4,fleet.cjs maint_plans
+src/Modules/SiteOperations/Domain/RentalContract.cs,C#,عقد الإيجار من سطر أمر الشراء المعتمد,وحدات الأعمال,SiteOperations,4,fleet.cjs fleet_rentals
+src/Modules/SiteOperations/Domain/ReworkCase.cs,C#,حالة إعادة العمل وتكلفتها ومن يتحملها,وحدات الأعمال,SiteOperations,4,workforce.cjs rework_cases
+src/Modules/SiteOperations/Domain/Signature.cs,C#,توقيع مسؤول الكشف والعامل على الشاشة,وحدات الأعمال,SiteOperations,4,workforce.cjs signatures
+src/Modules/SiteOperations/Domain/SiteTaskSheet.cs,C#,ورقة مهام تُولَّد من المستند: فحص معدة وسلامة وقياسات، وتعود رسائل بخيارات وصور,وحدات الأعمال,SiteOperations,4,جديد (SAP Process Management)
+src/Modules/SiteOperations/Domain/Timesheet.cs,C#,كشف الساعات: عمال ومعدات على بنود المشروع,وحدات الأعمال,SiteOperations,4,workforce.cjs timesheets
+golden/people/end-of-service.case.yaml,YAML,تسوية بسياسة الشركة وأخرى بنظام العمل,الجودة,tests,5,جديد
+src/Modules/Hse/Domain/Incident.cs,C#,حادث أو ملاحظة خطر بصورة وتحقيق وإجراء تصحيحي,السلامة والجودة,HSE,5,جديد
+src/Modules/Hse/Domain/SafetyOrganization.cs,C#,مدير السلامة، الضباط، المشرفون، العمال تحتهم,السلامة والجودة,HSE,5,جديد (req §1)
+src/Modules/Hse/Domain/TrainingCertificate.cs,C#,شهادات العمال وصلاحيتها وتنبيه الانتهاء,السلامة والجودة,HSE,5,جديد
+src/Modules/Hse/Domain/WorkPermit.cs,C#,تصاريح العمل (حفر، ارتفاعات، حرارة) بحالة ومدة,السلامة والجودة,HSE,5,جديد (req §16)
+src/Modules/Quality/Domain/LabTestReport.cs,C#,تقرير مختبر مرفق بطلب الفحص,السلامة والجودة,HSE,5,جديد (req §19)
+src/Modules/Quality/Domain/NonConformance.cs,C#,عدم مطابقة NCR تُفتح وتُغلق بإجراء تصحيحي,السلامة والجودة,HSE,5,جديد (req §19)
+src/Modules/People/Application/EndOfServiceCalculator.cs,C#,مكافأة نهاية الخدمة والإجازات والسلف وصافي المغادرة,الموارد البشرية,People,5,جديد (req §19)
+src/Modules/People/Application/LegacySettlementCampaign.cs,C#,تسويات موظفي المشاريع المنتهية غير المحاسَبين، بند في تكلفة المشروع المنتهي,الموارد البشرية,People,5,جديد (req §7)
+src/Modules/People/Domain/AttendanceSheet.cs,C#,كشف الحضور اليدوي من المشرف,الموارد البشرية,People,5,workforce.cjs timesheets
+src/Modules/People/Domain/EmployeeLoan.cs,C#,السلف والقروض بجدول خصم شهري,الموارد البشرية,People,5,جديد
+src/Modules/People/Domain/EndOfServicePolicy.cs,C#,التسوية بسياسة الشركة أو بنظام العمل، تُختار لكل موظف,الموارد البشرية,People,5,جديد (req §14)
+src/Modules/People/Domain/HousingAndTransport.cs,C#,السكن والباصات وتوزيع تكلفتها على المشاريع,الموارد البشرية,People,5,جديد
+src/Modules/People/Domain/OvertimeRule.cs,C#,قاعدة الأوفر تايم لكل عامل: مشمول، بسعر، بسقف,الموارد البشرية,People,5,جديد (req §17)
+src/Modules/People/Domain/PayCycle.cs,C#,دورة الدفع وطريقته لكل عامل: شهري WPS، نقدي، أسبوعي، عبر مقاول,الموارد البشرية,People,5,جديد (req §19)
+src/Modules/People/Domain/PayPackage.cs,C#,حزمة الأجر: راتب، إعاشة، سكن، سيارة، أوفر تايم، أيام إجازة,الموارد البشرية,People,5,جديد (req §16)
+src/Modules/People/Domain/ProjectTransfer.cs,C#,نقل العامل بين المشاريع وتكلفته تتبعه بالتاريخ,الموارد البشرية,People,5,جديد
+src/Modules/People/Domain/RecruitmentRequest.cs,C#,طلب توظيف ← استقدام وتأشيرات ← فحص وإقامة وتأمين,الموارد البشرية,People,5,جديد (req §19)
+src/Modules/People/Domain/WaiverDeclaration.cs,C#,إقرار تنازل موقّع يُحفظ كمستند؛ الحساب لا يُحذف,الموارد البشرية,People,5,جديد (req §19)
+src/Modules/People/Domain/WorkerClassification.cs,C#,على كفالتنا، موظف شركة أخرى، مستأجر من شركة عمالة، مقاول باطن، فرد مباشر,الموارد البشرية,People,5,workforce.cjs hr_terms
+src/Modules/Finance.Assets/Domain/ConstructionInProgressAsset.cs,C#,أصل قيد الإنشاء: تراكم تكلفة ثم رسملة (معدات وورش),النواة المحاسبية,Assets,5,جديد (Oracle FA، قائمة فصول)
+src/Modules/Finance.OpenItems/Domain/UnidentifiedReceipt.cs,C#,إيصالات غير معرّفة وغير مطبقة وعلى الحساب,النواة المحاسبية,OpenItems,5,جديد (Oracle AR، قائمة فصول)
+src/Modules/Finance.Treasury/Domain/PostDatedInstrument.cs,C#,شيكات وأوراق دفع وقبض مؤجلة بمراحل,النواة المحاسبية,Treasury,5,جديد (Oracle AP/AR، قائمة فصول)
+web/libs/feature-hse/src/hse.page.ts,TypeScript,تصاريح وحوادث وشهادات وطلبات سلامة,واجهة الويب,web,5,جديد
+web/libs/feature-people/src/workers.page.ts,TypeScript,العمال بتصنيفهم وحزمهم ودوراتهم,واجهة الويب,web,5,جديد
+src/Modules/Inventory/Application/CountVsExecutedQuery.cs,C#,الجرد الشهري مقابل الكميات المنفذة؛ الفرق استثناء,وحدات الأعمال,Inventory,5,جديد (req §16)
+src/Modules/Inventory/Domain/MaterialBehavior.cs,C#,مستهلك يُصرف، عدد تُعاد، سلامة بتوقيع العامل، وقود باللتر,وحدات الأعمال,Inventory,5,جديد (req §20)
+src/Modules/Inventory/Domain/PpeIssue.cs,C#,تسليم ملابس ومعدات السلامة لكل عامل بتوقيع,وحدات الأعمال,Inventory,5,جديد (req §20)
+src/Modules/People/Application/PayrollPlanQuery.cs,C#,رواتب الشهر مقابل السيولة يوم الصرف,وحدات الأعمال,People,5,treasury.cjs
+src/Modules/People/Application/WpsFileExporter.cs,C#,ملف حماية الأجور,وحدات الأعمال,People,5,جديد (remaining.md)
+src/Modules/People/Domain/Employee.cs,C#,الموظف ووثائقه وتنبيهات انتهائها,وحدات الأعمال,People,5,data.js «موظف»
+src/Modules/People/Domain/PayrollRun.cs,C#,مسير الرواتب: استحقاقات، استقطاعات، تأمينات,وحدات الأعمال,People,5,جديد (remaining.md)
+src/Modules/Procurement/Domain/SafetyCatalogRequest.cs,C#,طلب معدات سلامة من قائمة مصورة بتفاصيل كل صنف، يمر بالمشتريات,وحدات الأعمال,Procurement,5,جديد (req §9)
+src/Modules/ProjectControl/Domain/EmergencyLaborAdvance.cs,C#,دفعة تحت الحساب للعمالة عند تأخر العميل؛ تُسوى من المستخلص,وحدات الأعمال,ProjectControl,5,جديد (req §16)
+golden/zatca/pih-first-invoice.case.yaml,YAML,تجزئة أول فاتورة من SHA-256 للحرف 0 بالصيغة التي تعتمدها SDK الهيئة، وتتابع ICV بلا فجوة,التكاملات,Integrations,6,جديد
+src/Integrations/Estr.Integrations.Zatca/ClearanceOrReportingRouter.cs,C#,قياسية: اعتماد فوري قبل الإرسال؛ مبسطة: إبلاغ خلال 24 ساعة؛ وتعذر الاتصال يبقيها معلقة,التكاملات,Integrations,6,جديد (ZATCA security standard)
+src/Integrations/Estr.Integrations.Zatca/CsidLifecycle.cs,C#,طلب CSR بحقوله، التسجيل، التجديد قبل الانتهاء، الإلغاء عند تسرب المفتاح,التكاملات,Integrations,6,جديد (ZATCA security standard)
+src/Integrations/Estr.Integrations.Zatca/EgsUnit.cs,C#,وحدة توليد فواتير: شهادتها وعدّادها ICV وتجزئة الفاتورة السابقة PIH,التكاملات,Integrations,6,جديد (ZATCA security standard)
+src/Integrations/Estr.Integrations.Zatca/InvoiceSigner.cs,C#,XAdES مضمّن وتطبيع C14N 1.1 وSHA-256 وECDSA؛ المنحنى يُتحقق من المعيار وSDK,التكاملات,Integrations,6,جديد (ZATCA security standard)
+src/Integrations/Estr.Integrations.Zatca/QrTlvEncoder.cs,C#,رمز QR بترميز TLV وBase64: الوسوم 1-8 قياسية و1-9 مبسطة,التكاملات,Integrations,6,جديد (ZATCA security standard)
+src/Integrations/Estr.Integrations.Zatca/SigningKeyStore.cs,C#,مفتاح التوقيع غير قابل للتصدير في HSM أو مخزن مشفر,التكاملات,Integrations,6,جديد (ZATCA security standard)
+docs/adr/ADR-zatca-egs-units.md,Markdown,خوادم المواقع لا تصدر فواتير ضريبية؛ المركز وحدة EGS؛ وأي موقع يصدر يصير وحدة مستقلة,التوثيق والحوكمة,docs,6,جديد (NotebookLM review)
+src/Modules/Hse/Domain/GuardShift.cs,C#,منوبات حراسة المعدات والمواد وتسليمها واستلامها,السلامة والجودة,HSE,6,جديد (req §22)
+src/Modules/Fleet/Application/LiabilityDecisionHandler.cs,C#,قرار التحمل: الشركة، الموظف، جزئي؛ الخصم يمر بالموارد البشرية وحدود نظام العمل,المركبات,Fleet,6,جديد (req §12)
+src/Modules/Fleet/Application/ReturnInspectionComparer.cs,C#,مقارنة صور الإرجاع بآخر فحص، والضرر يُحال لقرار التحمل,المركبات,Fleet,6,جديد (req §12)
+src/Modules/Fleet/Application/ViolationCustodianResolver.cs,C#,يحدد حامل العهدة وقت المخالفة تلقائيًا,المركبات,Fleet,6,جديد (req §12)
+src/Modules/Fleet/Domain/MonthlyVehicleInspection.cs,C#,فحص شهري بأربع صور وصورة العداد من الجوال؛ التأخر استثناء,المركبات,Fleet,6,جديد (req §12)
+src/Modules/Fleet/Domain/TrafficViolation.cs,C#,رقم المخالفة ونوعها ومبلغها ووقتها وموقعها وصورتها,المركبات,Fleet,6,جديد (req §12)
+src/Modules/Fleet/Domain/VehicleCustody.cs,C#,عهدة السيارة لشخص في مشروع: تاريخ، عداد، صور أربع جهات، توقيع,المركبات,Fleet,6,equipment.cjs
+src/Modules/Fleet/Domain/VehicleFuelPolicy.cs,C#,على الشركة، بدل ثابت، على الموظف؛ والفواتير بصورة,المركبات,Fleet,6,جديد (req §12)
+src/Modules/DocumentControl/Application/BulkImportHandler.cs,C#,رفع جماعي من SharePoint والمجلدات والصور، تصنيف بالذكاء ثم مراجعة,المستندات والتقارير,DocumentControl,6,جديد (req §18)
+src/Modules/DocumentControl/Domain/ControlledDocument.cs,C#,مستند مربوط بكيان (موظف، معدة، مشروع، عقد) بنوع ومستوى سرية وإصدارات,المستندات والتقارير,DocumentControl,6,جديد (req §18)
+src/Modules/DocumentControl/Domain/Correspondence.cs,C#,سجل صادر ووارد برقم وتاريخ ومسؤول ومهلة رد من العقد,المستندات والتقارير,DocumentControl,6,contracts.cjs
+src/Modules/DocumentControl/Domain/DocumentAccessLog.cs,C#,من اطلع على المستند السري ومتى,المستندات والتقارير,DocumentControl,6,جديد (req §18)
+src/Modules/DocumentControl/Domain/ExpiryTracker.cs,C#,وثائق الشركة والموظفين والمعدات والمشاريع وتنبيه قبل الانتهاء,المستندات والتقارير,DocumentControl,6,جديد (req §18)
+src/Modules/DocumentControl/Domain/LetterTemplate.cs,C#,قوالب خطابات: إشعار، مطالبة، طلب تمديد,المستندات والتقارير,DocumentControl,6,جديد (req §18)
+src/Modules/Claims/Domain/ClaimFile.cs,C#,ملف خلاف: تأخر دفع، كميات، أعمال إضافية، غرامات؛ تسلسل زمني وحالة,المطالبات والتأمين,Claims,6,جديد (req §20)
+src/Modules/Claims/Domain/ClientVerbalOrderPolicy.cs,C#,سياسة لكل عميل للأعمال الإضافية الشفوية,المطالبات والتأمين,Claims,6,جديد (req §20)
+src/Modules/Claims/Domain/DelayPenalty.cs,C#,غرامة تأخير علينا ضد المشروع والـPO، تخصم من الربح المتوقع,المطالبات والتأمين,Claims,6,جديد (req §20)
+src/Modules/Insurance/Domain/InsuranceClaim.cs,C#,مطالبة تأمين: بلاغ، صور، معاينة، تقدير، تعويض، الفرق على المشروع,المطالبات والتأمين,Claims,6,جديد (req §20)
+src/Modules/Insurance/Domain/InsurancePolicy.cs,C#,وثيقة تأمين معدات، طبي، مركبات ومسؤولية؛ قسطها في تكلفة الكيان,المطالبات والتأمين,Claims,6,جديد (req §20)
+src/Modules/Equipment/Application/OwnVersusRentQuery.cs,C#,مقارنة السعر الداخلي بالإيجار الخارجي كاقتراح بأرقامه,المعدات والصيانة,Equipment,6,جديد (Construction Management)
+src/Modules/Equipment/Application/ReplacementAnalysisQuery.cs,C#,الاستبدال حين تتجاوز التكلفة الحدية للقديمة التكلفة السنوية المكافئة للجديدة,المعدات والصيانة,Equipment,6,جديد (Construction Management)
+src/Modules/Equipment/Domain/AssetDecision.cs,C#,طلب شراء أو بيع أصل بتقرير الصيانة والمالية ثم اعتماد (لا إجراء موحد اليوم),المعدات والصيانة,Equipment,6,جديد (req §18)
+src/Modules/Office/Domain/InternalRequest.cs,C#,طلبات داخلية: مكتبية، إجازة، سفر، صرف,المكتب الرئيسي,Office,6,جديد (req §22)
+src/Modules/Office/Domain/InternalTask.cs,C#,مهمة وتكليف داخلي بموعد ومسؤول,المكتب الرئيسي,Office,6,جديد (req §22)
+src/Modules/Office/Domain/ResourceBooking.cs,C#,حجز قاعات الاجتماعات والسيارات المشتركة,المكتب الرئيسي,Office,6,جديد (req §22)
+src/Modules/Tendering/Application/ProductionRateHistoryQuery.cs,C#,معدلات الإنتاج الفعلية من تقارير الإنجاز اليومية لتغذية التسعير,المناقصات,Tendering,6,جديد
+src/Modules/Tendering/Application/WinLossAnalysisQuery.cs,C#,تحليل المناقصات المكسوبة والخاسرة وأسبابها,المناقصات,Tendering,6,جديد
+src/Modules/Tendering/Domain/LearningCurve.cs,C#,منحنى التعلم للأعمال المتكررة T_n = T_1 × n^(log2 r),المناقصات,Tendering,6,جديد (Lean Construction paper)
+ops/restore/restore-verify.ps1,PowerShell,استعادة شهرية على بيئة معزولة وتشغيل فحوص التكامل عليها,النشر والتشغيل,deploy,6,جديد (DDIA)
+src/Modules/Finance.Assets/Application/AssetRegisterQuery.cs,C#,سجل الأصول بالتكلفة والمجمع والدفترية,النواة المحاسبية,Assets,6,depreciation.cjs
+src/Modules/Finance.Assets/Application/DepreciationRunHandler.cs,C#,إهلاك شهري بالقسط الثابت، قيد واحد لكل شهر وبالترتيب,النواة المحاسبية,Assets,6,depreciation.cjs BR-DP
+src/Modules/Finance.Assets/Domain/FixedAsset.cs,C#,بطاقة الأصل: القيمة، العمر، الخردة، حساباته,النواة المحاسبية,Assets,6,depreciation.cjs
+src/Modules/Finance.Close/Application/ExternalAuditorPack.cs,C#,صلاحية قراءة فقط وتقارير جاهزة للمحاسب القانوني المعتمد,النواة المحاسبية,Close,6,جديد (req §18)
+src/Modules/Finance.Close/Application/RunCloseChecksHandler.cs,C#,يشغّل الفحوص ويحفظ لقطة نتائجها,النواة المحاسبية,Close,6,close.cjs
+src/Modules/Finance.Close/Contracts/ICloseCheck.cs,C#,فحص إقفال تنفذه كل وحدة عن نفسها,النواة المحاسبية,Close,6,monthClose.useCheck
+src/Modules/Finance.Close/Domain/MonthClose.cs,C#,إقفال يعدّه شخص ويقفله آخر، ويُعاد فتحه بسبب,النواة المحاسبية,Close,6,close.cjs period_closes
+src/Modules/Finance.Close/Domain/ReviewerSignOff.cs,C#,المراجع الداخلي يراجع قبل إقفال المدير المالي,النواة المحاسبية,Close,6,جديد (req §18)
+src/Modules/Finance.GeneralLedger/Application/BalanceSheetQuery.cs,C#,الميزانية مع فحص التوازن,النواة المحاسبية,GeneralLedger,6,accounts.cjs
+src/Modules/Finance.GeneralLedger/Application/CurrencyRevaluationHandler.cs,C#,إعادة تقييم الأرصدة بالعملات,النواة المحاسبية,GeneralLedger,6,جديد (remaining.md)
+src/Modules/Finance.GeneralLedger/Application/IncomeStatementQuery.cs,C#,قائمة الدخل بمقارنة السنة السابقة,النواة المحاسبية,GeneralLedger,6,accounts.cjs
+src/Modules/Finance.GeneralLedger/Application/VatSummaryQuery.cs,C#,ملخص ضريبة القيمة المضافة للفترة,النواة المحاسبية,GeneralLedger,6,accounts.cjs
+src/Modules/Finance.GeneralLedger/Application/YearCloseHandler.cs,C#,قيد إقفال السنة إلى الأرباح المبقاة، مرة لكل سنة,النواة المحاسبية,GeneralLedger,6,"accounts.cjs, year_closes"
+src/Modules/Finance.GeneralLedger/Domain/AccountBlock.cs,C#,تجميد حساب أو طرف في نطاق تاريخ,النواة المحاسبية,GeneralLedger,6,gl.cjs gl_blocks
+src/Modules/Finance.GeneralLedger/Domain/Budget.cs,C#,موازنة الحسابات بالمنع أو التنبيه,النواة المحاسبية,GeneralLedger,6,gl.cjs gl_budgets
+src/Modules/Finance.GeneralLedger/Domain/CostCenter.cs,C#,مركز التكلفة بُعدًا مستقلًا عن المشروع,النواة المحاسبية,GeneralLedger,6,جديد (remaining.md)
+src/Modules/Finance.GeneralLedger/Domain/InterEntityTransaction.cs,C#,معاملات بين الكيانات أو المشاريع بقيدين متقابلين وموافقة الطرفين,النواة المحاسبية,GeneralLedger,6,جديد (Oracle AGIS، قائمة فصول)
+src/Modules/Finance.GeneralLedger/Domain/RecurringEntry.cs,C#,القيود الدورية والمتكررة,النواة المحاسبية,GeneralLedger,6,جديد (remaining.md)
+src/Modules/Finance.OpenItems/Application/AgeingQuery.cs,C#,أعمار الذمم في خمس فئات,النواة المحاسبية,OpenItems,6,ledger.cjs BR-R01/R02
+src/Modules/Finance.OpenItems/Application/ClearingHandler.cs,C#,مقاصة كلية أو جزئية، وفروق ضمن السماح,النواة المحاسبية,OpenItems,6,fi.cjs fi_clearings
+src/Modules/Finance.OpenItems/Application/DunningRunHandler.cs,C#,الإنذارات بمستوياتها,النواة المحاسبية,OpenItems,6,fi.cjs fi_dunning_notices
+src/Modules/Finance.OpenItems/Application/PartyReconciliationHandler.cs,C#,مطابقة كشف الطرف مع دفترنا,النواة المحاسبية,OpenItems,6,parties.cjs
+src/Modules/Finance.OpenItems/Application/PaymentProposalHandler.cs,C#,اقتراح دفع يعدّه محاسب ويعتمده آخر,النواة المحاسبية,OpenItems,6,fi.cjs fi_payment_runs
+src/Modules/Finance.OpenItems/Domain/OpenItem.cs,C#,بند مفتوح على حساب عميل أو مورد حتى مقاصته,النواة المحاسبية,OpenItems,6,fi.cjs fi_item
+src/Modules/Finance.OpenItems/Domain/PaymentTerms.cs,C#,صافي الأيام، خصم نقدي بخطوتين، أقساط,النواة المحاسبية,OpenItems,6,fi.cjs fi_terms
+src/Modules/Finance.OpenItems/Domain/ToleranceGroup.cs,C#,مجموعات السماح لفروق الدفع,النواة المحاسبية,OpenItems,6,fi.cjs fi_tolerance
+src/Modules/Finance.Treasury/Application/CashForecastQuery.cs,C#,توقع السيولة الشهري والتمويل اللازم والسيناريوهات,النواة المحاسبية,Treasury,6,cashflow.cjs
+src/Modules/Finance.Treasury/Application/DrawingImpactQuery.cs,C#,أثر السحوبات على السيولة والموردين المتأخرين,النواة المحاسبية,Treasury,6,جديد (req §6)
+src/Modules/Finance.Treasury/Application/PaymentPriorityScorer.cs,C#,ترتيب سداد مقترح بالأهمية والمبلغ والعمر والحاجة؛ توصية تُراجَع,النواة المحاسبية,Treasury,6,جديد (req §5)
+src/Modules/Finance.Treasury/Application/ReconciliationMatcher.cs,C#,مطابقة آلية حين تكون مؤكدة فقط,النواة المحاسبية,Treasury,6,banking.cjs bank_matches
+src/Modules/Finance.Treasury/Application/StatementImportHandler.cs,C#,استيراد الكشف مع فحص الاتساق وتخطي المكرر,النواة المحاسبية,Treasury,6,banking.cjs bank_statements
+src/Modules/Finance.Treasury/Application/UnclassifiedSpendQuery.cs,C#,صرف بلا جهة أو تصنيف حتى يُصنَّف,النواة المحاسبية,Treasury,6,جديد (req §6)
+src/Modules/Finance.Treasury/Domain/BankAccount.cs,C#,الحساب البنكي وحسابه في الدليل,النواة المحاسبية,Treasury,6,banking.cjs
+src/Modules/Finance.Treasury/Domain/BankReconciliation.cs,C#,التسوية لا تُعتمد إلا بفرق صفر,النواة المحاسبية,Treasury,6,banking.cjs bank_recons
+src/Modules/Finance.Treasury/Domain/CommercialPaper.cs,C#,الشيك والكمبيالة بدورة حياتهما وقيود كل انتقال,النواة المحاسبية,Treasury,6,bankops.cjs bk_papers
+src/Modules/Finance.Treasury/Domain/DocumentaryCredit.cs,C#,الاعتمادات المستندية,النواة المحاسبية,Treasury,6,bankops.cjs bk_credits
+src/Modules/Finance.Treasury/Domain/DrawingLimit.cs,C#,حد شهري لسحوبات المالك أو المدير وتنبيه التجاوز,النواة المحاسبية,Treasury,6,جديد (req §16)
+src/Modules/Finance.Treasury/Domain/LetterOfGuarantee.cs,C#,خطابات الضمان وحدود التسهيلات,النواة المحاسبية,Treasury,6,bankops.cjs bk_guarantees
+src/Modules/Finance.Treasury/Domain/Loan.cs,C#,القروض بجداول سدادها,النواة المحاسبية,Treasury,6,bankops.cjs bk_loans
+src/Modules/Finance.Treasury/Domain/OwnerDrawing.cs,C#,مسحوبات المالك وتبريرها,النواة المحاسبية,Treasury,6,treasury.cjs owner_draws
+database/checks/subledger_reconciliation.sql,SQL,مطابقة الدفاتر الفرعية مع الأستاذ العام,قاعدة البيانات,database,6,close.cjs checks
+src/Platform/Access/Application/PermissionReviewQuery.cs,C#,مراجعة دورية لصلاحيات كل مستوى لمسؤول النظام,نواة المنصة,Access,6,جديد (req §19)
+src/Platform/Audit/Application/AuditMirrorExporter.cs,C#,نسخة يومية من سجل التدقيق لمخزن للقراءة فقط خارج القاعدة,نواة المنصة,Audit,6,جديد
+src/Platform/Audit/Application/IntegrityAudit.cs,C#,فحص سلامة البيانات كما يسأل المراجع الخارجي,نواة المنصة,Audit,6,audit.cjs
+src/Platform/Automation/Application/ScoreSensitivityAnalysis.cs,C#,تغيير كل وزن ضمن مدى وفحص ثبات الترتيب قبل اعتماد نموذج الدرجات,نواة المنصة,Automation,6,جديد (Construction Management)
+src/Platform/Automation/Domain/AnomalyBaseline.cs,C#,خط أساس z لكل نوع ومعدة وموسم، ولا تنبيه بعينة أقل من 30,نواة المنصة,Automation,6,جديد (Mathematics for ML)
+src/Platform/Automation/Domain/ScoreModel.cs,C#,معادلة درجات مكشوفة بأوزان قابلة للضبط (أولوية سداد، صيانة، خطر مشروع),نواة المنصة,Automation,6,جديد (req §13)
+src/Platform/Configuration/Application/ConfigPackageExporter.cs,C#,تصدير إعداد كحزمة مرقّمة بتبعيات من تجريبي إلى إنتاج,نواة المنصة,Configuration,6,جديد (Oracle Config Packages)
+src/Platform/Configuration/Application/ConfigPackageImporter.cs,C#,استيراد الحزمة بتحقق التبعيات وترحيل مخطط مرقم وفرق مقروء,نواة المنصة,Configuration,6,جديد (Oracle Config Packages)
+web/libs/feature-claims/src/claims.page.ts,TypeScript,ملفات المطالبات والتأمين,واجهة الويب,web,6,جديد
+web/libs/feature-dashboard/src/ceo-morning.page.ts,TypeScript,لوحة المدير العام الصباحية,واجهة الويب,web,6,جديد
+web/libs/feature-documents/src/document-control.page.ts,TypeScript,المستندات والانتهاء والمراسلات,واجهة الويب,web,6,جديد
+web/libs/feature-finance/src/month-close.page.ts,TypeScript,إقفال الشهر,واجهة الويب,web,6,admin4-ui.js closing
+web/libs/feature-finance/src/open-items.page.ts,TypeScript,الذمم المفتوحة وأعمارها,واجهة الويب,web,6,control-ui.js openitems
+web/libs/feature-finance/src/statements.page.ts,TypeScript,القوائم المالية,واجهة الويب,web,6,admin4-ui.js statements
+web/libs/feature-fleet/src/vehicles.page.ts,TypeScript,السيارات والعهد والفحوص والمخالفات,واجهة الويب,web,6,جديد
+web/libs/feature-treasury/src/bank-reconciliation.page.ts,TypeScript,التسوية البنكية,واجهة الويب,web,6,admin4-ui.js bank
+web/libs/feature-treasury/src/cash-forecast.page.ts,TypeScript,توقع السيولة,واجهة الويب,web,6,admin4-ui.js cashflow
+src/Modules/Contracting/Application/ClientProgressReportBuilder.cs,C#,تقارير العميل: تقدم يومي وأسبوعي وشهري، سلامة، جدول زمني,وحدات الأعمال,Contracting,6,جديد (req §18)
+src/Modules/Contracting/Application/ProjectCloseoutHandler.cs,C#,إغلاق المشروع: محتجزات وضمانات، تسوية العمالة والمعدات والمخزون، تقرير ربحية,وحدات الأعمال,Contracting,6,جديد (req §16)
+src/Modules/Contracting/Domain/DelayClaim.cs,C#,مطالبة تأخير بإشعار في المهلة وسجل معاصر، وتقدير Hudson وEmden معروضين,وحدات الأعمال,Contracting,6,جديد (Construction Contracts Law)
+src/Modules/Contracting/Domain/Handover.cs,C#,تسليم مؤقت ثم نهائي وفترة الضمان,وحدات الأعمال,Contracting,6,جديد (req §16)
+src/Modules/Insights/Application/CeoMorningDashboardQuery.cs,C#,لوحة المدير العام: ربحية المشاريع، السيولة، الاستثناءات، المعدات والعمالة، المشاكل,وحدات الأعمال,Insights,6,جديد (req §16)
+src/Modules/Insights/Application/ReportCatalog.cs,C#,كتالوج التقارير من قاعدة البيانات نفسها مع صلاحياتها,وحدات الأعمال,Insights,6,جديد (req §13)
+src/Modules/Inventory/Domain/SurplusDisposition.cs,C#,الفائض: نقل لمشروع، بيع، إرجاع للمورد؛ ما بلا قرار استثناء,وحدات الأعمال,Inventory,6,جديد (req §20)
+src/Modules/Procurement/Application/GrniAccrualHandler.cs,C#,استحقاق المستلم غير المفوتر قيدًا شهريًا,وحدات الأعمال,Procurement,6,جديد (remaining.md)
+src/Modules/Procurement/Domain/CommitmentLimit.cs,C#,حد التزام مورد أو مقاول باطن وحد ائتمان عميل مع تنبيه وحجب,وحدات الأعمال,Procurement,6,جديد (GBI)
+src/Modules/Procurement/Domain/SupplierRating.cs,C#,تقييم المورد: جودة والتزام بالمواعيد,وحدات الأعمال,Procurement,6,جديد (req §19)
+src/Modules/Procurement/Domain/SupplierScorecard.cs,C#,درجات 1 إلى 100 بأوزان من الأحداث: استلام في الموعد، موثوقية الكمية، جودة، سعر,وحدات الأعمال,Procurement,6,جديد (GBI)
+src/Modules/ProjectControl/Application/EarnedScheduleQuery.cs,C#,الجدول المكتسب وSPI(t) وتقدير المدة,وحدات الأعمال,ProjectControl,6,جديد (Lean Construction paper)
+src/Modules/ProjectControl/Application/IndirectCostAllocationRun.cs,C#,توزيع شهري للتكاليف غير المباشرة بالمدة أو عدد العمال بقيد,وحدات الأعمال,ProjectControl,6,جديد (req §21)
+src/Modules/ProjectControl/Application/MonthlyAccrualRun.cs,C#,قيد استحقاق شهري لما استُهلك بلا فاتورة، ويُعكس عند وصولها,وحدات الأعمال,ProjectControl,6,جديد (req §21)
+src/Modules/ProjectControl/Domain/Scheduling/ResourceLeveler.cs,C#,تسوية بتقليل مجموع مربعات الموارد ضمن العائم، وتخصيص بحد أقصى بالأولوية، كاقتراح,وحدات الأعمال,ProjectControl,6,جديد (Construction Planning notes)
+src/Modules/Sales/Domain/Receipt.cs,C#,سند القبض ومقاصته,وحدات الأعمال,Sales,6,data.js «سند قبض»
+src/Integrations/Estr.Integrations.Abstractions/IConnector.cs,C#,عقد الموصل: إرسال، استعلام عن النتيجة، مطابقة,التكاملات,Integrations,7,blueprints.cjs
+src/Integrations/Estr.Integrations.Abstractions/UncertainOutcome.cs,C#,حالة «غير مؤكدة»: استعلم قبل أن تعيد الإرسال,التكاملات,Integrations,7,—
+src/Integrations/Estr.Integrations.Banks/BankStatementParsers.cs,C#,قراءة صيغ كشوف البنوك,التكاملات,Integrations,7,banking.cjs CSV
+src/Integrations/Estr.Integrations.Messaging/EmailSender.cs,C#,البريد والرسائل,التكاملات,Integrations,7,—
+src/Integrations/Estr.Integrations.Zatca/InvoiceXmlBuilder.cs,C#,فاتورة إلكترونية بصيغة الهيئة,التكاملات,Integrations,7,جديد
+src/Integrations/Estr.Integrations.Zatca/ZatcaClient.cs,C#,الإرسال والقبول والرفض,التكاملات,Integrations,7,جديد
+ops/runbooks/endpoint-persistence-watch.md,Markdown,مؤشرات البرمجيات الخبيثة على أجهزة ويندوز وخوادم المواقع ومراقبتها,التوثيق والحوكمة,docs,7,جديد (Practical Malware Analysis)
+tests/Estr.ArchitectureTests/BranchServerCompositionTests.cs,C#,خادم الفرع لا يحمل وحدة الهيئة ولا مفاتيح التوقيع (FF-15),التوثيق والحوكمة,docs,7,جديد (ADR-zatca-egs-units)
+mobile/capacitor.config.ts,TypeScript,يغلف بناء الويب لأندرويد وiOS,الجوال,mobile,7,mobile/
+mobile/src/flows/daily-quantities.flow.ts,TypeScript,كميات المساح اليومية,الجوال,mobile,7,جديد
+mobile/src/flows/downtime.flow.ts,TypeScript,تسجيل توقف معدة بسبب من القائمة,الجوال,mobile,7,جديد (req §4)
+mobile/src/flows/fault-report.flow.ts,TypeScript,بلاغ عطل بشجرة الأجزاء والصورة,الجوال,mobile,7,جديد (req §8)
+mobile/src/flows/operation-sheet.flow.ts,TypeScript,ورقة تشغيل المعدات وكشف الحضور,الجوال,mobile,7,جديد
+mobile/src/flows/safety-request.flow.ts,TypeScript,طلب سلامة من قائمة مصورة,الجوال,mobile,7,جديد (req §9)
+mobile/src/flows/site-receipt.flow.ts,TypeScript,استلام مواد بالموقع بصورة وكمية,الجوال,mobile,7,جديد
+mobile/src/flows/vehicle-inspection.flow.ts,TypeScript,الفحص الشهري بأربع صور والعداد,الجوال,mobile,7,جديد (req §12)
+mobile/src/native/camera.ts,TypeScript,تصوير المستند للقراءة الآلية,الجوال,mobile,7,mobile/www/native.js
+mobile/src/native/push.ts,TypeScript,تسجيل الجهاز للإشعارات,الجوال,mobile,7,mobile/www/native.js
+mobile/src/native/secure-storage.ts,TypeScript,رمز الجهاز في مخزن النظام الآمن,الجوال,mobile,7,mobile/www/store.js
+mobile/src/offline/outbox.store.ts,TypeScript,حفظ محلي للطلبات حتى الاتصال بخادم الفرع أو المركز,الجوال,mobile,7,جديد
+tests/Estr.FitnessFunctions/SiteSyncLagProbe.cs,C#,دالة لياقة مستمرة: تأخر مزامنة كل موقع وانحراف مخطط قاعدته,الجودة,tests,7,جديد (Building Evolutionary Architectures)
+tests/Estr.LoadTests/Scenarios/MonthEndClose.cs,C#,إقفال آخر الشهر بأرقام الذروة المعلنة,الجودة,tests,7,جديد
+tests/Estr.LoadTests/Scenarios/TenderDeadline.cs,C#,ازدحام المناقصات قبل موعد التسليم,الجودة,tests,7,جديد
+tests/Estr.LoadTests/Scenarios/ThursdayTimesheetUpload.cs,C#,رفع ساعات 30 موقعًا معًا,الجودة,tests,7,جديد
+tests/Estr.LoadTests/Scenarios/WpsPayrollDay.cs,C#,يوم مسير الرواتب ورفع ملف WPS,الجودة,tests,7,جديد
+src/Integrations/Estr.Integrations.Anthropic/AnthropicClient.cs,C#,عميل Claude API,الذكاء الاصطناعي,Estr.Ai,7,ai.cjs API
+src/Modules/Ai/Application/AssistantService.cs,C#,مساعد يجيب من السجلات المصرح بها ويستشهد بها,الذكاء الاصطناعي,Estr.Ai,7,ai.cjs assist
+src/Modules/Ai/Application/DocumentExtractor.cs,C#,يقرأ الورقة إلى مسودة مع درجة ثقة وحقول غير مؤكدة,الذكاء الاصطناعي,Estr.Ai,7,ai.cjs OCR_TOOL
+src/Modules/Ai/Application/ExtractionSchemaBuilder.cs,C#,يبني مخطط الاستخراج من تعريف الشاشة,الذكاء الاصطناعي,Estr.Ai,7,ai.cjs schemaFor
+src/Modules/Ai/Application/ModelGateway.cs,C#,الباب الوحيد للنماذج: النموذج المسموح، المهلة، السياسة,الذكاء الاصطناعي,Estr.Ai,7,ai.cjs call
+src/Modules/Ai/Application/PromptGuard.cs,C#,محتوى المرفق بيانات لا أوامر,الذكاء الاصطناعي,Estr.Ai,7,ai.cjs GUARD
+src/Modules/Ai/Application/ReferenceLinker.cs,C#,يربط بالكود أو الرقم الضريبي فقط، ويقترح ما لم يطابق,الذكاء الاصطناعي,Estr.Ai,7,"ai.cjs, links.cjs"
+src/Modules/Ai/Application/ToolRegistry.cs,C#,أدوات تنشئ مسودات فقط؛ لا اعتماد ولا دفع,الذكاء الاصطناعي,Estr.Ai,7,الدستور IV
+src/Modules/Ai/Evals/<case>.eval.yaml,YAML,حالات تقييم الاستخراج على مستندات حقيقية,الذكاء الاصطناعي,Estr.Ai,7,test/ai3.test.cjs
+src/Modules/Ai/Infrastructure/KeyVault.cs,C#,مفتاح المزود مختوم ولا يُعرض بعد حفظه,الذكاء الاصطناعي,Estr.Ai,7,ai.cjs seal
+src/BuildingBlocks/Estr.Messaging/ClaimCheckStore.cs,C#,الصور والمرفقات بعنوان وبصمة، والحدث يحمل المرجع فقط,اللبنات المشتركة,Estr.Messaging,7,جديد (EIP Claim Check)
+database/sync/site_number_range.sql,SQL,جدول نطاقات الأرقام وقيد منع التداخل,المزامنة بلا شبكة,SiteSync,7,جديد
+database/sync/sync_outbox.sql,SQL,جداول الصادر والوارد للمزامنة,المزامنة بلا شبكة,SiteSync,7,جديد
+src/Services/SiteSync/BranchServerHost.cs,C#,خادم فرع PostgreSQL في موقع بلا شبكة يعمل أيامًا,المزامنة بلا شبكة,SiteSync,7,جديد (constitution §12)
+src/Services/SiteSync/ConflictQueue.cs,C#,العمليات غير المؤكدة ومراجعتها يدويًا في المركز,المزامنة بلا شبكة,SiteSync,7,جديد
+src/Services/SiteSync/DependencyCheckRegistry.cs,C#,سجل قواعد dependency_check المسماة التي يفحصها المركز (رصيد، فترة، تفويض، ميزانية),المزامنة بلا شبكة,SiteSync,7,جديد
+src/Services/SiteSync/MergePolicies.cs,C#,سياسات الدمج: اقبل، أوقف parked، ارفض بسبب، عوِّض بقيد تصحيح,المزامنة بلا شبكة,SiteSync,7,جديد
+src/Services/SiteSync/OfflineLicenseGrace.cs,C#,مهلة سماح بالأيام من الترخيص الموقّع ثم إيقاف الكتابة,المزامنة بلا شبكة,SiteSync,7,جديد
+src/Services/SiteSync/OperationEnvelope.cs,C#,العملية المحمولة: operation_id وseq وdepends_on وdependency_check وmerge_policy وschema_version,المزامنة بلا شبكة,SiteSync,7,جديد (دروس Bayou)
+src/Services/SiteSync/OutboxCapMonitor.cs,C#,سقف حجم الصادر على قرص الموقع وتنبيه عند 70%,المزامنة بلا شبكة,SiteSync,7,جديد
+src/Services/SiteSync/PendingCentralState.cs,C#,قيود الموقع بحالة «بانتظار المركز» حتى التصديق,المزامنة بلا شبكة,SiteSync,7,جديد
+src/Services/SiteSync/ReadinessBundle.cs,C#,ما يخزنه الموقع قبل الانقطاع: تفويضات، أسعار، قوائم، فترات، نطاق أرقام,المزامنة بلا شبكة,SiteSync,7,جديد (دروس Coda)
+src/Services/SiteSync/ReadinessIndicator.cs,C#,مؤشر «جاهز لـX أيام بلا اتصال؟» لكل موقع,المزامنة بلا شبكة,SiteSync,7,جديد
+src/Services/SiteSync/Resequencer.cs,C#,يعيد ترتيب عمليات الموقع بـseq ويوقف ما سبقته ناقصة ثم يرفعها استثناءً,المزامنة بلا شبكة,SiteSync,7,جديد (EIP Resequencer)
+src/Services/SiteSync/SignedBatchEnvelope.cs,C#,حزمة مزامنة موقّعة بمعرّف عشوائي وانتهاء ضد الإعادة,المزامنة بلا شبكة,SiteSync,7,جديد (Network Security Essentials)
+src/Services/SiteSync/SiteNumberRange.cs,C#,نطاقات أرقام المستندات لكل موقع حتى لا تتصادم بلا شبكة,المزامنة بلا شبكة,SiteSync,7,جديد
+src/Services/SiteSync/SyncHealthProbe.cs,C#,رسالة اختبار دورية وقياس آخر اتصال وأقدم رسالة معلقة وعدد parked,المزامنة بلا شبكة,SiteSync,7,جديد
+src/Services/SiteSync/SyncInboxConsumer.cs,C#,يستقبل تغييرات المركز (تفويضات، أسعار، إلغاءات),المزامنة بلا شبكة,SiteSync,7,جديد
+src/Services/SiteSync/SyncOutboxPublisher.cs,C#,يرسل ما في صندوق الصادر للمركز عند الاتصال بمفتاح منع تكرار,المزامنة بلا شبكة,SiteSync,7,جديد
+src/Services/SiteSync/VersionVector.cs,C#,متجه إصدارات للسجلات متعددة الكتّاب فقط، والتزامن يصير استثناءً لا «آخر كاتب يفوز»,المزامنة بلا شبكة,SiteSync,7,جديد (Distributed Systems، DDIA)
+tests/Sync/CompensationTests.cs,C# (xUnit),عمليات مرفوضة بسبب ومعوَّضة بقيد تصحيح بعد عودة الموقع,المزامنة بلا شبكة,SiteSync,7,جديد
+tests/Sync/OfflineDaysScenarioTests.cs,C# (xUnit),موقع منقطع أيامًا ثم يعود: لا تكرار، لا فقد، الإرجاع يعمل,المزامنة بلا شبكة,SiteSync,7,جديد
+tests/Sync/ReorderAndDuplicateTests.cs,C# (xUnit),الرسالة نفسها مرتين، ووصول اللاحقة قبل السابقة,المزامنة بلا شبكة,SiteSync,7,جديد
+src/Integrations/Estr.Integrations.SharePoint/SharePointImporter.cs,C#,قراءة مستندات SharePoint وOneDrive للاستيراد,المستندات والتقارير,DocumentControl,7,جديد (req §18)
+src/Modules/Documents/Application/BrandThemeService.cs,C#,ألوان المنشأة من شعارها بتباين مقروء,المستندات والتقارير,Documents,7,theme.cjs
+src/Hosts/Estr.AiWorker/Program.cs,C#,عامل الذكاء الاصطناعي معزول عن الترحيل,المضيفات,Hosts,7,ai.cjs
+src/Modules/Tendering/Application/BoqPdfExtractionHandler.cs,C#,استخراج جدول الكميات من PDF بالذكاء الاصطناعي ثم مراجعة بشرية,المناقصات,Tendering,7,جديد
+deploy/docker/Dockerfile.branch,Dockerfile,صورة خادم الفرع بناء متعدد المراحل وبلا تعديل داخلها,النشر والتشغيل,deploy,7,جديد (Docker)
+deploy/docker/docker-compose.branch.yml,YAML,خادم الفرع وPostgreSQL على volume ومزامنة، بأسرار Compose,النشر والتشغيل,deploy,7,جديد
+deploy/docker/secrets/README.md,Markdown,أين تُوضع أسرار الفرع وكيف تُدار بلا متغيرات بيئة,النشر والتشغيل,deploy,7,جديد
+docs/adr/ADR-branch-server-os.md,Markdown,قرار نظام تشغيل خادم الفرع وترخيص Docker، مفتوح بانتظار التحقق,النشر والتشغيل,deploy,7,جديد
+src/Modules/Finance.Treasury/Application/PaymentFileExporter.cs,C#,ملف الدفع للبنك من اقتراح الدفع,النواة المحاسبية,Treasury,7,جديد (remaining.md)
+src/Clients/Estr.Desktop/Centres/SyncHealthView.xaml,XAML,لوحة صحة المزامنة لكل موقع ومؤشر الجاهزية,برنامج ويندوز,Estr.Desktop,7,جديد
+src/Clients/Estr.Desktop/Devices/DeviceBridge.cs,C#,يكلم موصل الأجهزة المحلي,برنامج ويندوز,Estr.Desktop,7,جديد
+device-agent/Cargo.toml,TOML,تعريف مشروع Rust وحزمه,موصل الأجهزة,device-agent,7,جديد
+device-agent/src/config.rs,Rust,هوية الجهاز والفرع وعنوان الخادم,موصل الأجهزة,device-agent,7,جديد
+device-agent/src/devices/attendance.rs,Rust,جهاز الحضور,موصل الأجهزة,device-agent,7,جديد
+device-agent/src/devices/mod.rs,Rust,عقد موصل الجهاز,موصل الأجهزة,device-agent,7,جديد
+device-agent/src/devices/scale.rs,Rust,الميزان,موصل الأجهزة,device-agent,7,جديد
+device-agent/src/devices/scanner.rs,Rust,قارئ الباركود,موصل الأجهزة,device-agent,7,جديد
+device-agent/src/main.rs,Rust,تشغيل الخدمة المحلية,موصل الأجهزة,device-agent,7,جديد
+device-agent/src/pending_commands.rs,Rust,طابور محلي يعيد الإرسال بالمفتاح نفسه بعد الانقطاع,موصل الأجهزة,device-agent,7,جديد
+device-agent/src/transport.rs,Rust,اتصال مشفر وموثق بخدمات إستر,موصل الأجهزة,device-agent,7,جديد
+device-agent/tests/retry_delivery.rs,Rust,اختبار إعادة المحاولة دون تكرار الأثر,موصل الأجهزة,device-agent,7,جديد
+src/Platform/Automation/Application/PrivateAddressGuard.cs,C#,يمنع إرسال الويب هوك إلى عناوين داخلية,نواة المنصة,Automation,7,automation.cjs allowPrivate
+src/Platform/Automation/Application/WebhookDeliveryHandler.cs,C#,تسليم موقّع HMAC مع سجل وإعادة محاولة,نواة المنصة,Automation,7,automation.cjs attempt
+src/Platform/Automation/Domain/Webhook.cs,C#,اشتراك خارجي في أحداث النظام,نواة المنصة,Automation,7,automation.cjs
+src/Integrations/Estr.Integrations.WhatsApp/WhatsAppBusinessSender.cs,C#,إرسال عبر مزوّد واتساب للأعمال الرسمي؛ لا أرقام مالية سرية إلا بإعداد صريح,نواة المنصة,Notifications,7,جديد (req §17)
+src/Platform/Notifications/Application/ChannelRouter.cs,C#,يوزّع التنبيه على داخل النظام والجوال وواتساب والبريد حسب الشدة والإعداد,نواة المنصة,Notifications,7,جديد (req §17)
+src/Platform/Notifications/Infrastructure/PushSender.cs,C#,إشعارات الجوال,نواة المنصة,Notifications,7,mobile.cjs devices
+web/libs/feature-ai/src/assistant-panel.component.ts,TypeScript,لوحة المساعد,واجهة الويب,web,7,app.js
+web/libs/feature-ai/src/scan-review.page.ts,TypeScript,مراجعة ما قرأه الذكاء قبل الحفظ,واجهة الويب,web,7,"docs-ui.js, app.js"
+web/libs/feature-sync-health/sync-health.page.ts,TypeScript,لوحة صحة المزامنة لكل موقع ومؤشر الجاهزية,واجهة الويب,web,7,جديد
+src/Modules/Insights/Application/InsightEngine.cs,C#,يعرض ما خرج عن حدّه فقط، بأرقامه,وحدات الأعمال,Insights,7,insights.cjs
+src/Modules/Insights/Domain/InsightRule.cs,C#,قاعدة تنبيه بحدّها ومرجعها,وحدات الأعمال,Insights,7,insights.cjs
+src/Modules/Insights/Domain/ReferenceLibrary.cs,C#,قواعد المراجع بصفحاتها وحاسباتها,وحدات الأعمال,Insights,7,knowledge.cjs
+src/Modules/ProjectControl/Application/ProvisionalSiteCostProjection.cs,C#,تكلفة مؤقتة من الموقع على حساب التحكم تُطابق بالقيد النهائي عند المزامنة,وحدات الأعمال,ProjectControl,7,جديد (NotebookLM review)
+src/Modules/Sales/Domain/PosSale.cs,C#,بيع نقدي يُحسب على الخادم,وحدات الأعمال,Sales,7,pos.cjs pos_sales
+src/Modules/Sales/Domain/PosShift.cs,C#,وردية نقاط البيع وفروق إقفالها,وحدات الأعمال,Sales,7,pos.cjs pos_shifts
+src/Modules/Sales/Domain/SalesInvoice.cs,C#,فاتورة المبيعات وضريبتها,وحدات الأعمال,Sales,7,data.js «فاتورة مبيعات»
+src/Modules/Sales/Domain/SalesOrder.cs,C#,عرض ← طلب ← تسليم ← فاتورة ← قبض,وحدات الأعمال,Sales,7,flow.cjs CHAINS
+src/Modules/SiteOperations/Application/PercentPlanCompleteQuery.cs,C#,نسبة الخطة المنجزة PPC أسبوعيًا وأسباب الفائت,وحدات الأعمال,SiteOperations,7,جديد (Lean Construction paper)
+src/Modules/SiteOperations/Domain/ConstraintLog.cs,C#,قيود النشاط: مخططات، مواد، معدات، عمالة، مكان، سابق، تصريح؛ القيد المفتوح يمنع الخطة الأسبوعية,وحدات الأعمال,SiteOperations,7,جديد (Lean Construction paper)
+src/Modules/SiteOperations/Domain/LookaheadPlan.cs,C#,نظرة أمامية 3 إلى 6 أسابيع للأنشطة,وحدات الأعمال,SiteOperations,7,جديد (Lean Construction paper)
+src/Modules/SiteOperations/Domain/WeeklyWorkPlan.cs,C#,التزامات أسبوعية وسبب لكل فائت من قائمة خيارات,وحدات الأعمال,SiteOperations,7,جديد (Lean Construction paper)
+tools/data-migration/import_legacy.cs,C#,ينقل بيانات قاعدة إستر القديمة مع تقرير مطابقة,الأدوات,tools,8,scripts/migrate-dry-run.cjs
+docs/adr/ADR-parallel-run-bounds.md,Markdown,تشغيل متوازٍ محدود بمدة ونطاق مع مطابقة آلية يومية، ثم انتقال مرحلي,التوثيق والحوكمة,docs,8,جديد (Enterprise Systems for Management)
+docs/rebuild/benefit-kpis.md,Markdown,مؤشرات الفائدة قبل وبعد: زمن الإقفال، زمن الاعتماد، نسبة الاستثناءات,التوثيق والحوكمة,docs,8,جديد
+docs/runbooks/<topic>.md,Markdown,إجراءات التشغيل: نسخ، استعادة، حادث، ترقية,الجذر والحوكمة,المستودع,8,docs/cloud.md
+src/Hosts/Estr.Hub/Application/CustomerHealthQuery.cs,C#,العملاء 360 والتنبيهات والتذاكر,المضيفات,Hosts,8,hub-ops.cjs
+src/Hosts/Estr.Hub/Application/LicenseIssuer.cs,C#,يوقّع التراخيص بالمفتاح الخاص خارج المستودع,المضيفات,Hosts,8,scripts/vendor.cjs
+src/Hosts/Estr.Hub/Application/SignupHandler.cs,C#,تجربة ذاتية تجهز مشتركًا فورًا,المضيفات,Hosts,8,hub-sales.cjs
+src/Hosts/Estr.Hub/Domain/Subscription.cs,C#,الاشتراك والفواتير والتجديد والإيقاف,المضيفات,Hosts,8,hub.cjs
+deploy/windows/Installer.wxs,WiX XML,مثبّت ويندوز: البرنامج، وخادم المكتب اختياريًا,النشر والتشغيل,deploy,8,desktop/install.ps1
+deploy/windows/build.ps1,PowerShell,يبني الحزمة ويوقّعها,النشر والتشغيل,deploy,8,scripts/build-windows.cjs
+deploy/windows/postgres-bundle.ps1,PowerShell,يثبّت PostgreSQL محليًا لوضع الجهاز الواحد,النشر والتشغيل,deploy,8,جديد (بدل SQLite)
+src/Clients/Estr.Desktop/Update/Updater.cs,C#,تحديث موقّع وفحص توافق الإصدار مع الخادم,برنامج ويندوز,Estr.Desktop,8,integrity.cjs
+tools/excel-import/<entity>.mapping.json,JSON,ربط أعمدة ملفات Excel (موظفون، معدات، مشاريع) بالحقول,ترحيل أونكس,OnyxMigration,8,جديد (req §22)
+tools/onyx-migration/README.md,Markdown,خطوات الترحيل من أونكس وما يحتاجه من صلاحية قراءة ووصف الجداول,ترحيل أونكس,OnyxMigration,8,جديد (req §16)
+tools/onyx-migration/extract/OracleExtractor.cs,C#,قراءة فقط من Oracle إلى ملفات مرحلية,ترحيل أونكس,OnyxMigration,8,جديد
+tools/onyx-migration/reconcile/BalanceReconciliation.cs,C#,مطابقة أرصدة أونكس والنظام الجديد بندًا ببند,ترحيل أونكس,OnyxMigration,8,جديد
+tools/onyx-migration/reconcile/ParallelRunReport.cs,C#,تقرير التشغيل المتوازي قبل إيقاف أونكس,ترحيل أونكس,OnyxMigration,8,جديد
+tools/onyx-migration/staging/staging_schema.sql,SQL,مخطط مرحلي يطابق جداول أونكس,ترحيل أونكس,OnyxMigration,8,جديد
+tools/onyx-migration/transform/ChartOfAccountsMapper.cs,C#,ربط دليل حسابات أونكس بالدليل الجديد,ترحيل أونكس,OnyxMigration,8,جديد
+tools/onyx-migration/transform/JournalHistoryTransformer.cs,C#,تاريخ القيود كاملًا بفتراته,ترحيل أونكس,OnyxMigration,8,جديد
+tools/onyx-migration/transform/OpenItemsTransformer.cs,C#,الذمم المفتوحة للعملاء والموردين بأعمارها,ترحيل أونكس,OnyxMigration,8,جديد
+web/apps/site/src/main.ts,TypeScript,الموقع التعريفي وصفحة التسجيل,واجهة الويب,web,8,"site/, signup/"
+web/apps/vendor/src/main.ts,TypeScript,لوحة المورد,واجهة الويب,web,8,vendor/vendor.js

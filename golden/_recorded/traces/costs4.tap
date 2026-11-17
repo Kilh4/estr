@@ -1,0 +1,28 @@
+TAP version 13
+# 2026-11-17T06:18:59.997Z 409 POST /api/screens/s6b615f7/records/11/action 1.6ms admin
+# Subtest: purchase orders commit the budget by cost code, receipts release it, and budget control warns then blocks
+ok 1 - purchase orders commit the budget by cost code, receipts release it, and budget control warns then blocks
+  ---
+  duration_ms: 505.521624
+  type: 'test'
+  ...
+# 2026-11-17T06:19:00.535Z 403 POST /api/custody 1.2ms eng1
+# 2026-11-17T06:19:00.540Z 409 POST /api/custody/1/moves 1.2ms admin
+# 2026-11-17T06:19:00.548Z 409 POST /api/custody/1/moves 0.8ms eng1
+# 2026-11-17T06:19:00.550Z 403 POST /api/custody/moves/2/decision 1ms eng1
+# 2026-11-17T06:19:00.567Z 409 POST /api/custody/1/close 1ms admin
+# Subtest: cash custody: advance, expenses approved by someone else, project cost on the cost code, return and close
+ok 2 - cash custody: advance, expenses approved by someone else, project cost on the cost code, return and close
+  ---
+  duration_ms: 590.028461
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1204.035007

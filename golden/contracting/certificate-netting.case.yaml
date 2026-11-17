@@ -1,0 +1,27 @@
+# محسوبة بـ estr_ref.py (certificate). الحساب تراكمي. أساس المحتجز هنا الإجمالي (منفذ + مواد) وهو سياسة على العقد قابلة للتغيير.
+id: BR-CRT01
+title: صافي المستخلص التراكمي بمحتجز بسقف واسترداد دفعة مقدمة
+status: new_behaviour
+source:
+  rule: docs/target-architecture.md#18.3
+actors:
+  qs: { job: quantity_surveyor, place: project:P-101, money_classes: [billing] }
+given:
+  - contract: { code: C-101, value: "5000000.00", retention_rate: "0.10", retention_cap_of_contract: "0.05", retention_base: gross }
+  - advance_payment: { amount: "500000.00", recovery_rate: "0.10", recovery_starts_at_executed_of_contract: "0.00" }
+  - previous_certificates_net_cumulative: "1250000.00"
+when:
+  - as: qs
+    do: contracting.certificate.value
+    with: { contract: C-101, executed_cumulative: "1800000.00", approved_materials_on_site: "120000.00", penalties_cumulative: "0.00" }
+    save_as: cert
+then:
+  - as: qs
+    query: contracting.certificate.get
+    with: { document: $cert }
+    expect:
+      gross: "1920000.00"
+      retention_cumulative: "192000.00"
+      advance_recovery_cumulative: "180000.00"
+      net_cumulative: "1548000.00"
+      this_certificate: "298000.00"

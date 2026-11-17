@@ -1,0 +1,165 @@
+"""Recompute every golden case that has an independent reference and compare with its `expect`.
+
+Usage:  python tools/reference-calcs/verify_cases.py [golden_dir]
+Exit code 0 only when every computed case matches and every case file is schema-valid.
+This is a check of the golden files themselves, not of the product (the product is checked
+by tests/Estr.GoldenTests through the real API).
+"""
+from __future__ import annotations
+
+import json
+import sys
+from decimal import Decimal as D
+from pathlib import Path
+
+import yaml
+from jsonschema import Draft202012Validator
+
+import estr_ref as ref
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _given(case: dict) -> dict:
+    merged: dict = {}
+    for entry in case.get("given", []):
+        merged.update(entry)
+    return merged
+
+
+def _expect(case: dict) -> dict:
+    return case["then"][0]["expect"]
+
+
+def check_cpm(case: dict) -> list[str]:
+    g = _given(case)
+    links = [(l["pred"], l["succ"], l["type"], l["lag"]) for l in g["links"]]
+    pd, res = ref.cpm(g["activities"], links)
+    exp = _expect(case)
+    errors = []
+    if pd != exp["project_duration"]:
+        errors.append(f"project_duration: computed {pd}, case {exp['project_duration']}")
+    critical = [a for a, v in res.items() if v["TF"] == 0]
+    if critical != exp["critical_path"]:
+        errors.append(f"critical_path: computed {critical}, case {exp['critical_path']}")
+    for act, values in res.items():
+        if values != exp[act]:
+            errors.append(f"{act}: computed {values}, case {exp[act]}")
+    # the refusal: adding F -> A must be detected as a cycle
+    for refusal in case.get("refusals", []):
+        w = refusal["with"]
+        try:
+            ref.cpm(g["activities"], links + [(w["pred"], w["succ"], w["type"], w["lag"])])
+            errors.append("refusal: cycle was not detected by the reference calculator")
+        except ValueError:
+            pass
+    return errors
+
+
+def check_evm(case: dict) -> list[str]:
+    g = _given(case)
+    pvs = [D(x) for x in g["planned_value_cumulative_by_month"]]
+    month = g["status_date_month"]
+    bac, ev, ac = D(g["control_account"]["bac"]), D(g["earned_value"]), D(g["actual_cost"])
+    pv = pvs[month]
+    r = ref.evm(bac, pv, ev, ac)
+    es = ref.earned_schedule(pvs, ev, month)
+    computed = {
+        "pv": f"{pv:.2f}", "cv": str(r["CV"]), "sv": str(r["SV"]), "cpi": str(r["CPI"]),
+        "spi": str(r["SPI"]), "etc": str(r["ETC"]), "eac": str(r["EAC"]), "vac": str(r["VAC"]),
+        "tcpi": str(r["TCPI"]), "earned_schedule": str(es["ES"]), "spi_t": str(es["SPIt"]),
+    }
+    return _diff(computed, _expect(case))
+
+
+def check_certificate(case: dict) -> list[str]:
+    g = _given(case)
+    c, adv, w = g["contract"], g["advance_payment"], case["when"][0]["with"]
+    r = ref.certificate(
+        D(c["value"]), D(w["executed_cumulative"]), D(w["approved_materials_on_site"]),
+        D(c["retention_rate"]), D(c["retention_cap_of_contract"]), D(adv["amount"]),
+        D(adv["recovery_rate"]), D(adv["recovery_starts_at_executed_of_contract"]),
+        D(g["previous_certificates_net_cumulative"]), D(w["penalties_cumulative"]),
+    )
+    computed = {
+        "gross": str(r["gross"]), "retention_cumulative": str(r["retention"]),
+        "advance_recovery_cumulative": str(r["advance_recovery"]),
+        "net_cumulative": str(r["net_cumulative"]), "this_certificate": str(r["this_certificate"]),
+    }
+    return _diff(computed, _expect(case))
+
+
+def check_hourly_rate(case: dict) -> list[str]:
+    g = _given(case)
+    e, p, o = g["equipment"], g["policy"], g["operating"]
+    r = ref.hourly_rate(
+        D(e["purchase_price"]), D(e["salvage_value"]), D(e["life_hours"]), D(e["annual_hours"]),
+        D(p["iit_rate"]), D(o["fuel_litres_per_hour"]), D(p["fuel_price_per_litre"]),
+        D(p["lube_share_of_fuel"]), D(o["repairs_per_hour"]), D(o["tyres_per_hour"]),
+        D(o["operator_per_hour"]),
+    )
+    computed = {
+        "depreciation_per_hour": str(r["depreciation"]), "iit_per_hour": str(r["iit"]),
+        "ownership_per_hour": str(r["ownership"]), "fuel_per_hour": str(r["fuel"]),
+        "lube_per_hour": str(r["lube"]), "operating_per_hour": str(r["operating"]),
+        "total_per_hour": str(r["total"]),
+    }
+    return _diff(computed, _expect(case))
+
+
+def _diff(computed: dict, expected: dict) -> list[str]:
+    errors = [f"{k}: computed {computed.get(k)}, case {v}" for k, v in expected.items() if computed.get(k) != v]
+    errors += [f"{k}: computed but missing from case" for k in computed if k not in expected]
+    return errors
+
+
+CHECKS = {
+    "BR-SCH01": check_cpm,
+    "BR-EVM01": check_evm,
+    "BR-CRT01": check_certificate,
+    "BR-EQR01": check_hourly_rate,
+}
+
+
+def main() -> int:
+    golden = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "golden"
+    schema = json.loads((golden / "schema" / "case.schema.json").read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema)
+    failed = 0
+    counts = {"match": 0, "mismatch": 0, "needs_example": 0, "no_reference": 0, "schema_invalid": 0}
+    for path in sorted(golden.rglob("*.case.yaml")):
+        case = yaml.safe_load(path.read_text(encoding="utf-8"))
+        rel = path.relative_to(golden)
+        schema_errors = [f"{'/'.join(map(str, e.path))}: {e.message}" for e in validator.iter_errors(case)]
+        if schema_errors:
+            counts["schema_invalid"] += 1
+            failed += 1
+            print(f"SCHEMA-INVALID {rel} ({case.get('id')})")
+            for e in schema_errors:
+                print(f"    {e}")
+            continue
+        status = case.get("status", "recorded")
+        check = CHECKS.get(case["id"])
+        if status == "needs_example":
+            counts["needs_example"] += 1
+            print(f"NEEDS-EXAMPLE  {rel} ({case['id']})")
+        elif check is None:
+            counts["no_reference"] += 1
+            print(f"NO-REFERENCE   {rel} ({case['id']}, status={status})")
+        else:
+            errors = check(case)
+            if errors:
+                counts["mismatch"] += 1
+                failed += 1
+                print(f"MISMATCH       {rel} ({case['id']})")
+                for e in errors:
+                    print(f"    {e}")
+            else:
+                counts["match"] += 1
+                print(f"MATCH          {rel} ({case['id']})")
+    print("summary:", json.dumps(counts))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

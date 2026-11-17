@@ -1,0 +1,26 @@
+# Not yet run: no remote repository exists (docs/rebuild/tech-debt-register.md TD-007).
+name: ci
+on: [push, pull_request]
+jobs:
+  build-and-test:
+    runs-on: windows-latest   # the WPF program builds on Windows only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - name: PostgreSQL
+        shell: pwsh
+        run: |
+          $pw = [guid]::NewGuid().ToString('N')
+          "ESTR_TEST_PG_PASSWORD=$pw" >> $env:GITHUB_ENV
+          choco install postgresql18 --params "/Password:$pw" -y --no-progress
+      - run: dotnet build Estr.sln -warnaserror
+      - run: dotnet test --project tests/Estr.ArchitectureTests
+      - run: dotnet test --project tests/Estr.IntegrationTests
+      - name: golden cases (expected to fail until their slices are built)
+        run: dotnet test --project tests/Estr.GoldenTests
+        continue-on-error: true
+      - name: golden files match the reference calculator
+        run: |
+          pip install pyyaml jsonschema
+          python tools/reference-calcs/verify_cases.py

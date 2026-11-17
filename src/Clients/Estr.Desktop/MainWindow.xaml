@@ -1,0 +1,24 @@
+<Window x:Class="Estr.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="إستر — فحص الاتصال" Width="560" Height="380"
+        FlowDirection="RightToLeft" FontFamily="Segoe UI" FontSize="14"
+        Background="{StaticResource Estr.Surface}" WindowStartupLocation="CenterScreen">
+  <Grid Margin="32">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <TextBlock Text="فحص الاتصال بالخادم" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource Estr.Ink}" />
+    <TextBlock Grid.Row="1" Margin="0,6,0,20" TextWrapping="Wrap" Foreground="{StaticResource Estr.Muted}"
+               Text="يرسل إشارة تمر بالخادم وقاعدة البيانات وسجل التدقيق وصندوق الصادر، ثم يعرض رقم سطر التدقيق." />
+    <TextBox Grid.Row="2" Text="{Binding Message, UpdateSourceTrigger=PropertyChanged}" Padding="10,8" BorderBrush="{StaticResource Estr.Line}"
+             MaxLength="200" AutomationProperties.Name="نص الإشارة" />
+    <Button Grid.Row="3" Margin="0,16,0,0" HorizontalAlignment="Left" Padding="20,8" Content="أرسل الإشارة"
+            Command="{Binding SendCommand}" Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" IsDefault="True" />
+    <TextBlock Grid.Row="4" Margin="0,20,0,0" TextWrapping="Wrap" Text="{Binding Status}" Foreground="{Binding StatusBrush}" />
+  </Grid>
+</Window>

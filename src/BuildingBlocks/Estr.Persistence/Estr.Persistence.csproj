@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- PostgreSQL adapters for the Application ports: tenant transaction, audit chain, outbox, idempotency, schema migrations. -->
+  <PropertyGroup>
+    <RootNamespace>Estr.Persistence</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="..\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\Estr.Application\Estr.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(RepoRoot)database\migrations\**\*.sql" LogicalName="migrations/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(RepoRoot)database\grants\*.sql" LogicalName="grants/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,46 @@
+TAP version 13
+# 2026-11-17T06:19:01.280Z 409 GET /api/screens/s6b615f7/from/sb07f706/7 2.2ms admin
+# 2026-11-17T06:19:01.317Z 409 POST /api/screens/s5a36c63/records/10/action 2ms admin
+# 2026-11-17T06:19:01.347Z 409 GET /api/screens/s5a36c63/from/s6b615f7/8 1.4ms admin
+# 2026-11-17T06:19:01.353Z 409 POST /api/screens/s6b615f7/records/8/action 1.2ms admin
+# 2026-11-17T06:19:01.375Z 409 POST /api/screens/s5868202/records 1.6ms admin
+# 2026-11-17T06:19:01.397Z 409 POST /api/screens/s9b65ff5/records/14/action 1.3ms admin
+# 2026-11-17T06:19:01.420Z 409 GET /api/screens/s9b65ff5/from/s5868202/12 1.3ms admin
+# 2026-11-17T06:19:01.468Z 409 POST /api/screens/s61580d0/records/18/action 2.1ms admin
+# Subtest: purchase cycle on a project: request → order → partial receipts → invoice → payments, with remaining quantities and no over-fulfilment
+ok 1 - purchase cycle on a project: request → order → partial receipts → invoice → payments, with remaining quantities and no over-fulfilment
+  ---
+  duration_ms: 731.847091
+  type: 'test'
+  ...
+# 2026-11-17T06:19:01.817Z 400 POST /api/screens/s5a72019/records 1.9ms admin
+# 2026-11-17T06:19:01.846Z 409 POST /api/screens/s5a72019/records/9/action 1.5ms admin
+# Subtest: contract → bill of quantities → progress certificates: previous and remaining quantities come from the contract, revenue reaches the project
+ok 2 - contract → bill of quantities → progress certificates: previous and remaining quantities come from the contract, revenue reaches the project
+  ---
+  duration_ms: 407.36653
+  type: 'test'
+  ...
+# 2026-11-17T06:19:02.152Z 404 GET /api/screens/s5a36c63/records/6 0.8ms admin
+# 2026-11-17T06:19:02.155Z 404 PUT /api/screens/s5a36c63/records/6 0.8ms admin
+# 2026-11-17T06:19:02.160Z 404 GET /api/screens/s5a36c63/records/6/fulfillment 0.7ms admin
+# 2026-11-17T06:19:02.164Z 404 GET /api/screens/s5a36c63/records/5 0.8ms admin
+# 2026-11-17T06:19:02.166Z 404 PUT /api/screens/s5a36c63/records/5 0.8ms admin
+# 2026-11-17T06:19:02.171Z 404 GET /api/screens/s5a36c63/records/5/fulfillment 0.8ms admin
+# 2026-11-17T06:19:02.193Z 400 POST /api/screens/s6b615f7/records 1.2ms admin
+# 2026-11-17T06:19:02.293Z 404 GET /api/screens/s5a36c63/records/5 0.7ms sara
+# Subtest: companies are isolated in lists, search, the picker, reports, balances and direct links; shared master data is seen by all
+ok 3 - companies are isolated in lists, search, the picker, reports, balances and direct links; shared master data is seen by all
+  ---
+  duration_ms: 411.109648
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1664.879797

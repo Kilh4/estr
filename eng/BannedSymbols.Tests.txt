@@ -1,0 +1,14 @@
+P:System.Threading.Tasks.Task`1.Result;Blocks a thread. Use await (target-architecture §15).
+M:System.Threading.Tasks.Task.Wait;Blocks a thread. Use await.
+M:System.Threading.Tasks.Task.Wait(System.Int32);Blocks a thread. Use await.
+M:System.Threading.Tasks.Task.Wait(System.Threading.CancellationToken);Blocks a thread. Use await.
+M:System.Threading.Tasks.Task.Wait(System.TimeSpan);Blocks a thread. Use await.
+M:System.Threading.Tasks.Task.WaitAll(System.Threading.Tasks.Task[]);Blocks a thread. Use await Task.WhenAll.
+P:System.DateTime.Now;Use TimeProvider so time is testable and UTC.
+P:System.DateTimeOffset.Now;Use TimeProvider so time is testable and UTC.
+P:System.DateTime.UtcNow;Use TimeProvider so time is testable.
+P:System.DateTimeOffset.UtcNow;Use TimeProvider so time is testable.
+M:System.Math.Round(System.Decimal);Banker's rounding by default. Use RoundingPolicy (constitution 2).
+M:System.Math.Round(System.Decimal,System.Int32);Banker's rounding by default. Use RoundingPolicy (constitution 2).
+M:System.Decimal.Round(System.Decimal);Banker's rounding by default. Use RoundingPolicy (constitution 2).
+M:System.Decimal.Round(System.Decimal,System.Int32);Banker's rounding by default. Use RoundingPolicy (constitution 2).

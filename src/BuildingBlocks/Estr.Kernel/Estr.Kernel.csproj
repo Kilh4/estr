@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shared kernel: values only, no tables (target-architecture §19.1). Depends on nothing. -->
+  <PropertyGroup>
+    <RootNamespace>Estr.Kernel</RootNamespace>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,135 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using Estr.ApiClient;
+using Estr.Persistence;
+using Estr.Testing;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Estr.IntegrationTests;
+
+/// <summary>Delivery plan phase 0 slice 2: ping.create from the HTTP edge to PostgreSQL, then the outbox and the audit trail.</summary>
+public sealed class WalkingSkeletonTests(DatabaseFixture fx)
+{
+    private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    [Fact]
+    public async Task Ping_crosses_every_layer_and_lands_in_outbox_and_audit()
+    {
+        var client = new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost));
+        var created = await client.CreatePingAsync("اختبار الهيكل الماشي", Guid.NewGuid().ToString(), Ct);
+
+        Assert.False(created.Replayed);
+        Assert.True(created.AuditSeq > 0);
+
+        using var http = fx.Client(PostgresFixture.ShabeelHost);
+        var read = await http.GetFromJsonAsync<JsonElement>($"v1/diagnostics/pings/{created.Id}", Ct);
+        Assert.Equal("اختبار الهيكل الماشي", read.GetProperty("message").GetString());
+        Assert.Equal(created.AuditSeq, read.GetProperty("auditSeq").GetInt64());
+
+        await using (var outbox = fx.Pg.Admin.CreateCommand("SELECT event_type, schema_version, payload->>'pingId' FROM t_shabeel.outbox WHERE payload->>'pingId' = @id"))
+        {
+            outbox.Parameters.AddWithValue("id", created.Id.ToString());
+            await using var r = await outbox.ExecuteReaderAsync(Ct);
+            Assert.True(await r.ReadAsync(Ct));
+            Assert.Equal("diagnostics.ping.created", r.GetString(0));
+            Assert.Equal(1, r.GetInt32(1));
+        }
+
+        var dispatcher = fx.Api.Services.GetRequiredService<OutboxDispatcher>();
+        var delivered = await dispatcher.DispatchOnceAsync(fx.Pg.Shabeel, 100, Ct);
+        Assert.True(delivered >= 1);
+        await using (var pending = fx.Pg.Admin.CreateCommand("SELECT count(*) FROM t_shabeel.outbox WHERE dispatched_at IS NULL"))
+        {
+            Assert.Equal(0L, await pending.ExecuteScalarAsync(Ct));
+        }
+
+        Assert.Empty(await fx.Pg.Migrator.VerifyAuditChainAsync("t_shabeel", Ct));
+    }
+
+    [Fact]
+    public async Task Same_key_same_body_returns_the_first_answer_without_a_second_effect()
+    {
+        var client = new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost));
+        var key = Guid.NewGuid().ToString();
+        var first = await client.CreatePingAsync("مرة واحدة فقط", key, Ct);
+        var second = await client.CreatePingAsync("مرة واحدة فقط", key, Ct);
+
+        Assert.True(second.Replayed);
+        Assert.Equal(first.Id, second.Id);
+        Assert.Equal(first.AuditSeq, second.AuditSeq);
+        await using var count = fx.Pg.Admin.CreateCommand("SELECT count(*) FROM t_shabeel.ping WHERE message = 'مرة واحدة فقط'");
+        Assert.Equal(1L, await count.ExecuteScalarAsync(Ct));
+    }
+
+    [Fact]
+    public async Task Same_key_different_body_is_refused()
+    {
+        var client = new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost));
+        var key = Guid.NewGuid().ToString();
+        await client.CreatePingAsync("الأول", key, Ct);
+        var ex = await Assert.ThrowsAsync<EstrApiException>(() => client.CreatePingAsync("مختلف", key, Ct));
+        Assert.Equal(422, ex.Status);
+        Assert.Equal("idempotency.key_reused", ex.Code);
+    }
+
+    [Fact]
+    public async Task Concurrent_requests_with_one_key_create_one_ping()
+    {
+        var key = Guid.NewGuid().ToString();
+        var tasks = Enumerable.Range(0, 8).Select(_ => new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost)).CreatePingAsync("متزامن", key, Ct)).ToList();
+        var results = await Task.WhenAll(tasks);
+        Assert.Single(results.Select(r => r.Id).Distinct());
+        Assert.Equal(7, results.Count(r => r.Replayed));
+        await using var count = fx.Pg.Admin.CreateCommand("SELECT count(*) FROM t_shabeel.ping WHERE message = 'متزامن'");
+        Assert.Equal(1L, await count.ExecuteScalarAsync(Ct));
+    }
+
+    [Fact]
+    public async Task Missing_idempotency_key_is_refused_in_arabic()
+    {
+        using var http = fx.Client(PostgresFixture.ShabeelHost);
+        var response = await http.PostAsJsonAsync("v1/diagnostics/pings", new { message = "بلا مفتاح" }, Ct);
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<JsonElement>(Ct);
+        Assert.Equal("request.idempotency_key_missing", problem.GetProperty("code").GetString());
+        Assert.Contains("Idempotency-Key", problem.GetProperty("detail").GetString(), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task Empty_message_is_a_business_refusal(string message)
+    {
+        var client = new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost));
+        var ex = await Assert.ThrowsAsync<EstrApiException>(() => client.CreatePingAsync(message, Guid.NewGuid().ToString(), Ct));
+        Assert.Equal(422, ex.Status);
+        Assert.Equal("diagnostics.ping.message_invalid", ex.Code);
+    }
+
+    [Fact]
+    public async Task Too_long_message_is_refused()
+    {
+        var client = new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost));
+        var ex = await Assert.ThrowsAsync<EstrApiException>(() => client.CreatePingAsync(new string('ب', 201), Guid.NewGuid().ToString(), Ct));
+        Assert.Equal("diagnostics.ping.message_invalid", ex.Code);
+    }
+
+    [Fact]
+    public async Task Unknown_host_answers_404()
+    {
+        using var http = fx.Client("nobody.estr.test");
+        var response = await http.GetAsync($"v1/diagnostics/pings/{Guid.NewGuid()}", Ct);
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<JsonElement>(Ct);
+        Assert.Equal("tenant.unknown_host", problem.GetProperty("code").GetString());
+    }
+
+    [Fact]
+    public async Task Health_endpoints_answer_without_a_tenant()
+    {
+        using var http = fx.Client("localhost");
+        Assert.Equal(HttpStatusCode.OK, (await http.GetAsync("health/live", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await http.GetAsync("health/ready", Ct)).StatusCode);
+    }
+}

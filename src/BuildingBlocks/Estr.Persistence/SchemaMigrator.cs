@@ -1,0 +1,420 @@
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
+using Estr.Kernel;
+using Npgsql;
+
+namespace Estr.Persistence;
+
+public sealed record MigrationScript(string Scope, int Version, string Name, string Sql, string Checksum);
+
+public sealed record VerifyFinding(string Area, string Subject, string Problem);
+
+/// <summary>
+/// Numbered SQL migrations (constitution 7, ADR-017): scope "platform" runs once, scope "tenant" runs in every tenant schema.
+/// An applied migration whose text changed is a failure, never re-run. Runs as the schema owner, never as the application role.
+/// Every run holds one advisory lock so two migrators cannot interleave; each schema is migrated in one transaction.
+/// </summary>
+public sealed class SchemaMigrator(NpgsqlDataSource admin)
+{
+    private const long MigratorLock = 0x4553_5452_4D49_4752; // "ESTRMIGR"
+    private static readonly Assembly Self = typeof(SchemaMigrator).Assembly;
+
+    public static IReadOnlyList<MigrationScript> Scripts(string scope)
+    {
+        var prefix = $"migrations/{scope}/";
+        var list = new List<MigrationScript>();
+        foreach (var resource in Self.GetManifestResourceNames())
+        {
+            var name = resource.Replace('\\', '/');
+            if (!name.StartsWith(prefix, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            var file = name[prefix.Length..];
+            var number = file.Split('_', 2)[0];
+            if (!int.TryParse(number, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var version))
+            {
+                throw new InvalidOperationException($"Migration '{file}' does not start with a number.");
+            }
+
+            var sql = Normalise(Read(resource));
+            list.Add(new MigrationScript(scope, version, file, sql, Checksum(sql)));
+        }
+
+        list.Sort((a, b) => a.Version.CompareTo(b.Version));
+        for (var i = 0; i < list.Count; i++)
+        {
+            if (list[i].Version != i + 1)
+            {
+                throw new InvalidOperationException($"Migrations in scope '{scope}' must be numbered 1..n without gaps; found {list[i].Name}.");
+            }
+        }
+
+        return list;
+    }
+
+    /// <summary>Creates or updates the application role. Refuses to touch a role that is a superuser or can bypass RLS.</summary>
+    public static async Task EnsureApplicationRoleAsync(NpgsqlDataSource admin, string role, string password, CancellationToken cancellationToken)
+    {
+        var quoted = Identifiers.Quote(role);
+        if (password.Length < 16)
+        {
+            throw new ArgumentException("The application role password must have at least 16 characters.", nameof(password));
+        }
+
+        await using var exists = admin.CreateCommand("SELECT rolsuper OR rolbypassrls OR rolcreaterole FROM pg_roles WHERE rolname = @r");
+        exists.Parameters.AddWithValue("r", role);
+        var privileged = await exists.ExecuteScalarAsync(cancellationToken);
+        if (privileged is true)
+        {
+            throw new InvalidOperationException($"Role '{role}' is privileged (superuser, BYPASSRLS or CREATEROLE). Choose a dedicated application role; the migrator will not demote it.");
+        }
+
+        // The password travels as a literal in DDL (PostgreSQL has no parameter here). TD-010: send a SCRAM verifier instead.
+        var literal = "'" + password.Replace("'", "''", StringComparison.Ordinal) + "'";
+        var verb = privileged is null ? "CREATE" : "ALTER";
+        await using var cmd = admin.CreateCommand(
+            $"{verb} ROLE {quoted} LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT PASSWORD {literal}");
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    public async Task ApplyAsync(string applicationRole, TextWriter log, CancellationToken cancellationToken)
+    {
+        Identifiers.Quote(applicationRole);
+        await using (var connection = await admin.OpenConnectionAsync(cancellationToken))
+        await using (var tx = await connection.BeginTransactionAsync(cancellationToken))
+        {
+            await LockAsync(connection, tx, cancellationToken);
+            await ExecAsync(connection, tx, "CREATE SCHEMA IF NOT EXISTS platform", cancellationToken);
+            await RunScopeAsync(connection, tx, "platform", "platform", log, cancellationToken);
+            await RunGrantsAsync(connection, tx, "platform", "platform", applicationRole, cancellationToken);
+            await tx.CommitAsync(cancellationToken);
+        }
+
+        foreach (var schema in await TenantSchemasAsync(cancellationToken))
+        {
+            await using var connection = await admin.OpenConnectionAsync(cancellationToken);
+            await using var tx = await connection.BeginTransactionAsync(cancellationToken);
+            await LockAsync(connection, tx, cancellationToken);
+            await RunScopeAsync(connection, tx, "tenant", schema, log, cancellationToken);
+            await RunGrantsAsync(connection, tx, "tenant", schema, applicationRole, cancellationToken);
+            await tx.CommitAsync(cancellationToken);
+        }
+    }
+
+    /// <summary>Registers the tenant, creates and migrates its schema, grants, and seeds the audit chain head — all or nothing.</summary>
+    public async Task<TenantInfo> CreateTenantAsync(string code, string host, string displayName, string applicationRole, TextWriter log, CancellationToken cancellationToken)
+    {
+        var schema = "t_" + code;
+        var quoted = Identifiers.Quote(schema);
+        Identifiers.Quote(applicationRole);
+        var id = Guid.CreateVersion7();
+        await using var connection = await admin.OpenConnectionAsync(cancellationToken);
+        await using var tx = await connection.BeginTransactionAsync(cancellationToken);
+        await LockAsync(connection, tx, cancellationToken);
+        await using (var insert = new NpgsqlCommand(
+            "INSERT INTO platform.tenants (id, code, host, schema_name, display_name) VALUES (@id, @code, @host, @schema, @name)", connection, tx))
+        {
+            insert.Parameters.AddWithValue("id", id);
+            insert.Parameters.AddWithValue("code", code);
+            insert.Parameters.AddWithValue("host", host.ToLowerInvariant());
+            insert.Parameters.AddWithValue("schema", schema);
+            insert.Parameters.AddWithValue("name", displayName);
+            await insert.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        await ExecAsync(connection, tx, $"CREATE SCHEMA {quoted}", cancellationToken);
+        await RunScopeAsync(connection, tx, "tenant", schema, log, cancellationToken);
+        await RunGrantsAsync(connection, tx, "tenant", schema, applicationRole, cancellationToken);
+        await using (var head = new NpgsqlCommand($"INSERT INTO {quoted}.audit_chain_head (tenant_id, last_seq, last_hash) VALUES (@id, 0, @g)", connection, tx))
+        {
+            head.Parameters.AddWithValue("id", id);
+            head.Parameters.AddWithValue("g", AuditChain.Genesis);
+            await head.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        await tx.CommitAsync(cancellationToken);
+        log.WriteLine($"tenant {code}: schema {schema}, host {host}");
+        return new TenantInfo(new TenantId(id), code, host.ToLowerInvariant(), schema, displayName);
+    }
+
+    /// <summary>Checks applied migrations against their scripts, RLS on every tenant table, and every audit chain.</summary>
+    public async Task<IReadOnlyList<VerifyFinding>> VerifyAsync(CancellationToken cancellationToken)
+    {
+        var findings = new List<VerifyFinding>();
+        findings.AddRange(await VerifyScopeAsync("platform", "platform", cancellationToken));
+        foreach (var schema in await TenantSchemasAsync(cancellationToken))
+        {
+            findings.AddRange(await VerifyScopeAsync("tenant", schema, cancellationToken));
+            findings.AddRange(await VerifyRlsAsync(schema, cancellationToken));
+            findings.AddRange(await VerifyAuditChainAsync(schema, cancellationToken));
+        }
+
+        return findings;
+    }
+
+    /// <summary>
+    /// Recomputes every line, checks sequence and links, that every line belongs to the schema's tenant, and that the chain
+    /// head matches the last line (so deleted tail lines are found too).
+    /// </summary>
+    public async Task<IReadOnlyList<VerifyFinding>> VerifyAuditChainAsync(string schema, CancellationToken cancellationToken)
+    {
+        var q = Identifiers.Quote(schema);
+        var findings = new List<VerifyFinding>();
+        // One snapshot for the log and the head: an append between two reads would otherwise look like tampering.
+        await using var connection = await admin.OpenConnectionAsync(cancellationToken);
+        await using var snapshot = await connection.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead, cancellationToken);
+        Guid tenant;
+        await using (var owner = new NpgsqlCommand("SELECT id FROM platform.tenants WHERE schema_name = @s", connection, snapshot))
+        {
+            owner.Parameters.AddWithValue("s", schema);
+            tenant = await owner.ExecuteScalarAsync(cancellationToken) is Guid g
+                ? g
+                : throw new InvalidOperationException($"Schema '{schema}' is not a registered tenant.");
+        }
+
+        var expectedPrev = AuditChain.Genesis;
+        long expectedSeq = 1;
+        await using (var cmd = new NpgsqlCommand(
+            $"SELECT tenant_id, seq, occurred_at, actor, on_behalf_of, correlation_id, action, entity, entity_id, data, prev_hash, hash FROM {q}.audit_log ORDER BY seq, tenant_id",
+            connection, snapshot))
+        await using (var reader = await cmd.ExecuteReaderAsync(cancellationToken))
+        {
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                var t = reader.GetGuid(0);
+                var seq = reader.GetInt64(1);
+                if (t != tenant)
+                {
+                    findings.Add(new VerifyFinding("audit", $"{schema}#{seq}", "line belongs to another tenant"));
+                    continue;
+                }
+
+                var prev = reader.GetString(10);
+                var stored = reader.GetString(11);
+                var recomputed = AuditChain.Hash(prev, t, seq, reader.GetDateTime(2), reader.GetString(3), reader.IsDBNull(4) ? null : reader.GetString(4),
+                    reader.GetString(5), reader.GetString(6), reader.GetString(7), reader.GetString(8), reader.GetString(9));
+                if (seq != expectedSeq)
+                {
+                    findings.Add(new VerifyFinding("audit", $"{schema}#{seq}", $"sequence gap: expected {expectedSeq}"));
+                }
+
+                if (!string.Equals(prev, expectedPrev, StringComparison.Ordinal))
+                {
+                    findings.Add(new VerifyFinding("audit", $"{schema}#{seq}", "prev_hash does not match the previous line"));
+                }
+
+                if (!string.Equals(recomputed, stored, StringComparison.Ordinal))
+                {
+                    findings.Add(new VerifyFinding("audit", $"{schema}#{seq}", "hash does not match the line's content"));
+                }
+
+                expectedPrev = stored;
+                expectedSeq = seq + 1;
+            }
+        }
+
+        await using (var head = new NpgsqlCommand($"SELECT last_seq, last_hash FROM {q}.audit_chain_head WHERE tenant_id = @t", connection, snapshot))
+        {
+            head.Parameters.AddWithValue("t", tenant);
+            await using var reader = await head.ExecuteReaderAsync(cancellationToken);
+            if (!await reader.ReadAsync(cancellationToken))
+            {
+                findings.Add(new VerifyFinding("audit", $"{schema}#head", "no chain head"));
+            }
+            else if (reader.GetInt64(0) != expectedSeq - 1 || !string.Equals(reader.GetString(1), expectedPrev, StringComparison.Ordinal))
+            {
+                findings.Add(new VerifyFinding("audit", $"{schema}#head", $"chain head says line {reader.GetInt64(0)}, the log ends at line {expectedSeq - 1}"));
+            }
+        }
+
+        return findings;
+    }
+
+    private async Task<IReadOnlyList<VerifyFinding>> VerifyRlsAsync(string schema, CancellationToken cancellationToken)
+    {
+        var findings = new List<VerifyFinding>();
+        await using var cmd = admin.CreateCommand(
+            """
+            SELECT c.relname, c.relrowsecurity, c.relforcerowsecurity,
+                   (SELECT count(*) FROM pg_policy p WHERE p.polrelid = c.oid) AS policies,
+                   EXISTS (SELECT 1 FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attname = 'tenant_id' AND NOT a.attisdropped) AS has_tenant
+            FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE n.nspname = @s AND c.relkind IN ('r', 'p') AND c.relname <> 'schema_migrations'
+            ORDER BY c.relname
+            """);
+        cmd.Parameters.AddWithValue("s", schema);
+        await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+        var tables = 0;
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            tables++;
+            var table = $"{schema}.{reader.GetString(0)}";
+            if (!reader.GetBoolean(1) || !reader.GetBoolean(2))
+            {
+                findings.Add(new VerifyFinding("rls", table, "row level security is not enabled and forced"));
+            }
+
+            if (reader.GetInt64(3) == 0)
+            {
+                findings.Add(new VerifyFinding("rls", table, "no policy"));
+            }
+
+            if (!reader.GetBoolean(4))
+            {
+                findings.Add(new VerifyFinding("rls", table, "no tenant_id column"));
+            }
+        }
+
+        if (tables == 0)
+        {
+            findings.Add(new VerifyFinding("rls", schema, "no tables found to check"));
+        }
+
+        return findings;
+    }
+
+    private async Task<IReadOnlyList<VerifyFinding>> VerifyScopeAsync(string scope, string schema, CancellationToken cancellationToken)
+    {
+        var findings = new List<VerifyFinding>();
+        var scripts = Scripts(scope).ToDictionary(s => s.Version);
+        await using var connection = await admin.OpenConnectionAsync(cancellationToken);
+        var applied = await AppliedAsync(connection, null, schema, cancellationToken);
+        foreach (var (version, checksum, name) in applied)
+        {
+            if (!scripts.TryGetValue(version, out var script))
+            {
+                findings.Add(new VerifyFinding("migration", $"{schema}:{version:D4}", $"applied migration '{name}' has no script"));
+            }
+            else if (!string.Equals(script.Checksum, checksum, StringComparison.Ordinal))
+            {
+                findings.Add(new VerifyFinding("migration", $"{schema}:{script.Name}", "applied migration was edited after it ran (constitution 7)"));
+            }
+        }
+
+        foreach (var pending in scripts.Values.Where(s => applied.All(a => a.Version != s.Version)))
+        {
+            findings.Add(new VerifyFinding("migration", $"{schema}:{pending.Name}", "not applied"));
+        }
+
+        return findings;
+    }
+
+    private static async Task RunScopeAsync(NpgsqlConnection connection, NpgsqlTransaction tx, string scope, string schema, TextWriter log, CancellationToken cancellationToken)
+    {
+        var q = Identifiers.Quote(schema);
+        await ExecAsync(connection, tx,
+            $"CREATE TABLE IF NOT EXISTS {q}.schema_migrations (version integer PRIMARY KEY, name text NOT NULL, checksum char(64) NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())",
+            cancellationToken);
+        var applied = await AppliedAsync(connection, tx, schema, cancellationToken);
+        var scripts = Scripts(scope);
+        var unknown = applied.Where(a => scripts.All(s => s.Version != a.Version)).ToList();
+        if (unknown.Count > 0)
+        {
+            throw new InvalidOperationException($"{schema}: the database has migration {unknown[0].Name} that this build does not know. Use a newer build.");
+        }
+
+        foreach (var script in scripts)
+        {
+            var done = applied.FirstOrDefault(a => a.Version == script.Version);
+            if (done.Checksum is not null)
+            {
+                if (!string.Equals(done.Checksum, script.Checksum, StringComparison.Ordinal))
+                {
+                    throw new InvalidOperationException($"{schema}: applied migration {script.Name} was edited after it ran. Write a new migration instead (constitution 7).");
+                }
+
+                continue;
+            }
+
+            await ExecAsync(connection, tx, $"SET LOCAL search_path TO {q}", cancellationToken);
+            await ExecAsync(connection, tx, script.Sql, cancellationToken);
+            await using (var record = new NpgsqlCommand($"INSERT INTO {q}.schema_migrations (version, name, checksum) VALUES (@v, @n, @c)", connection, tx))
+            {
+                record.Parameters.AddWithValue("v", script.Version);
+                record.Parameters.AddWithValue("n", script.Name);
+                record.Parameters.AddWithValue("c", script.Checksum);
+                await record.ExecuteNonQueryAsync(cancellationToken);
+            }
+
+            log.WriteLine($"{schema}: applied {script.Name}");
+        }
+    }
+
+    private static async Task RunGrantsAsync(NpgsqlConnection connection, NpgsqlTransaction tx, string scope, string schema, string applicationRole, CancellationToken cancellationToken)
+    {
+        var sql = Normalise(Read($"grants/{scope}.sql"))
+            .Replace("{{schema}}", Identifiers.Quote(schema), StringComparison.Ordinal)
+            .Replace("{{app_role}}", Identifiers.Quote(applicationRole), StringComparison.Ordinal);
+        await ExecAsync(connection, tx, $"SET LOCAL search_path TO {Identifiers.Quote(schema)}", cancellationToken);
+        await ExecAsync(connection, tx, sql, cancellationToken);
+    }
+
+    private static async Task LockAsync(NpgsqlConnection connection, NpgsqlTransaction tx, CancellationToken cancellationToken)
+    {
+        await using var cmd = new NpgsqlCommand("SELECT pg_advisory_xact_lock(@k)", connection, tx);
+        cmd.Parameters.AddWithValue("k", MigratorLock);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    private static async Task ExecAsync(NpgsqlConnection connection, NpgsqlTransaction? tx, string sql, CancellationToken cancellationToken)
+    {
+        await using var cmd = new NpgsqlCommand(sql, connection, tx);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    private static async Task<List<(int Version, string Checksum, string Name)>> AppliedAsync(NpgsqlConnection connection, NpgsqlTransaction? tx, string schema, CancellationToken cancellationToken)
+    {
+        var list = new List<(int, string, string)>();
+        await using var exists = new NpgsqlCommand("SELECT to_regclass(@t) IS NOT NULL", connection, tx);
+        exists.Parameters.AddWithValue("t", $"{Identifiers.Quote(schema)}.schema_migrations");
+        if (await exists.ExecuteScalarAsync(cancellationToken) is not true)
+        {
+            return list;
+        }
+
+        await using var cmd = new NpgsqlCommand($"SELECT version, checksum, name FROM {Identifiers.Quote(schema)}.schema_migrations ORDER BY version", connection, tx);
+        await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            list.Add((reader.GetInt32(0), reader.GetString(1), reader.GetString(2)));
+        }
+
+        return list;
+    }
+
+    private async Task<IReadOnlyList<string>> TenantSchemasAsync(CancellationToken cancellationToken)
+    {
+        var list = new List<string>();
+        await using var exists = admin.CreateCommand("SELECT to_regclass('platform.tenants') IS NOT NULL");
+        if (await exists.ExecuteScalarAsync(cancellationToken) is not true)
+        {
+            return list;
+        }
+
+        await using var cmd = admin.CreateCommand("SELECT schema_name FROM platform.tenants ORDER BY schema_name");
+        await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            list.Add(reader.GetString(0));
+        }
+
+        return list;
+    }
+
+    private static string Read(string resource)
+    {
+        var wanted = resource.Replace('\\', '/');
+        var name = Self.GetManifestResourceNames().FirstOrDefault(n => string.Equals(n.Replace('\\', '/'), wanted, StringComparison.Ordinal))
+            ?? throw new InvalidOperationException($"Embedded script '{resource}' not found.");
+        using var stream = Self.GetManifestResourceStream(name)!;
+        using var reader = new StreamReader(stream, Encoding.UTF8);
+        return reader.ReadToEnd();
+    }
+
+    private static string Normalise(string sql) => sql.TrimStart('﻿').Replace("\r\n", "\n", StringComparison.Ordinal);
+
+    private static string Checksum(string sql) => Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(sql)));
+}

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Fitness functions that run at build time (docs/engineering/fitness-functions.md): FF-01..04, FF-17, and the async-void rule. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="NetArchTest.Rules" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Testing\Estr.Testing.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Application\Estr.Application.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Persistence\Estr.Persistence.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Web\Estr.Web.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Diagnostics\Estr.Platform.Diagnostics\Estr.Platform.Diagnostics.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Diagnostics\Estr.Platform.Diagnostics.Contracts\Estr.Platform.Diagnostics.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Clients\Estr.ApiClient\Estr.ApiClient.csproj" />
+    <ProjectReference Include="..\..\src\Hosts\Estr.Api\Estr.Api.csproj" />
+  </ItemGroup>
+</Project>

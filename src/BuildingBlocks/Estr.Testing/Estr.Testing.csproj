@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test support: a real PostgreSQL database per run and the golden-case runner. Not referenced by production code. -->
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="YamlDotNet" />
+    <ProjectReference Include="..\Estr.Persistence\Estr.Persistence.csproj" />
+  </ItemGroup>
+</Project>

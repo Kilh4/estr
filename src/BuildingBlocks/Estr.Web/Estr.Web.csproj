@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- HTTP plumbing shared by hosts and module endpoints: tenant from host, command context, Arabic problem answers. -->
+  <PropertyGroup>
+    <RootNamespace>Estr.Web</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\Estr.Application\Estr.Application.csproj" />
+    <ProjectReference Include="..\Estr.Persistence\Estr.Persistence.csproj" />
+  </ItemGroup>
+</Project>

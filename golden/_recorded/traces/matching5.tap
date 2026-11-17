@@ -1,0 +1,34 @@
+TAP version 13
+# 2026-11-17T06:19:06.281Z 409 POST /api/screens/s5868202/records/7/action 1.4ms admin
+# Subtest: BR-M01 quantity: an invoice bills only what was accepted (65 of 60 refused, 60 passes)
+ok 1 - BR-M01 quantity: an invoice bills only what was accepted (65 of 60 refused, 60 passes)
+  ---
+  duration_ms: 488.164001
+  type: 'test'
+  ...
+# 2026-11-17T06:19:06.566Z 409 POST /api/screens/s5868202/records/7/action 1ms admin
+# Subtest: BR-M02 price: above the order beyond the tolerance is held with the line and both prices; within passes
+ok 2 - BR-M02 price: above the order beyond the tolerance is held with the line and both prices; within passes
+  ---
+  duration_ms: 288.361083
+  type: 'test'
+  ...
+# 2026-11-17T06:19:07.294Z 403 POST /api/matching/invoices/7/override 25.6ms buyer1
+# 2026-11-17T06:19:07.300Z 403 POST /api/matching/invoices/7/override 3.9ms acc-clerk
+# 2026-11-17T06:19:07.306Z 400 POST /api/matching/invoices/7/override 5.5ms fin-mgr
+# 2026-11-17T06:19:07.338Z 409 POST /api/matching/invoices/8/override 5.8ms fin-mgr
+# Subtest: BR-M03 an override needs a finance approver who did not enter the invoice, and a reason; it is kept
+ok 3 - BR-M03 an override needs a finance approver who did not enter the invoice, and a reason; it is kept
+  ---
+  duration_ms: 753.685626
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1635.925622

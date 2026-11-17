@@ -1,0 +1,5 @@
+-- Documentation of the roles. They are created by `Estr.Migrator apply --app-role <name>` with the password read
+-- from the environment variable named by --app-password-env; no password is ever written in a file.
+--
+--   <app role>  LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE  -- the API and workers; RLS applies to it
+--   migrations run as the database owner (in development: the cluster superuser)

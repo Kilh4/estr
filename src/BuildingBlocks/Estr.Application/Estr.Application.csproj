@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Ports every module's Application layer may use: command context, unit of work, outbox, audit, idempotency. No infrastructure. -->
+  <PropertyGroup>
+    <RootNamespace>Estr.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Estr.Kernel\Estr.Kernel.csproj" />
+  </ItemGroup>
+</Project>

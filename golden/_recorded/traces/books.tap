@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: document books require the right document type and admin management
+ok 1 - document books require the right document type and admin management
+  ---
+  duration_ms: 22.251386
+  type: 'test'
+  ...
+# Subtest: temporary draft codes have their own counter and approval locks the numbering fields
+ok 2 - temporary draft codes have their own counter and approval locks the numbering fields
+  ---
+  duration_ms: 1.925655
+  type: 'test'
+  ...
+# Subtest: formulas split counters by effective year unless the book joins their sequences
+ok 3 - formulas split counters by effective year unless the book joins their sequences
+  ---
+  duration_ms: 1.779328
+  type: 'test'
+  ...
+# Subtest: twenty-digit counters preserve precision, skip occupied codes and close on the last number
+ok 4 - twenty-digit counters preserve precision, skip occupied codes and close on the last number
+  ---
+  duration_ms: 3.242676
+  type: 'test'
+  ...
+# Subtest: lowering the maximum to an allocated number closes the book immediately
+ok 5 - lowering the maximum to an allocated number closes the book immediately
+  ---
+  duration_ms: 1.779734
+  type: 'test'
+  ...
+# Subtest: real numbers reserved for drafts survive exhaustion and roll back with failed writes
+ok 6 - real numbers reserved for drafts survive exhaustion and roll back with failed writes
+  ---
+  duration_ms: 1.549825
+  type: 'test'
+  ...
+# Subtest: retirement is evaluated against the document date and historical reads remain available
+ok 7 - retirement is evaluated against the document date and historical reads remain available
+  ---
+  duration_ms: 1.311472
+  type: 'test'
+  ...
+# Subtest: manual books validate the prefix and duplicates while system and restricted books cannot be selected
+ok 8 - manual books validate the prefix and duplicates while system and restricted books cannot be selected
+  ---
+  duration_ms: 2.435999
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.745757

@@ -1,0 +1,979 @@
+﻿id,legacy_id,legacy_module,module,type,name_ar,name_en,tier,reason,logic_refs,fields,refs,refs_without_source,unresolved_names,own_fields
+inventory.item,s5eb4241,inventory,inventory,M,صنف,Item,A,named by legacy logic,server/equipment.cjs server/links.cjs server/seed.cjs,18,10,2,3,yes
+inventory.item-class,s6eeb93d,inventory,inventory,M,فئة صنف,Item Class,A,named by legacy logic,server/reference-data.cjs server/seed.cjs,10,6,1,0,no
+inventory.item-brand,s677ab90,inventory,inventory,M,ماركة صنف,Item Brand,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+inventory.item-section,s07b63cb,inventory,inventory,M,قسم صنف,Item Section,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+inventory.item-revision,s9d9d9d4,inventory,inventory,M,إصدار صنف,Item Revision,A,named by legacy logic,server/links.cjs,12,6,1,2,yes
+inventory.warehouse,s77f781e,inventory,inventory,M,مخزن,Warehouse,A,named by legacy logic,server/links.cjs,16,9,1,2,yes
+inventory.locator,s760f064,inventory,inventory,M,موقع تخزيني,Locator,A,named by legacy logic,server/links.cjs,11,7,1,0,no
+inventory.uom,sf53469b,inventory,inventory,M,وحدة قياس,UOM,A,named by legacy logic,server/app.cjs server/links.cjs server/reference-data.cjs server/seed.cjs,19,11,5,9,yes
+inventory.uom-group,sc18d9c7,inventory,inventory,M,مجموعة وحدات,UOM Group,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+inventory.stock-receipt-request,se9d572a,inventory,inventory,D,طلب توريد مخزني,Stock Receipt Request,A,named by legacy logic,server/links.cjs,37,23,6,22,yes
+inventory.stock-receipt,sba6daa6,inventory,inventory,D,سند توريد مخزني,Stock Receipt,A,named by legacy logic,server/links.cjs,37,23,6,22,yes
+inventory.stock-issue-request,s0f0d5d6,inventory,inventory,D,طلب صرف مخزني,Stock Issue Request,A,named by legacy logic,server/links.cjs,37,23,6,22,yes
+inventory.stock-issue,s61580d0,inventory,inventory,D,سند صرف مخزني,Stock Issue,A,named by legacy logic,server/ledger.cjs server/links.cjs,38,24,6,22,yes
+inventory.cutting-document,s799af82,inventory,inventory,D,مستند التقطيع,Cutting Document,A,document in an in-scope module,,37,23,6,22,yes
+inventory.stock-transfer-request,s5210fe4,inventory,inventory,D,طلب تحويل مخزني,Stock Transfer Request,A,named by legacy logic,server/links.cjs,37,23,6,22,yes
+inventory.stock-transfer,s9810604,inventory,inventory,D,سند تحويل مخزني,Stock Transfer,A,named by legacy logic,server/links.cjs,37,23,6,22,yes
+inventory.aggregated-stock-transfer-request,s88f7008,inventory,inventory,D,طلب تحويل مخزني مجمع,Aggregated Stock Transfer Request,A,document in an in-scope module,,37,23,6,22,yes
+inventory.stock-taking-start,s07f7019,inventory,inventory,D,مستند بدء الجرد,Stock Taking Start,A,document in an in-scope module,,37,23,6,22,yes
+inventory.stock-taking-details,s55daab8,inventory,inventory,D,مستند تفاصيل الجرد,Stock Taking Details,A,document in an in-scope module,,37,23,6,22,yes
+inventory.stock-taking-end,sb7f4eae,inventory,inventory,D,مستند إنهاء الجرد,Stock Taking End,A,document in an in-scope module,,37,23,6,22,yes
+inventory.inventory-revaluation,sa63243a,inventory,inventory,D,سند إعادة تقييم المخزون,Inventory Revaluation,A,document in an in-scope module,,37,23,6,22,yes
+inventory.loading-document,s2561c8e,inventory,inventory,D,مستند التحميل,Loading Document,A,document in an in-scope module,,23,11,3,8,yes
+inventory.delivery-document,s832a072,inventory,inventory,D,مستند التسليم,Delivery Document,A,document in an in-scope module,,28,12,4,13,yes
+inventory.assembly-request,sa4b490f,inventory,inventory,D,طلب تجميع,Assembly Request,A,document in an in-scope module,,24,11,3,9,yes
+inventory.assembly-document,s30ea80e,inventory,inventory,D,سند تجميع,Assembly Document,A,document in an in-scope module,,37,23,6,22,yes
+inventory.disassembly-document,se910569,inventory,inventory,D,سند الفك,Disassembly Document,A,document in an in-scope module,,37,23,6,22,yes
+inventory.processing-document,s23fc01d,inventory,inventory,D,سند معالجة,Processing Document,A,document in an in-scope module,,37,23,6,22,yes
+inventory.assembly-machine,sde83b82,inventory,inventory,M,ماكينة تجميع,Assembly Machine,B,simple master without logic of its own,,14,6,1,4,yes
+inventory.packaging-method,s5b5198f,inventory,inventory,M,طريقة تعبئة,Packaging Method,B,simple master without logic of its own,,10,6,1,0,no
+inventory.quality-check-list,s8723153,inventory,inventory,M,قائمة الفحص,Quality Check List,B,simple master without logic of its own,,10,6,1,0,no
+inventory.quality-control-document,s88051df,inventory,inventory,D,مستند ضبط الجودة,Quality Control Document,A,document in an in-scope module,,15,11,3,0,no
+inventory.quality-assurance-request,s5701792,inventory,inventory,D,طلب توكيد الجودة,Quality Assurance Request,A,document in an in-scope module,,15,11,3,0,no
+inventory.weight-scale-preparation,s83edb43,inventory,inventory,D,سند تحضير - الميزان,Weight Scale Preparation,A,document in an in-scope module,,28,11,3,12,yes
+inventory.letter-of-credit,s62d1a6c,inventory,inventory,M,ملف الاعتماد,Letter Of Credit,B,simple master without logic of its own,,10,6,1,0,no
+inventory.lc-open-request,s759167c,inventory,inventory,D,طلب فتح اعتماد,LC Open Request,A,document in an in-scope module,,15,11,3,0,no
+inventory.lc-opening,sc90e8ee,inventory,inventory,D,مستند فتح اعتماد,LC Opening,A,document in an in-scope module,,15,11,3,0,no
+inventory.lc-expense,s0ecfd3b,inventory,inventory,D,مستند مصروفات الاعتماد,LC Expense,A,document in an in-scope module,,15,11,3,0,no
+inventory.lc-costing,sf369001,inventory,inventory,D,مستند تكاليف الاعتماد,LC Costing,A,document in an in-scope module,,15,11,3,0,no
+inventory.supply-chain-reports,sa47d139,inventory,inventory,R,تقارير سلسلة التوريد والمبيعات,Supply Chain Reports,A,report or operational table in an in-scope module,,4,0,0,4,yes
+inventory.supply-chain-configuration,s504bafb,inventory,inventory,S,إعدادات سلاسل الإمداد,Supply Chain Configuration,B,settings without logic of its own,,18,7,5,0,yes
+inventory.supply-chain-document-terms,sa828327,inventory,inventory,S,توجيه مستندات سلسلة الإمداد,Supply Chain Document Terms,B,settings without logic of its own,,4,0,0,4,yes
+procurement.supplier-class,s3ab3b38,purchasing,procurement,M,فئة موردين,Supplier Class,A,named by legacy logic,server/links.cjs server/reference-data.cjs server/seed.cjs,10,6,1,0,no
+procurement.item-request,sf532c35,purchasing,procurement,D,طلب صنف,Item Request,A,document in an in-scope module,,67,30,9,49,yes
+procurement.purchase-request,sb07f706,purchasing,procurement,D,طلب شراء,Purchase Request,A,named by legacy logic,server/links.cjs,68,31,9,49,yes
+procurement.aggregated-purchase-request,se44e00b,purchasing,procurement,D,طلب شراء مجمع,Aggregated Purchase Request,A,document in an in-scope module,,67,30,9,49,yes
+procurement.purchase-quotation-request,s9767e66,purchasing,procurement,D,طلب عرض أسعار,Purchase Quotation Request,A,named by legacy logic,server/links.cjs,67,30,9,49,yes
+procurement.purchase-order,s6b615f7,purchasing,procurement,D,أمر شراء,Purchase Order,A,named by legacy logic,server/control.cjs server/costs.cjs server/fleet.cjs server/flow.cjs server/links.cjs server/matching.cjs,68,31,9,49,yes
+procurement.receiving-document,s5a36c63,purchasing,procurement,D,مستند استلام,Receiving Document,A,named by legacy logic,server/access.cjs server/control.cjs server/costs.cjs server/flow.cjs server/links.cjs server/matching.cjs,68,31,9,49,yes
+procurement.purchase-invoice,s5868202,purchasing,procurement,D,فاتورة مشتريات,Purchase Invoice,A,named by legacy logic,server/ai.cjs server/control.cjs server/costs.cjs server/flow.cjs server/ledger.cjs server/links.cjs server/matching.cjs server/retention.cjs server/store.cjs,68,31,9,49,yes
+procurement.purchase-return,s5c16f40,purchasing,procurement,D,مردود مشتريات,Purchase Return,A,named by legacy logic,server/access.cjs server/flow.cjs server/ledger.cjs server/links.cjs,68,31,9,49,yes
+procurement.purchase-forecast,saf54389,purchasing,procurement,D,مستند التنبؤ بالمشتريات,Purchase Forecast,A,document in an in-scope module,,18,11,3,3,yes
+procurement.purchase-forecast-config,s6a5eae4,purchasing,procurement,S,إعدادات توقعات المشتريات,Purchase Forecast Config,B,settings without logic of its own,,3,0,0,3,yes
+sales.customer,s6595bf1,sales,sales,M,عميل,Customer,A,named by legacy logic,server/bankops.cjs server/contracting.cjs server/control.cjs server/fi.cjs server/gl.cjs server/ledger.cjs server/links.cjs server/org.cjs server/parties.cjs server/retention.cjs,20,7,1,5,yes
+sales.customer-class,s9798b7b,sales,sales,M,فئة عملاء,Customer Class,A,named by legacy logic,server/reference-data.cjs server/seed.cjs,10,6,1,0,no
+sales.salesman,sc60d054,sales,sales,M,مندوب مبيعات,Salesman,A,named by legacy logic,server/access.cjs server/links.cjs,13,6,1,0,yes
+sales.sales-price-classifier,sea21822,sales,sales,M,محدد سعر مبيعات,Sales Price Classifier,B,simple master without logic of its own,,15,7,1,5,yes
+sales.sales-price-list,s1a8a8f0,sales,sales,M,قائمة أسعار المبيعات,Sales Price List,B,simple master without logic of its own,,42,12,5,32,yes
+sales.offer,s05863d5,sales,sales,M,عرض,Offer,A,named by legacy logic,server/ledger.cjs server/permissions.cjs,10,6,1,0,no
+sales.offer-apply-rules,s0c545b5,sales,sales,M,قواعد تطبيق العروض,Offer Apply Rules,B,simple master without logic of its own,,12,7,1,2,yes
+sales.discount-coupon,sb210e18,sales,sales,M,كوبون الخصم,Discount Coupon,B,simple master without logic of its own,,10,6,1,0,no
+sales.coupon-book,s83fedde,sales,sales,M,دفتر الكوبونات,Coupon Book,B,simple master without logic of its own,,12,7,2,2,yes
+sales.sales-quotation,s94bd6e1,sales,sales,D,عرض سعر,Sales Quotation,A,named by legacy logic,server/links.cjs,69,30,7,53,yes
+sales.sales-order,sb2242ef,sales,sales,D,أمر بيع,Sales Order,A,named by legacy logic,server/links.cjs,69,30,7,53,yes
+sales.sales-invoice,s9369fe1,sales,sales,D,فاتورة مبيعات,Sales Invoice,A,named by legacy logic,server/ledger.cjs server/links.cjs,69,30,7,53,yes
+sales.sales-return,s941c1c1,sales,sales,D,مردود مبيعات,Sales Return,A,named by legacy logic,server/ledger.cjs server/links.cjs,69,30,7,53,yes
+sales.replacement-request,s14cd1ae,sales,sales,D,طلب استبدال,Replacement Request,A,document in an in-scope module,,69,30,7,53,yes
+sales.coupon-sales-order,sf14d997,sales,sales,D,أمر بيع الكوبونات,Coupon Sales Order,A,document in an in-scope module,,69,30,7,53,yes
+sales.order-shortage-document,sd232c91,sales,sales,D,مستند نواقص طلبات,Order Shortage Document,A,document in an in-scope module,,18,13,5,3,yes
+sales.reservation-document,s4816b9f,sales,sales,D,سند حجز,Reservation Document,A,document in an in-scope module,,41,13,5,0,yes
+sales.reward-points-config,sd0a953b,sales,sales,S,إعدادات نقاط المكافأة,Reward Points Config,B,settings without logic of its own,,2,0,0,2,yes
+sales.opening-loyalty-points,s23276ec,sales,sales,D,سند إفتتاحي نقاط ولاء,Opening Loyalty Points,A,document in an in-scope module,,36,14,5,19,yes
+sales.periodic-loyalty-points-grant,s3e4ef66,sales,sales,D,سند منح نقاط ولاء فتري,Periodic Loyalty Points Grant,A,document in an in-scope module,,15,11,3,0,no
+sales.payment-schedule,s1f2b9b2,sales,sales,M,جدول الدفعات,Payment Schedule,B,simple master without logic of its own,,22,6,1,7,yes
+sales.standard-terms-and-conditions,s6be04cd,sales,sales,M,الشروط والأحكام القياسية,Standard Terms and Conditions,B,simple master without logic of its own,,30,6,1,20,yes
+sales.tax-authority-configuration,sc8c7dc3,sales,sales,S,إعدادات مصلحة الضرائب,Tax Authority Configuration,B,settings without logic of its own,,16,4,3,16,yes
+sales.tax-authority-sending-document,s874053a,sales,sales,D,مستند إرسال المستندات إلى مصلحة الضرائب,Tax Authority Sending Document,A,document in an in-scope module,,15,11,3,0,no
+sales.online-payment-configuration,s5a6f42d,sales,sales,S,إعدادات الدفع الإلكتروني,Online Payment Configuration,B,settings without logic of its own,,51,6,1,46,yes
+finance.general-ledger.receipt-voucher,s66892c3,accounting,finance.general-ledger,D,سند قبض,Receipt Voucher,A,named by legacy logic,server/contracting.cjs server/flow.cjs server/gl.cjs server/links.cjs,30,19,3,15,yes
+finance.general-ledger.payment-voucher,s9b65ff5,accounting,finance.general-ledger,D,سند صرف,Payment Voucher,A,named by legacy logic,server/contracting.cjs server/flow.cjs server/gl.cjs server/links.cjs,30,19,3,15,yes
+finance.general-ledger.payment-request,s214ac4a,accounting,finance.general-ledger,D,طلب صرف,Payment Request,A,named by legacy logic,server/links.cjs,30,19,3,15,yes
+finance.general-ledger.payment-order,safdc352,accounting,finance.general-ledger,D,أمر صرف,Payment Order,A,named by legacy logic,server/flow.cjs server/links.cjs,30,19,3,15,yes
+finance.general-ledger.credit-note,s6f832bf,accounting,finance.general-ledger,D,إشعار دائن,Credit Note,A,document in an in-scope module,,30,19,3,15,yes
+finance.general-ledger.aging-allocation,sa27a12c,accounting,finance.general-ledger,D,تسوية أعمار الديون,Aging Allocation,A,document in an in-scope module,,23,13,3,6,yes
+finance.general-ledger.subsidiary-reconciliation,s6130620,accounting,finance.general-ledger,D,تسوية مع ذمة,Subsidiary Reconciliation,A,document in an in-scope module,,15,11,3,0,no
+finance.general-ledger.financial-budget,s09c17cb,accounting,finance.general-ledger,M,موازنة مالية,Financial Budget,B,simple master without logic of its own,,13,6,1,3,yes
+finance.general-ledger.account-statement,s3b73969,accounting,finance.general-ledger,R,كشف حساب,Account Statement,A,report or operational table in an in-scope module,,3,3,3,3,yes
+finance.general-ledger.trial-balance,s0b90d30,accounting,finance.general-ledger,R,ميزان المراجعة,Trial Balance,A,named by legacy logic,server/close.cjs,2,1,1,2,yes
+finance.general-ledger.financial-statements,sea843f3,accounting,finance.general-ledger,R,القوائم المالية,Financial Statements,A,report or operational table in an in-scope module,,4,1,0,0,no
+finance.general-ledger.consolidated-financial-statements,sb1e1b2d,accounting,finance.general-ledger,R,القوائم المالية الموحدة,Consolidated Financial Statements,A,report or operational table in an in-scope module,,9,2,2,2,yes
+finance.general-ledger.accounting-configuration,s6846bd7,accounting,finance.general-ledger,S,إعدادات الحسابات,Accounting Configuration,B,settings without logic of its own,,49,5,5,49,yes
+finance.general-ledger.fiscal-period-control,s88098a6,accounting,finance.general-ledger,S,التحكم في إقفال الفترات المحاسبية,Fiscal Period Control,B,settings without logic of its own,,10,3,0,4,yes
+finance.treasury.bank-loan,se5e571f,banks,finance.treasury,M,قرض بنكي,Bank Loan,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.loan-request,sfa1254b,banks,finance.treasury,D,طلب إضافة قرض,Loan Request,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.loan-interest-document,s3df5ffa,banks,finance.treasury,D,سند احتساب فوائد القرض,Loan Interest Document,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.credit-facility-issue,s3ee236c,banks,finance.treasury,D,مستند إصدار تسهيل ائتماني,Credit Facility Issue,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.credit-facility-payment,sf840958,banks,finance.treasury,D,مستند سداد تسهيل ائتمانى,Credit Facility Payment,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.credit-facility-end,s068727c,banks,finance.treasury,D,مستند انهاء تسهيل ائتمانى,Credit Facility End,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.letter-of-guarantee-request,sd1babff,banks,finance.treasury,D,طلب خطاب ضمان,Letter of Guarantee Request,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.opening-letter-of-guarantee,s42878e7,banks,finance.treasury,D,مستند افتتاحي خطاب ضمان,Opening Letter of Guarantee,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.bank-lc-request,s48404a9,banks,finance.treasury,D,طلب اعتماد بنكى,Bank LC Request,A,document in an in-scope module,,18,11,3,3,yes
+finance.treasury.commercial-papers-receive-request,s6080ba3,banks,finance.treasury,D,طلب استلام أوراق تجارية,Commercial Papers Receive Request,A,document in an in-scope module,,19,13,3,4,yes
+finance.treasury.commercial-paper-transfer,s6afb23d,banks,finance.treasury,D,تحويل ورقة تجارية,Commercial Paper Transfer,A,document in an in-scope module,,17,12,3,2,yes
+master-data.currency,s2afbdfb,basic,master-data,M,عملة,Currency,A,named by legacy logic,server/app.cjs server/links.cjs server/reference-data.cjs,12,7,1,2,yes
+master-data.payment-method,s76df341,basic,master-data,M,طريقة دفع,Payment Method,A,named by legacy logic,server/app.cjs server/links.cjs server/reference-data.cjs,28,6,1,6,yes
+master-data.payment-terminal,sb8f4af3,basic,master-data,M,جهاز دفع,Payment Terminal,B,simple master without logic of its own,,10,6,1,0,no
+master-data.region,s78f8cbc,basic,master-data,M,منطقة,Region,A,named by legacy logic,server/reference-data.cjs,21,7,2,11,yes
+master-data.keyword,sb3ff76d,basic,master-data,M,كلمة مفتاحية,Keyword,B,simple master without logic of its own,,15,7,2,1,yes
+master-data.receipt,s3267658,basic,master-data,D,إيصال,Receipt,A,document in an in-scope module,,15,11,3,0,no
+master-data.document-book,sadd2965,basic,master-data,M,دفتر مستندات,Document Book,B,simple master without logic of its own,,16,6,1,0,yes
+master-data.global-configuration,s84e599a,basic,master-data,S,الإعدادات العامة,Global Configuration,B,settings without logic of its own,,19,3,3,0,yes
+master-data.composite-dimension,s066c340,basic,master-data,M,محدد مركب,Composite Dimension,B,simple master without logic of its own,,10,6,1,0,no
+master-data.sector,s9877f45,basic,master-data,M,قطاع,Sector,A,named by legacy logic,server/links.cjs server/reference-data.cjs,10,6,1,0,no
+master-data.department,sf7629ce,basic,master-data,M,إدارة,Department,A,named by legacy logic,server/links.cjs server/reference-data.cjs server/seed.cjs,10,6,1,0,no
+master-data.archive,s6d56c9f,basic,master-data,M,أرشيف,Archive,B,simple master without logic of its own,,25,14,7,0,yes
+master-data.archive-document,s53fd300,basic,master-data,D,مستند أرشيفي,Archive Document,A,document in an in-scope module,,28,12,4,0,yes
+master-data.document-check-out,s365c5b4,basic,master-data,D,إخراج مستند,Document Check-out,A,document in an in-scope module,,21,12,3,0,yes
+platform.approval-definition,se807673,admin,platform,M,تعريف موافقة,Approval Definition,B,simple master without logic of its own,,36,7,2,19,yes
+platform.responsibilities-and-delegation,s1f4d90c,admin,platform,M,المسئوليات والتفويض,Responsibilities and Delegation,B,simple master without logic of its own,,10,6,1,0,no
+platform.notification-definition,s4d7abc8,admin,platform,M,تعريف تنبيه,Notification Definition,B,simple master without logic of its own,,17,10,5,0,yes
+platform.sms-and-whatsapp-configuration,sa928ab3,admin,platform,S,إعدادات الرسائل القصيرة و WhatsApp,SMS and WhatsApp Configuration,B,settings without logic of its own,,9,1,1,7,yes
+platform.entity-flow,sd547886,admin,platform,M,مسار كيان,Entity Flow,B,simple master without logic of its own,,14,6,1,4,yes
+platform.task-schedule,s627a9ee,admin,platform,M,مهمة مجدولة,Task Schedule,B,simple master without logic of its own,,20,6,1,10,yes
+platform.gui-post-actions,s4075572,admin,platform,M,الإجراءات بعد الإدخال,GUI Post Actions,B,simple master without logic of its own,,28,6,1,10,yes
+platform.criteria-definition,s49c8bcb,admin,platform,M,تعريف معايير,Criteria Definition,B,simple master without logic of its own,,14,6,1,4,yes
+platform.export-import-list,sbb929f7,admin,platform,M,قائمة تصدير / استيراد ملفات,Export / Import List,B,simple master without logic of its own,,21,7,2,0,yes
+platform.advanced-import,sb3b7b99,admin,platform,T,استيراد متقدم للسجلات,Advanced Import,A,report or operational table in an in-scope module,,29,2,2,9,yes
+platform.shortcuts-and-favorites,s378da89,admin,platform,M,تعريف الاختصارات ومفضلة المستخدم,Shortcuts and Favorites,B,simple master without logic of its own,,12,6,1,2,yes
+platform.themes,sd5c9c84,admin,platform,S,الثيمات,Themes,B,settings without logic of its own,,5,2,0,0,no
+platform.hijri-table,s882df27,admin,platform,M,الجدول الهجري,Hijri Table,B,simple master without logic of its own,,13,6,1,3,yes
+platform.oauth-files,s178ca16,admin,platform,M,ملفات OAuth,OAuth Files,B,simple master without logic of its own,,17,7,2,7,yes
+platform.utilities-catalog,s5d956ca,admin,platform,T,دليل الأدوات المساعدة,Utilities Catalog,A,report or operational table in an in-scope module,,6,1,0,0,no
+sales.point-of-sale.pos-shift-opening,s873ceab,pos,sales.point-of-sale,D,فتح وردية,POS Shift Opening,A,named by legacy logic,server/automation.cjs,15,11,3,0,no
+sales.point-of-sale.pos-shift-closing,s7bc0c55,pos,sales.point-of-sale,D,غلق وردية,POS Shift Closing,A,document in an in-scope module,,15,11,3,0,no
+sales.point-of-sale.tables-and-reservations,secf9fa1,pos,sales.point-of-sale,X,الطاولات والحجوزات,Tables and Reservations,A,report or operational table in an in-scope module,,6,1,0,0,no
+integrations.eltezam-configuration,sede44d9,gov,integrations,S,إعدادات خدمة التزام,Eltezam Configuration,B,settings without logic of its own,,21,5,4,13,yes
+integrations.eltezam-codes-table,sa15f1ce,gov,integrations,M,جدول أكواد التزام,Eltezam Codes Table,B,simple master without logic of its own,,19,6,1,3,yes
+integrations.eltezam-sending-document,s9596476,gov,integrations,D,مستند إرسال التزام,Eltezam Sending Document,A,document in an in-scope module,,34,13,3,8,yes
+integrations.alwatania-distributors-config,sfd633f5,gov,integrations,S,إعداد ربط الوطنية,Alwatania Distributors Config,B,settings without logic of its own,,8,2,2,4,yes
+integrations.alwatania-sending-logs,s148a2e3,gov,integrations,D,سجلات الإرسال إلى الوطنية,Alwatania Sending Logs,A,document in an in-scope module,,25,11,3,8,yes
+ai.ai-tool-definition,sc16b6ec,ai,ai,M,تعريف أداة ذكاء اصطناعي,AI Tool Definition,B,simple master without logic of its own,,21,6,1,11,yes
+ai.ai-configuration,sc070160,ai,ai,S,إعدادات الذكاء الاصطناعي,AI Configuration,B,settings without logic of its own,,10,0,0,10,yes
+deferred.ecommerce.salla-integration,s7451275,ecommerce,deferred.ecommerce,S,إعدادات تكامل سلة,Salla Integration,C,module deferred by target-architecture §6,,5,2,0,0,no
+deferred.ecommerce.zid-integration,saca1834,ecommerce,deferred.ecommerce,S,إعدادات تكامل زد,Zid Integration,C,module deferred by target-architecture §6,,2,1,1,1,yes
+deferred.ecommerce.shopify-integration,s080a520,ecommerce,deferred.ecommerce,S,إعدادات تكامل شوبيفاي,Shopify Integration,C,module deferred by target-architecture §6,,2,2,1,2,yes
+deferred.ecommerce.woocommerce-integration,s1aac9ef,ecommerce,deferred.ecommerce,S,إعدادات تكامل ووكومرس,WooCommerce Integration,C,module deferred by target-architecture §6,,5,2,0,0,no
+deferred.ecommerce.bigcommerce-integration,s3ccd089,ecommerce,deferred.ecommerce,S,إعدادات تكامل BigCommerce,BigCommerce Integration,C,module deferred by target-architecture §6,,5,2,0,0,no
+deferred.ecommerce.salasa-integration,se4cda62,ecommerce,deferred.ecommerce,S,إعدادات تكامل سلاسه,Salasa Integration,C,module deferred by target-architecture §6,,7,3,2,7,yes
+deferred.ecommerce.oto-stock-sync,s7ee48db,ecommerce,deferred.ecommerce,S,مزامنة المخزون مع OTO,OTO Stock Sync,C,module deferred by target-architecture §6,,5,2,0,0,no
+deferred.ecommerce.atheer-integration,s103966f,ecommerce,deferred.ecommerce,S,إعدادات تكامل أثير,Atheer Integration,C,module deferred by target-architecture §6,,3,0,0,3,yes
+deferred.ecommerce.omniful-integration,sd084e8c,ecommerce,deferred.ecommerce,S,إعدادات تكامل Omniful,Omniful Integration,C,module deferred by target-architecture §6,,23,0,0,21,yes
+deferred.ecommerce.amazon-order-notifications,sf499371,ecommerce,deferred.ecommerce,S,إشعارات طلبات أمازون,Amazon Order Notifications,C,module deferred by target-architecture §6,,5,0,0,5,yes
+finance.general-ledger.account,sb6efa59,accounting,finance.general-ledger,M,حساب,Account,A,named by legacy logic,server/accounts.cjs server/audit.cjs server/banking.cjs server/bankops.cjs server/cashflow.cjs server/close.cjs server/costs.cjs server/fi.cjs server/gl.cjs server/ledger.cjs server/links.cjs server/parties.cjs server/seed.cjs server/site-common.cjs server/vouchers.cjs,24,10,3,14,yes
+platform.security-profile,s0b34f16,admin,platform,M,ملف الصلاحيات,Security Profile,B,simple master without logic of its own,,47,7,2,8,yes
+finance.assets.fixed-asset,se9bc7e8,assets,finance.assets,M,أصل ثابت,Fixed Asset,A,named by legacy logic,server/depreciation.cjs server/equipment.cjs server/fleet.cjs server/links.cjs,61,16,6,51,yes
+finance.assets.fixed-asset-type,s9b444c7,assets,finance.assets,M,نوع أصل ثابت,Fixed Asset Type,A,named by legacy logic,server/reference-data.cjs,13,8,2,3,yes
+deferred.hospital.patient,s5417f58,hospital,deferred.hospital,M,مريض,Patient,C,module deferred by target-architecture §6,server/links.cjs,10,6,1,0,no
+deferred.hospital.patient-admission,s084dafa,hospital,deferred.hospital,D,استمارة دخول مريض,Patient Admission,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.education.student,scb13214,education,deferred.education,M,طالب,Student,C,module deferred by target-architecture §6,server/links.cjs,21,8,3,0,yes
+deferred.education.guardian,s7460a8e,education,deferred.education,M,ولي أمر,Guardian,C,module deferred by target-architecture §6,server/links.cjs,10,6,1,0,no
+people.hr.employee,s054a657,hr,people.hr,M,موظف,Employee,A,named by legacy logic,server/equipment.cjs server/fleet.cjs server/links.cjs server/workforce.cjs,10,6,1,0,no
+platform.sa949cef,sa949cef,admin,platform,S,إعدادات النظام,,B,settings without logic of its own,,10,0,0,7,yes
+platform.user,s147d096,admin,platform,M,مستخدم,User,A,named by legacy logic,server/links.cjs,10,6,1,0,no
+platform.s7f03e5a,s7f03e5a,admin,platform,M,قائمة إعدادات,,B,simple master without logic of its own,,10,6,1,0,no
+platform.s824c37b,s824c37b,admin,platform,M,تعديل ملف,,B,simple master without logic of its own,,14,7,2,4,yes
+platform.s8a37a35,s8a37a35,admin,platform,M,عداد مستخدمين,,B,simple master without logic of its own,,10,6,1,0,no
+platform.s5272951,s5272951,admin,platform,M,نوع الصلاحيات,,B,simple master without logic of its own,,10,6,1,0,no
+platform.refresh-critical-errors,s9813255,admin,platform,D,تحديث الأخطاء الحرجة,Refresh Critical Errors,A,document in an in-scope module,,15,11,3,0,no
+platform.download-all-application-logs,sa5e3cb5,admin,platform,M,تنزيل سجلات التطبيق,Download All Application Logs,B,simple master without logic of its own,,10,6,1,0,no
+platform.sf8e9267,sf8e9267,admin,platform,M,سلة المحذوفات,,B,simple master without logic of its own,,10,6,1,0,no
+master-data.s6bf17e8,s6bf17e8,basic,master-data,M,مهمة عمل,,A,named by legacy logic,server/links.cjs,10,6,1,0,no
+platform.s44b508e,s44b508e,admin,platform,M,قالب قيم افتراضية,,B,simple master without logic of its own,,15,6,1,5,yes
+master-data.sce3539b,sce3539b,basic,master-data,D,مستند إلغاء مستند,,A,document in an in-scope module,,18,11,3,1,yes
+platform.s1e3131a,s1e3131a,admin,platform,M,كل السجلات,,B,simple master without logic of its own,,15,6,1,5,yes
+master-data.s3ecec61,s3ecec61,basic,master-data,M,نموذج 1,,B,simple master without logic of its own,,10,6,1,0,no
+master-data.scb6b1c4,scb6b1c4,basic,master-data,D,تغيير ترجمة,,A,document in an in-scope module,,15,11,3,0,no
+platform.sed316f3,sed316f3,admin,platform,M,تعديل شاشة,,B,simple master without logic of its own,,10,6,1,0,no
+master-data.s992b2ab,s992b2ab,basic,master-data,S,أعدادات الحقول و الشاشات,,B,settings without logic of its own,,5,2,0,0,no
+master-data.s0c7301b,s0c7301b,basic,master-data,M,فرع,,A,named by legacy logic,server/access.cjs server/links.cjs,10,6,1,0,no
+procurement.s954fcb0,s954fcb0,purchasing,procurement,M,مورد,,A,named by legacy logic,server/bankops.cjs server/contracting.cjs server/control.cjs server/fi.cjs server/fleet.cjs server/gl.cjs server/ledger.cjs server/links.cjs server/org.cjs server/parties.cjs server/retention.cjs server/workforce.cjs,28,11,4,13,yes
+master-data.s72fc7eb,s72fc7eb,basic,master-data,M,جهة إتصال,,A,named by legacy logic,server/links.cjs,10,6,1,0,no
+master-data.sdb0d5b0,sdb0d5b0,basic,master-data,M,جهة ذات صلة,,B,simple master without logic of its own,,15,7,2,5,yes
+master-data.s6ec3245,s6ec3245,basic,master-data,D,تحديث بيانات عميل,,A,document in an in-scope module,,19,12,3,4,yes
+sales.s2dbbe8b,s2dbbe8b,sales,sales,M,تصنيف سجل,,A,named by legacy logic,server/links.cjs,10,6,1,0,no
+master-data.s83b0556,s83b0556,basic,master-data,M,سعر صرف,,B,simple master without logic of its own,,16,8,1,6,yes
+master-data.s1b233c3,s1b233c3,basic,master-data,M,جانب محاسبي,,B,simple master without logic of its own,,18,8,3,7,yes
+master-data.sb976414,sb976414,basic,master-data,M,دفتر إيصالات,,B,simple master without logic of its own,,10,6,1,0,no
+master-data.sac8182e,sac8182e,basic,master-data,D,مستند مراجعة,,A,document in an in-scope module,,27,12,4,3,yes
+platform.sdfebbc0,sdfebbc0,admin,platform,S,إعدادات المراجعة التفصيلية,,B,settings without logic of its own,,8,1,1,3,yes
+master-data.se8ee89c,se8ee89c,basic,master-data,D,تحديث حالة السنة المالية,,A,document in an in-scope module,,21,13,3,3,yes
+master-data.fiscal-year,sf13eae9,basic,master-data,M,السنة المالية,Fiscal Year,A,named by legacy logic,server/fiscal.cjs server/templates.cjs,16,8,1,3,yes
+master-data.seb54eb1,seb54eb1,basic,master-data,D,تغيير التواريخ,,A,document in an in-scope module,,20,12,4,1,yes
+platform.sbd6a94d,sbd6a94d,admin,platform,M,تعديل قائمة,,B,simple master without logic of its own,,12,6,1,2,yes
+platform.s4f4cf3a,s4f4cf3a,admin,platform,M,قصر المستخدم على سنة مالية,,B,simple master without logic of its own,,18,6,1,0,yes
+platform.sd5e9a4a,sd5e9a4a,admin,platform,M,قائمة أنواع,,B,simple master without logic of its own,,10,6,1,0,no
+master-data.seccad55,seccad55,basic,master-data,M,بصمات المستخدم,,B,simple master without logic of its own,,17,8,2,2,yes
+master-data.s0af063c,s0af063c,basic,master-data,M,طابور المهام,,B,simple master without logic of its own,,10,6,1,0,no
+master-data.s06d1d30,s06d1d30,basic,master-data,M,ملف مستندات دورية,,B,simple master without logic of its own,,17,7,2,2,yes
+platform.s5c75d89,s5c75d89,admin,platform,M,أداة إنشاء التقارير,,B,simple master without logic of its own,,19,6,1,9,yes
+platform.s439f2b4,s439f2b4,admin,platform,M,أداة إنشاء نماذج الطباعة,,B,simple master without logic of its own,,19,9,4,9,yes
+platform.s7f5e4de,s7f5e4de,admin,platform,M,قوائم تقارير مخصصة,,B,simple master without logic of its own,,15,6,1,5,yes
+master-data.s952a74c,s952a74c,basic,master-data,M,قيم متعددة لمدخل تقرير,,B,simple master without logic of its own,,12,6,1,2,yes
+platform.s0c0a1c6,s0c0a1c6,admin,platform,M,كيان افتراضي,,B,simple master without logic of its own,,10,6,1,0,no
+platform.sebba837,sebba837,admin,platform,M,أداة إنشاء تقرير,,B,simple master without logic of its own,,10,6,1,0,no
+platform.s051a6ac,s051a6ac,admin,platform,M,مجموعة لوحات,,B,simple master without logic of its own,,14,6,1,2,yes
+platform.sdf3956d,sdf3956d,admin,platform,M,لوحة,,B,simple master without logic of its own,,102,7,2,92,yes
+platform.s17e82fb,s17e82fb,admin,platform,M,إعلانات عامة,,B,simple master without logic of its own,,10,6,1,0,no
+platform.sd49f98d,sd49f98d,admin,platform,M,فلترة الحقول,,B,simple master without logic of its own,,13,6,1,3,yes
+platform.s4d5b005,s4d5b005,admin,platform,M,طلبات الأعمال,,B,simple master without logic of its own,,10,6,1,0,no
+platform.s62b2899,s62b2899,admin,platform,M,المهام المعلقة,,B,simple master without logic of its own,,12,7,1,2,yes
+sales.point-of-sale.sb8d55a7,sb8d55a7,pos,sales.point-of-sale,S,صلاحيات نقاط البيع,,B,settings without logic of its own,,5,2,0,0,no
+procurement.s4be63d3,s4be63d3,purchasing,procurement,M,نموذج جدولة الدفعات,,B,simple master without logic of its own,,10,6,1,0,no
+master-data.online-payment-configuration,s3c4db6c,basic,master-data,S,إعدادات الدفع الإلكتروني,Online Payment Configuration,B,settings without logic of its own,,5,2,0,0,no
+master-data.payment-links-creation-document,s08fa430,basic,master-data,D,مستند إنشاء روابط الدفع,Payment Links Creation Document,A,document in an in-scope module,,32,15,4,15,yes
+master-data.sda00770,sda00770,basic,master-data,M,حساب,,A,named by legacy logic,server/accounts.cjs server/audit.cjs server/banking.cjs server/bankops.cjs server/cashflow.cjs server/close.cjs server/costs.cjs server/fi.cjs server/gl.cjs server/ledger.cjs server/links.cjs server/parties.cjs server/seed.cjs server/site-common.cjs server/vouchers.cjs,10,6,1,0,no
+finance.general-ledger.ledger,sa7fd1d9,accounting,finance.general-ledger,M,دفتر حسابات,Ledger,B,simple master without logic of its own,,14,8,2,4,yes
+finance.general-ledger.account-charttype,s6e6a989,accounting,finance.general-ledger,M,نوع شجرة الحسابات,Account ChartType,B,simple master without logic of its own,,10,6,1,0,no
+master-data.calendar,s132dc49,basic,master-data,M,تقويم,Calendar,B,simple master without logic of its own,,10,6,1,0,no
+master-data.legal-entity,s3d772db,basic,master-data,M,شركة,Legal Entity,A,named by legacy logic,server/app.cjs server/links.cjs server/org.cjs,10,6,1,0,no
+finance.general-ledger.accounts-chart,s7437a66,accounting,finance.general-ledger,M,شجرة الحسابات,Accounts Chart,B,simple master without logic of its own,,10,6,1,0,no
+finance.general-ledger.account-category,se26ee4a,accounting,finance.general-ledger,M,تصنيف الحساب,Account Category,A,named by legacy logic,server/reference-data.cjs,24,10,3,14,yes
+finance.general-ledger.account-tax-category,sf7d1e70,accounting,finance.general-ledger,M,تصنيف الحساب الضريبي,Account Tax Category,B,simple master without logic of its own,,23,9,3,13,yes
+finance.general-ledger.prevent-transactions-on-accounts-or-subsidiaries,sae93601,accounting,finance.general-ledger,M,استثناءات الحركة على الحسابات النظامية,Prevent Transactions On Accounts Or Subsidiaries,B,simple master without logic of its own,,19,10,3,9,yes
+finance.general-ledger.accounts-bag,sef40757,accounting,finance.general-ledger,M,حقيبة حسابات,Accounts Bag,B,simple master without logic of its own,,16,9,3,6,yes
+finance.general-ledger.safe-deposit,sd32bb29,accounting,finance.general-ledger,M,خزينة,Safe Deposit,A,named by legacy logic,server/links.cjs server/reference-data.cjs,16,10,3,6,yes
+finance.general-ledger.partner,scb22b11,accounting,finance.general-ledger,M,شريك,Partner,B,simple master without logic of its own,,14,7,1,4,yes
+finance.general-ledger.journal-entry,s8f9c19f,accounting,finance.general-ledger,D,سند قيد,Journal Entry,A,named by legacy logic,server/gl.cjs,28,18,3,13,yes
+finance.general-ledger.currency-diff-journal,s620d284,accounting,finance.general-ledger,D,سند قيد فرق العملة,Currency Diff Journal,A,document in an in-scope module,,28,18,3,13,yes
+finance.general-ledger.inter-company,s315d9fb,accounting,finance.general-ledger,D,قيد بين الشركات,Inter Company,A,document in an in-scope module,,28,18,3,13,yes
+finance.general-ledger.closing-entry,s5fbbaa5,accounting,finance.general-ledger,D,قيد ختامي,Closing Entry,A,document in an in-scope module,,28,18,3,13,yes
+finance.general-ledger.ledger-revise-document,s1b0c3d2,accounting,finance.general-ledger,D,سند مراجعة الحسابات,Ledger Revise Document,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.scb51c75,scb51c75,banks,finance.treasury,D,تسوية أعمار الديون,,A,document in an in-scope module,,15,11,3,0,no
+finance.general-ledger.open-shift,s24b0544,accounting,finance.general-ledger,D,سند فتح وردية,Open Shift,A,document in an in-scope module,,17,12,4,2,yes
+finance.general-ledger.close-shift,s76204ca,accounting,finance.general-ledger,D,سند غلق وردية,Close Shift,A,document in an in-scope module,,18,11,3,3,yes
+finance.general-ledger.misc-purchase-request,sf215793,accounting,finance.general-ledger,D,طلب شراء متنوعات,Misc Purchase Request,A,document in an in-scope module,,15,11,3,0,no
+finance.general-ledger.misc-purchase-order,s81aae06,accounting,finance.general-ledger,D,أمر شراء متنوعات,Misc purchase Order,A,document in an in-scope module,,15,11,3,0,no
+finance.general-ledger.miscellaneous-invoice,s22f21eb,accounting,finance.general-ledger,D,فاتورة متنوعات,Miscellaneous Invoice,A,document in an in-scope module,,15,11,3,0,no
+finance.general-ledger.purchase-element,s2935f88,accounting,finance.general-ledger,M,بند مشتريات متنوعة,Purchase Element,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+finance.general-ledger.machine-rent-invoice,sd408ea6,accounting,finance.general-ledger,D,فاتورة تشغيل المعدات,Machine Rent Invoice,A,document in an in-scope module,,15,11,3,0,no
+finance.general-ledger.party-evaluation-element,s9ed33c5,accounting,finance.general-ledger,M,عنصر تقييم جهة,Party Evaluation Element,B,simple master without logic of its own,,14,7,2,4,yes
+finance.general-ledger.party-evaluation-elements-group,s960c4a7,accounting,finance.general-ledger,M,مجموعة عناصر تقييم الجهات,Party Evaluation Elements Group,B,simple master without logic of its own,,10,6,1,0,no
+finance.general-ledger.party-evaluation,sa6b8d28,accounting,finance.general-ledger,M,تقييم جهة,Party Evaluation,B,simple master without logic of its own,,14,7,2,4,yes
+finance.general-ledger.s197a0ce,s197a0ce,accounting,finance.general-ledger,M,أسهم الشركاء,,B,simple master without logic of its own,,14,6,1,4,yes
+finance.general-ledger.sf5864e1,sf5864e1,accounting,finance.general-ledger,D,مستند توزيع أرباح,,A,document in an in-scope module,,23,11,3,8,yes
+finance.treasury.bank,sb2fe645,banks,finance.treasury,M,بنك,Bank,A,named by legacy logic,server/reference-data.cjs server/seed.cjs,12,7,2,2,yes
+finance.treasury.bank-account,s890d3bb,banks,finance.treasury,M,حساب بنكي,Bank Account,A,named by legacy logic,server/links.cjs,15,8,2,5,yes
+finance.treasury.bank-transfer,se50c2eb,banks,finance.treasury,D,تحويل بنكي,Bank Transfer,A,named by legacy logic,server/app.cjs,17,11,3,2,yes
+finance.treasury.bank-reconciliation,s0081ce8,banks,finance.treasury,D,تسوية بنكية,Bank Reconciliation,A,named by legacy logic,server/banking.cjs,15,11,3,0,no
+finance.treasury.commercial-paper,sf20e45a,banks,finance.treasury,M,ورقة تجارية,Commercial Paper,B,simple master without logic of its own,,12,7,1,2,yes
+finance.treasury.commercial-paper-book,sb001482,banks,finance.treasury,M,دفتر أوراق تجارية,Commercial Paper Book,B,simple master without logic of its own,,12,6,1,2,yes
+finance.treasury.openning-commercial-paper,s7cd6867,banks,finance.treasury,D,افتتاحي أوراق تجارية,Openning Commercial Paper,A,document in an in-scope module,,19,13,3,4,yes
+finance.treasury.bank-portfolio,s1d89016,banks,finance.treasury,M,حافظة بنكية,Bank Portfolio,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.bank-notice,s8511c8b,banks,finance.treasury,D,إشعار بنكي,Bank Notice,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.s1fad1a4,s1fad1a4,banks,finance.treasury,D,سند إصدار قرض,,A,document in an in-scope module,,18,11,3,3,yes
+finance.treasury.s44367ca,s44367ca,banks,finance.treasury,D,سند إصدار أرباح,,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.fixed-deposit,s5b0c67a,banks,finance.treasury,M,وديعة ثابتة,Fixed Deposit,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.fixed-deposit-issue,s93d2267,banks,finance.treasury,D,سند إصدار وديعة,Fixed Deposit Issue,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.interest-payment-document,s2ac1056,banks,finance.treasury,D,سند إصدار أرباح وديعة,Interest Payment Document,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.credit-facility,s41394e4,banks,finance.treasury,M,تسهيل ائتماني,Credit Facility,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.s3f5c027,s3f5c027,banks,finance.treasury,D,خطاب ضمان,,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.s5224787,s5224787,banks,finance.treasury,D,إصدار خطاب ضمان,,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.s1b2e4f1,s1b2e4f1,banks,finance.treasury,D,اعتماد بنكى,,A,document in an in-scope module,,18,11,3,3,yes
+finance.treasury.s7277a4b,s7277a4b,banks,finance.treasury,M,نوع الاعتماد البنكى,,A,named by legacy logic,server/reference-data.cjs,13,6,1,3,yes
+finance.treasury.s374dad6,s374dad6,banks,finance.treasury,D,فتح اعتماد بنكى,,A,document in an in-scope module,,18,11,3,3,yes
+finance.general-ledger.investment-portfolio,s319d6f0,accounting,finance.general-ledger,M,محفظة استثمارية,Investment Portfolio,B,simple master without logic of its own,,10,6,1,0,no
+finance.general-ledger.investor,s844c836,accounting,finance.general-ledger,M,مستثمر,Investor,B,simple master without logic of its own,,10,6,1,0,no
+finance.general-ledger.investment-project,s0cd6708,accounting,finance.general-ledger,M,مشروع استثماري,Investment Project,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.investment-company,s7cc94b1,banks,finance.treasury,M,شركة استثمار,Investment Company,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.share,se3a3918,banks,finance.treasury,M,سهم,Share,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.cash-deposit,sd65ec1f,banks,finance.treasury,M,وديعة نقدية,Cash Deposit,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.investment-fund,s9d72dbd,banks,finance.treasury,M,صندوق استثمار,Investment Fund,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.fund-type,saef7056,banks,finance.treasury,M,نوع الصندوق,Fund Type,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.share-type,sad53f34,banks,finance.treasury,M,نوع السهم,Share Type,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.stake-type,s0cf3c7a,banks,finance.treasury,M,نوع الحصة,Stake Type,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.investment-opportunity,s6f6634b,banks,finance.treasury,M,فرصة استثمارية,Investment Opportunity,B,simple master without logic of its own,,10,6,1,0,no
+finance.general-ledger.investment-start,sb2f2d9b,accounting,finance.general-ledger,D,فتح استثمار,Investment Start,A,document in an in-scope module,,15,11,3,0,no
+finance.general-ledger.investment-update,s4f24fb9,accounting,finance.general-ledger,D,زيادة رأس مال الاستثمار,Investment update,A,document in an in-scope module,,15,11,3,0,no
+finance.general-ledger.investment-profit-distribution,s75fb44b,accounting,finance.general-ledger,D,توزيع أرباح الاستثمار,Investment Profit Distribution,A,document in an in-scope module,,15,11,3,0,no
+finance.general-ledger.investment-end,s87f00ec,accounting,finance.general-ledger,D,إنهاء استثمار,Investment End,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.investment-document,sd09b3f9,banks,finance.treasury,D,سند استثمار,Investment Document,A,document in an in-scope module,,21,11,3,6,yes
+finance.treasury.investment-doc-purchase-document,s320d426,banks,finance.treasury,D,مستند شراء سند استثمار,Investment Doc Purchase Document,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.investment-document-fund,s2628e17,banks,finance.treasury,M,وثيقة صندوق استثمار,Investment Document Fund,B,simple master without logic of its own,,10,6,1,0,no
+finance.treasury.treasury-bill,s9bd4e74,banks,finance.treasury,D,إذن خزانة,Treasury Bill,A,document in an in-scope module,,15,11,3,0,no
+finance.treasury.treasury-bill-purchase-document,sde99475,banks,finance.treasury,D,مستند شراء إذن خزانة,Treasury Bill Purchase Document,A,document in an in-scope module,,15,11,3,0,no
+finance.general-ledger.prepaid-expense-contract,sdc1fbdf,accounting,finance.general-ledger,M,عقد مصروف مقدم,Prepaid Expense Contract,B,simple master without logic of its own,,14,8,2,4,yes
+finance.general-ledger.financial-commitment,s387a8c5,accounting,finance.general-ledger,M,إلتزام مالى,Financial Commitment,B,simple master without logic of its own,,10,6,1,0,no
+finance.general-ledger.financial-commitment-payment,s72bfd9c,accounting,finance.general-ledger,D,مستند دفع إلتزام مالى,Financial Commitment Payment,A,document in an in-scope module,,15,11,3,0,no
+finance.general-ledger.fs-account-group,sc7ae0ca,accounting,finance.general-ledger,M,مجموعة حسابات القوائم المالية,FS Account Group,B,simple master without logic of its own,,10,6,1,0,no
+finance.general-ledger.fs-equation,sf396f3e,accounting,finance.general-ledger,M,معادلة قائمة مالية,FS Equation,B,simple master without logic of its own,,10,6,1,0,no
+finance.general-ledger.fs-settings-file,s38fc18a,accounting,finance.general-ledger,M,ملف إعدادات القوائم المالية,FS Settings File,B,simple master without logic of its own,,10,6,1,0,no
+finance.general-ledger.issuing-financial-statement-file,s464870c,accounting,finance.general-ledger,M,ملف إصدار قائمة مالية,Issuing Financial Statement File,B,simple master without logic of its own,,10,6,1,0,no
+finance.general-ledger.issuing-financial-statement,s971c77c,accounting,finance.general-ledger,D,إصدار قائمة مالية,Issuing Financial Statement,A,document in an in-scope module,,15,11,3,0,no
+master-data.analysis-set,sa8e638e,basic,master-data,M,مجموعة تحليلية,Analysis Set,A,named by legacy logic,server/links.cjs,10,6,1,0,no
+finance.general-ledger.account-distribution,sf0b083f,accounting,finance.general-ledger,D,توزيع حساب,Account Distribution,A,document in an in-scope module,,15,11,3,0,no
+finance.general-ledger.exchange-rate-update,se23d95d,accounting,finance.general-ledger,D,سند تغيير سعر الصرف,Exchange Rate Update,A,document in an in-scope module,,15,11,3,0,no
+master-data.sb53d6db,sb53d6db,basic,master-data,S,توجيه مستند,,B,settings without logic of its own,,5,2,0,0,no
+inventory.s7b83d83,s7b83d83,inventory,inventory,D,طلب فتح صنف,,A,document in an in-scope module,,15,11,3,0,no
+inventory.s52239da,s52239da,inventory,inventory,M,أصناف متعددة,,B,simple master without logic of its own,,10,6,1,0,no
+inventory.s15f77bf,s15f77bf,inventory,inventory,S,إعدادات صنف,,B,settings without logic of its own,,5,2,0,0,no
+inventory.s0c160ea,s0c160ea,inventory,inventory,D,تحديث بيانات صنف,,A,document in an in-scope module,,15,11,3,0,no
+inventory.sf7720ef,sf7720ef,inventory,inventory,M,ربط صنف بعميل,,B,simple master without logic of its own,,10,6,1,0,no
+inventory.s3e200c4,s3e200c4,inventory,inventory,M,تحديد تخزين أصناف,,B,simple master without logic of its own,,10,6,1,0,no
+inventory.s0f3f02a,s0f3f02a,inventory,inventory,M,تشكيلة ألوان ومقاسات,,B,simple master without logic of its own,,10,6,1,0,no
+inventory.sf47faeb,sf47faeb,inventory,inventory,D,تحويل وحدات,,A,document in an in-scope module,,15,11,3,0,no
+inventory.s0ffe31c,s0ffe31c,inventory,inventory,M,صيغة حسابية,,B,simple master without logic of its own,,10,6,1,0,no
+inventory.sce50fd8,sce50fd8,inventory,inventory,M,أبعاد قياسية,,B,simple master without logic of its own,,14,6,1,4,yes
+inventory.s612c261,s612c261,inventory,inventory,M,منع إستخدام الشحنة,,B,simple master without logic of its own,,10,6,1,0,no
+procurement.sca5146a,sca5146a,purchasing,procurement,M,قائمة أسعار المشتريات,,B,simple master without logic of its own,,17,10,3,3,yes
+procurement.s71706f9,s71706f9,purchasing,procurement,M,خصومات مورد,,B,simple master without logic of its own,,10,6,1,0,no
+sales.s42a108c,s42a108c,sales,sales,D,مستند تحديث المواسم,,A,document in an in-scope module,,15,11,3,0,yes
+inventory.sb5eda58,sb5eda58,inventory,inventory,D,سند حجز,,A,document in an in-scope module,,37,23,6,22,yes
+inventory.assembly-bom,s43bce8a,inventory,inventory,M,طريقة تجميع أصناف,Assembly BOM,B,simple master without logic of its own,,18,10,1,8,yes
+inventory.components,s4e4c3a6,inventory,inventory,M,مكون,Components,B,simple master without logic of its own,,10,6,1,0,no
+inventory.partial-assembly-bom,s63232cf,inventory,inventory,M,طريقة تجميع جزئية,Partial Assembly BOM,B,simple master without logic of its own,,18,10,1,8,yes
+inventory.assembly-alternative-material,se0fc8f6,inventory,inventory,M,خامات التجميع البديلة,Assembly Alternative Material,B,simple master without logic of its own,,12,7,1,2,yes
+inventory.multi-assembly-docuemnt,sd17b6f6,inventory,inventory,D,سند تجميع متعدد,Multi Assembly Docuemnt,A,document in an in-scope module,,37,23,6,22,yes
+inventory.aggregated-packaging-document,s5bb9acc,inventory,inventory,D,سند تعبئة متعدد,Aggregated Packaging Document,A,document in an in-scope module,,37,23,6,22,yes
+inventory.sb07aff5,sb07aff5,inventory,inventory,D,مخالصة,,A,document in an in-scope module,,20,11,3,5,yes
+master-data.s09e3988,s09e3988,basic,master-data,M,ميناء شحن,,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+deferred.freight.s9359adc,s9359adc,freight,deferred.freight,D,بوليصة شحن,,C,module deferred by target-architecture §6,,19,11,3,3,yes
+deferred.freight.sb63e083,sb63e083,freight,deferred.freight,M,تعديل قائمة أسعار مشتريات خدمة,,C,module deferred by target-architecture §6,,12,7,2,2,yes
+deferred.freight.sb066123,sb066123,freight,deferred.freight,D,مستند استلام أمر تشغيل,,C,module deferred by target-architecture §6,,26,15,6,11,yes
+deferred.freight.s9d1255f,s9d1255f,freight,deferred.freight,S,إعدادات نظام إدارة الشحن,,C,module deferred by target-architecture §6,,13,0,0,9,yes
+deferred.hospital.sf0073fe,sf0073fe,hospital,deferred.hospital,M,صيدلية,,C,module deferred by target-architecture §6,,12,7,2,1,yes
+deferred.hospital.s7e7f2a8,s7e7f2a8,hospital,deferred.hospital,D,فاتورة صيدلية,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.hospital.s7c5e41b,s7c5e41b,hospital,deferred.hospital,D,مردودات صيدليات,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.hospital.s52a3b44,s52a3b44,hospital,deferred.hospital,D,فاتورة مستلزمات طبية,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.hospital.s19c737a,s19c737a,hospital,deferred.hospital,D,فاتورة خدمات ومستلزمات طبية,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.hospital.sd2dec80,sd2dec80,hospital,deferred.hospital,D,فاتورة بنك الدم,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.hospital.s5b7a516,s5b7a516,hospital,deferred.hospital,D,مردودات بنوك الدم,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.manufacturing.bom,s97f1b11,manufacturing,deferred.manufacturing,M,مكونات منتج,BOM,C,module deferred by target-architecture §6,,18,7,1,8,yes
+deferred.manufacturing.routing,se27d3c5,manufacturing,deferred.manufacturing,M,عملية تشغيل,Routing,C,module deferred by target-architecture §6,,28,8,2,18,yes
+deferred.manufacturing.s9cff54e,s9cff54e,manufacturing,deferred.manufacturing,M,صالة إنتاج,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.manufacturing.s054e704,s054e704,manufacturing,deferred.manufacturing,M,عملية قياسية,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.manufacturing.s0b10bb7,s0b10bb7,manufacturing,deferred.manufacturing,D,طلب أمر إنتاج,,C,module deferred by target-architecture §6,,19,11,3,4,yes
+deferred.manufacturing.sc9ec2fd,sc9ec2fd,manufacturing,deferred.manufacturing,D,أمر إنتاج,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.manufacturing.s418cbed,s418cbed,manufacturing,deferred.manufacturing,D,سند أوامر الإنتاج المجمعة,,C,module deferred by target-architecture §6,,21,11,3,6,yes
+deferred.manufacturing.sc17f2da,sc17f2da,manufacturing,deferred.manufacturing,D,تنفيذ إنتاج,,C,module deferred by target-architecture §6,,17,11,3,2,yes
+deferred.manufacturing.sdaf50ca,sdaf50ca,manufacturing,deferred.manufacturing,M,إرتجاع مواد خام,,C,module deferred by target-architecture §6,,12,7,1,2,yes
+deferred.manufacturing.s7031386,s7031386,manufacturing,deferred.manufacturing,D,تغيير خامة,,C,module deferred by target-architecture §6,,18,11,3,3,yes
+deferred.manufacturing.s78a0c55,s78a0c55,manufacturing,deferred.manufacturing,D,سند موارد,,C,module deferred by target-architecture §6,,27,12,3,12,yes
+deferred.manufacturing.s9fa0e28,s9fa0e28,manufacturing,deferred.manufacturing,D,إستلام تالف,,C,module deferred by target-architecture §6,,19,11,3,4,yes
+deferred.manufacturing.s6506952,s6506952,manufacturing,deferred.manufacturing,M,سعر قياسي للتصنيع,,C,module deferred by target-architecture §6,,13,7,2,3,yes
+deferred.manufacturing.se3451c1,se3451c1,manufacturing,deferred.manufacturing,D,سند تخطيط,,C,module deferred by target-architecture §6,,66,11,3,51,yes
+deferred.manufacturing.s38d6b52,s38d6b52,manufacturing,deferred.manufacturing,D,توريد قالب تصنيع,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.manufacturing.s708b9ab,s708b9ab,manufacturing,deferred.manufacturing,M,استهلاك قالب تصنيع,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.manufacturing.crtn-specification,s12384fa,manufacturing,deferred.manufacturing,M,مواصفات الكرتونة,CRTN Specification,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.manufacturing.s5db142a,s5db142a,manufacturing,deferred.manufacturing,M,نمط الكرتونة,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.manufacturing.sba16b49,sba16b49,manufacturing,deferred.manufacturing,M,طلبية كرتون,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.manufacturing.s9f04eac,s9f04eac,manufacturing,deferred.manufacturing,M,تخطيط خامات الكرتون,,C,module deferred by target-architecture §6,,14,6,1,4,yes
+deferred.manufacturing.sfa17f7b,sfa17f7b,manufacturing,deferred.manufacturing,S,إعدادات تخطيط الكرتون,,C,module deferred by target-architecture §6,,6,0,0,6,yes
+deferred.manufacturing.scd0220c,scd0220c,manufacturing,deferred.manufacturing,D,صرف خامات كرتون,,C,module deferred by target-architecture §6,,22,12,3,7,yes
+people.hr.s100121f,s100121f,hr,people.hr,M,سيارة,,A,named by legacy logic,server/equipment.cjs server/fleet.cjs server/links.cjs,30,11,2,0,yes
+people.hr.s49dacad,s49dacad,hr,people.hr,M,عطل سيارة,,B,simple master without logic of its own,,10,6,1,0,no
+people.hr.se69c5cc,se69c5cc,hr,people.hr,M,خط سير,,B,simple master without logic of its own,,17,8,1,0,yes
+people.payroll.sc54818b,sc54818b,payroll,people.payroll,M,سنة رواتب,,B,simple master without logic of its own,,13,6,1,2,yes
+people.payroll.s1846625,s1846625,payroll,people.payroll,M,فترة رواتب,,B,simple master without logic of its own,,10,6,1,0,no
+people.payroll.s06e40a7,s06e40a7,payroll,people.payroll,M,صرفية,,B,simple master without logic of its own,,12,6,1,2,yes
+people.payroll.s9de3ea5,s9de3ea5,payroll,people.payroll,M,تقويم الرواتب,,B,simple master without logic of its own,,13,6,1,3,yes
+people.payroll.sfa50548,sfa50548,payroll,people.payroll,M,عطلة رسمية,,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+people.payroll.s063b13b,s063b13b,payroll,people.payroll,M,خطة الدوام,,B,simple master without logic of its own,,10,6,1,0,no
+people.payroll.s06e5f12,s06e5f12,payroll,people.payroll,M,معلومات شئون الموظف,,B,simple master without logic of its own,,15,6,1,5,yes
+people.payroll.s6a7b63e,s6a7b63e,payroll,people.payroll,M,نوع المفرد,,B,simple master without logic of its own,,28,9,3,1,yes
+people.payroll.s19f8a6b,s19f8a6b,payroll,people.payroll,M,مفرد,,B,simple master without logic of its own,,28,9,3,1,yes
+people.payroll.s69f825a,s69f825a,payroll,people.payroll,M,مجموعة مفردات,,B,simple master without logic of its own,,12,6,1,2,yes
+people.payroll.s3a4bf08,s3a4bf08,payroll,people.payroll,M,معادلة حساب المفرد,,B,simple master without logic of its own,,15,8,3,4,yes
+people.payroll.se307e81,se307e81,payroll,people.payroll,M,هيكل,,B,simple master without logic of its own,,14,6,1,0,yes
+people.payroll.salary-sheet,sbfc9910,payroll,people.payroll,M,سجل الرواتب,Salary Sheet,B,simple master without logic of its own,,19,8,3,1,yes
+people.payroll.salary-document,s22ddf6a,payroll,people.payroll,D,سند الراتب,Salary Document,A,document in an in-scope module,,18,11,3,3,yes
+people.payroll.s0bcf637,s0bcf637,payroll,people.payroll,M,مجال اصدار الرواتب,,B,simple master without logic of its own,,10,6,1,0,no
+people.payroll.annual-increases-document,s835d5e8,payroll,people.payroll,D,مستند الزياده السنوية,Annual Increases Document,A,document in an in-scope module,,25,11,3,1,yes
+people.payroll.salary-block-rule,s1c0dc81,payroll,people.payroll,M,قاعدة حجب مرتب,Salary Block Rule,B,simple master without logic of its own,,21,9,2,1,yes
+people.payroll.sc8c4401,sc8c4401,payroll,people.payroll,D,حجب,,A,document in an in-scope module,,22,12,3,1,yes
+people.payroll.salary-unblock,s7a0b4d4,payroll,people.payroll,D,إلغاء حجب,Salary UnBlock,A,document in an in-scope module,,15,11,3,0,no
+people.payroll.sfd482b6,sfd482b6,payroll,people.payroll,D,سند الراحات الأسبوعية,,A,document in an in-scope module,,23,11,3,1,yes
+people.payroll.sf4f7127,sf4f7127,payroll,people.payroll,S,إعدادات ماكينة الحضور,,B,settings without logic of its own,,20,4,2,9,yes
+people.payroll.s304d899,s304d899,payroll,people.payroll,D,إذن إنصراف,,A,document in an in-scope module,,28,15,5,6,yes
+people.payroll.s64a2a0f,s64a2a0f,payroll,people.payroll,S,إعدادات إذن الانصراف,,B,settings without logic of its own,,9,4,2,6,yes
+people.payroll.sb9060d0,sb9060d0,payroll,people.payroll,M,نوع سبب,,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+people.payroll.s546ad1f,s546ad1f,payroll,people.payroll,D,سند مأمورية,,A,document in an in-scope module,,28,13,4,5,yes
+people.payroll.se94fd74,se94fd74,payroll,people.payroll,D,إذن انصراف مجمع,,A,document in an in-scope module,,24,15,5,6,yes
+people.payroll.sbb072cf,sbb072cf,payroll,people.payroll,D,سند مأموريه مجمع,,A,document in an in-scope module,,15,11,3,0,no
+people.payroll.s1c39acd,s1c39acd,payroll,people.payroll,D,طلب إذن انصراف,,A,document in an in-scope module,,24,15,5,6,yes
+people.payroll.s3cb8635,s3cb8635,payroll,people.payroll,M,نوع الأجازة,,A,named by legacy logic,server/reference-data.cjs server/seed.cjs,40,9,3,0,yes
+people.payroll.sfa6b7e0,sfa6b7e0,payroll,people.payroll,D,سند إدخال رصيد أجازة إفتتاحية,,A,document in an in-scope module,,28,12,3,0,yes
+people.payroll.s8015385,s8015385,payroll,people.payroll,D,طلب أجازة / سند أجازة,,A,document in an in-scope module,,27,12,4,0,yes
+people.payroll.se1a1926,se1a1926,payroll,people.payroll,D,سند أجازة مجمع لأكثر من موظف,,A,document in an in-scope module,,15,11,3,0,no
+people.payroll.sc2db71a,sc2db71a,payroll,people.payroll,D,سند أجازه مجمع,,A,document in an in-scope module,,15,11,3,0,no
+people.payroll.s968dbf0,s968dbf0,payroll,people.payroll,D,سند صرف بدل أجازة,,A,document in an in-scope module,,21,12,3,0,yes
+people.payroll.s3353126,s3353126,payroll,people.payroll,D,سند ترحيل أجازات,,A,document in an in-scope module,,21,12,3,0,yes
+people.payroll.sfbdb781,sfbdb781,payroll,people.payroll,D,سند تعديل رصيد أجازة,,A,document in an in-scope module,,29,13,4,1,yes
+people.payroll.s2c37a12,s2c37a12,payroll,people.payroll,M,بدل أرصده راحات أسبوعية و عطلات رسمية,,B,simple master without logic of its own,,17,7,2,0,yes
+people.payroll.saf31d2f,saf31d2f,payroll,people.payroll,D,صرف بدل أجازة مجمع,,A,document in an in-scope module,,21,12,3,0,yes
+people.payroll.s2f5352a,s2f5352a,payroll,people.payroll,D,تغير حالة موظف,,A,document in an in-scope module,,15,11,3,0,no
+people.payroll.s3101be2,s3101be2,payroll,people.payroll,M,نوع السلفة,,A,named by legacy logic,server/reference-data.cjs server/seed.cjs,19,7,1,0,yes
+people.payroll.s5ba7c71,s5ba7c71,payroll,people.payroll,D,طلب سلفة / سند سلفة,,A,document in an in-scope module,,26,12,3,0,yes
+people.payroll.s691a20a,s691a20a,payroll,people.payroll,D,سند سداد سلفة,,A,document in an in-scope module,,18,12,3,0,yes
+people.payroll.s69a7014,s69a7014,payroll,people.payroll,D,سند أعفاء سلفة,,A,document in an in-scope module,,19,11,3,0,yes
+people.payroll.s10552cf,s10552cf,payroll,people.payroll,D,سند إعاده جدوله اقساط سلفه,,A,document in an in-scope module,,19,11,3,4,yes
+people.payroll.sc0c5c18,sc0c5c18,payroll,people.payroll,M,نوع مكافأة / جزاء,,A,named by legacy logic,server/reference-data.cjs,30,10,3,0,yes
+people.payroll.s829ca8c,s829ca8c,payroll,people.payroll,D,سند مكافأة /جزاء,,A,document in an in-scope module,,35,15,5,0,yes
+people.payroll.suspension-document,sc0bedf5,payroll,people.payroll,D,إيقاف عن العمل,Suspension Document,A,document in an in-scope module,,20,12,3,0,yes
+people.payroll.sb0f0b69,sb0f0b69,payroll,people.payroll,M,عرض وظيفي مجمع,,B,simple master without logic of its own,,15,8,3,5,yes
+people.hr.s4f082be,s4f082be,hr,people.hr,D,طلب مباشرة عمل,,A,document in an in-scope module,,21,12,4,0,yes
+people.payroll.s77d0141,s77d0141,payroll,people.payroll,D,تحديث بيانات الموظف,,A,document in an in-scope module,,31,16,5,6,yes
+people.payroll.s75fa883,s75fa883,payroll,people.payroll,D,سند تحديث بيانات موظف,,A,document in an in-scope module,,24,14,5,2,yes
+people.hr.s52a20a5,s52a20a5,hr,people.hr,D,تحديث مكان العمل,,A,document in an in-scope module,,19,12,3,4,yes
+people.payroll.sb6e3039,sb6e3039,payroll,people.payroll,D,سند إفتتاحي مخصصات موظف,,A,document in an in-scope module,,29,13,3,1,yes
+people.payroll.sd32a626,sd32a626,payroll,people.payroll,D,سند إعادة احتساب مخصصات موظف,,A,document in an in-scope module,,17,13,5,2,yes
+people.payroll.s71c6006,s71c6006,payroll,people.payroll,D,سند إنهاء الخدمة,,A,document in an in-scope module,,28,13,4,0,yes
+people.payroll.s901afe4,s901afe4,payroll,people.payroll,D,مستند تصفية مستحقات,,A,document in an in-scope module,,25,12,4,0,yes
+people.hr.s5100826,s5100826,hr,people.hr,M,نوع معاملة,,A,named by legacy logic,server/reference-data.cjs,28,12,4,0,yes
+people.hr.s00c4da4,s00c4da4,hr,people.hr,D,خطاب تعريف,,A,document in an in-scope module,,21,13,4,0,yes
+people.hr.sdef31d3,sdef31d3,hr,people.hr,D,خطاب تعريف موظف,,A,document in an in-scope module,,21,13,4,0,yes
+people.hr.s612b2a5,s612b2a5,hr,people.hr,D,طلب سداد مدفوعات,,A,document in an in-scope module,,22,13,5,0,yes
+people.hr.sa5b2805,sa5b2805,hr,people.hr,D,طلب تجديد إقامة,,A,document in an in-scope module,,32,12,3,0,yes
+people.hr.s96236b8,s96236b8,hr,people.hr,D,تسجيل قدوم موظف,,A,document in an in-scope module,,39,16,8,0,yes
+people.hr.s4c953ea,s4c953ea,hr,people.hr,D,طلب نقل كفالة موظف,,A,document in an in-scope module,,27,12,3,12,yes
+people.hr.sa136565,sa136565,hr,people.hr,D,طلب نقل كفالة,,A,document in an in-scope module,,27,12,3,12,yes
+people.hr.aggregated-sponsorship-transfer-document,s7d2ba5b,hr,people.hr,D,سند نقل كفالة مجمع,Aggregated Sponsorship Transfer Document,A,document in an in-scope module,,27,12,3,12,yes
+people.hr.sbf8ff2e,sbf8ff2e,hr,people.hr,M,مادة لائحة إدارية,,B,simple master without logic of its own,,29,10,2,19,yes
+people.hr.violation-list,s6902d65,hr,people.hr,M,لائحة المخالفات,Violation List,B,simple master without logic of its own,,10,6,1,0,no
+people.hr.violation-item,s7b7c20d,hr,people.hr,M,بند مخالفة,Violation Item,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+people.hr.penalty-request,s29d2fdd,hr,people.hr,D,طلب جزاء,Penalty Request,A,document in an in-scope module,,15,11,3,0,no
+people.hr.penalty-document,s22ece90,hr,people.hr,D,سند جزاء,Penalty Document,A,document in an in-scope module,,15,11,3,0,no
+people.hr.s1cc4895,s1cc4895,hr,people.hr,D,سند إضافة موظف,,A,document in an in-scope module,,25,14,5,0,yes
+sales.point-of-sale.scb63632,scb63632,pos,sales.point-of-sale,M,ماكينة,,B,simple master without logic of its own,,15,8,2,1,yes
+sales.point-of-sale.s1426d71,s1426d71,pos,sales.point-of-sale,S,إعدادات نقاط البيع,,B,settings without logic of its own,,31,6,3,0,yes
+sales.point-of-sale.s898d41f,s898d41f,pos,sales.point-of-sale,M,صالة نقاط البيع,,B,simple master without logic of its own,,10,6,1,0,no
+sales.point-of-sale.s01bba80,s01bba80,pos,sales.point-of-sale,S,إعدادات الخدمة السياحية في نقاط البيع,,B,settings without logic of its own,,91,22,22,0,yes
+sales.point-of-sale.s889c4f9,s889c4f9,pos,sales.point-of-sale,S,إعدادات الحد الأدنى للطلب في نقاط البيع,,B,settings without logic of its own,,5,2,0,0,no
+sales.point-of-sale.sc27415d,sc27415d,pos,sales.point-of-sale,M,سبب الإرجاع,,A,named by legacy logic,server/pos.cjs server/reference-data.cjs,10,6,1,0,no
+sales.point-of-sale.s3b29e4c,s3b29e4c,pos,sales.point-of-sale,M,سبب الهالك,,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+sales.point-of-sale.s27d932d,s27d932d,pos,sales.point-of-sale,M,مواصفات باركود أصناف نقاط البيع,,B,simple master without logic of its own,,15,6,1,5,yes
+sales.point-of-sale.s2ff5189,s2ff5189,pos,sales.point-of-sale,S,إعدادات الحفظ في نقاط البيع,,B,settings without logic of its own,,5,2,0,0,no
+sales.point-of-sale.s6a0067e,s6a0067e,pos,sales.point-of-sale,S,إعدادات أولوية نقل البيانات للماكينة,,B,settings without logic of its own,,4,0,0,0,yes
+deferred.realestate.s8fa91d6,s8fa91d6,realestate,deferred.realestate,M,مشروع استثمار عقاري,,C,module deferred by target-architecture §6,,14,7,1,4,yes
+deferred.realestate.s26fb8fb,s26fb8fb,realestate,deferred.realestate,M,مربع,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.realestate.s5154788,s5154788,realestate,deferred.realestate,M,بلوك,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.realestate.s96349c1,s96349c1,realestate,deferred.realestate,M,قطعة أرض,,C,module deferred by target-architecture §6,,12,6,1,2,yes
+deferred.realestate.s8c2eb97,s8c2eb97,realestate,deferred.realestate,M,مبنى استثمار عقاري,,C,module deferred by target-architecture §6,,14,7,2,4,yes
+deferred.realestate.s3003e20,s3003e20,realestate,deferred.realestate,M,طابق استثمار عقاري,,C,module deferred by target-architecture §6,,14,7,2,4,yes
+deferred.realestate.s9c7dcc5,s9c7dcc5,realestate,deferred.realestate,M,وحدة استثمار عقاري,,C,module deferred by target-architecture §6,,14,7,2,4,yes
+deferred.realestate.scc13c8d,scc13c8d,realestate,deferred.realestate,M,وحدة مجمعة,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.realestate.s26d6eec,s26d6eec,realestate,deferred.realestate,M,نموذج وحدة,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.realestate.sdb4ed65,sdb4ed65,realestate,deferred.realestate,M,مالك - مشتري,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.realestate.sa681579,sa681579,realestate,deferred.realestate,M,بنود تعاقد قياسيه,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.realestate.sf6c57d5,sf6c57d5,realestate,deferred.realestate,D,سند تحويل ملكية,,C,module deferred by target-architecture §6,,20,12,4,3,yes
+deferred.realestate.s38ef8e5,s38ef8e5,realestate,deferred.realestate,D,حجز مؤقت,,C,module deferred by target-architecture §6,,17,11,3,2,yes
+deferred.realestate.s0405edf,s0405edf,realestate,deferred.realestate,M,قائمة أسعار استثمار عقاري,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.realestate.s246d6ad,s246d6ad,realestate,deferred.realestate,D,مستند حجز استثمار عقاري,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.sd484c30,sd484c30,realestate,deferred.realestate,D,عقد بيع,,C,module deferred by target-architecture §6,,20,14,3,0,yes
+deferred.realestate.s5c58dcf,s5c58dcf,realestate,deferred.realestate,D,تسليم وحدة,,C,module deferred by target-architecture §6,,17,11,3,2,yes
+deferred.realestate.s6945b83,s6945b83,realestate,deferred.realestate,D,محضر استلام,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.sae9e330,sae9e330,realestate,deferred.realestate,D,تكلفة ما بعد التسليم,,C,module deferred by target-architecture §6,,17,11,3,2,yes
+deferred.realestate.sa1ea27f,sa1ea27f,realestate,deferred.realestate,D,سند تنازل عن ملكية,,C,module deferred by target-architecture §6,,18,13,3,3,yes
+deferred.realestate.s91847e0,s91847e0,realestate,deferred.realestate,D,عقد إيجار,,C,module deferred by target-architecture §6,,25,12,4,0,yes
+deferred.realestate.sb359598,sb359598,realestate,deferred.realestate,D,انهاء عقد ايجار,,C,module deferred by target-architecture §6,,23,11,3,8,yes
+deferred.realestate.s5ec9de2,s5ec9de2,realestate,deferred.realestate,D,سند تحصيل,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.sb3ba6c8,sb3ba6c8,realestate,deferred.realestate,D,طلب تحصيل,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.s29c8970,s29c8970,realestate,deferred.realestate,D,سند تحصيل مجمع,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.s894f1b7,s894f1b7,realestate,deferred.realestate,D,طلب صرف للبنك,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.s8464f19,s8464f19,realestate,deferred.realestate,D,طلب صرف للمالك,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.sb3b8e58,sb3b8e58,realestate,deferred.realestate,D,سند إعفاء إيجار,,C,module deferred by target-architecture §6,,17,11,3,2,yes
+deferred.realestate.s56a2bae,s56a2bae,realestate,deferred.realestate,D,سند سداد عائد,,C,module deferred by target-architecture §6,,17,11,3,2,yes
+deferred.realestate.s894fded,s894fded,realestate,deferred.realestate,D,سند غرامة,,C,module deferred by target-architecture §6,,23,11,3,8,yes
+deferred.realestate.sb6e36ce,sb6e36ce,realestate,deferred.realestate,M,صندوق الصيانة العقاري,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.realestate.s59feb04,s59feb04,realestate,deferred.realestate,D,أرباح صندوق,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.s796ef7e,s796ef7e,realestate,deferred.realestate,D,إثبات استحقاق الصيانة,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.s56372d8,s56372d8,realestate,deferred.realestate,D,مصروف صيانة,,C,module deferred by target-architecture §6,,23,12,4,3,yes
+deferred.realestate.s3f39453,s3f39453,realestate,deferred.realestate,M,صندوق استثمار عقاري,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.realestate.s7e13691,s7e13691,realestate,deferred.realestate,D,سند إضافة تمويل إلى صندوق الاستثمار,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.s3766e7d,s3766e7d,realestate,deferred.realestate,D,سند خروج مستثمرين,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.seba36c8,seba36c8,realestate,deferred.realestate,D,سند تعلية عقار,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.s67ace66,s67ace66,realestate,deferred.realestate,D,سند إعادة تقييم عقارات,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.realestate.s34db797,s34db797,realestate,deferred.realestate,D,عقد استثمار زراعي,,C,module deferred by target-architecture §6,,21,13,4,6,yes
+deferred.realestate.sb27fc87,sb27fc87,realestate,deferred.realestate,D,مستند استحقاق,,C,module deferred by target-architecture §6,,15,11,3,0,no
+contracting.s3921f7d,s3921f7d,contracting,contracting,M,مشروع مقاولات,,A,named by legacy logic,server/access.cjs server/costs.cjs server/equipment.cjs server/flow.cjs server/links.cjs server/retention.cjs,26,12,1,13,yes
+contracting.s89f6156,s89f6156,contracting,contracting,M,بند قياسي,,A,named by legacy logic,server/links.cjs,22,11,3,12,yes
+contracting.sf2b941d,sf2b941d,contracting,contracting,M,بند تكلفة مقاولات,,A,named by legacy logic,server/contracting.cjs server/contracts.cjs server/costs.cjs server/gl.cjs server/links.cjs server/seed.cjs server/treasury.cjs server/workforce.cjs,10,6,1,0,no
+contracting.sb1df433,sb1df433,contracting,contracting,D,كراسة الشروط,,A,document in an in-scope module,,17,11,3,2,yes
+contracting.s7cf0f41,s7cf0f41,contracting,contracting,D,كارت التحليل,,A,document in an in-scope module,,23,14,6,8,yes
+contracting.sbb65854,sbb65854,contracting,contracting,M,شرط قياسي,,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+contracting.sdad2798,sdad2798,contracting,contracting,M,مجموعة الشروط القياسية,,B,simple master without logic of its own,,17,6,1,7,yes
+contracting.sb366124,sb366124,contracting,contracting,M,قائمة أسعار المقاولات,,B,simple master without logic of its own,,18,11,2,8,yes
+contracting.s58ccacb,s58ccacb,contracting,contracting,M,مرحلة مقاولة,,A,named by legacy logic,server/links.cjs server/reference-data.cjs,10,6,1,0,no
+contracting.s14ec4ec,s14ec4ec,contracting,contracting,M,مجموعة مراحل,,A,named by legacy logic,server/links.cjs,11,7,2,1,yes
+contracting.sc342efd,sc342efd,contracting,contracting,M,منطقة عمل مقاولات,,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+contracting.s9ea7d12,s9ea7d12,contracting,contracting,M,نموذج عقد مقاولات,,B,simple master without logic of its own,,13,6,1,3,yes
+contracting.s694f0f8,s694f0f8,contracting,contracting,M,مقاول باطن,,A,named by legacy logic,server/bankops.cjs server/contracting.cjs server/control.cjs server/fi.cjs server/fleet.cjs server/flow.cjs server/gl.cjs server/ledger.cjs server/links.cjs server/org.cjs server/parties.cjs server/retention.cjs server/workforce.cjs,23,10,2,8,yes
+contracting.s3ca157e,s3ca157e,contracting,contracting,M,إستشاري,,A,named by legacy logic,server/links.cjs server/org.cjs,19,8,3,4,yes
+contracting.s3b99568,s3b99568,contracting,contracting,D,طلب تعديل بيانات المقاول,,A,document in an in-scope module,,20,14,6,4,yes
+contracting.s1c51c5b,s1c51c5b,contracting,contracting,M,وحدة قياس مقاولات,,A,named by legacy logic,server/reference-data.cjs,28,12,4,18,yes
+contracting.sff34170,sff34170,contracting,contracting,M,مهمة مقاولات,,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+contracting.s9b1de44,s9b1de44,contracting,contracting,M,تصنيف بند مقاولة,,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+contracting.s301859d,s301859d,contracting,contracting,M,سبب غرامة مقاولات,,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+contracting.sc4cafef,sc4cafef,contracting,contracting,M,بند مستخلص ضريبي,,B,simple master without logic of its own,,15,7,2,5,yes
+contracting.s97808b3,s97808b3,contracting,contracting,D,أمر شغل مقاولات,,A,document in an in-scope module,,15,11,3,0,no
+contracting.s3012968,s3012968,contracting,contracting,D,مقايسة مقاولات,,A,document in an in-scope module,,17,12,3,2,yes
+contracting.s85792a5,s85792a5,contracting,contracting,M,عقد مشروع,,A,named by legacy logic,server/contracting.cjs server/contracts.cjs server/flow.cjs server/links.cjs,29,13,2,19,yes
+contracting.s0334920,s0334920,contracting,contracting,D,تعديل عقد مشروع,,A,document in an in-scope module,,15,11,3,0,no
+contracting.s8b176c2,s8b176c2,contracting,contracting,D,حصر كميات مشروع,,A,document in an in-scope module,,28,13,4,13,yes
+contracting.s5a72019,s5a72019,contracting,contracting,D,مستخلص مشروع,,A,named by legacy logic,server/contracting.cjs server/flow.cjs server/links.cjs server/retention.cjs,39,15,3,17,yes
+contracting.sa5c95db,sa5c95db,contracting,contracting,D,دفعة مشروع مقدمة,,A,document in an in-scope module,,23,11,3,8,yes
+contracting.s15fa74e,s15fa74e,contracting,contracting,D,سند غرامة عقد مشروع,,A,document in an in-scope module,,22,13,4,7,yes
+sales.s5f6426f,s5f6426f,sales,sales,M,نموذج طلب,,B,simple master without logic of its own,,10,6,1,0,no
+contracting.sdb53019,sdb53019,contracting,contracting,D,طلب رفع مقاسات,,A,document in an in-scope module,,15,11,3,0,no
+contracting.sa4836ef,sa4836ef,contracting,contracting,D,اعتماد العميل للصنف,,A,document in an in-scope module,,15,11,3,0,no
+contracting.se767262,se767262,contracting,contracting,D,خطاب تسليم مشروع,,A,document in an in-scope module,,15,11,3,0,no
+contracting.sa1c231d,sa1c231d,contracting,contracting,M,عقد مقاول باطن,,A,named by legacy logic,server/contracting.cjs server/costs.cjs server/flow.cjs server/links.cjs,24,12,2,14,yes
+contracting.s33f12aa,s33f12aa,contracting,contracting,D,تعديل عقد مقاول باطن,,A,named by legacy logic,server/links.cjs,21,12,4,6,yes
+contracting.se9a00b2,se9a00b2,contracting,contracting,D,حصر كميات مقاول باطن,,A,named by legacy logic,server/links.cjs,19,11,3,4,yes
+contracting.s9dd28a6,s9dd28a6,contracting,contracting,D,مستخلص مقاول باطن,,A,named by legacy logic,server/contracting.cjs server/costs.cjs server/flow.cjs server/links.cjs server/retention.cjs,46,19,4,24,yes
+contracting.s45c93f8,s45c93f8,contracting,contracting,D,سند غرامة عقد مقاول باطن,,A,named by legacy logic,server/links.cjs,22,12,3,7,yes
+contracting.s446f86d,s446f86d,contracting,contracting,M,موازنة مقاولات تقديرية,,B,simple master without logic of its own,,23,11,3,13,yes
+contracting.se1b8eae,se1b8eae,contracting,contracting,M,موازنة مقاولات تنفيذية,,B,simple master without logic of its own,,15,6,1,5,yes
+contracting.s5247692,s5247692,contracting,contracting,D,طلب شراء خامات من الموازنة التنفيذية,,A,document in an in-scope module,,21,14,6,6,yes
+project-control.s5446c02,s5446c02,projects,project-control,M,مرحلة,,A,named by legacy logic,server/reference-data.cjs,12,7,2,2,yes
+project-control.s28d97b7,s28d97b7,projects,project-control,M,مشروع إداري,,A,named by legacy logic,server/access.cjs server/costs.cjs server/equipment.cjs server/flow.cjs server/links.cjs server/retention.cjs,18,7,2,8,yes
+project-control.s3bdc787,s3bdc787,projects,project-control,M,قالب مشروع,,B,simple master without logic of its own,,18,8,3,8,yes
+project-control.sac6519a,sac6519a,projects,project-control,M,مرحلة مشروع,,A,named by legacy logic,server/links.cjs,15,7,1,5,yes
+project-control.sb36e7ff,sb36e7ff,projects,project-control,D,تمديد مرحلة مشروع,,A,document in an in-scope module,,18,12,3,3,yes
+project-control.s3b4f9d3,s3b4f9d3,projects,project-control,M,الاجراء,,B,simple master without logic of its own,,19,10,1,8,yes
+project-control.sf1ae786,sf1ae786,projects,project-control,M,مهمة مشروع,,B,simple master without logic of its own,,33,10,1,21,yes
+project-control.sa42473d,sa42473d,projects,project-control,D,تنفيذ مهام,,A,document in an in-scope module,,40,17,6,25,yes
+project-control.sfa854dc,sfa854dc,projects,project-control,D,طلب تنفيذ مهام,,A,document in an in-scope module,,15,11,3,0,no
+project-control.s022939d,s022939d,projects,project-control,D,موافقة على تنفيذ مهمة,,A,document in an in-scope module,,23,12,4,8,yes
+project-control.s7ea04b0,s7ea04b0,projects,project-control,D,فاتورة المشروع,,A,document in an in-scope module,,20,15,6,5,yes
+finance.assets.sd1b0eb5,sd1b0eb5,assets,finance.assets,M,نوع أصل,,A,named by legacy logic,server/reference-data.cjs server/seed.cjs,10,6,1,0,no
+finance.assets.s9247fbd,s9247fbd,assets,finance.assets,M,تصنيف أصل ثابت 5..1,,B,simple master without logic of its own,,14,8,3,4,yes
+finance.assets.sbda8a48,sbda8a48,assets,finance.assets,M,نوع مكون أصل,,A,named by legacy logic,server/reference-data.cjs,16,6,1,6,yes
+finance.assets.sa2b52bb,sa2b52bb,assets,finance.assets,M,سند إنشاء أصول,,B,simple master without logic of its own,,19,10,3,9,yes
+finance.assets.s487c498,s487c498,assets,finance.assets,D,طلب شراء أصل,,A,document in an in-scope module,,26,15,5,1,yes
+finance.assets.s3284883,s3284883,assets,finance.assets,D,سند شراء أصل ثابت,,A,document in an in-scope module,,37,20,7,0,yes
+finance.assets.sd8861d3,sd8861d3,assets,finance.assets,D,سند استلام أصل مبدئي,,A,document in an in-scope module,,19,14,4,0,yes
+finance.assets.s078d0c6,s078d0c6,assets,finance.assets,D,مستند أستلام أصل,,A,document in an in-scope module,,19,14,4,0,yes
+finance.assets.s9604f85,s9604f85,assets,finance.assets,D,أفتتاح أصل ثابت,,A,document in an in-scope module,,35,15,5,9,yes
+finance.assets.s2d357c8,s2d357c8,assets,finance.assets,D,تعديل أفتتاح أصل ثابت,,A,document in an in-scope module,,15,11,3,0,no
+finance.assets.sef03c13,sef03c13,assets,finance.assets,D,سند استلام وتسليم عهد,,A,document in an in-scope module,,23,13,5,1,yes
+finance.assets.s34f7daa,s34f7daa,assets,finance.assets,D,سند إهلاك,,A,document in an in-scope module,,15,11,3,0,no
+finance.assets.sd9c4a34,sd9c4a34,assets,finance.assets,D,سند إهلاك مجمع,,A,document in an in-scope module,,15,11,3,0,no
+finance.assets.s5a4b728,s5a4b728,assets,finance.assets,D,مستند منع اهلاك اصول,,A,document in an in-scope module,,15,11,3,0,no
+finance.assets.s2d699a9,s2d699a9,assets,finance.assets,D,سند الإضافة و الإستبعاد,,A,document in an in-scope module,,15,11,3,0,no
+finance.assets.sd7b5483,sd7b5483,assets,finance.assets,M,خصائص أصل ثابت,,B,simple master without logic of its own,,10,6,1,0,no
+finance.assets.sfcd03da,sfcd03da,assets,finance.assets,D,سند نقل الأصل,,A,document in an in-scope module,,22,17,5,7,yes
+finance.assets.s9a58045,s9a58045,assets,finance.assets,D,طلب نقل أصل,,A,document in an in-scope module,,15,11,3,0,no
+finance.assets.sb0dcda9,sb0dcda9,assets,finance.assets,D,سند خروج أصول,,A,document in an in-scope module,,20,14,4,5,yes
+finance.assets.sb042a57,sb042a57,assets,finance.assets,D,مستند جرد أصول,,A,document in an in-scope module,,15,11,3,0,no
+finance.assets.s8ea517f,s8ea517f,assets,finance.assets,D,تخلص من الأصل,,A,document in an in-scope module,,17,12,3,2,yes
+finance.assets.s11ee4cc,s11ee4cc,assets,finance.assets,D,سند تخلص جزئي من أصل,,A,document in an in-scope module,,20,12,3,5,yes
+finance.assets.s18101dc,s18101dc,assets,finance.assets,D,سند تخلص مجمع,,A,document in an in-scope module,,19,13,4,4,yes
+finance.assets.custody-type,s53fe569,assets,finance.assets,M,نوع العهدة,Custody Type,A,named by legacy logic,server/reference-data.cjs,11,6,1,0,yes
+finance.assets.custody,s03ac51c,assets,finance.assets,M,عهدة,Custody,B,simple master without logic of its own,,28,10,3,0,yes
+finance.assets.custody-purchase-document,s8b78b57,assets,finance.assets,D,شراء عهدة,Custody purchase document,A,document in an in-scope module,,21,11,3,0,yes
+finance.assets.custody-disposal,s557a07f,assets,finance.assets,D,تخلص من العهدة,Custody Disposal,A,document in an in-scope module,,22,12,3,0,yes
+finance.assets.sc76eec7,sc76eec7,assets,finance.assets,M,نوع الصيانة,,A,named by legacy logic,server/reference-data.cjs,14,6,1,2,yes
+finance.assets.sce02333,sce02333,assets,finance.assets,M,نقاط اختبار صيانة,,B,simple master without logic of its own,,13,6,1,1,yes
+finance.assets.s10f60e1,s10f60e1,assets,finance.assets,M,بنود الصيانة,,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+finance.assets.s152f25b,s152f25b,assets,finance.assets,M,خطه الصيانة,,B,simple master without logic of its own,,18,7,1,8,yes
+finance.assets.s0ca0160,s0ca0160,assets,finance.assets,D,طلب سجل صيانة,,A,document in an in-scope module,,31,13,4,16,yes
+finance.assets.sf35555a,sf35555a,assets,finance.assets,M,سجل صيانة,,B,simple master without logic of its own,,10,6,1,0,no
+service-center.sf1492aa,sf1492aa,service,service-center,D,طلب خدمة,,A,document in an in-scope module,,21,11,3,6,yes
+service-center.s96cdca2,s96cdca2,service,service-center,M,تعديل مقايسة,,B,simple master without logic of its own,,10,6,1,0,no
+service-center.s1cc557b,s1cc557b,service,service-center,D,أمر شغل,,A,document in an in-scope module,,26,13,4,11,yes
+service-center.sb3137fd,sb3137fd,service,service-center,D,إغلاق أمر شغل,,A,document in an in-scope module,,17,11,3,2,yes
+service-center.sfa3908b,sfa3908b,service,service-center,M,سجل قراءة العداد,,B,simple master without logic of its own,,27,9,3,17,yes
+service-center.s9cb2b6c,s9cb2b6c,service,service-center,D,افتتاحي مهمات منتج,,A,document in an in-scope module,,15,11,3,0,no
+service-center.se3868bf,se3868bf,service,service-center,D,تنفيذ أمر الشغل,,A,document in an in-scope module,,15,11,3,0,no
+service-center.saf941cc,saf941cc,service,service-center,D,حضور / انصراف,,A,document in an in-scope module,,19,12,3,0,yes
+service-center.sc2677c8,sc2677c8,service,service-center,M,حملة إستدعاء,,B,simple master without logic of its own,,14,6,1,0,yes
+service-center.s9ce208f,s9ce208f,service,service-center,S,إعدادات طوابير الخدمة,,B,settings without logic of its own,,22,5,5,1,yes
+service-center.s2ddf196,s2ddf196,service,service-center,M,فرع خدمة طوابير,,B,simple master without logic of its own,,14,7,2,0,yes
+service-center.sb7cb708,sb7cb708,service,service-center,M,أصل تأجيرى,,B,simple master without logic of its own,,18,8,2,0,yes
+deferred.cars.s0810888,s0810888,cars,deferred.cars,M,السياره,,C,module deferred by target-architecture §6,,21,8,3,0,yes
+deferred.cars.s1098409,s1098409,cars,deferred.cars,S,إعدادت حالة حاله السياره,,C,module deferred by target-architecture §6,,5,1,1,0,yes
+deferred.cars.sa3ff4fa,sa3ff4fa,cars,deferred.cars,D,أمر شراء سيارة,,C,module deferred by target-architecture §6,,67,30,9,49,yes
+deferred.cars.sdd66dc8,sdd66dc8,cars,deferred.cars,D,فاتورة مشتريات,,C,module deferred by target-architecture §6,server/ai.cjs server/control.cjs server/costs.cjs server/flow.cjs server/ledger.cjs server/links.cjs server/matching.cjs server/retention.cjs server/store.cjs,68,31,9,49,yes
+deferred.cars.s34e62ac,s34e62ac,cars,deferred.cars,D,توريد سيارة,,C,module deferred by target-architecture §6,,20,11,3,0,yes
+deferred.cars.s73782ae,s73782ae,cars,deferred.cars,D,فاتورة شراء سيارة,,C,module deferred by target-architecture §6,,67,30,9,49,yes
+deferred.cars.sb972fea,sb972fea,cars,deferred.cars,D,مردود مشتريات سيارة,,C,module deferred by target-architecture §6,,67,30,9,49,yes
+deferred.cars.sfafd3cd,sfafd3cd,cars,deferred.cars,D,طلب عرض أسعار سيارة,,C,module deferred by target-architecture §6,,69,30,7,53,yes
+deferred.cars.s57310d5,s57310d5,cars,deferred.cars,D,أمر بيع سيارة,,C,module deferred by target-architecture §6,,69,30,7,53,yes
+deferred.cars.s54d6c8e,s54d6c8e,cars,deferred.cars,D,اعتماد بيع سيارة,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.cars.se70466c,se70466c,cars,deferred.cars,D,تخصيص سيارة,,C,module deferred by target-architecture §6,,20,16,8,0,yes
+deferred.cars.s72e9add,s72e9add,cars,deferred.cars,D,إلغاء تخصيص سيارة,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.cars.s37a81af,s37a81af,cars,deferred.cars,D,فاتورة مبيعات سيارة مبدئية,,C,module deferred by target-architecture §6,,69,30,7,53,yes
+deferred.cars.s87b86b2,s87b86b2,cars,deferred.cars,D,فاتورة مبيعات سيارة,,C,module deferred by target-architecture §6,,69,30,7,53,yes
+deferred.cars.sa1fbbda,sa1fbbda,cars,deferred.cars,D,تسليم سيارة نهائي,,C,module deferred by target-architecture §6,,19,11,3,3,yes
+deferred.cars.sbbac060,sbbac060,cars,deferred.cars,D,إلغاء تسليم سيارة نهائي,,C,module deferred by target-architecture §6,,19,11,3,3,yes
+deferred.cars.s825b44d,s825b44d,cars,deferred.cars,D,مردود مبيعات سيارة,,C,module deferred by target-architecture §6,,69,30,7,53,yes
+deferred.cars.s18447a5,s18447a5,cars,deferred.cars,D,طلب خطاب مرور سيارة,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.cars.sf449b75,sf449b75,cars,deferred.cars,D,خطاب مرور سيارة,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.cars.s4492f0a,s4492f0a,cars,deferred.cars,D,إلغاء طلب خطاب مرور سيارة,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.cars.s55bcea8,s55bcea8,cars,deferred.cars,D,إلغاء خطاب مرور سيارة,,C,module deferred by target-architecture §6,,15,11,3,0,no
+crm.crm-lead,s6d7613f,crm,crm,M,خيط بيع,CRM Lead,B,simple master without logic of its own,,35,15,6,4,yes
+crm.crm-potential,sd975112,crm,crm,M,فرصة,CRM Potential,B,simple master without logic of its own,,10,6,1,0,no
+crm.analysis,sd8a6dfc,crm,crm,M,تحليل,Analysis,B,simple master without logic of its own,,16,9,3,3,yes
+crm.s22f595e,s22f595e,crm,crm,M,مشروع,,A,named by legacy logic,server/access.cjs server/costs.cjs server/equipment.cjs server/flow.cjs server/links.cjs server/retention.cjs,16,9,3,3,yes
+crm.development-request,sd3872c3,crm,crm,D,طلب تطوير,Development request,A,document in an in-scope module,,17,11,3,2,yes
+crm.s6ffd95c,s6ffd95c,crm,crm,D,اتصال,,A,document in an in-scope module,,25,13,4,10,yes
+crm.sb83f4ff,sb83f4ff,crm,crm,D,الزيارة,,A,document in an in-scope module,,17,11,3,2,yes
+crm.s9b15f7e,s9b15f7e,crm,crm,D,طلب زيارة,,A,document in an in-scope module,,15,11,3,0,no
+crm.s2ffe40d,s2ffe40d,crm,crm,D,خطة عمل,,A,document in an in-scope module,,28,15,7,9,yes
+crm.s8992f36,s8992f36,crm,crm,M,مهمة خدمة عملاء,,B,simple master without logic of its own,,17,8,3,7,yes
+crm.trouble-ticket,sc539036,crm,crm,D,طلب دعم,Trouble Ticket,A,document in an in-scope module,,19,11,3,4,yes
+crm.ticket-follow-up,s4bb85d1,crm,crm,D,متابعة طلب دعم,Ticket Follow Up,A,document in an in-scope module,,19,11,3,0,yes
+crm.ticket-execution,sf6dac7c,crm,crm,D,تنفيذ طلب دعم,Ticket Execution,A,document in an in-scope module,,20,11,3,5,yes
+crm.crm-service-contract,sd2043bd,crm,crm,D,عقد خدمة,CRM Service Contract,A,document in an in-scope module,,23,11,3,8,yes
+crm.s2bff5a9,s2bff5a9,crm,crm,M,الة,,B,simple master without logic of its own,,46,14,6,12,yes
+crm.s10d928e,s10d928e,crm,crm,M,خدمة صيانة ماكينة,,B,simple master without logic of its own,,15,6,1,0,yes
+crm.s4db63c0,s4db63c0,crm,crm,M,قالب مهام,,B,simple master without logic of its own,,13,7,2,1,yes
+crm.s01de6b6,s01de6b6,crm,crm,D,عقد صيانة,,A,document in an in-scope module,,21,12,4,6,yes
+crm.sf27dda6,sf27dda6,crm,crm,D,خطة عمل صيانة,,A,document in an in-scope module,,19,12,4,4,yes
+crm.s33e42d5,s33e42d5,crm,crm,D,بلاغ صيانة,,A,document in an in-scope module,,24,13,4,9,yes
+crm.sf192b0c,sf192b0c,crm,crm,D,مقايسة صيانة,,A,document in an in-scope module,,15,11,3,0,no
+crm.maintenance-service,s4986e77,crm,crm,M,خدمة صيانة,Maintenance Service,B,simple master without logic of its own,,14,8,2,0,yes
+crm.s4df97cd,s4df97cd,crm,crm,M,وسيط,,B,simple master without logic of its own,,14,7,2,0,yes
+crm.s7070c8d,s7070c8d,crm,crm,M,وكيل,,B,simple master without logic of its own,,10,6,1,0,no
+crm.s7d56a98,s7d56a98,crm,crm,M,شركة منافسة,,B,simple master without logic of its own,,14,8,2,2,yes
+crm.sd0b63c5,sd0b63c5,crm,crm,M,صنف شركة منافسة,,B,simple master without logic of its own,,10,6,1,0,no
+crm.s8e9db22,s8e9db22,crm,crm,M,ضمان,,B,simple master without logic of its own,,20,7,2,5,yes
+crm.s466ad6d,s466ad6d,crm,crm,M,سؤال شائع,,B,simple master without logic of its own,,17,7,2,2,yes
+people.payroll.sa803680,sa803680,payroll,people.payroll,M,الأقسام الوظيفية,,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+deferred.travel.s049b3ee,s049b3ee,travel,deferred.travel,M,برنامج سياحي,,C,module deferred by target-architecture §6,,42,10,2,7,yes
+deferred.travel.sae58f05,sae58f05,travel,deferred.travel,D,رحلة سياحية,,C,module deferred by target-architecture §6,,66,18,7,15,yes
+deferred.travel.s767a9fe,s767a9fe,travel,deferred.travel,D,قسيمة فندق,,C,module deferred by target-architecture §6,,35,11,3,10,yes
+deferred.travel.sa609f7d,sa609f7d,travel,deferred.travel,D,قسيمة مطعم,,C,module deferred by target-architecture §6,,21,11,3,2,yes
+deferred.education.s3788191,s3788191,education,deferred.education,M,المستوى الرئيسي,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.education.s2d0b5d8,s2d0b5d8,education,deferred.education,M,مادة دراسية,,C,module deferred by target-architecture §6,,29,8,2,3,yes
+deferred.education.s1b4b0a1,s1b4b0a1,education,deferred.education,D,عقد دورة تدريبية,,C,module deferred by target-architecture §6,,21,13,3,6,yes
+deferred.education.s6170060,s6170060,education,deferred.education,D,متابعة يومية,,C,module deferred by target-architecture §6,,22,12,3,2,yes
+deferred.education.s7335329,s7335329,education,deferred.education,D,رصيد درجات,,C,module deferred by target-architecture §6,,20,12,4,0,yes
+deferred.education.sb91c5fd,sb91c5fd,education,deferred.education,M,الوجبات,,C,module deferred by target-architecture §6,,14,6,1,0,yes
+deferred.education.sec65b2c,sec65b2c,education,deferred.education,M,وسيلة نقل,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.education.s6e1888a,s6e1888a,education,deferred.education,D,إجراء سيارة مدرسية,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.education.s1d82313,s1d82313,education,deferred.education,M,خط سير سيارة مدرسية,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.education.s462989e,s462989e,education,deferred.education,M,نوع وجبة مدرسية,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.education.s52342c7,s52342c7,education,deferred.education,M,تفاصيل الوجبات المدرسية,,C,module deferred by target-architecture §6,,36,9,1,0,yes
+deferred.education.s36c816f,s36c816f,education,deferred.education,D,رحلة مدرسية,,C,module deferred by target-architecture §6,,15,11,3,0,no
+platform.s91d8a26,s91d8a26,admin,platform,M,عنصر اللوحة,,B,simple master without logic of its own,,14,8,3,4,yes
+master-data.sfe649ce,sfe649ce,basic,master-data,S,إعدادات تطبيقات الهواتف المحمولة,,B,settings without logic of its own,,182,35,33,24,yes
+master-data.sbad2dfd,sbad2dfd,basic,master-data,D,سند تعريف,,A,document in an in-scope module,,19,12,3,4,yes
+deferred.ecommerce.s8f8efa2,s8f8efa2,ecommerce,deferred.ecommerce,D,مستند تحديث أسعار ماجنتو,,C,module deferred by target-architecture §6,,25,13,4,10,yes
+master-data.s12d0576,s12d0576,basic,master-data,S,إعدادات نقاط المكافأة,,B,settings without logic of its own,,5,2,0,0,no
+deferred.ecommerce.sf6fb332,sf6fb332,ecommerce,deferred.ecommerce,M,موقع شحن الكتروني,,C,module deferred by target-architecture §6,,17,9,3,7,yes
+master-data.s31ae4c5,s31ae4c5,basic,master-data,M,ملاحظة,,A,named by legacy logic,server/fi.cjs,10,6,1,0,no
+master-data.s597bdeb,s597bdeb,basic,master-data,M,ملحوظة مفصلة,,B,simple master without logic of its own,,10,6,1,0,no
+master-data.sb9b8b5b,sb9b8b5b,basic,master-data,M,ملحوظات اجتماع,,B,simple master without logic of its own,,10,6,1,0,no
+master-data.s768515e,s768515e,basic,master-data,M,نوع ملاحظة 1 حتى 5,,B,simple master without logic of its own,,10,6,1,0,no
+master-data.se6d1005,se6d1005,basic,master-data,M,أجندة موظف,,B,simple master without logic of its own,,10,6,1,0,no
+master-data.sf769caa,sf769caa,basic,master-data,M,تصنيف مهمة عمل,,B,simple master without logic of its own,,10,6,1,0,no
+platform.s61ca9d7,s61ca9d7,admin,platform,M,أداة إنشاء عنصر لوحة,,B,simple master without logic of its own,,10,6,1,0,no
+platform.s294acb2,s294acb2,admin,platform,M,فلتر تفاعلي للوحات,,B,simple master without logic of its own,,10,6,1,0,no
+platform.s20c89f8,s20c89f8,admin,platform,S,إعدادات مقارنة الفترات,,B,settings without logic of its own,,5,2,0,0,no
+master-data.s11e8733,s11e8733,basic,master-data,M,محادثات,,B,simple master without logic of its own,,22,7,2,10,yes
+sales.customercategory,sd0f5b37,sales,sales,M,تصنيف عميل,CustomerCategory,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+sales.sa926f91,sa926f91,sales,sales,D,مستند نواقص طلبات العملاء,,A,document in an in-scope module,,18,13,5,3,yes
+sales.sbc2dcd9,sbc2dcd9,sales,sales,D,طلب استبدال مبيعات,,A,document in an in-scope module,,69,30,7,53,yes
+inventory.s5ddf46b,s5ddf46b,inventory,inventory,D,سند إلغاء حجز,,A,document in an in-scope module,,15,11,3,0,no
+sales.s338bf1f,s338bf1f,sales,sales,D,سند تحديث مندوب المبيعات,,A,document in an in-scope module,,15,11,3,0,no
+procurement.s70d2e61,s70d2e61,purchasing,procurement,D,مستند تغيير حالة أمر الشراء,,A,document in an in-scope module,,15,11,3,0,no
+sales.s6062839,s6062839,sales,sales,M,تحديد كميات الصنف للعميل,,B,simple master without logic of its own,,12,6,1,2,yes
+procurement.s00f94ed,s00f94ed,purchasing,procurement,M,تعديل الخصومات,,B,simple master without logic of its own,,19,6,1,9,yes
+procurement.s24f3006,s24f3006,purchasing,procurement,M,أعادة حساب الخصومات,,B,simple master without logic of its own,,14,6,1,4,yes
+inventory.packaging-method-file,s1e60d14,inventory,inventory,M,ملف طريقة تعبئة,Packaging Method File,B,simple master without logic of its own,,14,6,1,4,yes
+inventory.assembly-process-file,se763c9a,inventory,inventory,M,ملف عملية تجميع,Assembly Process File,B,simple master without logic of its own,,10,6,1,0,no
+deferred.hospital.s2aa943f,s2aa943f,hospital,deferred.hospital,M,مبنى مستشفى,,C,module deferred by target-architecture §6,,19,7,2,6,yes
+deferred.hospital.s8ce38f8,s8ce38f8,hospital,deferred.hospital,M,قسم طبى,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s9e024cb,s9e024cb,hospital,deferred.hospital,M,طابق مستشفى,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s472b360,s472b360,hospital,deferred.hospital,M,تصنيف غرفة,,C,module deferred by target-architecture §6,,17,9,3,7,yes
+deferred.hospital.s816cb34,s816cb34,hospital,deferred.hospital,M,درجة الغرفة,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s65e2d98,s65e2d98,hospital,deferred.hospital,M,غرفة مستشفى,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s049a2c0,s049a2c0,hospital,deferred.hospital,M,سرير,,C,module deferred by target-architecture §6,,12,7,1,2,yes
+deferred.hospital.s6b22733,s6b22733,hospital,deferred.hospital,M,عيادة,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s49b2064,s49b2064,hospital,deferred.hospital,M,طبيب,,C,module deferred by target-architecture §6,,12,6,1,1,yes
+deferred.hospital.sb97cad9,sb97cad9,hospital,deferred.hospital,M,تخصص طبي,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s8118524,s8118524,hospital,deferred.hospital,M,فئة مريض,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s0373b13,s0373b13,hospital,deferred.hospital,M,مرض,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s839d613,s839d613,hospital,deferred.hospital,M,نوع الإجراء,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s6c84d3a,s6c84d3a,hospital,deferred.hospital,M,تصنيف طبى,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.sf600c25,sf600c25,hospital,deferred.hospital,M,تصنيف خدمات طبية,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s8e64927,s8e64927,hospital,deferred.hospital,M,الخدمة الطبية,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s2add99a,s2add99a,hospital,deferred.hospital,M,نوع تغذية,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s091f0bc,s091f0bc,hospital,deferred.hospital,M,مضاد حيوى,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s14b3bf3,s14b3bf3,hospital,deferred.hospital,M,جهاز تحليل,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.sa6a8098,sa6a8098,hospital,deferred.hospital,M,نوع تحليل طبي,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.sd5cec91,sd5cec91,hospital,deferred.hospital,M,تصنيف تحليل طبى,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s26050e5,s26050e5,hospital,deferred.hospital,M,اختبار,,C,module deferred by target-architecture §6,server/automation.cjs,10,6,1,0,no
+deferred.hospital.sda060ad,sda060ad,hospital,deferred.hospital,M,أنبوبة اختبار,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s4b323a3,s4b323a3,hospital,deferred.hospital,M,لون أنبوبة الإختبار,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s96dc7fe,s96dc7fe,hospital,deferred.hospital,M,نوع أشعة,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s6c52ace,s6c52ace,hospital,deferred.hospital,M,تصنيف أشعة,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s2a3fe3d,s2a3fe3d,hospital,deferred.hospital,M,نوع العلاج الطبيعى,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s91c1d28,s91c1d28,hospital,deferred.hospital,M,تصنيف علاج طبيعى,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s50f060c,s50f060c,hospital,deferred.hospital,M,نوع عملية جراحية,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s3193d0e,s3193d0e,hospital,deferred.hospital,M,تصنيف عملية جراحية,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s250e3d5,s250e3d5,hospital,deferred.hospital,M,اتفاق عملية,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s1ba077e,s1ba077e,hospital,deferred.hospital,M,بند اتفاق عملية,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s85a2890,s85a2890,hospital,deferred.hospital,M,قائمة أسعار طبية,,C,module deferred by target-architecture §6,,14,6,1,4,yes
+deferred.hospital.s56f70ce,s56f70ce,hospital,deferred.hospital,M,قائمة تكاليف طبية,,C,module deferred by target-architecture §6,,14,6,1,4,yes
+deferred.hospital.sac221e6,sac221e6,hospital,deferred.hospital,M,خصم طبى,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.s45e9817,s45e9817,hospital,deferred.hospital,M,بند تكاليف طبية غير مباشرة,,C,module deferred by target-architecture §6,,14,6,1,4,yes
+deferred.hospital.s5a71482,s5a71482,hospital,deferred.hospital,M,قائمة تكاليف طبية غير مباشرة,,C,module deferred by target-architecture §6,,14,6,1,4,yes
+deferred.hospital.sf415f9f,sf415f9f,hospital,deferred.hospital,D,سند حساب التكلفة الطبية الغير مباشرة الفعلية,,C,module deferred by target-architecture §6,,19,11,3,4,yes
+deferred.hospital.s92bd7be,s92bd7be,hospital,deferred.hospital,D,تغيير خطة أسعار مريض,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.hospital.sab1c147,sab1c147,hospital,deferred.hospital,M,بنك دم,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.sd27e93d,sd27e93d,hospital,deferred.hospital,D,مردودات مستلزمات طبية,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.manufacturing.sales-order,sd9196ec,manufacturing,deferred.manufacturing,D,أمر بيع,Sales Order,C,module deferred by target-architecture §6,server/links.cjs,15,11,3,0,no
+deferred.manufacturing.sales-forecast,sb0caf16,manufacturing,deferred.manufacturing,D,سند توقعات,Sales Forecast,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.manufacturing.manual-demand,s11cfbf7,manufacturing,deferred.manufacturing,D,سند طلب يدوي,Manual Demand,C,module deferred by target-architecture §6,,15,11,3,0,no
+people.payroll.sdcd9ab6,sdcd9ab6,payroll,people.payroll,D,طلب / سند أجازة,,A,document in an in-scope module,,15,11,3,0,no
+people.payroll.s0c37774,s0c37774,payroll,people.payroll,D,طلب / سند سلفة,,A,document in an in-scope module,,15,11,3,0,no
+people.payroll.s4ad80ce,s4ad80ce,payroll,people.payroll,D,سند مباشرة عمل,,A,document in an in-scope module,,15,11,3,0,no
+people.payroll.s9016026,s9016026,payroll,people.payroll,D,طلب / سند إنهاء الخدمة,,A,document in an in-scope module,,15,11,3,0,no
+people.payroll.employee-department,s2f34a21,payroll,people.payroll,M,إدارة موظف,Employee Department,B,simple master without logic of its own,,10,6,1,0,no
+people.payroll.job-position,s7ab5671,payroll,people.payroll,M,الموقع الوظيفي,Job Position,B,simple master without logic of its own,,14,6,1,3,yes
+people.payroll.organizational-position,s05db8bc,payroll,people.payroll,M,درجة وظيفية,Organizational Position,A,named by legacy logic,server/reference-data.cjs,14,6,1,3,yes
+people.hr.skill,s31b3972,hr,people.hr,M,المهارة,Skill,A,named by legacy logic,server/reference-data.cjs,12,6,1,2,yes
+people.hr.experience,sc9a04b2,hr,people.hr,M,خبرة,Experience,B,simple master without logic of its own,,10,6,1,0,no
+people.hr.employee-work-place,scd0ae1d,hr,people.hr,M,مكان عمل,Employee Work Place,A,named by legacy logic,server/reference-data.cjs,10,6,1,0,no
+people.hr.social-insurance-policy,sb18d2f5,hr,people.hr,M,سياسة التأمينات الاجتماعية,Social Insurance Policy,B,simple master without logic of its own,,10,6,1,0,no
+master-data.nationality,sa71817c,basic,master-data,M,جنسية,Nationality,A,named by legacy logic,server/reference-data.cjs server/seed.cjs,10,6,1,0,no
+master-data.employee-group,sf5e84fe,basic,master-data,M,مجموعة موظفين,Employee Group,B,simple master without logic of its own,,10,6,1,0,no
+deferred.education.sponsor,s413827a,education,deferred.education,M,كفيل,Sponsor,C,module deferred by target-architecture §6,,10,6,1,0,no
+people.payroll.s1817c45,s1817c45,payroll,people.payroll,M,قيمة مؤشر أداء,,B,simple master without logic of its own,,15,6,1,0,yes
+people.payroll.s039ff93,s039ff93,payroll,people.payroll,M,قيم المؤشرات اليدوية,,B,simple master without logic of its own,,16,8,3,6,yes
+people.payroll.s427f5c3,s427f5c3,payroll,people.payroll,D,موافقة على مؤشر أداء نظامى,,A,document in an in-scope module,,20,11,3,0,yes
+people.hr.evaluation-elements-group,s5b27a45,hr,people.hr,M,مجموعة نقاط تقييم,Evaluation Elements Group,B,simple master without logic of its own,,10,6,1,0,no
+people.hr.seaf0078,seaf0078,hr,people.hr,D,طلب تقييم موظف,,A,document in an in-scope module,,22,14,4,0,yes
+people.hr.sb601419,sb601419,hr,people.hr,M,تقييم موظف,,B,simple master without logic of its own,,17,9,2,0,yes
+people.hr.training-course,s33d357b,hr,people.hr,M,الدورة التدريبية,Training Course,A,named by legacy logic,server/reference-data.cjs,18,6,1,0,yes
+people.hr.training-plan,s4b1d41c,hr,people.hr,M,خطة التدريب,Training Plan,B,simple master without logic of its own,,15,6,1,5,yes
+people.hr.course-enrollment,s800f034,hr,people.hr,D,تسجيل المتدربين بدورة,Course Enrollment,A,document in an in-scope module,,17,11,3,2,yes
+people.hr.end-training-course,s41101e9,hr,people.hr,D,إنهاء دورة تدريبية,End Training Course,A,document in an in-scope module,,23,11,3,0,yes
+people.hr.course-evaluation,s0b8cac6,hr,people.hr,M,تقييم دورة تدريبية,Course Evaluation,B,simple master without logic of its own,,12,6,1,1,yes
+sales.point-of-sale.pos-cash-drawer,s98d5b34,pos,sales.point-of-sale,D,جرد,POS Cash Drawer,A,document in an in-scope module,,29,12,4,0,yes
+sales.point-of-sale.pos-sales-invoice,s46de101,pos,sales.point-of-sale,D,فاتورة مبيعات نقاط البيع,POS Sales Invoice,A,document in an in-scope module,,15,11,3,0,no
+sales.point-of-sale.held-invoice-pos-order-reservation,s8b8cc17,pos,sales.point-of-sale,D,فاتورة معلقة سند حجز اوردر نقاط بيع,Held Invoice POS Order Reservation,A,document in an in-scope module,,15,11,3,0,no
+sales.point-of-sale.pos-cancel-reservation,s8b6174c,pos,sales.point-of-sale,D,سند إلغاء حجز اوردر نقاط بيع,POS Cancel Reservation,A,document in an in-scope module,,15,11,3,0,no
+sales.point-of-sale.pos-sales-return,sd1db530,pos,sales.point-of-sale,D,مردود نقاط البيع,POS Sales Return,A,document in an in-scope module,,15,11,3,0,no
+sales.point-of-sale.pos-sales-replacement,sc1d9c32,pos,sales.point-of-sale,M,إستبدال مبيعات نقاط البيع,POS Sales Replacement,B,simple master without logic of its own,,10,6,1,0,no
+sales.point-of-sale.nama-pos-return-period-extension,seda64a3,pos,sales.point-of-sale,D,سند تمديد فترة إرجاع مبيعات نقاط البيع,Nama POS Return Period Extension,A,document in an in-scope module,,15,11,3,0,no
+sales.point-of-sale.pos-payment,s94b6567,pos,sales.point-of-sale,D,مصروف نقاط البيع,POS Payment,A,document in an in-scope module,,15,11,3,0,no
+sales.point-of-sale.pos-receipt,s45f389c,pos,sales.point-of-sale,M,مقبوض نقاط البيع,POS Receipt,B,simple master without logic of its own,,10,6,1,0,no
+sales.point-of-sale.pos-stock-receipt,s9820117,pos,sales.point-of-sale,D,توريد نقاط البيع,POS Stock Receipt,A,document in an in-scope module,,15,11,3,0,no
+sales.point-of-sale.pos-stock-transfer-request,s4473187,pos,sales.point-of-sale,D,طلب تحويل مخزني نقاط البيع,POS Stock Transfer Request,A,document in an in-scope module,,15,11,3,0,no
+sales.point-of-sale.point-of-sale-stocktaking-details-document,sb2ce1ef,pos,sales.point-of-sale,M,لجنة جرد نقط بيع,Point of Sale StockTaking Details Document,B,simple master without logic of its own,,10,6,1,0,no
+sales.point-of-sale.shortfalls-document,s483f4f2,pos,sales.point-of-sale,D,مستند النواقص,Shortfalls Document,A,document in an in-scope module,,15,11,3,0,no
+sales.point-of-sale.scrap-document,sbedb3b5,pos,sales.point-of-sale,D,مستند الهوالك,Scrap Document,A,document in an in-scope module,,15,11,3,0,no
+sales.point-of-sale.pos-credit-note,s5e3130b,pos,sales.point-of-sale,D,إشعار دائن نقاط البيع,POS Credit Note,A,document in an in-scope module,,15,11,3,0,no
+sales.point-of-sale.pos-internal-message,s337f019,pos,sales.point-of-sale,M,رسالة نقاط بيع داخليه,POS Internal Message,B,simple master without logic of its own,,10,6,1,0,no
+finance.assets.custody-delivery-document,s9c82124,assets,finance.assets,D,تسليم عهدة,Custody Delivery Document,A,document in an in-scope module,,15,11,3,0,no
+finance.assets.custody-transfer-document,s85d5e9a,assets,finance.assets,D,نقل عهدة,Custody transfer document,A,document in an in-scope module,,15,11,3,0,no
+service-center.s03c7059,s03c7059,service,service-center,M,نقطة فحص,,B,simple master without logic of its own,,10,6,1,0,no
+service-center.s65dce0f,s65dce0f,service,service-center,M,قالب فحص,,B,simple master without logic of its own,,10,6,1,0,no
+service-center.s948f5ee,s948f5ee,service,service-center,D,سند فحص و استلام,,A,document in an in-scope module,,18,11,3,0,yes
+crm.sb2da800,sb2da800,crm,crm,M,حملة,,B,simple master without logic of its own,,18,6,1,0,yes
+crm.s61bd97b,s61bd97b,crm,crm,M,نوع حملة,,B,simple master without logic of its own,,10,6,1,0,no
+crm.sd2b057c,sd2b057c,crm,crm,M,خطة تسويق,,B,simple master without logic of its own,,13,6,1,0,yes
+crm.s0d2c734,s0d2c734,crm,crm,M,هدف تشغيل,,B,simple master without logic of its own,,18,8,1,3,yes
+crm.sf0cb2d5,sf0cb2d5,crm,crm,M,سؤال,,B,simple master without logic of its own,,10,6,1,0,no
+crm.s8dc74f0,s8dc74f0,crm,crm,M,قالب استبيان,,B,simple master without logic of its own,,10,6,1,0,no
+crm.scc63b23,scc63b23,crm,crm,M,استبيان,,B,simple master without logic of its own,,12,6,1,2,yes
+crm.complaint-suggestion,s7091fb3,crm,crm,M,شكوي - إقتراح,Complaint - Suggestion,B,simple master without logic of its own,,10,6,1,0,no
+crm.crm-update-contract-status,s76057b0,crm,crm,D,تغيير حالة عقد خدمة,CRM Update Contract Status,A,document in an in-scope module,,15,11,3,0,no
+crm.maintenance-service-sales-quotation,sc2921bb,crm,crm,D,عرض أسعار خدمة صيانة,Maintenance Service Sales Quotation,A,document in an in-scope module,,15,11,3,0,no
+crm.maintenance-service-sales-order,sf13e53b,crm,crm,D,أمر بيع خدمة صيانة,Maintenance Service Sales Order,A,document in an in-scope module,,15,11,3,0,no
+crm.maintenance-service-contract,se31835f,crm,crm,D,عقد خدمة صيانة,Maintenance Service Contract,A,document in an in-scope module,,15,11,3,0,no
+crm.maintenance-service-work-plan,s608f1f0,crm,crm,D,خطة عمل خدمة صيانة,Maintenance Service Work Plan,A,document in an in-scope module,,15,11,3,0,no
+crm.maintenance-service-notice,sb5631e1,crm,crm,D,بلاغ خدمة صيانة,Maintenance Service Notice,A,document in an in-scope module,,15,11,3,0,no
+crm.maintenance-service-order,se22128e,crm,crm,D,أمر خدمة صيانة,Maintenance Service Order,A,document in an in-scope module,,15,11,3,0,no
+crm.maintenance-service-order-execution,s7bd3045,crm,crm,D,تنفيذ أمر خدمة صيانة,Maintenance Service Order Execution,A,document in an in-scope module,,15,11,3,0,no
+crm.maintenance-service-invoice,s1708185,crm,crm,D,فاتورة خدمة صيانة,Maintenance Service Invoice,A,document in an in-scope module,,15,11,3,0,no
+crm.maintenance-service-invoice-return,sea02fba,crm,crm,D,مردود فاتورة خدمة الصيانة,Maintenance Service Invoice Return,A,document in an in-scope module,,15,11,3,0,no
+platform.mobile.mobile-app-screen-modifier,s2060ca7,mobile,platform.mobile,M,تعديل شاشة التطبيق,Mobile App Screen Modifier,B,simple master without logic of its own,,12,6,1,2,yes
+platform.mobile.mobile-entity-title-modifier,s11c7f46,mobile,platform.mobile,M,طريقة عرض بيانات المستند فى التطبيق,Mobile Entity Title Modifier,B,simple master without logic of its own,,10,6,1,0,no
+platform.mobile.mobile-app-translation-override,sdf1c1ed,mobile,platform.mobile,M,ترجمة حقول تطبيق المحمول,Mobile App Translation Override,B,simple master without logic of its own,,21,7,2,11,yes
+platform.mobile.mobile-app-fields-extra-filter,s2161b8d,mobile,platform.mobile,M,معايير إضافية لفلتر حقول تطبيق المحمول,Mobile App Fields Extra Filter,B,simple master without logic of its own,,12,6,1,2,yes
+platform.performance-optimizer,s1c3c396,admin,platform,S,إعدادات لتحسين الأداء,Performance Optimizer,B,settings without logic of its own,,5,0,0,5,yes
+platform.scb26561,scb26561,admin,platform,M,ملف المعالج,,B,simple master without logic of its own,,13,7,2,3,yes
+master-data.sbee13e8,sbee13e8,basic,master-data,M,منع استعمال سجل,,B,simple master without logic of its own,,17,6,1,7,yes
+master-data.s5e6ee98,s5e6ee98,basic,master-data,M,البحث من الشريط العلوي,,B,simple master without logic of its own,,12,6,1,2,yes
+master-data.se866b31,se866b31,basic,master-data,M,مساعدة الحقول والمساعدات السريعة,,B,simple master without logic of its own,,21,6,1,7,yes
+master-data.sf07193a,sf07193a,basic,master-data,M,الرسائل وحالات الرفض,,B,simple master without logic of its own,,13,6,1,3,yes
+master-data.master-groups,sf31f254,basic,master-data,M,المجموعات,Master Groups,B,simple master without logic of its own,,20,8,3,9,yes
+master-data.criteria-based-validation,sb6bd4d8,basic,master-data,M,التحقق المبني على المعايير,Criteria Based Validation,B,simple master without logic of its own,,23,6,1,11,yes
+master-data.s58dca4d,s58dca4d,basic,master-data,M,الحقول المطلوبة,,B,simple master without logic of its own,,23,8,2,7,yes
+master-data.audit-trail-and-version-history,sc8f7425,basic,master-data,M,سجل التعديل وتاريخ النسخ,Audit Trail and Version History,B,simple master without logic of its own,,25,7,1,9,yes
+master-data.s5086eb7,s5086eb7,basic,master-data,M,المحددات,,B,simple master without logic of its own,,27,14,9,0,yes
+master-data.s7036b31,s7036b31,basic,master-data,M,المستندات والدفاتر,,B,simple master without logic of its own,,69,23,12,0,yes
+master-data.s2b79900,s2b79900,basic,master-data,M,الضرائب والفاتورة الإلكترونية,,B,simple master without logic of its own,,73,6,1,0,yes
+master-data.s1b90cd3,s1b90cd3,basic,master-data,M,الخصومات,,B,simple master without logic of its own,,33,6,1,0,yes
+master-data.s9d61890,s9d61890,basic,master-data,M,المحاسبة والمالية,,B,simple master without logic of its own,,55,15,10,0,yes
+master-data.sd08b6a2,sd08b6a2,basic,master-data,M,العملاء والمبيعات,,B,simple master without logic of its own,,20,11,6,0,yes
+master-data.s6b73f71,s6b73f71,basic,master-data,M,الموافقات والمراجعة,,B,simple master without logic of its own,,29,6,1,0,yes
+master-data.s22332a3,s22332a3,basic,master-data,M,الأمان وتسجيل الدخول,,B,simple master without logic of its own,,53,10,5,0,yes
+master-data.s418097c,s418097c,basic,master-data,M,الأداء والبحث,,B,simple master without logic of its own,,32,6,1,0,yes
+master-data.s6f69c21,s6f69c21,basic,master-data,M,المظهر,,B,simple master without logic of its own,,58,14,8,0,yes
+master-data.s581f8e4,s581f8e4,basic,master-data,M,شاشات الكيانات,,B,simple master without logic of its own,,45,7,2,0,yes
+master-data.s3e1067a,s3e1067a,basic,master-data,M,الإشعارات والمراسلات,,B,simple master without logic of its own,,50,14,3,0,yes
+master-data.s72296d7,s72296d7,basic,master-data,M,التقارير والطباعة,,B,simple master without logic of its own,,63,13,8,0,yes
+master-data.s795d673,s795d673,basic,master-data,M,المرفقات والتخزين,,B,simple master without logic of its own,,28,7,2,0,yes
+master-data.sb280979,sb280979,basic,master-data,M,تفقيط العملات,,B,simple master without logic of its own,,28,7,2,0,yes
+master-data.sc17d4b4,sc17d4b4,basic,master-data,M,تعديل الشاشات,,B,simple master without logic of its own,,32,6,1,22,yes
+master-data.sbe3e5f5,sbe3e5f5,basic,master-data,M,مظهر الحقول وأدوات الإدخال,,B,simple master without logic of its own,,64,8,3,5,yes
+master-data.s73a5fc9,s73a5fc9,basic,master-data,M,الأيقونات والألوان,,B,simple master without logic of its own,,33,6,1,2,yes
+master-data.scce0219,scce0219,basic,master-data,M,قواعد الإدخال والحدود,,B,simple master without logic of its own,,57,6,1,0,yes
+master-data.sac049b9,sac049b9,basic,master-data,M,حقول المراجع والبحث فيها,,B,simple master without logic of its own,,71,6,1,0,yes
+master-data.s108b2a3,s108b2a3,basic,master-data,M,الحقول المحسوبة وتلوين الصفوف,,B,simple master without logic of its own,,38,6,1,1,yes
+master-data.s9ff543a,s9ff543a,basic,master-data,M,الترقيم التلقائي للملفات,,B,simple master without logic of its own,,49,16,11,15,yes
+master-data.s7f91301,s7f91301,basic,master-data,M,رفع القيود المدمجة,,B,simple master without logic of its own,,29,6,1,2,yes
+master-data.sb58586e,sb58586e,basic,master-data,M,سلوك السجلات وكتل الشاشة,,B,simple master without logic of its own,,27,6,1,0,yes
+master-data.s4dafc24,s4dafc24,basic,master-data,M,التكامل مع الأنظمة الخارجية والروابط العامة,,B,simple master without logic of its own,,73,8,3,16,yes
+master-data.custom-list-view,s4e20108,basic,master-data,M,عرض قائمة مخصصة,Custom List View,B,simple master without logic of its own,,14,6,1,1,yes
+master-data.sample-approval-email-templates,s51eb902,basic,master-data,M,نماذج بريد إلكتروني جاهزة لطلبات الموافقة,Sample Approval Email Templates,B,simple master without logic of its own,,16,6,1,6,yes
+master-data.s8a60601,s8a60601,basic,master-data,S,صلاحيات الحقول والصفحات والقوائم,,B,settings without logic of its own,,16,2,0,5,yes
+master-data.s84c4e9a,s84c4e9a,basic,master-data,M,تصدير السجلات,,B,simple master without logic of its own,,20,7,2,0,yes
+master-data.s2892fb5,s2892fb5,basic,master-data,M,استيراد السجلات,,B,simple master without logic of its own,,20,7,2,0,yes
+master-data.s48c22f7,s48c22f7,basic,master-data,M,تحميل أرشيف من ملف مضغوط,,B,simple master without logic of its own,,18,9,4,0,yes
+master-data.sd11a544,sd11a544,basic,master-data,S,الإعدادات والتكامل,,B,settings without logic of its own,,11,3,1,6,yes
+master-data.s916d174,s916d174,basic,master-data,M,الكيانات الافتراضية,,B,simple master without logic of its own,,15,6,1,5,yes
+master-data.data-source,s1ce6ad2,basic,master-data,M,مصادر البيانات,Data Source,B,simple master without logic of its own,,13,6,1,2,yes
+master-data.report-styles,s220d295,basic,master-data,M,تنسيقات التقارير,Report Styles,B,simple master without logic of its own,,42,6,1,31,yes
+master-data.s413eb4a,s413eb4a,basic,master-data,M,مرجع تعبيرات NamaRep,,B,simple master without logic of its own,,17,6,1,7,yes
+master-data.s0f91a02,s0f91a02,basic,master-data,M,مرجع BI,,B,simple master without logic of its own,,21,6,1,11,yes
+master-data.sfb1843a,sfb1843a,basic,master-data,M,مرجع,,B,simple master without logic of its own,,24,6,1,14,yes
+master-data.field-filter-with-criteria,s251fa62,basic,master-data,M,فلتر الحقل بالمعايير,Field Filter with Criteria,B,simple master without logic of its own,,15,6,1,5,yes
+sales.sa41badb,sa41badb,sales,sales,M,ربط سندات الدفع بالفواتير,,B,simple master without logic of its own,,20,6,1,10,yes
+sales.s0e03194,s0e03194,sales,sales,M,الفاتورة الإلكترونية والإيصال الإلكتروني في مصر,,B,simple master without logic of its own,,26,8,2,16,yes
+sales.s90c17f8,s90c17f8,sales,sales,M,ميزة حقل الباركود للمسح المتتالي,,B,simple master without logic of its own,,12,6,1,0,yes
+finance.general-ledger.s70efbc9,s70efbc9,accounting,finance.general-ledger,S,توجيهات المستندات,,B,settings without logic of its own,,6,2,2,6,yes
+finance.general-ledger.sd31df3e,sd31df3e,accounting,finance.general-ledger,S,توجيهات سندات القبض والصرف والطلبات,,B,settings without logic of its own,,62,14,8,57,yes
+finance.general-ledger.sd6f7a77,sd6f7a77,accounting,finance.general-ledger,S,توجيهات القيود والإقفال ومستندات الحسابات الأخرى,,B,settings without logic of its own,,18,7,5,13,yes
+finance.general-ledger.sdf0cfb2,sdf0cfb2,accounting,finance.general-ledger,S,توجيهات الإشعارات الدائنة والمدينة وفواتير المتنوعات,,B,settings without logic of its own,,30,3,1,25,yes
+finance.general-ledger.sd5887b7,sd5887b7,accounting,finance.general-ledger,S,توجيهات مستندات الأوراق التجارية,,B,settings without logic of its own,,17,2,0,12,yes
+finance.general-ledger.sb3d8b0d,sb3d8b0d,accounting,finance.general-ledger,S,توجيهات خطابات الضمان والاعتمادات البنكية,,B,settings without logic of its own,,8,2,0,3,yes
+finance.general-ledger.s78961e6,s78961e6,accounting,finance.general-ledger,S,توجيهات القروض والودائع والتسهيلات الائتمانية,,B,settings without logic of its own,,7,0,0,7,yes
+finance.general-ledger.sf758237,sf758237,accounting,finance.general-ledger,S,توجيهات مستندات الاستثمار والمصروفات المقدمة,,B,settings without logic of its own,,12,5,3,7,yes
+inventory.s83d9a83,s83d9a83,inventory,inventory,S,إعدادات السحب على المكشوف والتأكد من الكميات,,B,settings without logic of its own,,5,2,0,0,no
+inventory.quantity-suggestion-configuration,s89d78a1,inventory,inventory,S,إعدادات اقتراح الكميات,Quantity Suggestion Configuration,B,settings without logic of its own,,23,3,1,18,yes
+inventory.s1cef03e,s1cef03e,inventory,inventory,S,إعدادات خصائص الصنف,,B,settings without logic of its own,,2,0,0,2,yes
+inventory.sa029568,sa029568,inventory,inventory,S,إعدادات الأصناف والبيانات الرئيسية,,B,settings without logic of its own,,5,2,0,0,no
+inventory.sf1c3a09,sf1c3a09,inventory,inventory,S,إعدادات المشتريات,,B,settings without logic of its own,,5,2,0,0,no
+inventory.s2c154c7,s2c154c7,inventory,inventory,S,إعدادات المبيعات والعروض,,B,settings without logic of its own,,5,2,0,0,no
+inventory.s6041b4f,s6041b4f,inventory,inventory,S,إعدادات التسعير وقوائم الأسعار,,B,settings without logic of its own,,6,2,0,6,yes
+inventory.s17ab8ae,s17ab8ae,inventory,inventory,S,إعدادات المستندات والتفاصيل,,B,settings without logic of its own,,9,2,0,4,yes
+inventory.sf9cf3ed,sf9cf3ed,inventory,inventory,S,إعدادات الجرد المخزني,,B,settings without logic of its own,,5,2,0,0,no
+inventory.s158e27f,s158e27f,inventory,inventory,S,إعدادات أعمار المخزون,,B,settings without logic of its own,,5,2,0,0,no
+inventory.sa670920,sa670920,inventory,inventory,M,مواصفات باركود الصنف,,B,simple master without logic of its own,,15,6,1,5,yes
+inventory.from-document,s903da46,inventory,inventory,S,إعدادات النسخ من المستند,From-Document,B,settings without logic of its own,,39,6,6,39,yes
+inventory.sub-item,s5584f5c,inventory,inventory,S,إعدادات الصنف الفرعي,Sub-Item,B,settings without logic of its own,,8,2,0,0,yes
+inventory.quantity-tracking,s1edc550,inventory,inventory,S,إعدادات متابعة الكميات,Quantity Tracking,B,settings without logic of its own,,2,0,0,2,yes
+inventory.pricing-taxes-discounts,se156201,inventory,inventory,S,إعدادات الأسعار والضرائب والخصومات,"Pricing, Taxes & Discounts",B,settings without logic of its own,,39,2,0,31,yes
+inventory.accounting-effects,s1a8d667,inventory,inventory,S,إعدادات التأثيرات المحاسبية,Accounting Effects,B,settings without logic of its own,,11,1,1,11,yes
+inventory.generation-dimensions,sc4e572c,inventory,inventory,S,إعدادات التوليد والمحددات,Generation & Dimensions,B,settings without logic of its own,,5,2,0,0,no
+inventory.document-specific,sbf0296a,inventory,inventory,S,خيارات خاصة بأنواع المستندات,Document-Specific,B,settings without logic of its own,,25,14,12,10,yes
+deferred.freight.operation-orders,sa238fa4,freight,deferred.freight,M,أوامر التشغيل,Operation Orders,C,module deferred by target-architecture §6,,14,7,1,4,yes
+deferred.freight.s2180532,s2180532,freight,deferred.freight,M,قوائم الأسعار والهوامش,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.freight.se51d2fc,se51d2fc,freight,deferred.freight,M,الفواتير والمرتجعات,,C,module deferred by target-architecture §6,,12,7,2,2,yes
+deferred.freight.s5a9f0bd,s5a9f0bd,freight,deferred.freight,M,نظام البريد الدولي,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.freight.sa4fc1c2,sa4fc1c2,freight,deferred.freight,M,المواد البريدية,,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.freight.receptacles,s2225ae3,freight,deferred.freight,M,الأكياس البريدية,Receptacles,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.freight.delivery,sc893fb7,freight,deferred.freight,M,خدمة التوصيل,Delivery,C,module deferred by target-architecture §6,,10,6,1,0,no
+deferred.hospital.scbada6d,scbada6d,hospital,deferred.hospital,S,إعدادات نظام إدارة المستشفيات,,C,module deferred by target-architecture §6,,7,2,0,2,yes
+deferred.hospital.sd865d79,sd865d79,hospital,deferred.hospital,M,التأمين الطبي والموافقات,,C,module deferred by target-architecture §6,,18,9,4,8,yes
+deferred.hospital.s4affff0,s4affff0,hospital,deferred.hospital,S,توجيهات الإقامة والعمليات,,C,module deferred by target-architecture §6,,9,3,3,9,yes
+deferred.manufacturing.sebf34bf,sebf34bf,manufacturing,deferred.manufacturing,S,إعدادات التصنيع,,C,module deferred by target-architecture §6,,27,3,1,22,yes
+deferred.manufacturing.s14cac0e,s14cac0e,manufacturing,deferred.manufacturing,S,توجيهات مستندات أوامر الإنتاج والتخطيط,,C,module deferred by target-architecture §6,,27,10,8,19,yes
+deferred.manufacturing.secd7391,secd7391,manufacturing,deferred.manufacturing,S,توجيهات مستندات التنفيذ والتسليم,,C,module deferred by target-architecture §6,,11,3,1,6,yes
+deferred.manufacturing.s90a47d9,s90a47d9,manufacturing,deferred.manufacturing,S,توجيهات مستندات المواد الخام,,C,module deferred by target-architecture §6,,2,1,1,2,yes
+deferred.manufacturing.sc948110,sc948110,manufacturing,deferred.manufacturing,S,توجيهات مستندات التكاليف والموارد والقوالب,,C,module deferred by target-architecture §6,,10,2,0,5,yes
+deferred.manufacturing.sb1a858b,sb1a858b,manufacturing,deferred.manufacturing,S,توجيهات مستندات الكرتون,,C,module deferred by target-architecture §6,,5,2,0,0,no
+people.payroll.seba412b,seba412b,payroll,people.payroll,S,إعدادات الموارد البشرية,,B,settings without logic of its own,,56,1,1,56,yes
+people.payroll.s1753804,s1753804,payroll,people.payroll,S,توجيهات الرواتب والتصفية,,B,settings without logic of its own,,14,2,0,9,yes
+people.payroll.s8c743c8,s8c743c8,payroll,people.payroll,S,توجيهات الحضور والإجازات,,B,settings without logic of its own,,9,4,2,4,yes
+people.payroll.sd660b97,sd660b97,payroll,people.payroll,S,توجيهات السلف والمكافآت والجزاءات,,B,settings without logic of its own,,9,2,0,4,yes
+people.payroll.sd7376a3,sd7376a3,payroll,people.payroll,S,توجيهات التوظيف والعلاقات الحكومية,,B,settings without logic of its own,,5,2,0,0,no
+people.payroll.s9ef626e,s9ef626e,payroll,people.payroll,S,توجيهات التأمينات,,B,settings without logic of its own,,7,1,1,7,yes
+people.payroll.time-attendance,s7c3cd8f,payroll,people.payroll,M,الحضور والانصراف,Time Attendance,B,simple master without logic of its own,,35,11,2,13,yes
+people.payroll.vacancies-candidates,sf760a3c,payroll,people.payroll,M,الوظائف الشاغرة والمرشحون,Vacancies & Candidates,B,simple master without logic of its own,,26,10,2,16,yes
+people.payroll.hr-visas,sfcdb947,payroll,people.payroll,M,التأشيرات,HR Visas,B,simple master without logic of its own,,19,9,1,0,yes
+sales.point-of-sale.sab7f810,sab7f810,pos,sales.point-of-sale,D,فاتورة المبيعات,,A,document in an in-scope module,,17,11,3,2,yes
+sales.point-of-sale.s5e31537,s5e31537,pos,sales.point-of-sale,S,إعدادات الشاشة ولوحة المفاتيح والأجهزة,,B,settings without logic of its own,,21,1,1,21,yes
+sales.point-of-sale.s427fdfe,s427fdfe,pos,sales.point-of-sale,D,تسجيل الدخول بالبصمة في نقاط البيع,,A,document in an in-scope module,,15,11,3,0,no
+deferred.realestate.s453125f,s453125f,realestate,deferred.realestate,S,توجيهات مستندات البيع,,C,module deferred by target-architecture §6,,18,3,1,13,yes
+deferred.realestate.s5cb03c9,s5cb03c9,realestate,deferred.realestate,S,توجيهات مستندات الإيجار,,C,module deferred by target-architecture §6,,32,6,4,27,yes
+deferred.realestate.s69e9aa0,s69e9aa0,realestate,deferred.realestate,S,توجيهات مستندات التحصيل والصيانة والاستثمار والتكاليف,,C,module deferred by target-architecture §6,,29,4,4,29,yes
+deferred.realestate.s29ecf51,s29ecf51,realestate,deferred.realestate,M,إنشاء خطة الأقساط,,C,module deferred by target-architecture §6,,37,6,1,27,yes
+deferred.realestate.s559227f,s559227f,realestate,deferred.realestate,D,توزيع تكاليف المشروع على العقارات,,C,module deferred by target-architecture §6,,21,13,4,1,yes
+deferred.realestate.sb2c62db,sb2c62db,realestate,deferred.realestate,M,أنواع الرسوم والعمولات والوسطاء والمصروفات,,C,module deferred by target-architecture §6,,20,6,1,6,yes
+deferred.realestate.se7d8480,se7d8480,realestate,deferred.realestate,R,تقارير العقارات,,C,module deferred by target-architecture §6,,4,1,0,0,no
+contracting.sb96d6fb,sb96d6fb,contracting,contracting,S,إعدادات المقاولات,,B,settings without logic of its own,,63,8,6,58,yes
+contracting.s2c21cbc,s2c21cbc,contracting,contracting,S,توجيه مستندات الخامات والدفعات,,B,settings without logic of its own,,23,4,2,18,yes
+contracting.s1201900,s1201900,contracting,contracting,S,توجيه مستندات المقاولات الأخرى,,B,settings without logic of its own,,32,6,4,27,yes
+contracting.s1540f95,s1540f95,contracting,contracting,D,عرض سعر المقاولات,,A,document in an in-scope module,,20,13,3,5,yes
+contracting.s2da1c4d,s2da1c4d,contracting,contracting,M,الضرائب على المستخلصات,,B,simple master without logic of its own,,14,6,1,4,yes
+contracting.s662a8ef,s662a8ef,contracting,contracting,D,عرض سعر مقاول الباطن,,A,document in an in-scope module,,30,17,4,15,yes
+contracting.sbc2b09a,sbc2b09a,contracting,contracting,D,حصر كميات الموازنة,,A,document in an in-scope module,,26,13,4,12,yes
+contracting.s7930e88,s7930e88,contracting,contracting,D,حصر تكاليف المقاولات,,A,document in an in-scope module,,21,11,3,6,yes
+contracting.s15f147f,s15f147f,contracting,contracting,D,صرف الخامات للمشروع,,A,document in an in-scope module,,23,12,4,8,yes
+contracting.sd446b04,sd446b04,contracting,contracting,D,صرف الخامات لمقاول الباطن,,A,named by legacy logic,server/links.cjs,15,11,3,0,no
+contracting.sfcefcde,sfcefcde,contracting,contracting,M,طلبات وأوامر شراء المقاولات,,B,simple master without logic of its own,,13,7,1,3,yes
+contracting.se57b679,se57b679,contracting,contracting,D,مستند السركى والأعمال اليومية,,A,document in an in-scope module,,26,14,5,11,yes
+contracting.s834ef8f,s834ef8f,contracting,contracting,M,تسكين الموظفين والمعدات وتكاليفهم,,B,simple master without logic of its own,,17,8,1,7,yes
+contracting.s2d9c86e,s2d9c86e,contracting,contracting,D,نقل التكلفة إلى الوحدات العقارية,,A,document in an in-scope module,,17,11,3,2,yes
+contracting.s4d2a10e,s4d2a10e,contracting,contracting,M,ضبط الجودة بالموقع,,B,simple master without logic of its own,,13,6,1,3,yes
+contracting.s2e68389,s2e68389,contracting,contracting,M,خطط الفحص والاختبار,,B,simple master without logic of its own,,23,6,1,13,yes
+contracting.s8be0700,s8be0700,contracting,contracting,D,طلب فحص نشاط,,A,document in an in-scope module,,23,11,3,8,yes
+contracting.s55af676,s55af676,contracting,contracting,M,فحص الخامات عند التوريد,,B,simple master without logic of its own,,25,6,1,15,yes
+project-control.s056b545,s056b545,projects,project-control,S,إعدادات ادارة المشاريع,,B,settings without logic of its own,,7,2,0,0,yes
+project-control.s442d1cd,s442d1cd,projects,project-control,R,تقارير ادارة المشاريع,,A,report or operational table in an in-scope module,,4,1,0,0,no
+project-control.sbcbff0b,sbcbff0b,projects,project-control,D,عرض أسعار المشروع,,A,document in an in-scope module,,17,12,4,2,yes
+project-control.s085c4d9,s085c4d9,projects,project-control,M,مصاريف المشروع,,B,simple master without logic of its own,,26,13,3,15,yes
+project-control.s98734f3,s98734f3,projects,project-control,D,مردود فاتورة المشاريع,,A,document in an in-scope module,,15,11,3,0,no
+project-control.s243ab8a,s243ab8a,projects,project-control,S,توجيهات مستندات المشاريع,,B,settings without logic of its own,,3,0,0,3,yes
+finance.assets.sb5609cd,sb5609cd,assets,finance.assets,S,إعدادات الوحدة,,B,settings without logic of its own,,5,2,0,0,no
+finance.assets.s831cfd8,s831cfd8,assets,finance.assets,M,مواقع الأصول,,A,named by legacy logic,server/reference-data.cjs,14,7,2,4,yes
+finance.assets.s8502b54,s8502b54,assets,finance.assets,M,عروض الأسعار وأوامر الشراء,,B,simple master without logic of its own,,17,7,2,0,yes
+finance.assets.s58dba43,s58dba43,assets,finance.assets,D,اعتماد الأصول,,A,document in an in-scope module,,15,11,3,0,no
+finance.assets.saf035e5,saf035e5,assets,finance.assets,M,الفاتورة المبدئية,,B,simple master without logic of its own,,22,9,2,12,yes
+finance.assets.s90178b1,s90178b1,assets,finance.assets,M,مصروفات الاعتماد وتوزيعها,,B,simple master without logic of its own,,23,10,3,13,yes
+finance.assets.s74601f2,s74601f2,assets,finance.assets,D,سند تكليف الاعتماد,,A,document in an in-scope module,,22,14,4,7,yes
+finance.assets.sf5e7b01,sf5e7b01,assets,finance.assets,D,إعادة تقييم الأصول,,A,document in an in-scope module,,15,11,3,0,no
+finance.assets.sa7c143c,sa7c143c,assets,finance.assets,M,النقل بين الشركات,,B,simple master without logic of its own,,12,8,3,2,yes
+finance.assets.s40bc760,s40bc760,assets,finance.assets,D,تسليم العهد ونقلها,,A,document in an in-scope module,,22,12,3,1,yes
+finance.assets.s922fc73,s922fc73,assets,finance.assets,S,توجيهات اقتناء الأصول,,B,settings without logic of its own,,11,2,0,6,yes
+finance.assets.s2c2e0b8,s2c2e0b8,assets,finance.assets,S,توجيهات العهد وإعتمادات الأصول,,B,settings without logic of its own,,7,1,1,7,yes
+finance.assets.scd38f3b,scd38f3b,assets,finance.assets,R,تقارير الأصول الثابتة,,A,report or operational table in an in-scope module,,28,2,1,28,yes
+service-center.s24c15aa,s24c15aa,service,service-center,S,إعداد مركز الخدمة,,B,settings without logic of its own,,5,2,0,0,no
+service-center.s36cc6c0,s36cc6c0,service,service-center,M,مراكز الخدمة,,B,simple master without logic of its own,,18,8,2,0,yes
+service-center.sa9eb8e2,sa9eb8e2,service,service-center,M,مهام الخدمة,,B,simple master without logic of its own,,32,10,3,0,yes
+service-center.scf48015,scf48015,service,service-center,M,الخدمات ومجموعات العمليات,,B,simple master without logic of its own,,29,9,3,0,yes
+service-center.sdce0bc2,sdce0bc2,service,service-center,M,ملف المنتج,,B,simple master without logic of its own,,38,12,7,0,yes
+service-center.s54da98a,s54da98a,service,service-center,M,الماركات والموديلات وتصنيفاتها,,B,simple master without logic of its own,,15,9,2,0,yes
+service-center.scaa20d5,scaa20d5,service,service-center,M,ملفات التصنيف والوسوم,,B,simple master without logic of its own,,12,6,1,0,yes
+service-center.sb2032ef,sb2032ef,service,service-center,D,توزيع القيمة على الجهات الدافعة,,A,document in an in-scope module,,15,11,3,0,no
+service-center.s2a7022a,s2a7022a,service,service-center,D,إيقاف واستكمال الخدمة,,A,document in an in-scope module,,18,11,3,3,yes
+service-center.s95bee31,s95bee31,service,service-center,D,صرف قطع الغيار,,A,document in an in-scope module,,18,13,5,3,yes
+service-center.s9b41649,s9b41649,service,service-center,M,الإصلاح الخارجي,,B,simple master without logic of its own,,15,9,2,5,yes
+service-center.s7274e12,s7274e12,service,service-center,M,الرحلات وخطوط السير والمحطات,,B,simple master without logic of its own,,27,9,3,0,yes
+service-center.s8e44ddb,s8e44ddb,service,service-center,D,مستندات الحركة,,A,document in an in-scope module,,25,15,6,10,yes
+service-center.s01075fe,s01075fe,service,service-center,D,مستند استلام الفاتورة,,A,document in an in-scope module,,28,18,8,1,yes
+service-center.s56ee173,s56ee173,service,service-center,M,تجميع السيارة من الهيكل والمحرك,,B,simple master without logic of its own,,15,9,3,1,yes
+service-center.s2577c2b,s2577c2b,service,service-center,D,مستندات الإلغاء,,A,document in an in-scope module,,15,11,3,0,no
+service-center.s81b788f,s81b788f,service,service-center,M,تأمين السيارات مع البيع,,B,simple master without logic of its own,,17,8,2,0,yes
+service-center.s3879e9c,s3879e9c,service,service-center,M,وثيقة تأمين السيارة,,B,simple master without logic of its own,,19,6,1,8,yes
+service-center.s39108e8,s39108e8,service,service-center,D,فاتورة شراء التأمين,,A,document in an in-scope module,,21,11,3,0,yes
+service-center.s47890d0,s47890d0,service,service-center,D,عرض سعر التقسيط,,A,document in an in-scope module,,23,12,4,8,yes
+service-center.sced4486,sced4486,service,service-center,S,توجيهات المستندات في مركز الخدمة,,B,settings without logic of its own,,5,2,0,0,no
+service-center.sb3a08c2,sb3a08c2,service,service-center,S,توجيهات مستندات الورشة,,B,settings without logic of its own,,41,5,3,4,yes
+service-center.s3e785e0,s3e785e0,service,service-center,S,توجيهات مستندات السيارات والتأمين والتأجير,,B,settings without logic of its own,,9,3,1,4,yes
+crm.s4cd74e3,s4cd74e3,crm,crm,S,إعدادات خدمة العملاء,,B,settings without logic of its own,,12,2,0,0,yes
+crm.facebook-lead-ads,sbd235d4,crm,crm,M,إعلانات فيسبوك لجمع العملاء المحتملين,Facebook Lead Ads,B,simple master without logic of its own,,17,6,1,2,yes
+crm.sbb09293,sbb09293,crm,crm,D,تحويل خيط البيع,,A,document in an in-scope module,,17,13,5,2,yes
+crm.saa7fa01,saa7fa01,crm,crm,M,أنواع الآلات وتصنيفاتها,,B,simple master without logic of its own,,15,7,1,1,yes
+crm.s0009004,s0009004,crm,crm,M,كتالوجات الأعطال,,B,simple master without logic of its own,,15,6,1,1,yes
+crm.s656c1cd,s656c1cd,crm,crm,M,حالات الأوامر والزيارات,,B,simple master without logic of its own,,14,6,1,0,yes
+crm.sfe77519,sfe77519,crm,crm,D,تنفيذ أوامر الصيانة,,A,document in an in-scope module,,17,11,3,2,yes
+crm.sec0db44,sec0db44,crm,crm,D,تحديث بيانات الآلات ونقل الملكية والمعاينات,,A,document in an in-scope module,,21,15,7,6,yes
+crm.sa438390,sa438390,crm,crm,S,توجيهات مستندات الصيانة,,B,settings without logic of its own,,8,2,0,1,yes
+crm.sc0a27ac,sc0a27ac,crm,crm,M,سجل مخاطر خدمة العملاء,,B,simple master without logic of its own,,14,6,1,0,yes
+crm.sb1ec2bb,sb1ec2bb,crm,crm,D,سند إيقاف فني عن الحجز,,A,document in an in-scope module,,20,11,3,0,yes
+crm.sca09b25,sca09b25,crm,crm,S,إعدادات حجز المواعيد,,B,settings without logic of its own,,4,1,1,4,yes
+crm.s0be331a,s0be331a,crm,crm,M,الموعد الفني,,B,simple master without logic of its own,,24,10,3,1,yes
+crm.sf063494,sf063494,crm,crm,M,تقويم الحجز,,B,simple master without logic of its own,,13,6,1,3,yes
+crm.s274c7f8,s274c7f8,crm,crm,D,سند توزيع الخدمات,,A,document in an in-scope module,,22,12,3,7,yes
+crm.sfaa6ffa,sfaa6ffa,crm,crm,D,سندات نقل الفنيين,,A,document in an in-scope module,,20,11,3,5,yes
+deferred.travel.s4f4201f,s4f4201f,travel,deferred.travel,M,الملفات الرئيسية للسفر والرحلات,,C,module deferred by target-architecture §6,,42,16,7,9,yes
+deferred.travel.s93f107d,s93f107d,travel,deferred.travel,S,توجيهات مستندات السفر والرحلات,,C,module deferred by target-architecture §6,,15,7,7,15,yes
+deferred.travel.s2ce41f4,s2ce41f4,travel,deferred.travel,M,الشراء من الموردين,,C,module deferred by target-architecture §6,,15,9,3,5,yes
+deferred.travel.sa9ede07,sa9ede07,travel,deferred.travel,M,البيع للعميل,,C,module deferred by target-architecture §6,,19,7,2,4,yes
+deferred.travel.sc7da887,sc7da887,travel,deferred.travel,M,الدفعات والأقساط وشروط التعاقد,,C,module deferred by target-architecture §6,,29,8,2,14,yes
+deferred.education.s38ff765,s38ff765,education,deferred.education,M,جداول الأقساط والتحصيل,,C,module deferred by target-architecture §6,,18,6,1,8,yes
+deferred.education.s7122628,s7122628,education,deferred.education,D,إلغاء عقد دورة تدريبية,,C,module deferred by target-architecture §6,,15,11,3,0,no
+deferred.education.s660ed98,s660ed98,education,deferred.education,S,توجيهات مستندات التعليم,,C,module deferred by target-architecture §6,,9,0,0,6,yes
+platform.mobile.saed7596,saed7596,mobile,platform.mobile,M,تطبيق نما للهواتف المحمولة,,B,simple master without logic of its own,,17,7,2,7,yes
+platform.mobile.s133a867,s133a867,mobile,platform.mobile,M,تطبيق طوابير الخدمة,,B,simple master without logic of its own,,13,7,1,0,yes
+integrations.sc00192b,sc00192b,gov,integrations,M,الربط مع خدمة التزام,,B,simple master without logic of its own,,17,6,1,2,yes
+ai.s33cfd49,s33cfd49,ai,ai,M,خادم MCP لنظام نما,,B,simple master without logic of its own,,34,6,1,24,yes

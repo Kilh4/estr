@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Typed client shared by WPF and tools. Hand-written for the walking skeleton; generated from OpenAPI from phase 1 (tools/openapi-codegen). -->
+  <PropertyGroup>
+    <RootNamespace>Estr.ApiClient</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Library code shared with WPF: every await uses ConfigureAwait(false) (target-architecture §15). -->
+    <EditorConfigFiles Include="ConfigureAwait.editorconfig" />
+  </ItemGroup>
+</Project>

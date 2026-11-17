@@ -1,0 +1,80 @@
+using System.Net.Http;
+using System.Windows;
+using System.Windows.Media;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Estr.ApiClient;
+
+namespace Estr.Desktop;
+
+/// <summary>Where the desktop program finds the server. Read from the environment until the installer writes a settings file (phase 8).</summary>
+public sealed record ServerSettings(Uri BaseAddress, string TenantHost)
+{
+    public static ServerSettings FromEnvironment() => new(
+        new Uri(Environment.GetEnvironmentVariable("ESTR_API_URL") ?? "http://localhost:5080/"),
+        Environment.GetEnvironmentVariable("ESTR_TENANT_HOST") ?? "shabeel.localhost");
+}
+
+public sealed partial class MainViewModel : ObservableObject, IDisposable
+{
+    private readonly HttpClient http;
+    private readonly EstrApiClient client;
+
+    // One key per intended ping: a retry after a timeout reuses it, so the server answers once (constitution 4).
+    private string pendingKey = Guid.NewGuid().ToString();
+
+    [ObservableProperty]
+    private string message = "مرحبًا من برنامج ويندوز";
+
+    partial void OnMessageChanged(string value) => pendingKey = Guid.NewGuid().ToString();
+
+    [ObservableProperty]
+    private string status = string.Empty;
+
+    [ObservableProperty]
+    private Brush statusBrush = Brushes.Black;
+
+    public MainViewModel(ServerSettings settings)
+    {
+        http = new HttpClient { BaseAddress = settings.BaseAddress, Timeout = TimeSpan.FromSeconds(15) };
+        client = new EstrApiClient(http, settings.TenantHost);
+    }
+
+    [RelayCommand]
+    private async Task SendAsync(CancellationToken cancellationToken)
+    {
+        Status = "جارٍ الإرسال…";
+        StatusBrush = (Brush)Application.Current.Resources["Estr.Muted"];
+        try
+        {
+            var result = await client.CreatePingAsync(Message, pendingKey, cancellationToken);
+            Status = result.Replayed
+                ? $"وصلت الإشارة من قبل، ولم تُكرَّر. المعرّف {result.Id}، سطر التدقيق رقم {result.AuditSeq}."
+                : $"وصلت الإشارة. المعرّف {result.Id}، سطر التدقيق رقم {result.AuditSeq}.";
+            pendingKey = Guid.NewGuid().ToString();
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Ink"];
+        }
+        catch (EstrApiException ex)
+        {
+            Status = ex.Message;
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+        }
+        catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            Status = "انتهت مهلة الانتظار ولم يصل رد. اضغط الزر مرة أخرى: لن تُسجَّل الإشارة مرتين.";
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            Status = "وصل من الخادم رد غير مفهوم. تواصل مع مسؤول النظام.";
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+        }
+        catch (HttpRequestException)
+        {
+            Status = "تعذّر الوصول إلى الخادم. تأكد أن خادم إستر يعمل وأن عنوانه صحيح ثم أعد المحاولة.";
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+        }
+    }
+
+    public void Dispose() => http.Dispose();
+}

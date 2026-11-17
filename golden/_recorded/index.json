@@ -1,0 +1,1670 @@
+{
+ "legacyVersion": "5.0.0",
+ "node": "v22.23.4",
+ "files": [
+  {
+   "file": "accounts5.test.cjs",
+   "exit": 0,
+   "pass": 4,
+   "fail": 0,
+   "seconds": 2
+  },
+  {
+   "file": "approvals5.test.cjs",
+   "exit": 0,
+   "pass": 7,
+   "fail": 0,
+   "seconds": 4
+  },
+  {
+   "file": "books.test.cjs",
+   "exit": 0,
+   "pass": 8,
+   "fail": 0,
+   "seconds": 0
+  },
+  {
+   "file": "close5.test.cjs",
+   "exit": 0,
+   "pass": 3,
+   "fail": 0,
+   "seconds": 2
+  },
+  {
+   "file": "costs4.test.cjs",
+   "exit": 0,
+   "pass": 2,
+   "fail": 0,
+   "seconds": 1
+  },
+  {
+   "file": "flow3.test.cjs",
+   "exit": 0,
+   "pass": 3,
+   "fail": 0,
+   "seconds": 2
+  },
+  {
+   "file": "gl9.test.cjs",
+   "exit": 0,
+   "pass": 10,
+   "fail": 0,
+   "seconds": 3
+  },
+  {
+   "file": "matching5.test.cjs",
+   "exit": 0,
+   "pass": 3,
+   "fail": 0,
+   "seconds": 2
+  }
+ ],
+ "rules": [
+  {
+   "id": "BR-F01",
+   "legacyTests": [
+    "control5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-F02",
+   "legacyTests": [
+    "control5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-F03",
+   "legacyTests": [
+    "control5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-F04",
+   "legacyTests": [
+    "control5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-F05",
+   "legacyTests": [
+    "control5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-F06",
+   "legacyTests": [
+    "costs4"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-F07",
+   "legacyTests": [
+    "costs4"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-C01",
+   "legacyTests": [
+    "control5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-C02",
+   "legacyTests": [
+    "control5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-C03",
+   "legacyTests": [
+    "control5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-C04",
+   "legacyTests": [
+    "control5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-C05",
+   "legacyTests": [
+    "control5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-P01",
+   "legacyTests": [
+    "approvals5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "approvals5: BR-P01/P02 a chain opens the steps that cover the amount, in order, and the last approval posts"
+   ],
+   "calls": 32
+  },
+  {
+   "id": "BR-P02",
+   "legacyTests": [
+    "approvals5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "approvals5: BR-P01/P02 a chain opens the steps that cover the amount, in order, and the last approval posts"
+   ],
+   "calls": 32
+  },
+  {
+   "id": "BR-P03",
+   "legacyTests": [
+    "approvals5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "approvals5: BR-P03 a rejection at any step rejects the document; sending again starts a new chain"
+   ],
+   "calls": 22
+  },
+  {
+   "id": "BR-P04",
+   "legacyTests": [
+    "approvals5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "approvals5: BR-P04 one person does not approve two steps of the same document"
+   ],
+   "calls": 17
+  },
+  {
+   "id": "BR-P05",
+   "legacyTests": [
+    "approvals5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "approvals5: BR-P05 a delegation carries the authority for its period, on chains and single approvals, and is recorded"
+   ],
+   "calls": 39
+  },
+  {
+   "id": "BR-P06",
+   "legacyTests": [
+    "approvals5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "approvals5: BR-P06 with the policy on, nobody approves a document they created"
+   ],
+   "calls": 20
+  },
+  {
+   "id": "BR-P07",
+   "legacyTests": [
+    "approvals5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "approvals5: BR-P07 conflicting jobs are not assigned together; the report finds pairs assigned before the rule"
+   ],
+   "calls": 16
+  },
+  {
+   "id": "BR-P08",
+   "legacyTests": [
+    "approvals5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "approvals5: BR-P08 a route edited mid-chain does not change the chain in progress; routes are validated"
+   ],
+   "calls": 24
+  },
+  {
+   "id": "BR-R01",
+   "legacyTests": [],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-R02",
+   "legacyTests": [
+    "ageing5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-K01",
+   "legacyTests": [
+    "equipment5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-K02",
+   "legacyTests": [
+    "equipment5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-K03",
+   "legacyTests": [
+    "equipment5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-K04",
+   "legacyTests": [
+    "equipment5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-S01",
+   "legacyTests": [],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-AC01",
+   "legacyTests": [
+    "accounts5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "accounts5: BR-AC01/AC02 income statement and balance sheet come from the ledger, rolled up by the chart"
+   ],
+   "calls": 35
+  },
+  {
+   "id": "BR-AC02",
+   "legacyTests": [
+    "accounts5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "accounts5: BR-AC01/AC02 income statement and balance sheet come from the ledger, rolled up by the chart"
+   ],
+   "calls": 35
+  },
+  {
+   "id": "BR-AC03",
+   "legacyTests": [
+    "accounts5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "accounts5: BR-AC03 postings go to detail accounts only, in journals and in posting rules"
+   ],
+   "calls": 35
+  },
+  {
+   "id": "BR-AC04",
+   "legacyTests": [
+    "accounts5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "accounts5: BR-AC04 the year-end entry closes revenue and expenses to retained earnings once, and the year keeps its result"
+   ],
+   "calls": 42
+  },
+  {
+   "id": "BR-AC05",
+   "legacyTests": [
+    "accounts5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "accounts5: BR-AC05 VAT summary: output minus input for the period"
+   ],
+   "calls": 38
+  },
+  {
+   "id": "BR-RT01",
+   "legacyTests": [
+    "retention5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-RT02",
+   "legacyTests": [
+    "retention5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-RT03",
+   "legacyTests": [
+    "retention5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-RT04",
+   "legacyTests": [
+    "retention5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-RT05",
+   "legacyTests": [
+    "retention5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-RT06",
+   "legacyTests": [
+    "retention5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-M01",
+   "legacyTests": [
+    "matching5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "matching5: BR-M01 quantity: an invoice bills only what was accepted (65 of 60 refused, 60 passes)"
+   ],
+   "calls": 21
+  },
+  {
+   "id": "BR-M02",
+   "legacyTests": [
+    "matching5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "matching5: BR-M02 price: above the order beyond the tolerance is held with the line and both prices; within passes"
+   ],
+   "calls": 24
+  },
+  {
+   "id": "BR-M03",
+   "legacyTests": [
+    "matching5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "matching5: BR-M03 an override needs a finance approver who did not enter the invoice, and a reason; it is kept"
+   ],
+   "calls": 33
+  },
+  {
+   "id": "BR-CL01",
+   "legacyTests": [
+    "close5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "close5: BR-CL01/CL02 a pending document blocks; the preparer does not close; a second person closes and the month is locked"
+   ],
+   "calls": 31
+  },
+  {
+   "id": "BR-CL02",
+   "legacyTests": [
+    "close5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "close5: BR-CL01/CL02 a pending document blocks; the preparer does not close; a second person closes and the month is locked"
+   ],
+   "calls": 31
+  },
+  {
+   "id": "BR-CL03",
+   "legacyTests": [
+    "close5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "close5: BR-CL03 reopening is for the administrator, with a reason, and is kept in the history"
+   ],
+   "calls": 22
+  },
+  {
+   "id": "BR-CL04",
+   "legacyTests": [
+    "close5",
+    "retention5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "close5: BR-CL04 parties and retention reconcile to the ledger; a blocking difference is accepted only with a reason"
+   ],
+   "calls": 27
+  },
+  {
+   "id": "BR-CF01",
+   "legacyTests": [
+    "cashflow5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CF02",
+   "legacyTests": [
+    "cashflow5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BK01",
+   "legacyTests": [
+    "bank5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BK02",
+   "legacyTests": [
+    "bank5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BK03",
+   "legacyTests": [
+    "bank5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BK04",
+   "legacyTests": [
+    "bank5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BK05",
+   "legacyTests": [
+    "bank5",
+    "close5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-DP01",
+   "legacyTests": [
+    "depreciation5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-DP02",
+   "legacyTests": [
+    "depreciation5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-DP03",
+   "legacyTests": [
+    "depreciation5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-DP04",
+   "legacyTests": [
+    "depreciation5"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-A01",
+   "legacyTests": [],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-A02",
+   "legacyTests": [],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-L01",
+   "legacyTests": [],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-L02",
+   "legacyTests": [],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-H01",
+   "legacyTests": [],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-HR01",
+   "legacyTests": [
+    "site6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-HR02",
+   "legacyTests": [
+    "site6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-TS01",
+   "legacyTests": [
+    "site6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-TS02",
+   "legacyTests": [
+    "site6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-TS03",
+   "legacyTests": [
+    "site6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-TS04",
+   "legacyTests": [
+    "fleet6",
+    "site6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-TS05",
+   "legacyTests": [
+    "site6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-TS06",
+   "legacyTests": [
+    "site6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-TS07",
+   "legacyTests": [
+    "site6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-RW01",
+   "legacyTests": [
+    "site6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FL01",
+   "legacyTests": [
+    "fleet6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FL02",
+   "legacyTests": [
+    "fleet6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FL03",
+   "legacyTests": [
+    "fleet6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FL04",
+   "legacyTests": [
+    "fleet6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FL05",
+   "legacyTests": [
+    "fleet6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FL06",
+   "legacyTests": [
+    "fleet6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FL07",
+   "legacyTests": [
+    "fleet6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FL08",
+   "legacyTests": [
+    "fleet6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CU01",
+   "legacyTests": [
+    "treasury6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CU02",
+   "legacyTests": [
+    "treasury6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CU03",
+   "legacyTests": [
+    "treasury6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CU04",
+   "legacyTests": [
+    "treasury6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CU05",
+   "legacyTests": [
+    "treasury6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-OW01",
+   "legacyTests": [
+    "treasury6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-OW02",
+   "legacyTests": [
+    "treasury6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-OW03",
+   "legacyTests": [
+    "treasury6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-OW04",
+   "legacyTests": [
+    "treasury6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-LC01",
+   "legacyTests": [
+    "treasury6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-PY01",
+   "legacyTests": [
+    "treasury6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-KN01",
+   "legacyTests": [
+    "insights6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-KN02",
+   "legacyTests": [
+    "insights6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-KN03",
+   "legacyTests": [
+    "insights6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-KN04",
+   "legacyTests": [
+    "insights6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-KN05",
+   "legacyTests": [
+    "insights6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-IN01",
+   "legacyTests": [
+    "insights6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-IN02",
+   "legacyTests": [
+    "insights6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-IN03",
+   "legacyTests": [
+    "insights6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-IN04",
+   "legacyTests": [
+    "insights6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FI01",
+   "legacyTests": [
+    "fi6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FI02",
+   "legacyTests": [
+    "fi6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FI03",
+   "legacyTests": [
+    "fi6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FI04",
+   "legacyTests": [
+    "fi6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FI05",
+   "legacyTests": [
+    "fi6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FI06",
+   "legacyTests": [
+    "fi6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-FI07",
+   "legacyTests": [
+    "fi6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-PC01",
+   "legacyTests": [
+    "control6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-PC02",
+   "legacyTests": [
+    "control6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-PC03",
+   "legacyTests": [
+    "control6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-PT01",
+   "legacyTests": [
+    "control6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-PT02",
+   "legacyTests": [
+    "control6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-PT03",
+   "legacyTests": [
+    "control6"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CT01",
+   "legacyTests": [
+    "contracting7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CT02",
+   "legacyTests": [
+    "contracting7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CT03",
+   "legacyTests": [
+    "contracting7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CT04",
+   "legacyTests": [
+    "contracting7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CT05",
+   "legacyTests": [
+    "contracting7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CT06",
+   "legacyTests": [
+    "contracting7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CT07",
+   "legacyTests": [
+    "contracting7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CT08",
+   "legacyTests": [
+    "contracting7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CT09",
+   "legacyTests": [
+    "contracting7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CT10",
+   "legacyTests": [
+    "contracting7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-CT11",
+   "legacyTests": [
+    "contracting7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-MN01",
+   "legacyTests": [
+    "money7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-MN02",
+   "legacyTests": [
+    "money7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-MN03",
+   "legacyTests": [
+    "money7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-MN04",
+   "legacyTests": [
+    "money7"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BK01",
+   "legacyTests": [
+    "bankops8"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BK02",
+   "legacyTests": [
+    "bankops8"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BK03",
+   "legacyTests": [
+    "bankops8"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BK04",
+   "legacyTests": [
+    "bankops8"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BK05",
+   "legacyTests": [
+    "bankops8"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BK06",
+   "legacyTests": [
+    "bankops8"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-GL01",
+   "legacyTests": [
+    "gl9"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "gl9: BR-GL01 a system account refuses hand-made entries; an exception opens it for one person, one side, one window"
+   ],
+   "calls": 29
+  },
+  {
+   "id": "BR-GL02",
+   "legacyTests": [
+    "gl9"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "gl9: BR-GL02 a frozen account takes nothing in its window, from any document"
+   ],
+   "calls": 19
+  },
+  {
+   "id": "BR-GL03",
+   "legacyTests": [
+    "gl9"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "gl9: BR-GL03 a posted entry is reversed once by its mirror; the reversal is not reversed"
+   ],
+   "calls": 21
+  },
+  {
+   "id": "BR-GL04",
+   "legacyTests": [
+    "gl9"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "gl9: BR-GL04 prepaid rent 36,500 for 2026: January 3,100, February 2,800 by days; quarterly payments 9,125; charged to the project"
+   ],
+   "calls": 24
+  },
+  {
+   "id": "BR-GL05",
+   "legacyTests": [
+    "gl9"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "gl9: BR-GL05 a commitment: 12 × 5,000, paid per instalment, never above it; rescheduled with the old schedule kept"
+   ],
+   "calls": 16
+  },
+  {
+   "id": "BR-GL06",
+   "legacyTests": [
+    "gl9"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "gl9: BR-GL06 a budget that blocks: rent 10,000 for 2026 — 8,000 passes, 3,000 more is refused; warn mode lets it pass with the note"
+   ],
+   "calls": 27
+  },
+  {
+   "id": "BR-GL07",
+   "legacyTests": [
+    "gl9"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "gl9: BR-GL07 shared overhead spread on projects 50/30/20 once per month"
+   ],
+   "calls": 26
+  },
+  {
+   "id": "BR-GL08",
+   "legacyTests": [
+    "gl9"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "gl9: BR-GL08 dividends split by shares that add up to 100%, never above retained earnings"
+   ],
+   "calls": 21
+  },
+  {
+   "id": "BR-GL09",
+   "legacyTests": [
+    "gl9"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "gl9: BR-GL09 a ledger review is signed only when its notes are resolved, and then it is closed"
+   ],
+   "calls": 21
+  },
+  {
+   "id": "BR-GL10",
+   "legacyTests": [
+    "gl9"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "gl9: BR-GL10 dividends the Nama way: shares 60/30/10, 10% to management from the first two, the first partner manages; 15,000 − 3,000 − 2,000 = 10,000"
+   ],
+   "calls": 20
+  },
+  {
+   "id": "BR-PR01",
+   "legacyTests": [
+    "parties9"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-PR02",
+   "legacyTests": [
+    "parties9"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SEC01",
+   "legacyTests": [
+    "security10"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SEC02",
+   "legacyTests": [
+    "security10"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SEC03",
+   "legacyTests": [
+    "security10"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SEC04",
+   "legacyTests": [
+    "security10"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SEC05",
+   "legacyTests": [
+    "security10"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SEC06",
+   "legacyTests": [
+    "security10"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SEC07",
+   "legacyTests": [
+    "security10"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SEC08",
+   "legacyTests": [
+    "security10"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SEC09",
+   "legacyTests": [
+    "security10"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SEC10",
+   "legacyTests": [
+    "security10"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SL01",
+   "legacyTests": [
+    "sales11"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SL02",
+   "legacyTests": [
+    "sales11"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SL03",
+   "legacyTests": [
+    "sales11"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SL04",
+   "legacyTests": [
+    "sales11"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SL05",
+   "legacyTests": [
+    "sales11"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SL06",
+   "legacyTests": [
+    "sales11"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-SL07",
+   "legacyTests": [
+    "sales11"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BR01",
+   "legacyTests": [
+    "brand12"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BR02",
+   "legacyTests": [
+    "brand12"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BR03",
+   "legacyTests": [
+    "brand12"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BR04",
+   "legacyTests": [
+    "brand12"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-BR05",
+   "legacyTests": [
+    "brand12"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-OP01",
+   "legacyTests": [
+    "ops13"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-OP02",
+   "legacyTests": [
+    "ops13"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-OP03",
+   "legacyTests": [
+    "ops13"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-OP04",
+   "legacyTests": [
+    "ops13"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-AU01",
+   "legacyTests": [
+    "audit14"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  },
+  {
+   "id": "BR-AU02",
+   "legacyTests": [
+    "audit14"
+   ],
+   "recorded": false,
+   "testsNamingTheRule": [],
+   "calls": 0
+  }
+ ]
+}

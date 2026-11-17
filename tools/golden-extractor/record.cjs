@@ -1,0 +1,68 @@
+'use strict';
+// Preloaded into every legacy test process (NODE_OPTIONS=--require). Records each HTTP call the legacy tests make against the
+// legacy server, with the test that made it, so golden cases are written from what ESTR 5.0 really answered — never from memory.
+// It changes no behaviour: the original fetch runs and its response is returned untouched (cloned for reading).
+const fs = require('node:fs');
+const path = require('node:path');
+const Module = require('node:module');
+
+const outDir = process.env.ESTR_TRACE_DIR;
+if (outDir) {
+  const testFile = path.basename(process.argv.find(a => a.endsWith('.test.cjs')) || 'unknown');
+  const file = path.join(outDir, testFile.replace(/\.test\.cjs$/, '') + '.jsonl');
+  let seq = 0;
+  let current = '';
+  const write = obj => fs.appendFileSync(file, JSON.stringify(obj) + '\n');
+
+  // Name of the running test: wrap node:test's test()/t.test() callbacks.
+  const wrapTest = original => function wrapped(...args) {
+    const fnIndex = args.findIndex(a => typeof a === 'function');
+    const name = typeof args[0] === 'string' ? args[0] : '';
+    if (fnIndex >= 0) {
+      const fn = args[fnIndex];
+      args[fnIndex] = async function (t, ...rest) {
+        const previous = current;
+        current = previous ? `${previous} > ${name}` : name;
+        if (t && typeof t.test === 'function' && !t.test.__estr) { const inner = t.test.bind(t); t.test = wrapTest(inner); t.test.__estr = true; }
+        try { return await fn.call(this, t, ...rest); } finally { current = previous; }
+      };
+    }
+    return original.apply(this, args);
+  };
+  const load = Module._load;
+  let patched;
+  Module._load = function (request, parent, isMain) {
+    const exported = load.apply(this, arguments);
+    if (request === 'node:test' || request === 'test') {
+      if (!patched) {
+        patched = wrapTest(exported);
+        Object.assign(patched, exported);
+        patched.test = patched;
+        patched.it = wrapTest(exported.it);
+      }
+      return patched;
+    }
+    return exported;
+  };
+
+  const original = globalThis.fetch;
+  globalThis.fetch = async function (input, init = {}) {
+    const url = typeof input === 'string' ? input : input.url;
+    const response = await original(input, init);
+    try {
+      const clone = response.clone();
+      const type = clone.headers.get('content-type') || '';
+      let body;
+      if (type.includes('application/json')) body = await clone.json();
+      else body = { $nonJson: type, bytes: (await clone.arrayBuffer()).byteLength };
+      let request = init.body;
+      if (typeof request === 'string') { try { request = JSON.parse(request); } catch { /* keep text */ } }
+      else if (request !== undefined) request = { $nonJson: true };
+      const u = new URL(url);
+      write({ seq: ++seq, test: current, method: (init.method || 'GET').toUpperCase(), path: u.pathname + u.search, request, status: response.status, response: body });
+    } catch (e) {
+      write({ seq: ++seq, test: current, error: String(e) });
+    }
+    return response;
+  };
+}
