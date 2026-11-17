@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Access by job and by place: roles, assignments over the organization tree, no escalation (slice 10). -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Application\Estr.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Persistence\Estr.Persistence.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Web\Estr.Web.csproj" />
+    <ProjectReference Include="..\Estr.Platform.Access.Contracts\Estr.Platform.Access.Contracts.csproj" />
+    <ProjectReference Include="..\..\Identity\Estr.Platform.Identity.Contracts\Estr.Platform.Identity.Contracts.csproj" />
+  </ItemGroup>
+</Project>

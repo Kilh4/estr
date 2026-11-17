@@ -70,8 +70,8 @@ switch ($Command) {
             $tenant = & $psql -h localhost -U postgres -d estr_dev -tAc "SELECT 1 FROM platform.tenants WHERE code = 'shabeel'"
             if (-not $tenant) { dotnet run --project src/Hosts/Estr.Migrator -- create-tenant --connection $cs --app-role estr_app --code shabeel --host shabeel.localhost --name 'شركة شبيل العربية للمقاولات المحدودة' }
             $admin = & $psql -h localhost -U postgres -d estr_dev -tAc "SELECT 1 FROM t_shabeel.users WHERE username_key = 'admin'"
-            if (-not $admin) { dotnet run --project src/Hosts/Estr.Migrator -- create-user --connection $cs --code shabeel --username admin --name 'مدير النظام' --password-env ESTR_DEV_ADMIN_PASSWORD --system-admin true }
-            dotnet run --project src/Hosts/Estr.Migrator -- set-system-admin --connection $cs --code shabeel --username admin --value true
+            if (-not $admin) { dotnet run --project src/Hosts/Estr.Migrator -- create-user --connection $cs --code shabeel --username admin --name 'مدير النظام' --password-env ESTR_DEV_ADMIN_PASSWORD }
+            dotnet run --project src/Hosts/Estr.Migrator -- grant-role --connection $cs --code shabeel --username admin --role system_administrator
             dotnet run --project src/Hosts/Estr.Migrator -- verify --connection $cs
         } | Out-Host
     }

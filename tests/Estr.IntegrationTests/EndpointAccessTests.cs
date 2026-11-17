@@ -17,4 +17,21 @@ public sealed class EndpointAccessTests(DatabaseFixture fx)
         var anonymous = endpoints.Where(e => e.Metadata.GetMetadata<EstrAccessMetadata>()!.Access == EstrAccess.Anonymous).Select(e => e.RoutePattern.RawText).Order(StringComparer.Ordinal).ToList();
         Assert.Equal(["/health/live", "/health/ready", "/v1/identity/sessions"], anonymous);
     }
+
+    /// <summary>
+    /// Slice 10: a write on company data names its permission. Only the user's own account (/v1/identity) and the walking
+    /// skeleton's ping (/v1/diagnostics) write with sign-in alone.
+    /// </summary>
+    [Fact]
+    public void Every_write_on_company_data_names_its_permission()
+    {
+        var writes = fx.Api.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>()
+            .Where(e => e.Metadata.GetMetadata<HttpMethodMetadata>()?.HttpMethods.Any(m => m is "POST" or "PUT" or "PATCH" or "DELETE") == true)
+            .Where(e => e.RoutePattern.RawText is { } p && !p.StartsWith("/v1/identity", StringComparison.Ordinal) && !p.StartsWith("/v1/diagnostics", StringComparison.Ordinal))
+            .ToList();
+        Assert.True(writes.Count >= 8, $"expected organization and access writes, found {writes.Count}");
+        var bare = writes.Where(e => e.Metadata.GetMetadata<EstrAccessMetadata>() is not { Access: EstrAccess.Permission, Permission: not null })
+            .Select(e => e.RoutePattern.RawText).ToList();
+        Assert.Empty(bare);
+    }
 }

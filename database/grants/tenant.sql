@@ -9,7 +9,6 @@ GRANT SELECT, INSERT ON users, password_history, sessions TO {{app_role}};
 GRANT UPDATE (password_hash, password_changed_at, status, display_name) ON users TO {{app_role}};
 GRANT UPDATE (last_seen_at, revoked_at, revoked_reason) ON sessions TO {{app_role}};
 GRANT SELECT, INSERT, UPDATE ON login_throttle TO {{app_role}};
-GRANT UPDATE (is_system_admin) ON users TO {{app_role}};
 GRANT SELECT, INSERT ON legal_entities TO {{app_role}};
 GRANT SELECT ON org_functions TO {{app_role}};
 GRANT SELECT, INSERT ON org_units TO {{app_role}};
@@ -17,3 +16,9 @@ GRANT UPDATE (parent_id, legal_entity_id, status, closed_at) ON org_units TO {{a
 -- The closure table is rewritten on a move; its rows are derived from org_units.parent_id and checked by verify.
 GRANT SELECT, INSERT, DELETE ON org_unit_paths TO {{app_role}};
 GRANT SELECT, INSERT ON org_unit_moves TO {{app_role}};
+GRANT SELECT ON permissions TO {{app_role}};
+GRANT SELECT, INSERT ON roles TO {{app_role}};
+GRANT SELECT, INSERT ON role_permissions TO {{app_role}};
+GRANT SELECT, INSERT ON role_assignments TO {{app_role}};
+GRANT UPDATE (revoked_at, revoked_by) ON role_assignments TO {{app_role}};
+GRANT EXECUTE ON FUNCTION unit_visible(text, uuid) TO {{app_role}};

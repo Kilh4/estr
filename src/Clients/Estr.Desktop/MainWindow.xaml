@@ -42,6 +42,7 @@
                 Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.Name="حدّث الشجرة" />
         <TextBlock Text="هيكل الشركة" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Estr.Ink}" VerticalAlignment="Center" />
       </DockPanel>
+      <TextBlock DockPanel.Dock="Top" Text="{Binding MyAccess}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Muted}" AutomationProperties.AutomationId="MyAccess" />
       <TextBlock DockPanel.Dock="Top" Text="{Binding TreeWarning}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Danger}" AutomationProperties.AutomationId="TreeWarning" />
       <TreeView ItemsSource="{Binding Tree}" BorderBrush="{StaticResource Estr.Line}" Padding="4" AutomationProperties.AutomationId="OrgTree">
         <TreeView.ItemContainerStyle>

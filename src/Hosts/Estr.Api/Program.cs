@@ -2,6 +2,8 @@ using Estr.Persistence;
 using Estr.Platform.Diagnostics;
 using Estr.Platform.Diagnostics.Api;
 using Estr.Platform.Identity;
+using Estr.Platform.Access;
+using Estr.Platform.Access.Api;
 using Estr.Platform.Identity.Api;
 using Estr.Platform.Organization;
 using Estr.Platform.Organization.Api;
@@ -16,6 +18,7 @@ builder.Services.AddEstrWeb();
 builder.Services.AddIdentityModule();
 builder.Services.AddDiagnosticsModule();
 builder.Services.AddOrganizationModule();
+builder.Services.AddAccessModule();
 if (builder.Configuration.GetValue("Estr:Outbox:Worker", defaultValue: true))
 {
     builder.Services.AddHostedService<OutboxWorker>();
@@ -40,6 +43,7 @@ app.MapGet("/health/ready", async (NpgsqlDataSource db, CancellationToken cancel
 app.MapIdentity();
 app.MapDiagnostics();
 app.MapOrganization();
+app.MapAccess();
 
 await app.RunAsync();
 

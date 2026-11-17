@@ -1,4 +1,6 @@
 using Estr.Persistence;
+using Estr.Platform.Access.Application;
+using Estr.Platform.Access.Infrastructure;
 using Estr.Platform.Identity.Application;
 using Estr.Platform.Identity.Infrastructure;
 using Npgsql;
@@ -7,8 +9,8 @@ using Npgsql;
 //   Estr.Migrator apply         --connection "Host=..;Database=..;Username=.." --app-role estr_app --app-password-env ESTR_APP_DB_PASSWORD
 //   Estr.Migrator create-tenant --connection ".." --app-role estr_app --code shabeel --host shabeel.localhost --name "شبيل العربية"
 //   Estr.Migrator verify        --connection ".."
-//   Estr.Migrator create-user   --connection ".." --code shabeel --username admin --name "مدير النظام" --password-env ESTR_DEV_ADMIN_PASSWORD [--system-admin true]
-//   Estr.Migrator set-system-admin --connection ".." --code shabeel --username admin --value true
+//   Estr.Migrator create-user   --connection ".." --code shabeel --username admin --name "مدير النظام" --password-env ESTR_DEV_ADMIN_PASSWORD
+//   Estr.Migrator grant-role    --connection ".." --code shabeel --username admin --role system_administrator
 // The owner password is read from PGPASSWORD (or the variable named by --owner-password-env).
 var command = args.Length > 0 ? args[0] : "help";
 var options = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -22,7 +24,7 @@ string Option(string name, string? fallback = null) =>
 
 if (command is "help" or "--help")
 {
-    Console.WriteLine("commands: apply | create-tenant | create-user | set-system-admin | verify");
+    Console.WriteLine("commands: apply | create-tenant | create-user | grant-role | verify");
     return 0;
 }
 
@@ -67,21 +69,21 @@ switch (command)
         var handler = new CreateUserHandler(new NpgsqlUnitOfWorkFactory(admin, tenants, TimeProvider.System), new NpgsqlIdentityStore(),
             new Pbkdf2PasswordHasher(Pbkdf2PasswordHasher.ProductionIterations), TimeProvider.System);
         var context = new IdentityContext(tenant.Id, "system:migrator", "migrator:create-user");
-        var systemAdmin = bool.Parse(Option("system-admin", "false"));
-        var id = await handler.HandleAsync(context, new CreateUser(Option("username"), Option("name"), password, systemAdmin), cts.Token);
+        var id = await handler.HandleAsync(context, new CreateUser(Option("username"), Option("name"), password), cts.Token);
         Console.WriteLine($"create-user: {Option("username")} {id}");
         return 0;
     }
 
-    case "set-system-admin":
+    case "grant-role":
     {
+        // Bootstrap only: gives a role at the head office as the migrator (a system actor), outside the no-escalation rule.
+        // Running it again for a role the user already holds there changes nothing.
         var tenants = new TenantDirectory(admin);
         var tenant = (await tenants.ListAsync(cts.Token)).SingleOrDefault(t => t.Code == Option("code"))
             ?? throw new InvalidOperationException($"No tenant with code '{Option("code")}'.");
-        var value = bool.Parse(Option("value"));
-        var handler = new SetSystemAdminHandler(new NpgsqlUnitOfWorkFactory(admin, tenants, TimeProvider.System), new NpgsqlIdentityStore());
-        await handler.HandleAsync(new IdentityContext(tenant.Id, "system:migrator", "migrator:set-system-admin"), Option("username"), value, cts.Token);
-        Console.WriteLine($"set-system-admin: {Option("username")} = {value}");
+        var commands = new AccessCommands(new NpgsqlUnitOfWorkFactory(admin, tenants, TimeProvider.System), new NpgsqlAccessStore(), new NpgsqlUserDirectory(), TimeProvider.System);
+        var granted = await commands.BootstrapAsync(new IdentityContext(tenant.Id, "system:migrator", "migrator:grant-role"), Option("username"), Option("role"), cts.Token);
+        Console.WriteLine($"grant-role: {Option("username")} {Option("role")} at head office: {(granted ? "granted" : "already held")}");
         return 0;
     }
 

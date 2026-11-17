@@ -2,6 +2,16 @@ using Estr.Application;
 
 namespace Estr.Platform.Organization.Contracts;
 
+/// <summary>Organization's permission codes (catalog rows seeded by migration 0004, the first with a catalog).</summary>
+public static class OrganizationPermissions
+{
+    /// <summary>Create units under a unit, move, close, and link them to a legal entity. Granted over a unit.</summary>
+    public const string StructureManage = "organization.structure.manage";
+
+    /// <summary>Register legal entities. Company-wide.</summary>
+    public const string LegalEntityManage = "organization.legal_entity.manage";
+}
+
 /// <summary>A legal entity was registered. Schema version 1.</summary>
 public sealed record LegalEntityCreatedV1(Guid LegalEntityId, string Code, string Name, string? VatNumber) : IIntegrationEvent
 {

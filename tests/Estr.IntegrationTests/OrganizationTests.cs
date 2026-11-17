@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using System.Text.Json;
 using Estr.Persistence;
 
@@ -13,39 +12,12 @@ public sealed class OrganizationTests(DatabaseFixture fx)
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private sealed record Answer(HttpStatusCode Status, JsonElement Body, bool Replayed)
-    {
-        public string? Code => Body.ValueKind == JsonValueKind.Object && Body.TryGetProperty("code", out var c) ? c.GetString() : null;
+    private Task<TenantInfo> NewTenantAsync() => ApiCalls.NewTenantAsync(fx, "org");
 
-        public Guid Id => Body.GetProperty("id").GetGuid();
-    }
+    private static string Host(TenantInfo t) => ApiCalls.Host(t);
 
-    private async Task<TenantInfo> NewTenantAsync()
-    {
-        var code = "org" + Guid.NewGuid().ToString("N")[..10];
-        return await fx.Pg.Migrator.CreateTenantAsync(code, $"{code}.estr.test", "منشأة الهيكل " + code, fx.Pg.AppRole, TextWriter.Null, Ct);
-    }
-
-    private static string Host(TenantInfo t) => $"{t.Code}.estr.test";
-
-    private static async Task<Answer> SendAsync(HttpClient http, HttpMethod method, string path, object? body = null, string? key = null)
-    {
-        using var request = new HttpRequestMessage(method, path);
-        if (body is not null)
-        {
-            request.Content = JsonContent.Create(body);
-        }
-
-        if (method != HttpMethod.Get)
-        {
-            request.Headers.Add("Idempotency-Key", key ?? Guid.NewGuid().ToString());
-        }
-
-        using var response = await http.SendAsync(request, Ct);
-        var text = await response.Content.ReadAsStringAsync(Ct);
-        var json = text.Length == 0 ? default : JsonSerializer.Deserialize<JsonElement>(text);
-        return new Answer(response.StatusCode, json, response.Headers.Contains("Idempotent-Replayed"));
-    }
+    private static Task<ApiAnswer> SendAsync(HttpClient http, HttpMethod method, string path, object? body = null, string? key = null) =>
+        ApiCalls.SendAsync(http, method, path, body, key);
 
     private static async Task<JsonElement> TreeAsync(HttpClient http)
     {
@@ -110,7 +82,7 @@ public sealed class OrganizationTests(DatabaseFixture fx)
     }
 
     [Fact]
-    public async Task Changing_the_structure_needs_a_system_administrator()
+    public async Task Changing_the_structure_needs_the_permission()
     {
         var t = await NewTenantAsync();
         using var user = await fx.AuthorizedHttpAsync(Host(t));
@@ -120,14 +92,14 @@ public sealed class OrganizationTests(DatabaseFixture fx)
 
         var byUser = await SendAsync(user, HttpMethod.Post, "v1/organization/units", body);
         Assert.Equal(HttpStatusCode.Forbidden, byUser.Status);
-        Assert.Equal("access.system_admin_only", byUser.Code);
+        Assert.Equal("access.denied", byUser.Code);
         Assert.Equal(HttpStatusCode.Unauthorized, (await SendAsync(anonymous, HttpMethod.Post, "v1/organization/units", body)).Status);
         Assert.Equal(HttpStatusCode.Unauthorized, (await SendAsync(anonymous, HttpMethod.Get, "v1/organization/tree")).Status);
 
         using var admin = await fx.AdminHttpAsync(Host(t));
         Assert.Equal(HttpStatusCode.Created, (await SendAsync(admin, HttpMethod.Post, "v1/organization/units", body)).Status);
-        var me = (await SendAsync(admin, HttpMethod.Get, "v1/identity/me")).Body;
-        Assert.True(me.GetProperty("isSystemAdmin").GetBoolean());
+        var me = (await SendAsync(admin, HttpMethod.Get, "v1/access/me")).Body;
+        Assert.Contains("organization.structure.manage", me.GetProperty("permissions").EnumerateArray().Select(p => p.GetString()));
     }
 
     [Fact]

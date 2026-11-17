@@ -62,10 +62,14 @@ public sealed class NpgsqlUnitOfWork : IUnitOfWork, INpgsqlTransactionScope
         try
         {
             var transaction = await connection.BeginTransactionAsync(isolation, cancellationToken);
-            await using (var cmd = new NpgsqlCommand("SELECT set_config('search_path', @schema, true), set_config('app.tenant_id', @tenant, true)", connection, transaction))
+            // app.user_id feeds the unit-scope RLS policies (slice 10): a user id, 'system' for a server process, or empty
+            // (an actor that is neither, which those policies treat as seeing nothing).
+            var userSetting = Actors.UserId(context.Actor)?.ToString() ?? (Actors.IsSystem(context.Actor) ? "system" : string.Empty);
+            await using (var cmd = new NpgsqlCommand("SELECT set_config('search_path', @schema, true), set_config('app.tenant_id', @tenant, true), set_config('app.user_id', @user, true)", connection, transaction))
             {
                 cmd.Parameters.AddWithValue("schema", Identifiers.Quote(tenant.Schema));
                 cmd.Parameters.AddWithValue("tenant", tenant.Id.ToString());
+                cmd.Parameters.AddWithValue("user", userSetting);
                 await cmd.ExecuteNonQueryAsync(cancellationToken);
             }
 

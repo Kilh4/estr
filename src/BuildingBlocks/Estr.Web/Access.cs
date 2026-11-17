@@ -1,11 +1,13 @@
+using Estr.Application;
 using Estr.Kernel;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Estr.Web;
 
 /// <summary>The signed-in user of this request, set by the Identity module's session middleware.</summary>
-public sealed record EstrUser(Guid UserId, string Username, string DisplayName, Guid SessionId, TenantId Tenant, bool IsSystemAdmin)
+public sealed record EstrUser(Guid UserId, string Username, string DisplayName, Guid SessionId, TenantId Tenant)
 {
     /// <summary>The audit actor: a stable id, never a display name.</summary>
     public string Actor => "user:" + UserId.ToString("D");
@@ -14,14 +16,16 @@ public sealed record EstrUser(Guid UserId, string Username, string DisplayName, 
 public enum EstrAccess
 {
     Anonymous,
+
+    /// <summary>Any signed-in user: reading shared data, or acting on the user's own account and sessions.</summary>
     Authenticated,
 
-    /// <summary>A signed-in system administrator. Stands in for real permissions until slice 10.</summary>
-    SystemAdmin,
+    /// <summary>A signed-in user who holds the permission over at least one unit. The handler then checks the exact unit.</summary>
+    Permission,
 }
 
 /// <summary>Every endpoint declares who may call it. An endpoint without this metadata is refused (fail closed).</summary>
-public sealed record EstrAccessMetadata(EstrAccess Access);
+public sealed record EstrAccessMetadata(EstrAccess Access, string? Permission = null);
 
 public static class EstrUserAccessor
 {
@@ -48,9 +52,13 @@ public static class AccessExtensions
         where TBuilder : IEndpointConventionBuilder =>
         builder.WithMetadata(new EstrAccessMetadata(EstrAccess.Authenticated));
 
-    public static TBuilder RequireEstrSystemAdmin<TBuilder>(this TBuilder builder)
+    /// <summary>
+    /// The coarse gate: the user must hold <paramref name="permission"/> somewhere, so a clerk without it is refused before
+    /// the body is read. The handler demands it over the exact unit through <see cref="IAccessGuard"/>.
+    /// </summary>
+    public static TBuilder RequireEstrPermission<TBuilder>(this TBuilder builder, string permission)
         where TBuilder : IEndpointConventionBuilder =>
-        builder.WithMetadata(new EstrAccessMetadata(EstrAccess.SystemAdmin));
+        builder.WithMetadata(new EstrAccessMetadata(EstrAccess.Permission, permission));
 
     /// <summary>After routing, tenancy and sessions: enforces the endpoint's declared access.</summary>
     public static IApplicationBuilder UseEstrAccess(this IApplicationBuilder app) =>
@@ -71,7 +79,7 @@ public static class AccessExtensions
             }
 
             var user = EstrUserAccessor.Get(http);
-            if ((access.Access is EstrAccess.Authenticated or EstrAccess.SystemAdmin) && user is null)
+            if ((access.Access is EstrAccess.Authenticated or EstrAccess.Permission) && user is null)
             {
                 var problem = EstrUserAccessor.Problem(http);
                 var message = problem is "session.idle" or "session.absolute"
@@ -81,10 +89,14 @@ public static class AccessExtensions
                 return;
             }
 
-            if (access.Access == EstrAccess.SystemAdmin && user is { IsSystemAdmin: false })
+            if (access is { Access: EstrAccess.Permission, Permission: { } permission } && user is not null)
             {
-                await EstrProblems.Problem(StatusCodes.Status403Forbidden, "access.system_admin_only", "هذا الإجراء لمسؤول النظام فقط. اطلب من مسؤول النظام تنفيذه.").ExecuteAsync(http);
-                return;
+                var guard = http.RequestServices.GetRequiredService<IAccessGuard>();
+                if (!await guard.HoldsAnywhereAsync(http.CommandContext(), permission, http.RequestAborted))
+                {
+                    await EstrProblems.Problem(StatusCodes.Status403Forbidden, "access.denied", "ليست لديك صلاحية هذا الإجراء في أي وحدة. اطلبها ممن يدير الصلاحيات في مشروعك أو إدارتك.", new Dictionary<string, object?> { ["permission"] = permission }).ExecuteAsync(http);
+                    return;
+                }
             }
 
             await next(http);

@@ -69,6 +69,10 @@ public static class WebExtensions
             {
                 await EstrProblems.Problem(StatusCodes.Status422UnprocessableEntity, ex.Code, ex.Message).ExecuteAsync(http);
             }
+            catch (AccessDeniedException ex) when (!http.Response.HasStarted)
+            {
+                await EstrProblems.Problem(StatusCodes.Status403Forbidden, ex.Code, ex.Message).ExecuteAsync(http);
+            }
         });
 
     public static IServiceCollection AddEstrWeb(this IServiceCollection services)

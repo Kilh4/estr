@@ -64,6 +64,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private string treeWarning = string.Empty;
 
+    [ObservableProperty]
+    private string myAccess = string.Empty;
+
     public ObservableCollection<OrgTreeItem> Tree { get; } = [];
 
     public MainViewModel(ServerSettings settings)
@@ -158,6 +161,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         try
         {
             var tree = await client.GetOrganizationTreeAsync(cancellationToken);
+            var access = await client.GetMyAccessAsync(cancellationToken);
+            MyAccess = access.Assignments.Count == 0
+                ? "لا أدوار لك بعد. اطلبها ممن يدير الصلاحيات في مشروعك."
+                : "أدوارك: " + string.Join("، ", access.Assignments.Select(a => a.ValidTo is { } end
+                    ? $"{a.RoleName} في {a.UnitCode} حتى {end.ToLocalTime():yyyy-MM-dd HH:mm}"
+                    : $"{a.RoleName} في {a.UnitCode}"));
             Tree.Clear();
             Tree.Add(OrgTreeItem.From(tree.Root));
             TreeWarning = string.Join(Environment.NewLine, tree.Warnings);

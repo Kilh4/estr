@@ -50,7 +50,7 @@ public sealed class ChangePasswordHandler(IUnitOfWorkFactory units, IIdentitySto
     }
 }
 
-public sealed record CreateUser(string? Username, string? DisplayName, string? Password, bool SystemAdmin = false);
+public sealed record CreateUser(string? Username, string? DisplayName, string? Password);
 
 /// <summary>Creates a user (bootstrap by the migrator now; by an administrator with permission from slice 10).</summary>
 public sealed class CreateUserHandler(IUnitOfWorkFactory units, IIdentityStore store, IPasswordHasher hasher, TimeProvider clock)
@@ -75,29 +75,9 @@ public sealed class CreateUserHandler(IUnitOfWorkFactory units, IIdentityStore s
 
         var now = clock.GetUtcNow().UtcDateTime;
         var id = Guid.CreateVersion7(new DateTimeOffset(now));
-        await store.InsertUserAsync(unit, new UserRecord(id, username, key, display, hasher.Hash(command.Password!), "active"), command.SystemAdmin, now, context.Actor, cancellationToken);
-        await unit.AuditAsync(new AuditEntry("identity.user.created", "user", id.ToString(), new { username, display, systemAdmin = command.SystemAdmin }), cancellationToken);
+        await store.InsertUserAsync(unit, new UserRecord(id, username, key, display, hasher.Hash(command.Password!), "active"), now, context.Actor, cancellationToken);
+        await unit.AuditAsync(new AuditEntry("identity.user.created", "user", id.ToString(), new { username, display }), cancellationToken);
         await unit.CommitAsync(cancellationToken);
         return id;
-    }
-}
-
-/// <summary>
-/// Grants or removes the system-administrator flag. Bootstrap only (the migrator), until slice 10 gives it to an
-/// administrator under the no-escalation rule. Audited, and the session sees the change at its next request.
-/// </summary>
-public sealed class SetSystemAdminHandler(IUnitOfWorkFactory units, IIdentityStore store)
-{
-    public async Task HandleAsync(ICommandContext context, string? username, bool isSystemAdmin, CancellationToken cancellationToken)
-    {
-        var key = UsernameKey.Of(username) ?? throw new DomainException("identity.username_invalid", "اكتب اسم المستخدم.");
-        await using var unit = await units.BeginAsync(context, cancellationToken);
-        if (!await store.SetSystemAdminAsync(unit, key, isSystemAdmin, cancellationToken))
-        {
-            throw new DomainException("identity.user_not_found", "لا يوجد مستخدم بهذا الاسم في المنشأة.");
-        }
-
-        await unit.AuditAsync(new AuditEntry("identity.user.system_admin_set", "user", key, new { systemAdmin = isSystemAdmin }), cancellationToken);
-        await unit.CommitAsync(cancellationToken);
     }
 }

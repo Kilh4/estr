@@ -30,10 +30,10 @@ public sealed record OrgUnitView(Guid Id, string Code, string Name, string Kind,
 
 /// <summary>
 /// Structure changes. Each one is a single transaction holding the change, its audit line, its outbox event and its
-/// idempotency answer, under the tenant's tree lock (BR-ORG05). Who may call them is decided at the endpoint
-/// (system administrator until slice 10).
+/// idempotency answer, under the tenant's tree lock (BR-ORG05). Each demands its permission over the exact units it
+/// touches (slice 10): the parent for a new unit, both ends of a move.
 /// </summary>
-public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganizationStore store, TimeProvider clock)
+public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganizationStore store, IAccessGuard access, TimeProvider clock)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
@@ -45,6 +45,7 @@ public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganization
             var now = Now();
             var entity = LegalEntityRules.Create(Guid.CreateVersion7(new DateTimeOffset(now)), command.Code, command.Name, command.NameEn, command.VatNumber,
                 command.CrNumber, command.Street, command.BuildingNumber, command.AdditionalNumber, command.District, command.City, command.PostalCode);
+            await access.DemandCompanyAsync(unit, context, OrganizationPermissions.LegalEntityManage, cancellationToken);
             await store.LockTreeAsync(unit, cancellationToken);
             if (await store.LegalEntityCodeTakenAsync(unit, entity.Code, cancellationToken))
             {
@@ -71,6 +72,7 @@ public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganization
 
             await store.LockTreeAsync(unit, cancellationToken);
             var parent = await ActiveUnitAsync(unit, parentId, "الوحدة الأم", cancellationToken);
+            await access.DemandAsync(unit, context, OrganizationPermissions.StructureManage, parent.Id, cancellationToken);
             OrgRules.EnsureCanSitUnder(kind, parent.Kind);
             if (function is not null && await store.FindFunctionAsync(unit, function, cancellationToken) is null)
             {
@@ -112,6 +114,8 @@ public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganization
             }
 
             var target = await ActiveUnitAsync(unit, toId, "الوحدة الأم الجديدة", cancellationToken);
+            await access.DemandAsync(unit, context, OrganizationPermissions.StructureManage, moving.Id, cancellationToken);
+            await access.DemandAsync(unit, context, OrganizationPermissions.StructureManage, target.Id, cancellationToken);
             if (await store.IsInSubtreeAsync(unit, moving.Id, target.Id, cancellationToken))
             {
                 throw new DomainException("organization.move_cycle", "لا تُنقل الوحدة تحت نفسها أو تحت وحدة من وحداتها. اختر وحدة أمًّا من خارج فرعها.");
@@ -135,6 +139,7 @@ public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganization
         {
             await store.LockTreeAsync(unit, cancellationToken);
             var closing = await ActiveUnitAsync(unit, unitId, "الوحدة", cancellationToken);
+            await access.DemandAsync(unit, context, OrganizationPermissions.StructureManage, closing.Id, cancellationToken);
             if (closing.Kind == OrgUnitKind.HeadOffice)
             {
                 throw new DomainException("organization.root_fixed", "المركز الرئيسي لا يُغلق.");
@@ -162,6 +167,7 @@ public sealed class OrganizationCommands(IUnitOfWorkFactory units, IOrganization
         {
             await store.LockTreeAsync(unit, cancellationToken);
             var target = await ActiveUnitAsync(unit, unitId, "الوحدة", cancellationToken);
+            await access.DemandAsync(unit, context, OrganizationPermissions.StructureManage, target.Id, cancellationToken);
             if (command.LegalEntityId is { } le)
             {
                 await ActiveLegalEntityAsync(unit, le, cancellationToken);

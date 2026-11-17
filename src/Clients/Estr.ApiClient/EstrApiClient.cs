@@ -16,6 +16,11 @@ public sealed record OrgTreeNode(
 
 public sealed record OrgTree(OrgTreeNode Root, int Units, IReadOnlyList<string> Warnings);
 
+/// <summary>One live role of the signed-in user, over a unit and everything under it.</summary>
+public sealed record MyAssignment(string RoleCode, string RoleName, string UnitCode, string UnitName, DateTime? ValidTo);
+
+public sealed record MyAccess(IReadOnlyList<MyAssignment> Assignments, IReadOnlyList<string> Permissions);
+
 /// <summary>An error the server answered with: stable code and an Arabic message that says what to do.</summary>
 public sealed class EstrApiException(int status, string code, string message) : Exception(message)
 {
@@ -110,6 +115,19 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
         }
 
         return await response.Content.ReadFromJsonAsync<OrgTree>(Json, cancellationToken).ConfigureAwait(false)
+            ?? throw new EstrApiException((int)response.StatusCode, "client.empty_response", "ردّ الخادم فارغ. أعد المحاولة.");
+    }
+
+    public async Task<MyAccess> GetMyAccessAsync(CancellationToken cancellationToken)
+    {
+        using var request = Request(HttpMethod.Get, "v1/access/me");
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw await ErrorAsync(response, cancellationToken).ConfigureAwait(false);
+        }
+
+        return await response.Content.ReadFromJsonAsync<MyAccess>(Json, cancellationToken).ConfigureAwait(false)
             ?? throw new EstrApiException((int)response.StatusCode, "client.empty_response", "ردّ الخادم فارغ. أعد المحاولة.");
     }
 

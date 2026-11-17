@@ -21,12 +21,12 @@ public static class IdentityModule
             return new Pbkdf2PasswordHasher(configured ?? Pbkdf2PasswordHasher.ProductionIterations);
         });
         services.AddSingleton<IIdentityStore, NpgsqlIdentityStore>();
+        services.AddSingleton<Estr.Platform.Identity.Contracts.IUserDirectory, NpgsqlUserDirectory>();
         services.AddSingleton<LoginHandler>();
         services.AddSingleton<SessionAuthenticator>();
         services.AddSingleton<SessionsHandler>();
         services.AddSingleton<ChangePasswordHandler>();
         services.AddSingleton<CreateUserHandler>();
-        services.AddSingleton<SetSystemAdminHandler>();
         return services;
     }
 

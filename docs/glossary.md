@@ -64,4 +64,8 @@
 | مديرية | Directorate | مستوى إقليمي اختياري بين المركز والمشاريع، يُضاف متى احتيج | Organization |
 | وظيفة الإدارة | OrgFunction | ما تعمله الإدارة (مشتريات، معدات، مالية...)؛ المحور الوظيفي | Organization |
 | الكيان الفعلي | Effective legal entity | كيان الوحدة نفسها، أو كيان أقرب وحدة فوقها | Organization |
-| مسؤول النظام | System administrator | مستخدم يغيّر الهيكل إلى أن تأتي الصلاحيات في الشريحة 10 | Identity |
+| صلاحية | Permission | فعل واحد مسمّى في الكتالوج (`organization.structure.manage`)، على وحدة أو على المنشأة كلها | Access |
+| دور | Role | وصف وظيفة بصلاحيات؛ الجاهز لا يتغير، والمخصص لا يُعدَّل بعد إنشائه | Access |
+| إسناد | Assignment | مستخدم × دور × وحدة، مع بداية ونهاية اختيارية؛ يغطي الوحدة وما تحتها | Access |
+| لا تصعيد | No escalation | لا يمنح أحد ما لا يملكه هو على تلك الوحدة | Access |
+| مسؤول النظام | System administrator | الدور `system_administrator` في المركز الرئيسي | Access |

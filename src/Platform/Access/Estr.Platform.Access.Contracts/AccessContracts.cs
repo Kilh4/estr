@@ -1,0 +1,35 @@
+using Estr.Application;
+
+namespace Estr.Platform.Access.Contracts;
+
+/// <summary>Access's own permission codes. Each module owns its codes in its Contracts and adds them to the catalog in a migration.</summary>
+public static class Permissions
+{
+    public const string GrantsView = "access.grants.view";
+    public const string GrantsManage = "access.grants.manage";
+    public const string RolesManage = "access.roles.manage";
+}
+
+/// <summary>A user was given a role over a unit (and everything under it). Schema version 1.</summary>
+public sealed record RoleGrantedV1(Guid AssignmentId, Guid UserId, string RoleCode, Guid UnitId, DateTime? ValidTo) : IIntegrationEvent
+{
+    public string EventType => "access.role.granted";
+
+    public int SchemaVersion => 1;
+}
+
+/// <summary>A role assignment was revoked. Schema version 1.</summary>
+public sealed record RoleRevokedV1(Guid AssignmentId, Guid UserId, string RoleCode, Guid UnitId) : IIntegrationEvent
+{
+    public string EventType => "access.role.revoked";
+
+    public int SchemaVersion => 1;
+}
+
+/// <summary>A new role was defined from permissions. Schema version 1.</summary>
+public sealed record RoleCreatedV1(string RoleCode, IReadOnlyList<string> Permissions) : IIntegrationEvent
+{
+    public string EventType => "access.role.created";
+
+    public int SchemaVersion => 1;
+}
