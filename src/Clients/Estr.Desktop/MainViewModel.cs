@@ -32,12 +32,59 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private string status = string.Empty;
 
     [ObservableProperty]
+    private string username = string.Empty;
+
+    [ObservableProperty]
+    private string signedInAs = string.Empty;
+
+    [ObservableProperty]
+    private Visibility signInVisibility = Visibility.Visible;
+
+    [ObservableProperty]
+    private Visibility pingVisibility = Visibility.Collapsed;
+
+    [ObservableProperty]
     private Brush statusBrush = Brushes.Black;
 
     public MainViewModel(ServerSettings settings)
     {
         http = new HttpClient { BaseAddress = settings.BaseAddress, Timeout = TimeSpan.FromSeconds(15) };
         client = new EstrApiClient(http, settings.TenantHost);
+    }
+
+    /// <summary>Never throws: every failure becomes an Arabic status line (called from a UI event handler).</summary>
+    public async Task SignInAsync(string password, CancellationToken cancellationToken)
+    {
+        Status = "جارٍ الدخول…";
+        StatusBrush = (Brush)Application.Current.Resources["Estr.Muted"];
+        try
+        {
+            var user = await client.SignInAsync(Username, password, cancellationToken);
+            SignedInAs = $"مرحبًا {user.DisplayName}";
+            SignInVisibility = Visibility.Collapsed;
+            PingVisibility = Visibility.Visible;
+            Status = string.Empty;
+        }
+        catch (EstrApiException ex)
+        {
+            Status = ex.Message;
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+        }
+        catch (HttpRequestException)
+        {
+            Status = "تعذّر الوصول إلى الخادم. تأكد أن خادم إستر يعمل وأن عنوانه صحيح ثم أعد المحاولة.";
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+        }
+        catch (TaskCanceledException)
+        {
+            Status = "انتهت مهلة الانتظار ولم يصل رد. أعد المحاولة.";
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            Status = "وصل من الخادم رد غير مفهوم. تواصل مع مسؤول النظام.";
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+        }
     }
 
     [RelayCommand]
@@ -53,6 +100,13 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 : $"وصلت الإشارة. المعرّف {result.Id}، سطر التدقيق رقم {result.AuditSeq}.";
             pendingKey = Guid.NewGuid().ToString();
             StatusBrush = (Brush)Application.Current.Resources["Estr.Ink"];
+        }
+        catch (EstrApiException ex) when (ex.Status == 401)
+        {
+            Status = ex.Message;
+            StatusBrush = (Brush)Application.Current.Resources["Estr.Danger"];
+            SignInVisibility = Visibility.Visible;
+            PingVisibility = Visibility.Collapsed;
         }
         catch (EstrApiException ex)
         {

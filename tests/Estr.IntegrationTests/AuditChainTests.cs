@@ -1,4 +1,3 @@
-using Estr.ApiClient;
 using Estr.Testing;
 using Npgsql;
 
@@ -12,7 +11,7 @@ public sealed class AuditChainTests(DatabaseFixture fx)
     [Fact]
     public async Task Application_role_cannot_update_or_delete_audit_lines()
     {
-        await new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost)).CreatePingAsync("للتدقيق", Guid.NewGuid().ToString(), Ct);
+        await (await fx.SignedInAsync(PostgresFixture.ShabeelHost)).CreatePingAsync("للتدقيق", Guid.NewGuid().ToString(), Ct);
         await using var conn = await fx.Pg.App.OpenConnectionAsync(Ct);
         await using var tx = await conn.BeginTransactionAsync(Ct);
         await using (var set = new NpgsqlCommand("SELECT set_config('app.tenant_id', @t, true)", conn, tx))
@@ -29,7 +28,7 @@ public sealed class AuditChainTests(DatabaseFixture fx)
     [Fact]
     public async Task Even_the_owner_is_stopped_by_the_append_only_trigger()
     {
-        await new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost)).CreatePingAsync("trigger", Guid.NewGuid().ToString(), Ct);
+        await (await fx.SignedInAsync(PostgresFixture.ShabeelHost)).CreatePingAsync("trigger", Guid.NewGuid().ToString(), Ct);
         await using var update = fx.Pg.Admin.CreateCommand("UPDATE t_shabeel.audit_log SET actor = 'x' WHERE seq = 1");
         var ex = await Assert.ThrowsAsync<PostgresException>(() => update.ExecuteNonQueryAsync(Ct));
         Assert.Equal("P0001", ex.SqlState);
@@ -40,7 +39,7 @@ public sealed class AuditChainTests(DatabaseFixture fx)
     {
         var log = new StringWriter();
         var tenant = await fx.Pg.Migrator.CreateTenantAsync("tamper", "tamper.estr.test", "منشأة اختبار العبث", fx.Pg.AppRole, log, Ct);
-        var client = new EstrApiClient(fx.Client("tamper.estr.test"));
+        var client = await fx.SignedInAsync("tamper.estr.test");
         await client.CreatePingAsync("الأول", Guid.NewGuid().ToString(), Ct);
         var second = await client.CreatePingAsync("الثاني", Guid.NewGuid().ToString(), Ct);
         await client.CreatePingAsync("الثالث", Guid.NewGuid().ToString(), Ct);

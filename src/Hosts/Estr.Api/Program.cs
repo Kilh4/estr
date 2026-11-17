@@ -1,6 +1,8 @@
 using Estr.Persistence;
 using Estr.Platform.Diagnostics;
 using Estr.Platform.Diagnostics.Api;
+using Estr.Platform.Identity;
+using Estr.Platform.Identity.Api;
 using Estr.Web;
 using Npgsql;
 
@@ -9,6 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddEstrPersistence();
 builder.Services.AddEstrWeb();
+builder.Services.AddIdentityModule();
 builder.Services.AddDiagnosticsModule();
 if (builder.Configuration.GetValue("Estr:Outbox:Worker", defaultValue: true))
 {
@@ -17,15 +20,21 @@ if (builder.Configuration.GetValue("Estr:Outbox:Worker", defaultValue: true))
 
 var app = builder.Build();
 
+// Order matters: errors → routing → tenant from host → session → declared access → endpoint.
 app.UseEstrErrors();
-app.MapGet("/health/live", () => Results.Ok(new { status = "live" }));
+app.UseRouting();
+app.UseEstrTenancy();
+app.UseEstrSessions();
+app.UseEstrAccess();
+
+app.MapGet("/health/live", () => Results.Ok(new { status = "live" })).AllowAnonymousEstr();
 app.MapGet("/health/ready", async (NpgsqlDataSource db, CancellationToken cancellationToken) =>
 {
     await using var cmd = db.CreateCommand("SELECT 1");
     await cmd.ExecuteScalarAsync(cancellationToken);
     return Results.Ok(new { status = "ready" });
-});
-app.UseEstrTenancy();
+}).AllowAnonymousEstr();
+app.MapIdentity();
 app.MapDiagnostics();
 
 await app.RunAsync();

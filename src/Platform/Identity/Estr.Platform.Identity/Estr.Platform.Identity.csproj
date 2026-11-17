@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Identity and sessions (delivery plan slice 8): users, password policy, lockout, sessions, CSRF. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Application\Estr.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Persistence\Estr.Persistence.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Web\Estr.Web.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Domain\common-passwords.txt" LogicalName="common-passwords.txt" />
+  </ItemGroup>
+</Project>

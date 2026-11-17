@@ -11,7 +11,7 @@ public static class DiagnosticsEndpoints
 {
     public static IEndpointRouteBuilder MapDiagnostics(this IEndpointRouteBuilder routes)
     {
-        var group = routes.MapGroup("/v1/diagnostics");
+        var group = routes.MapGroup("/v1/diagnostics").RequireEstrUser();
 
         group.MapPost("/pings", async (HttpContext http, CreatePing body, CreatePingHandler handler, CancellationToken cancellationToken) =>
         {

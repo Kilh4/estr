@@ -41,12 +41,19 @@ public sealed class TenantResolutionMiddleware(RequestDelegate next)
 
 public static class WebExtensions
 {
-    /// <summary>
-    /// The acting identity. Until identity and sessions arrive (delivery plan slice 8) the walking skeleton records the
-    /// fixed actor "anonymous:walking-skeleton"; no command other than diagnostics is exposed before that.
-    /// </summary>
-    public static ICommandContext CommandContext(this HttpContext http) =>
-        new HttpCommandContext(TenantResolutionMiddleware.Tenant(http).Id, "anonymous:walking-skeleton", null, http.TraceIdentifier);
+    /// <summary>The acting identity: the signed-in user of this request. Only endpoints that require a user may call this.</summary>
+    public static ICommandContext CommandContext(this HttpContext http)
+    {
+        var user = EstrUserAccessor.Get(http)
+            ?? throw new InvalidOperationException("CommandContext needs a signed-in user; declare the endpoint with RequireEstrUser().");
+        var tenant = TenantResolutionMiddleware.Tenant(http);
+        if (user.Tenant != tenant.Id)
+        {
+            throw new InvalidOperationException("Session tenant does not match the request tenant.");
+        }
+
+        return new HttpCommandContext(tenant.Id, user.Actor, null, http.TraceIdentifier);
+    }
 
     public static IApplicationBuilder UseEstrTenancy(this IApplicationBuilder app) => app.UseMiddleware<TenantResolutionMiddleware>();
 

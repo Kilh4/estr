@@ -13,8 +13,8 @@ public sealed class TenantIsolationTests(DatabaseFixture fx)
     [Fact]
     public async Task Another_tenant_gets_404_for_a_ping_it_does_not_own()
     {
-        var created = await new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost)).CreatePingAsync("خاص بشبيل", Guid.NewGuid().ToString(), Ct);
-        using var other = fx.Client(PostgresFixture.OtherHost);
+        var created = await (await fx.SignedInAsync(PostgresFixture.ShabeelHost)).CreatePingAsync("خاص بشبيل", Guid.NewGuid().ToString(), Ct);
+        using var other = await fx.AuthorizedHttpAsync(PostgresFixture.OtherHost);
         var response = await other.GetAsync($"v1/diagnostics/pings/{created.Id}", Ct);
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
@@ -22,7 +22,7 @@ public sealed class TenantIsolationTests(DatabaseFixture fx)
     [Fact]
     public async Task Rls_hides_rows_when_the_schema_is_reached_with_another_tenant_set()
     {
-        await new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost)).CreatePingAsync("مرئي لشبيل فقط", Guid.NewGuid().ToString(), Ct);
+        await (await fx.SignedInAsync(PostgresFixture.ShabeelHost)).CreatePingAsync("مرئي لشبيل فقط", Guid.NewGuid().ToString(), Ct);
 
         await using var conn = await fx.Pg.App.OpenConnectionAsync(Ct);
         await using var tx = await conn.BeginTransactionAsync(Ct);
@@ -39,9 +39,9 @@ public sealed class TenantIsolationTests(DatabaseFixture fx)
     [Fact]
     public async Task Rls_hides_everything_when_no_tenant_is_set()
     {
-        await new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost)).CreatePingAsync("بلا سياق", Guid.NewGuid().ToString(), Ct);
+        await (await fx.SignedInAsync(PostgresFixture.ShabeelHost)).CreatePingAsync("بلا سياق", Guid.NewGuid().ToString(), Ct);
         await using var conn = await fx.Pg.App.OpenConnectionAsync(Ct);
-        foreach (var table in new[] { "ping", "audit_log", "outbox", "idempotency_keys", "audit_chain_head" })
+        foreach (var table in new[] { "ping", "audit_log", "outbox", "idempotency_keys", "audit_chain_head", "users", "sessions", "login_throttle", "password_history", "security_policy" })
         {
             await using var select = new NpgsqlCommand($"SELECT count(*) FROM t_shabeel.{table}", conn);
             Assert.Equal(0L, await select.ExecuteScalarAsync(Ct));
@@ -63,6 +63,15 @@ public sealed class TenantIsolationTests(DatabaseFixture fx)
         insert.Parameters.AddWithValue("t", fx.Pg.Shabeel.Id.Value);
         var ex = await Assert.ThrowsAsync<PostgresException>(() => insert.ExecuteNonQueryAsync(Ct));
         Assert.Equal(PostgresErrorCodes.InsufficientPrivilege, ex.SqlState);
+    }
+
+    [Fact]
+    public async Task A_session_of_one_tenant_is_unknown_in_another()
+    {
+        var token = await fx.TokenAsync(PostgresFixture.ShabeelHost);
+        var foreign = new EstrApiClient(fx.Client(PostgresFixture.OtherHost), null, token);
+        var ex = await Assert.ThrowsAsync<EstrApiException>(() => foreign.CreatePingAsync("عبور", Guid.NewGuid().ToString(), Ct));
+        Assert.Equal(401, ex.Status);
     }
 
     [Fact]

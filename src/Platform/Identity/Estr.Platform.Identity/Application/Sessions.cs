@@ -1,0 +1,118 @@
+using Estr.Application;
+using Estr.Kernel;
+using Estr.Platform.Identity.Domain;
+
+namespace Estr.Platform.Identity.Application;
+
+public abstract record SessionCheck
+{
+    public sealed record Valid(SessionRecord Session) : SessionCheck;
+
+    public sealed record Expired(string Reason) : SessionCheck;
+
+    public sealed record Unknown : SessionCheck;
+}
+
+/// <summary>Every request with a token: the session must exist, be live, belong to an active user, and be inside its idle and absolute limits.</summary>
+public sealed class SessionAuthenticator(IUnitOfWorkFactory units, IIdentityStore store, TimeProvider clock)
+{
+    public async Task<SessionCheck> AuthenticateAsync(TenantId tenant, string token, string correlationId, CancellationToken cancellationToken)
+    {
+        var context = new IdentityContext(tenant, "system:sessions", correlationId);
+        await using var unit = await units.BeginAsync(context, cancellationToken);
+        var session = await store.FindSessionByTokenHashAsync(unit, Tokens.HashOf(token), cancellationToken);
+        if (session is null || session.RevokedAt is not null || !string.Equals(session.UserStatus, "active", StringComparison.Ordinal))
+        {
+            return new SessionCheck.Unknown();
+        }
+
+        var now = clock.GetUtcNow().UtcDateTime;
+        var policy = await store.PolicyAsync(unit, cancellationToken);
+        var reason = SessionRules.ExpiryReason(session.CreatedAt, session.LastSeenAt, now, policy);
+        if (reason is not null)
+        {
+            context.Actor = "user:" + session.UserId.ToString("D");
+            await store.RevokeSessionAsync(unit, session.UserId, session.Id, reason, now, cancellationToken);
+            await unit.AuditAsync(new AuditEntry("identity.session.expired", "session", session.Id.ToString(), new { reason }), cancellationToken);
+            await unit.CommitAsync(cancellationToken);
+            return new SessionCheck.Expired(reason);
+        }
+
+        if (SessionRules.ShouldTouch(session.LastSeenAt, now))
+        {
+            await store.TouchSessionAsync(unit, session.Id, now, cancellationToken);
+            await unit.CommitAsync(cancellationToken);
+        }
+
+        return new SessionCheck.Valid(session);
+    }
+}
+
+public sealed record SessionView(Guid Id, string Kind, string? UserAgent, string? Ip, DateTime CreatedAt, DateTime LastSeenAt, bool Current);
+
+/// <summary>BR-SEC06: list own sessions, sign out one or all others, sign out the current one.</summary>
+public sealed class SessionsHandler(IUnitOfWorkFactory units, IIdentityStore store, TimeProvider clock)
+{
+    public async Task<IReadOnlyList<SessionView>> ListAsync(ICommandContext context, Guid userId, Guid currentSessionId, CancellationToken cancellationToken)
+    {
+        await using var unit = await units.BeginAsync(context, cancellationToken);
+        var list = await store.ActiveSessionsAsync(unit, userId, cancellationToken);
+        return list.Select(s => new SessionView(s.Id, s.Kind, s.UserAgent, s.Ip, s.CreatedAt, s.LastSeenAt, s.Id == currentSessionId)).ToList();
+    }
+
+    public async Task LogoutAsync(ICommandContext context, Guid userId, Guid sessionId, CancellationToken cancellationToken)
+    {
+        await using var unit = await units.BeginAsync(context, cancellationToken);
+        if (await store.RevokeSessionAsync(unit, userId, sessionId, "logout", clock.GetUtcNow().UtcDateTime, cancellationToken))
+        {
+            await unit.AuditAsync(new AuditEntry("identity.logout", "session", sessionId.ToString(), new { }), cancellationToken);
+        }
+
+        await unit.CommitAsync(cancellationToken);
+    }
+
+    public async Task SignOutAsync(ICommandContext context, Guid userId, Guid currentSessionId, Guid sessionId, CancellationToken cancellationToken)
+    {
+        if (sessionId == currentSessionId)
+        {
+            throw new DomainException("identity.session_is_current", "هذه جلستك الحالية؛ استخدم «خروج».");
+        }
+
+        await using var unit = await units.BeginAsync(context, cancellationToken);
+        if (!await store.RevokeSessionAsync(unit, userId, sessionId, "signed_out_by_user", clock.GetUtcNow().UtcDateTime, cancellationToken))
+        {
+            throw new SessionNotFoundException();
+        }
+
+        await unit.AuditAsync(new AuditEntry("identity.session.signed_out", "session", sessionId.ToString(), new { }), cancellationToken);
+        await unit.CommitAsync(cancellationToken);
+    }
+
+    public async Task<int> SignOutOthersAsync(ICommandContext context, Guid userId, Guid currentSessionId, CancellationToken cancellationToken)
+    {
+        await using var unit = await units.BeginAsync(context, cancellationToken);
+        var count = await store.RevokeOtherSessionsAsync(unit, userId, currentSessionId, "signed_out_by_user", clock.GetUtcNow().UtcDateTime, cancellationToken);
+        await unit.AuditAsync(new AuditEntry("identity.session.signed_out_others", "user", userId.ToString(), new { count }), cancellationToken);
+        await unit.CommitAsync(cancellationToken);
+        return count;
+    }
+}
+
+/// <summary>Another user's session, or none: answered 404 so its existence is not revealed.</summary>
+public sealed class SessionNotFoundException : Exception
+{
+    public SessionNotFoundException()
+        : base("الجلسة غير موجودة.")
+    {
+    }
+
+    public SessionNotFoundException(string message)
+        : base(message)
+    {
+    }
+
+    public SessionNotFoundException(string message, Exception innerException)
+        : base(message, innerException)
+    {
+    }
+}

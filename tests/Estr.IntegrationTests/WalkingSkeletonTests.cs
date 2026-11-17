@@ -16,13 +16,13 @@ public sealed class WalkingSkeletonTests(DatabaseFixture fx)
     [Fact]
     public async Task Ping_crosses_every_layer_and_lands_in_outbox_and_audit()
     {
-        var client = new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost));
+        var client = await fx.SignedInAsync(PostgresFixture.ShabeelHost);
         var created = await client.CreatePingAsync("اختبار الهيكل الماشي", Guid.NewGuid().ToString(), Ct);
 
         Assert.False(created.Replayed);
         Assert.True(created.AuditSeq > 0);
 
-        using var http = fx.Client(PostgresFixture.ShabeelHost);
+        using var http = await fx.AuthorizedHttpAsync(PostgresFixture.ShabeelHost);
         var read = await http.GetFromJsonAsync<JsonElement>($"v1/diagnostics/pings/{created.Id}", Ct);
         Assert.Equal("اختبار الهيكل الماشي", read.GetProperty("message").GetString());
         Assert.Equal(created.AuditSeq, read.GetProperty("auditSeq").GetInt64());
@@ -50,7 +50,7 @@ public sealed class WalkingSkeletonTests(DatabaseFixture fx)
     [Fact]
     public async Task Same_key_same_body_returns_the_first_answer_without_a_second_effect()
     {
-        var client = new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost));
+        var client = await fx.SignedInAsync(PostgresFixture.ShabeelHost);
         var key = Guid.NewGuid().ToString();
         var first = await client.CreatePingAsync("مرة واحدة فقط", key, Ct);
         var second = await client.CreatePingAsync("مرة واحدة فقط", key, Ct);
@@ -65,7 +65,7 @@ public sealed class WalkingSkeletonTests(DatabaseFixture fx)
     [Fact]
     public async Task Same_key_different_body_is_refused()
     {
-        var client = new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost));
+        var client = await fx.SignedInAsync(PostgresFixture.ShabeelHost);
         var key = Guid.NewGuid().ToString();
         await client.CreatePingAsync("الأول", key, Ct);
         var ex = await Assert.ThrowsAsync<EstrApiException>(() => client.CreatePingAsync("مختلف", key, Ct));
@@ -77,7 +77,8 @@ public sealed class WalkingSkeletonTests(DatabaseFixture fx)
     public async Task Concurrent_requests_with_one_key_create_one_ping()
     {
         var key = Guid.NewGuid().ToString();
-        var tasks = Enumerable.Range(0, 8).Select(_ => new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost)).CreatePingAsync("متزامن", key, Ct)).ToList();
+        var clients = await Task.WhenAll(Enumerable.Range(0, 8).Select(_ => fx.SignedInAsync(PostgresFixture.ShabeelHost)));
+        var tasks = clients.Select(c => c.CreatePingAsync("متزامن", key, Ct)).ToList();
         var results = await Task.WhenAll(tasks);
         Assert.Single(results.Select(r => r.Id).Distinct());
         Assert.Equal(7, results.Count(r => r.Replayed));
@@ -88,7 +89,7 @@ public sealed class WalkingSkeletonTests(DatabaseFixture fx)
     [Fact]
     public async Task Missing_idempotency_key_is_refused_in_arabic()
     {
-        using var http = fx.Client(PostgresFixture.ShabeelHost);
+        using var http = await fx.AuthorizedHttpAsync(PostgresFixture.ShabeelHost);
         var response = await http.PostAsJsonAsync("v1/diagnostics/pings", new { message = "بلا مفتاح" }, Ct);
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         var problem = await response.Content.ReadFromJsonAsync<JsonElement>(Ct);
@@ -101,7 +102,7 @@ public sealed class WalkingSkeletonTests(DatabaseFixture fx)
     [InlineData("   ")]
     public async Task Empty_message_is_a_business_refusal(string message)
     {
-        var client = new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost));
+        var client = await fx.SignedInAsync(PostgresFixture.ShabeelHost);
         var ex = await Assert.ThrowsAsync<EstrApiException>(() => client.CreatePingAsync(message, Guid.NewGuid().ToString(), Ct));
         Assert.Equal(422, ex.Status);
         Assert.Equal("diagnostics.ping.message_invalid", ex.Code);
@@ -110,9 +111,32 @@ public sealed class WalkingSkeletonTests(DatabaseFixture fx)
     [Fact]
     public async Task Too_long_message_is_refused()
     {
-        var client = new EstrApiClient(fx.Client(PostgresFixture.ShabeelHost));
+        var client = await fx.SignedInAsync(PostgresFixture.ShabeelHost);
         var ex = await Assert.ThrowsAsync<EstrApiException>(() => client.CreatePingAsync(new string('ب', 201), Guid.NewGuid().ToString(), Ct));
         Assert.Equal("diagnostics.ping.message_invalid", ex.Code);
+    }
+
+    [Fact]
+    public async Task Ping_without_a_session_is_refused_with_401()
+    {
+        using var http = fx.Client(PostgresFixture.ShabeelHost);
+        using var request = new HttpRequestMessage(HttpMethod.Post, "v1/diagnostics/pings") { Content = JsonContent.Create(new { message = "بلا دخول" }) };
+        request.Headers.Add("Idempotency-Key", Guid.NewGuid().ToString());
+        var response = await http.SendAsync(request, Ct);
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<JsonElement>(Ct);
+        Assert.Equal("identity.unauthenticated", problem.GetProperty("code").GetString());
+    }
+
+    [Fact]
+    public async Task The_audit_actor_is_the_signed_in_user()
+    {
+        var client = await fx.SignedInAsync(PostgresFixture.ShabeelHost);
+        var created = await client.CreatePingAsync("من الفاعل؟", Guid.NewGuid().ToString(), Ct);
+        Assert.StartsWith("user:", created.CreatedBy, StringComparison.Ordinal);
+        await using var cmd = fx.Pg.Admin.CreateCommand("SELECT a.actor = 'user:' || u.id::text FROM t_shabeel.audit_log a JOIN t_shabeel.users u ON u.username = 'tester' WHERE a.seq = @s");
+        cmd.Parameters.AddWithValue("s", created.AuditSeq);
+        Assert.Equal(true, await cmd.ExecuteScalarAsync(Ct));
     }
 
     [Fact]

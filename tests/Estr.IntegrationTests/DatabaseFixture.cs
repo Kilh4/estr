@@ -1,6 +1,13 @@
+using System.Collections.Concurrent;
+using System.Net.Http.Headers;
+using Estr.ApiClient;
+using Estr.Kernel;
+using Estr.Persistence;
+using Estr.Platform.Identity.Application;
 using Estr.Testing;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
 
 [assembly: AssemblyFixture(typeof(Estr.IntegrationTests.DatabaseFixture))]
 
@@ -9,6 +16,14 @@ namespace Estr.IntegrationTests;
 /// <summary>One database for the whole test assembly, and the real API host on top of it.</summary>
 public sealed class DatabaseFixture : IAsyncLifetime
 {
+    /// <summary>Passes the default policy (12+ characters, not common, not the user name).</summary>
+    public const string TestPassword = "Estr-Test-Pass-2026!";
+
+    /// <summary>Hashing cost for tests only; production keeps 600,000 (asserted in Estr.UnitTests). Every hash stores its own count.</summary>
+    public const string TestIterations = "10000";
+
+    private readonly ConcurrentDictionary<string, string> tokens = new(StringComparer.Ordinal);
+    private readonly SemaphoreSlim setup = new(1, 1);
     private PostgresFixture? pg;
     private WebApplicationFactory<Program>? api;
 
@@ -22,6 +37,60 @@ public sealed class DatabaseFixture : IAsyncLifetime
         return client;
     }
 
+    /// <summary>Creates a user in the tenant of <paramref name="host"/> unless it exists.</summary>
+    public async Task EnsureUserAsync(string host, string username, string password, IServiceProvider? services = null)
+    {
+        var sp = services ?? Api.Services;
+        var tenant = await sp.GetRequiredService<TenantDirectory>().FindByHostAsync(host, TestContext.Current.CancellationToken)
+            ?? throw new InvalidOperationException($"no tenant for host {host}");
+        try
+        {
+            await sp.GetRequiredService<CreateUserHandler>().HandleAsync(
+                new IdentityContext(tenant.Id, "system:test", "test-setup"), new CreateUser(username, "مستخدم الاختبار " + username, password), TestContext.Current.CancellationToken);
+        }
+        catch (DomainException ex) when (ex.Code == "identity.username_taken")
+        {
+            // already there
+        }
+    }
+
+    /// <summary>A device token of the shared test user of this host's tenant (signed in once per host).</summary>
+    public async Task<string> TokenAsync(string host)
+    {
+        if (tokens.TryGetValue(host, out var cached))
+        {
+            return cached;
+        }
+
+        await setup.WaitAsync(TestContext.Current.CancellationToken);
+        try
+        {
+            if (tokens.TryGetValue(host, out cached))
+            {
+                return cached;
+            }
+
+            await EnsureUserAsync(host, "tester", TestPassword);
+            var client = new EstrApiClient(Client(host));
+            await client.SignInAsync("tester", TestPassword, TestContext.Current.CancellationToken);
+            tokens[host] = client.DeviceToken!;
+            return client.DeviceToken!;
+        }
+        finally
+        {
+            setup.Release();
+        }
+    }
+
+    public async Task<EstrApiClient> SignedInAsync(string host) => new(Client(host), null, await TokenAsync(host));
+
+    public async Task<HttpClient> AuthorizedHttpAsync(string host)
+    {
+        var http = Client(host);
+        http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", await TokenAsync(host));
+        return http;
+    }
+
     public async ValueTask InitializeAsync()
     {
         pg = await PostgresFixture.CreateAsync(TestContext.Current.CancellationToken);
@@ -29,12 +98,14 @@ public sealed class DatabaseFixture : IAsyncLifetime
         {
             b.UseSetting("ConnectionStrings:App", pg.AppConnectionString);
             b.UseSetting("Estr:Outbox:Worker", "false");
+            b.UseSetting("Estr:Identity:Pbkdf2Iterations", TestIterations);
             b.UseEnvironment("Testing");
         });
     }
 
     public async ValueTask DisposeAsync()
     {
+        setup.Dispose();
         if (api is not null)
         {
             await api.DisposeAsync();

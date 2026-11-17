@@ -5,6 +5,8 @@ namespace Estr.ApiClient;
 
 public sealed record PingResult(Guid Id, string Message, string CreatedBy, string CreatedAt, long AuditSeq, bool Replayed);
 
+public sealed record SignedInUser(Guid Id, string Username, string DisplayName, Guid SessionId);
+
 /// <summary>An error the server answered with: stable code and an Arabic message that says what to do.</summary>
 public sealed class EstrApiException(int status, string code, string message) : Exception(message)
 {
@@ -16,22 +18,66 @@ public sealed class EstrApiException(int status, string code, string message) : 
 /// <summary>
 /// Talks to Estr.Api. The tenant is chosen by host name (target-architecture §5); when the client reaches the server by
 /// another address (desktop on the same machine), <paramref name="tenantHost"/> is sent as the Host header.
+/// Desktop and tools sign in as a "device" and send the token as a bearer header (no cookie, no CSRF).
+/// The token lives in memory only; keeping it in the Windows protected store is TD-020.
 /// </summary>
-public sealed class EstrApiClient(HttpClient http, string? tenantHost = null)
+public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, string? deviceToken = null)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+    private string? token = deviceToken;
 
-    public async Task<PingResult> CreatePingAsync(string message, string idempotencyKey, CancellationToken cancellationToken)
+    public bool IsSignedIn => token is not null;
+
+    public string? DeviceToken => token;
+
+    public async Task<SignedInUser> SignInAsync(string username, string password, CancellationToken cancellationToken)
     {
-        using var request = new HttpRequestMessage(HttpMethod.Post, "v1/diagnostics/pings")
+        using var request = Request(HttpMethod.Post, "v1/identity/sessions");
+        request.Content = JsonContent.Create(new { username, password, client = "device" }, options: Json);
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
         {
-            Content = JsonContent.Create(new { message }, options: Json),
-        };
-        request.Headers.Add("Idempotency-Key", idempotencyKey);
+            throw await ErrorAsync(response, cancellationToken).ConfigureAwait(false);
+        }
+
+        var body = await response.Content.ReadFromJsonAsync<SignInBody>(Json, cancellationToken).ConfigureAwait(false)
+            ?? throw new EstrApiException((int)response.StatusCode, "client.empty_response", "ردّ الخادم فارغ. أعد المحاولة.");
+        token = body.DeviceToken ?? throw new EstrApiException((int)response.StatusCode, "client.no_token", "لم يُرسل الخادم رمز الجهاز.");
+        return new SignedInUser(body.User.Id, body.User.Username, body.User.DisplayName, body.SessionId);
+    }
+
+    public async Task SignOutAsync(CancellationToken cancellationToken)
+    {
+        using var request = Request(HttpMethod.Delete, "v1/identity/sessions/current");
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        token = null;
+        if (!response.IsSuccessStatusCode && (int)response.StatusCode != 401)
+        {
+            throw await ErrorAsync(response, cancellationToken).ConfigureAwait(false);
+        }
+    }
+
+    private HttpRequestMessage Request(HttpMethod method, string path)
+    {
+        var request = new HttpRequestMessage(method, path);
         if (tenantHost is not null)
         {
             request.Headers.Host = tenantHost;
         }
+
+        if (token is not null)
+        {
+            request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+        }
+
+        return request;
+    }
+
+    public async Task<PingResult> CreatePingAsync(string message, string idempotencyKey, CancellationToken cancellationToken)
+    {
+        using var request = Request(HttpMethod.Post, "v1/diagnostics/pings");
+        request.Content = JsonContent.Create(new { message }, options: Json);
+        request.Headers.Add("Idempotency-Key", idempotencyKey);
 
         using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
         if (!response.IsSuccessStatusCode)
@@ -57,6 +103,10 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null)
             return new EstrApiException((int)response.StatusCode, "http." + (int)response.StatusCode, "تعذّر تنفيذ الطلب. أعد المحاولة أو تواصل مع مسؤول النظام.");
         }
     }
+
+    private sealed record SignInUserBody(Guid Id, string Username, string DisplayName);
+
+    private sealed record SignInBody(SignInUserBody User, Guid SessionId, string? DeviceToken);
 
     private sealed record PingBody(Guid Id, string Message, string CreatedBy, string CreatedAt, long AuditSeq);
 

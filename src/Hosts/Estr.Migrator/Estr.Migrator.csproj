@@ -6,5 +6,6 @@
   <ItemGroup>
     <PackageReference Include="Npgsql" />
     <ProjectReference Include="..\..\BuildingBlocks\Estr.Persistence\Estr.Persistence.csproj" />
+    <ProjectReference Include="..\..\Platform\Identity\Estr.Platform.Identity\Estr.Platform.Identity.csproj" />
   </ItemGroup>
 </Project>

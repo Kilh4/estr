@@ -8,6 +8,7 @@
 # Passwords are read from user environment variables, never from files:
 #   ESTR_DEV_PG_SUPERPASSWORD     the local PostgreSQL superuser password (set by the installer step)
 #   ESTR_APP_DB_PASSWORD          the application role password (created by db-setup if missing)
+#   ESTR_DEV_ADMIN_PASSWORD       the dev user 'admin' of tenant shabeel (created by db-setup if missing)
 param([Parameter(Mandatory = $true)][string]$Command)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -53,6 +54,11 @@ switch ($Command) {
             $bytes = New-Object byte[] 24; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
             [Environment]::SetEnvironmentVariable('ESTR_APP_DB_PASSWORD', (($bytes | ForEach-Object { $_.ToString('x2') }) -join ''), 'User')
         }
+        if (-not (UserEnv 'ESTR_DEV_ADMIN_PASSWORD')) {
+            $bytes = New-Object byte[] 18; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+            [Environment]::SetEnvironmentVariable('ESTR_DEV_ADMIN_PASSWORD', ('Estr-' + (($bytes | ForEach-Object { $_.ToString('x2') }) -join '')), 'User')
+        }
+        $env:ESTR_DEV_ADMIN_PASSWORD = UserEnv 'ESTR_DEV_ADMIN_PASSWORD'
         $env:ESTR_APP_DB_PASSWORD = UserEnv 'ESTR_APP_DB_PASSWORD'
         $psql = 'C:\Program Files\PostgreSQL\18\bin\psql.exe'
         Run 'db-setup' {
@@ -63,6 +69,8 @@ switch ($Command) {
             & $psql -h localhost -U postgres -d postgres -c 'GRANT CONNECT ON DATABASE estr_dev TO estr_app'
             $tenant = & $psql -h localhost -U postgres -d estr_dev -tAc "SELECT 1 FROM platform.tenants WHERE code = 'shabeel'"
             if (-not $tenant) { dotnet run --project src/Hosts/Estr.Migrator -- create-tenant --connection $cs --app-role estr_app --code shabeel --host shabeel.localhost --name 'شركة شبيل العربية للمقاولات المحدودة' }
+            $admin = & $psql -h localhost -U postgres -d estr_dev -tAc "SELECT 1 FROM t_shabeel.users WHERE username_key = 'admin'"
+            if (-not $admin) { dotnet run --project src/Hosts/Estr.Migrator -- create-user --connection $cs --code shabeel --username admin --name 'مدير النظام' --password-env ESTR_DEV_ADMIN_PASSWORD }
             dotnet run --project src/Hosts/Estr.Migrator -- verify --connection $cs
         } | Out-Host
     }

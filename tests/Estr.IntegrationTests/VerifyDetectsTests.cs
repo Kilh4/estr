@@ -1,4 +1,3 @@
-using Estr.ApiClient;
 
 namespace Estr.IntegrationTests;
 
@@ -54,7 +53,7 @@ public sealed class VerifyDetectsTests(DatabaseFixture fx)
     public async Task Deleting_the_tail_of_the_audit_log_is_reported()
     {
         var t = await FreshTenantAsync("tail");
-        var client = new EstrApiClient(fx.Client($"{t.Code}.estr.test"));
+        var client = await fx.SignedInAsync($"{t.Code}.estr.test");
         await client.CreatePingAsync("الأول", Guid.NewGuid().ToString(), Ct);
         var last = await client.CreatePingAsync("الأخير", Guid.NewGuid().ToString(), Ct);
         Assert.Empty(await fx.Pg.Migrator.VerifyAuditChainAsync(t.Schema, Ct));
@@ -87,9 +86,11 @@ public sealed class VerifyDetectsTests(DatabaseFixture fx)
     public async Task Concurrent_writes_with_distinct_keys_keep_one_unbroken_chain()
     {
         var t = await FreshTenantAsync("chain");
-        var tasks = Enumerable.Range(0, 12).Select(i => new EstrApiClient(fx.Client($"{t.Code}.estr.test")).CreatePingAsync($"متوازٍ {i}", Guid.NewGuid().ToString(), Ct));
-        var results = await Task.WhenAll(tasks);
-        Assert.Equal(Enumerable.Range(1, 12).Select(i => (long)i), results.Select(r => r.AuditSeq).Order());
+        var client = await fx.SignedInAsync($"{t.Code}.estr.test");
+        var results = await Task.WhenAll(Enumerable.Range(0, 12).Select(i => client.CreatePingAsync($"متوازٍ {i}", Guid.NewGuid().ToString(), Ct)));
+        var seqs = results.Select(r => r.AuditSeq).Order().ToList();
+        Assert.Equal(Enumerable.Range(0, 12).Select(i => seqs[0] + i), seqs); // twelve distinct, contiguous lines
+        Assert.Equal(12, seqs.Distinct().Count());
         Assert.Empty(await fx.Pg.Migrator.VerifyAuditChainAsync(t.Schema, Ct));
     }
 }

@@ -4,5 +4,6 @@
     <ProjectReference Include="..\..\BuildingBlocks\Estr.Persistence\Estr.Persistence.csproj" />
     <ProjectReference Include="..\..\BuildingBlocks\Estr.Web\Estr.Web.csproj" />
     <ProjectReference Include="..\..\Platform\Diagnostics\Estr.Platform.Diagnostics\Estr.Platform.Diagnostics.csproj" />
+    <ProjectReference Include="..\..\Platform\Identity\Estr.Platform.Identity\Estr.Platform.Identity.csproj" />
   </ItemGroup>
 </Project>

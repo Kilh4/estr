@@ -1,10 +1,13 @@
 using Estr.Persistence;
+using Estr.Platform.Identity.Application;
+using Estr.Platform.Identity.Infrastructure;
 using Npgsql;
 
 // Usage (password never on the command line: it comes from environment variables):
 //   Estr.Migrator apply         --connection "Host=..;Database=..;Username=.." --app-role estr_app --app-password-env ESTR_APP_DB_PASSWORD
 //   Estr.Migrator create-tenant --connection ".." --app-role estr_app --code shabeel --host shabeel.localhost --name "شبيل العربية"
 //   Estr.Migrator verify        --connection ".."
+//   Estr.Migrator create-user   --connection ".." --code shabeel --username admin --name "مدير النظام" --password-env ESTR_DEV_ADMIN_PASSWORD
 // The owner password is read from PGPASSWORD (or the variable named by --owner-password-env).
 var command = args.Length > 0 ? args[0] : "help";
 var options = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -18,7 +21,7 @@ string Option(string name, string? fallback = null) =>
 
 if (command is "help" or "--help")
 {
-    Console.WriteLine("commands: apply | create-tenant | verify");
+    Console.WriteLine("commands: apply | create-tenant | create-user | verify");
     return 0;
 }
 
@@ -50,6 +53,21 @@ switch (command)
     {
         var tenant = await migrator.CreateTenantAsync(Option("code"), Option("host"), Option("name"), Option("app-role"), Console.Out, cts.Token);
         Console.WriteLine($"create-tenant: {tenant.Code} {tenant.Id}");
+        return 0;
+    }
+
+    case "create-user":
+    {
+        var tenants = new TenantDirectory(admin);
+        var tenant = (await tenants.ListAsync(cts.Token)).SingleOrDefault(t => t.Code == Option("code"))
+            ?? throw new InvalidOperationException($"No tenant with code '{Option("code")}'.");
+        var password = Environment.GetEnvironmentVariable(Option("password-env"))
+            ?? throw new InvalidOperationException("The password environment variable is not set.");
+        var handler = new CreateUserHandler(new NpgsqlUnitOfWorkFactory(admin, tenants, TimeProvider.System), new NpgsqlIdentityStore(),
+            new Pbkdf2PasswordHasher(Pbkdf2PasswordHasher.ProductionIterations), TimeProvider.System);
+        var context = new IdentityContext(tenant.Id, "system:migrator", "migrator:create-user");
+        var id = await handler.HandleAsync(context, new CreateUser(Option("username"), Option("name"), password), cts.Token);
+        Console.WriteLine($"create-user: {Option("username")} {id}");
         return 0;
     }
 
