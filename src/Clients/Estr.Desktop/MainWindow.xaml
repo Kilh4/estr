@@ -94,6 +94,63 @@
           </ListBox>
         </DockPanel>
       </TabItem>
+      <TabItem Header="الاعتمادات" AutomationProperties.AutomationId="ApprovalsTab">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="0,12,0,0">
+            <DockPanel Margin="0,0,0,8">
+              <Button DockPanel.Dock="Left" Padding="14,6" Content="حدّث الاعتمادات" Command="{Binding RefreshApprovalsCommand}"
+                      Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.Name="حدّث الاعتمادات" />
+              <TextBlock Text="بانتظار قرارك" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource Estr.Ink}" />
+            </DockPanel>
+            <TextBlock Text="{Binding ApprovalsNote}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Muted}" AutomationProperties.AutomationId="ApprovalsNote" />
+            <ListBox ItemsSource="{Binding Inbox}" SelectedItem="{Binding SelectedInbox}" MaxHeight="160" BorderBrush="{StaticResource Estr.Line}" Padding="4" AutomationProperties.AutomationId="Inbox">
+              <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                  <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+                </Style>
+              </ListBox.ItemContainerStyle>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Margin="0,4">
+                    <TextBlock Text="{Binding Title}" Foreground="{StaticResource Estr.Ink}" />
+                    <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{StaticResource Estr.Muted}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Text="{Binding ApprovalDetail}" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{StaticResource Estr.Ink}" AutomationProperties.AutomationId="ApprovalDetail" />
+            <TextBlock Text="ملاحظة القرار (إلزامية عند الرفض)" Margin="0,8,0,4" Foreground="{StaticResource Estr.Muted}" />
+            <TextBox Text="{Binding DecisionComment, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" AutomationProperties.Name="ملاحظة القرار" AutomationProperties.AutomationId="DecisionComment" />
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+              <Button Padding="16,6" Content="اعتمد الخطوة" Command="{Binding ApproveCommand}" Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.AutomationId="Approve" />
+              <Button Padding="16,6" Margin="8,0,0,0" Content="ارفض الطلب" Command="{Binding RejectCommand}" Background="Transparent" Foreground="{StaticResource Estr.Danger}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.AutomationId="Reject" />
+            </StackPanel>
+
+            <TextBlock Text="طلب اعتماد عام جديد" FontWeight="SemiBold" Margin="0,20,0,8" Foreground="{StaticResource Estr.Ink}" />
+            <TextBlock Text="الوحدة" Margin="0,0,0,4" Foreground="{StaticResource Estr.Muted}" />
+            <ComboBox ItemsSource="{Binding Units}" SelectedItem="{Binding NewRequestUnit}" DisplayMemberPath="Title" Padding="8,6" AutomationProperties.Name="الوحدة" AutomationProperties.AutomationId="NewRequestUnit" />
+            <TextBlock Text="الموضوع" Margin="0,8,0,4" Foreground="{StaticResource Estr.Muted}" />
+            <TextBox Text="{Binding NewRequestSubject, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" AutomationProperties.Name="الموضوع" AutomationProperties.AutomationId="NewRequestSubject" />
+            <TextBlock Text="المبلغ بالريال (مثل 1500.00)" Margin="0,8,0,4" Foreground="{StaticResource Estr.Muted}" />
+            <TextBox Text="{Binding NewRequestAmount, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" FlowDirection="LeftToRight" AutomationProperties.Name="المبلغ" AutomationProperties.AutomationId="NewRequestAmount" />
+            <TextBlock Text="التفاصيل" Margin="0,8,0,4" Foreground="{StaticResource Estr.Muted}" />
+            <TextBox Text="{Binding NewRequestDetails, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" MinHeight="48" TextWrapping="Wrap" AcceptsReturn="True" AutomationProperties.Name="التفاصيل" AutomationProperties.AutomationId="NewRequestDetails" />
+            <Button HorizontalAlignment="Left" Padding="16,6" Margin="0,8,0,0" Content="أرسل للاعتماد" Command="{Binding SendRequestCommand}" Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.AutomationId="SendRequest" />
+
+            <TextBlock Text="طلباتي" FontWeight="SemiBold" Margin="0,20,0,8" Foreground="{StaticResource Estr.Ink}" />
+            <ItemsControl ItemsSource="{Binding MyRequests}" AutomationProperties.AutomationId="MyRequests">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Margin="0,4">
+                    <TextBlock Text="{Binding Title}" Foreground="{StaticResource Estr.Ink}" />
+                    <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{StaticResource Estr.Muted}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
     </TabControl>
 
     <TextBlock Grid.Row="5" Margin="0,20,0,0" TextWrapping="Wrap" Text="{Binding Status}" Foreground="{Binding StatusBrush}" AutomationProperties.AutomationId="Status" />

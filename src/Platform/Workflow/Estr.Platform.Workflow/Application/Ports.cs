@@ -1,0 +1,75 @@
+using Estr.Application;
+using Estr.Platform.Workflow.Domain;
+
+namespace Estr.Platform.Workflow.Application;
+
+public sealed record RouteRow(Guid Id, string DocumentType, Guid ScopeUnitId, string Name, DateTime CreatedAt, string CreatedBy, string ScopeUnitName = "");
+
+public sealed record RouteVersionRow(Guid RouteId, int Version, DateTime EffectiveFrom, string Note, DateTime CreatedAt, string CreatedBy, IReadOnlyList<RouteStep> Steps);
+
+/// <summary>The route and version that apply to a request: the nearest route up the tree, its latest version in force.</summary>
+public sealed record AppliedRoute(Guid RouteId, string Name, int Version, IReadOnlyList<RouteStep> Steps);
+
+public sealed record RequestRow(
+    Guid Id, string DocumentType, Guid DocumentId, string DocumentRef, Guid UnitId, decimal Amount, Guid RequestedBy,
+    DateTime RequestedAt, Guid RouteId, int RouteVersion, string Status, DateTime? DecidedAt);
+
+public sealed record GeneralRequestRow(Guid Id, Guid UnitId, string Subject, string Details, decimal Amount, Guid CreatedBy, DateTime CreatedAt);
+
+public interface IWorkflowStore
+{
+    Task<string?> DocumentTypeNameAsync(IUnitOfWork unit, string code, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<(string Code, string Name)>> DocumentTypesAsync(IUnitOfWork unit, CancellationToken cancellationToken);
+
+    /// <summary>Serialises changes to one document type's routes ("lock|tenant|workflow.routes|type").</summary>
+    Task LockRoutesAsync(IUnitOfWork unit, string documentType, CancellationToken cancellationToken);
+
+    Task<RouteRow?> RouteAsync(IUnitOfWork unit, Guid routeId, CancellationToken cancellationToken);
+
+    Task<RouteRow?> RouteAtAsync(IUnitOfWork unit, string documentType, Guid scopeUnitId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<RouteRow>> RoutesAsync(IUnitOfWork unit, CancellationToken cancellationToken);
+
+    /// <summary>Every version of the route, oldest first, with its steps.</summary>
+    Task<IReadOnlyList<RouteVersionRow>> VersionsAsync(IUnitOfWork unit, Guid routeId, CancellationToken cancellationToken);
+
+    Task InsertRouteAsync(IUnitOfWork unit, RouteRow route, CancellationToken cancellationToken);
+
+    Task InsertVersionAsync(IUnitOfWork unit, RouteVersionRow version, CancellationToken cancellationToken);
+
+    Task<AppliedRoute?> ApplicableRouteAsync(IUnitOfWork unit, string documentType, Guid unitId, DateTime now, CancellationToken cancellationToken);
+
+    Task<bool> HasOpenRequestAsync(IUnitOfWork unit, string documentType, Guid documentId, CancellationToken cancellationToken);
+
+    Task InsertRequestAsync(IUnitOfWork unit, RequestRow request, IReadOnlyList<PlannedStep> plan, CancellationToken cancellationToken);
+
+    /// <summary>The request locked for a decision (FOR UPDATE), or null when the caller cannot see it.</summary>
+    Task<RequestRow?> RequestForUpdateAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken);
+
+    Task<RequestRow?> RequestAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<PlannedStep>> PlanAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken);
+
+    Task UpdateStepAsync(IUnitOfWork unit, Guid requestId, int stepNo, StepStatus status, Guid? actedBy, DateTime? actedAt, string comment, CancellationToken cancellationToken);
+
+    Task CloseRequestAsync(IUnitOfWork unit, Guid requestId, string status, DateTime decidedAt, CancellationToken cancellationToken);
+
+    /// <summary>Open requests the caller can see (RLS), with their pending step, oldest first.</summary>
+    Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, int limit, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<RequestRow>> RequestsByAsync(IUnitOfWork unit, Guid requestedBy, int limit, CancellationToken cancellationToken);
+
+    Task InsertGeneralRequestAsync(IUnitOfWork unit, GeneralRequestRow request, CancellationToken cancellationToken);
+
+    Task<GeneralRequestRow?> GeneralRequestAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken);
+
+    /// <summary>The open request of a document, locked, or null.</summary>
+    Task<RequestRow?> OpenRequestForUpdateAsync(IUnitOfWork unit, string documentType, Guid documentId, CancellationToken cancellationToken);
+
+    /// <summary>The latest request of a document, whatever its status.</summary>
+    Task<RequestRow?> LatestRequestAsync(IUnitOfWork unit, string documentType, Guid documentId, CancellationToken cancellationToken);
+
+    /// <summary>Whether the unit exists and is open (Organization's published read model, TD-036).</summary>
+    Task<bool> ActiveUnitAsync(IUnitOfWork unit, Guid unitId, CancellationToken cancellationToken);
+}

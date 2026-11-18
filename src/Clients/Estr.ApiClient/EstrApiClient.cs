@@ -38,6 +38,18 @@ public sealed record ChoiceItemInfo(
 
 public sealed record ChoiceListDetail(ChoiceListInfo List, DateOnly Day, IReadOnlyList<ChoiceItemInfo> Items);
 
+/// <summary>An approval request as lists show it (slice 13). Amount is SAR text.</summary>
+public sealed record ApprovalSummary(
+    Guid Id, string DocumentType, string DocumentTypeName, Guid DocumentId, string DocumentRef, Guid UnitId, string Amount, string Status,
+    string StatusName, DateTime RequestedAt, int? PendingStep, string? PendingStepName);
+
+public sealed record ApprovalStepInfo(int No, string Name, string RoleCode, string RoleName, string Range, string Status, string StatusName, string? ActedBy, DateTime? ActedAt, string Comment);
+
+/// <summary>A request with its frozen steps; <c>CanDecideNow</c> names who may decide the pending step.</summary>
+public sealed record ApprovalDetail(ApprovalSummary Request, string RequestedBy, int RouteVersion, IReadOnlyList<ApprovalStepInfo> Steps, IReadOnlyList<string> CanDecideNow, bool YouCanDecide);
+
+public sealed record GeneralRequestInfo(Guid Id, Guid UnitId, string Subject, string Details, string Amount, DateTime CreatedAt, ApprovalDetail Approval);
+
 /// <summary>An error the server answered with: stable code and an Arabic message that says what to do.</summary>
 public sealed class EstrApiException(int status, string code, string message) : Exception(message)
 {
@@ -168,6 +180,37 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
     public Task<ChoiceListDetail> GetListAsync(string code, bool all, CancellationToken cancellationToken) =>
         GetAsync<ChoiceListDetail>("v1/lists/" + Uri.EscapeDataString(code) + (all ? "?all=true" : string.Empty), cancellationToken);
 
+    public async Task<IReadOnlyList<ApprovalSummary>> GetInboxAsync(CancellationToken cancellationToken) =>
+        (await GetAsync<ApprovalsBody>("v1/workflow/inbox", cancellationToken).ConfigureAwait(false)).Requests;
+
+    public async Task<IReadOnlyList<ApprovalSummary>> GetMyRequestsAsync(CancellationToken cancellationToken) =>
+        (await GetAsync<ApprovalsBody>("v1/workflow/requests/mine", cancellationToken).ConfigureAwait(false)).Requests;
+
+    public Task<ApprovalDetail> GetApprovalAsync(Guid id, CancellationToken cancellationToken) =>
+        GetAsync<ApprovalDetail>("v1/workflow/requests/" + id, cancellationToken);
+
+    /// <summary>"approve" or "reject"; <paramref name="step"/> is the step the user saw, so a request that moved is not decided blind.</summary>
+    public Task<ApprovalDetail> DecideAsync(Guid id, string decision, string comment, int step, string idempotencyKey, CancellationToken cancellationToken) =>
+        PostAsync<ApprovalDetail>("v1/workflow/requests/" + id + "/decisions", new { decision, comment, step }, idempotencyKey, cancellationToken);
+
+    public Task<GeneralRequestInfo> CreateGeneralRequestAsync(Guid unitId, string subject, string details, string amount, string idempotencyKey, CancellationToken cancellationToken) =>
+        PostAsync<GeneralRequestInfo>("v1/workflow/general-requests", new { unitId, subject, details, amount }, idempotencyKey, cancellationToken);
+
+    private async Task<T> PostAsync<T>(string path, object body, string idempotencyKey, CancellationToken cancellationToken)
+    {
+        using var request = Request(HttpMethod.Post, path);
+        request.Content = JsonContent.Create(body, options: Json);
+        request.Headers.Add("Idempotency-Key", idempotencyKey);
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw await ErrorAsync(response, cancellationToken).ConfigureAwait(false);
+        }
+
+        return await response.Content.ReadFromJsonAsync<T>(Json, cancellationToken).ConfigureAwait(false)
+            ?? throw new EstrApiException((int)response.StatusCode, "client.empty_response", "ردّ الخادم فارغ. أعد المحاولة.");
+    }
+
     private async Task<T> GetAsync<T>(string path, CancellationToken cancellationToken)
     {
         using var request = Request(HttpMethod.Get, path);
@@ -199,6 +242,8 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
     private sealed record SignInBody(SignInUserBody User, Guid SessionId, string? DeviceToken);
 
     private sealed record PingBody(Guid Id, string Message, string CreatedBy, string CreatedAt, long AuditSeq);
+
+    private sealed record ApprovalsBody(IReadOnlyList<ApprovalSummary> Requests);
 
     private sealed record ListsBody(IReadOnlyList<ChoiceListSummary> Lists);
 

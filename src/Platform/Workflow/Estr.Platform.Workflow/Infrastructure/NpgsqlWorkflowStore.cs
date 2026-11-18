@@ -1,0 +1,440 @@
+using Estr.Application;
+using Estr.Persistence;
+using Estr.Platform.Workflow.Application;
+using Estr.Platform.Workflow.Domain;
+using Npgsql;
+using NpgsqlTypes;
+
+namespace Estr.Platform.Workflow.Infrastructure;
+
+/// <summary>Workflow tables in the tenant schema. Every query also filters on tenant_id; RLS is the second wall.</summary>
+public sealed class NpgsqlWorkflowStore : IWorkflowStore
+{
+    private const string RouteColumns = "r.id, r.document_type, r.scope_unit_id, r.name, r.created_at, r.created_by, (SELECT o.name FROM org_units o WHERE o.tenant_id = r.tenant_id AND o.id = r.scope_unit_id)";
+
+    private const string RequestColumns =
+        "q.id, q.document_type, q.document_id, q.document_ref, q.unit_id, q.amount, q.requested_by, q.requested_at, q.route_id, q.route_version, q.status, q.decided_at";
+
+    private const string StepColumns = "s.step_no, s.name, s.role_code, s.min_amount, s.max_amount, s.status, s.acted_by, s.acted_at, s.comment";
+
+    public async Task<string?> DocumentTypeNameAsync(IUnitOfWork unit, string code, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command("SELECT name FROM workflow_document_types WHERE tenant_id = @t AND code = @c");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("c", code);
+        return await cmd.ExecuteScalarAsync(cancellationToken) as string;
+    }
+
+    public async Task<IReadOnlyList<(string Code, string Name)>> DocumentTypesAsync(IUnitOfWork unit, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command("SELECT code, name FROM workflow_document_types WHERE tenant_id = @t ORDER BY code");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        var list = new List<(string, string)>();
+        while (await r.ReadAsync(cancellationToken))
+        {
+            list.Add((r.GetString(0), r.GetString(1)));
+        }
+
+        return list;
+    }
+
+    public async Task LockRoutesAsync(IUnitOfWork unit, string documentType, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command("SELECT pg_advisory_xact_lock(hashtextextended(@k, 0))");
+        cmd.Parameters.AddWithValue("k", "lock|" + s.Tenant.Id + "|workflow.routes|" + documentType);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    public async Task<RouteRow?> RouteAsync(IUnitOfWork unit, Guid routeId, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command($"SELECT {RouteColumns} FROM approval_routes r WHERE r.tenant_id = @t AND r.id = @id");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("id", routeId);
+        return await SingleRouteAsync(cmd, cancellationToken);
+    }
+
+    public async Task<RouteRow?> RouteAtAsync(IUnitOfWork unit, string documentType, Guid scopeUnitId, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command($"SELECT {RouteColumns} FROM approval_routes r WHERE r.tenant_id = @t AND r.document_type = @d AND r.scope_unit_id = @u");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("d", documentType);
+        cmd.Parameters.AddWithValue("u", scopeUnitId);
+        return await SingleRouteAsync(cmd, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<RouteRow>> RoutesAsync(IUnitOfWork unit, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command($"SELECT {RouteColumns} FROM approval_routes r WHERE r.tenant_id = @t ORDER BY r.document_type, r.name");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        var list = new List<RouteRow>();
+        while (await r.ReadAsync(cancellationToken))
+        {
+            list.Add(ReadRoute(r));
+        }
+
+        return list;
+    }
+
+    public async Task<IReadOnlyList<RouteVersionRow>> VersionsAsync(IUnitOfWork unit, Guid routeId, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        var versions = new List<(int Version, DateTime From, string Note, DateTime At, string By)>();
+        await using (var cmd = s.Command("SELECT version, effective_from, note, created_at, created_by FROM approval_route_versions WHERE tenant_id = @t AND route_id = @r ORDER BY version"))
+        {
+            cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+            cmd.Parameters.AddWithValue("r", routeId);
+            await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+            while (await r.ReadAsync(cancellationToken))
+            {
+                versions.Add((r.GetInt32(0), r.GetDateTime(1), r.GetString(2), r.GetDateTime(3), r.GetString(4)));
+            }
+        }
+
+        var steps = new Dictionary<int, List<RouteStep>>();
+        await using (var cmd = s.Command("SELECT version, step_no, name, role_code, min_amount, max_amount FROM approval_route_steps WHERE tenant_id = @t AND route_id = @r ORDER BY version, step_no"))
+        {
+            cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+            cmd.Parameters.AddWithValue("r", routeId);
+            await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+            while (await r.ReadAsync(cancellationToken))
+            {
+                var v = r.GetInt32(0);
+                if (!steps.TryGetValue(v, out var list))
+                {
+                    steps[v] = list = [];
+                }
+
+                list.Add(new RouteStep(r.GetInt32(1), r.GetString(2), r.GetString(3), r.GetDecimal(4), r.IsDBNull(5) ? null : r.GetDecimal(5)));
+            }
+        }
+
+        return versions.Select(v => new RouteVersionRow(routeId, v.Version, v.From, v.Note, v.At, v.By, steps.GetValueOrDefault(v.Version) ?? [])).ToList();
+    }
+
+    public async Task InsertRouteAsync(IUnitOfWork unit, RouteRow route, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command(
+            "INSERT INTO approval_routes (tenant_id, id, document_type, scope_unit_id, name, created_at, created_by) VALUES (@t, @id, @d, @u, @n, @at, @by)");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("id", route.Id);
+        cmd.Parameters.AddWithValue("d", route.DocumentType);
+        cmd.Parameters.AddWithValue("u", route.ScopeUnitId);
+        cmd.Parameters.AddWithValue("n", route.Name);
+        cmd.Parameters.AddWithValue("at", route.CreatedAt);
+        cmd.Parameters.AddWithValue("by", route.CreatedBy);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    public async Task InsertVersionAsync(IUnitOfWork unit, RouteVersionRow version, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using (var cmd = s.Command(
+            "INSERT INTO approval_route_versions (tenant_id, route_id, version, effective_from, note, created_at, created_by) VALUES (@t, @r, @v, @from, @note, @at, @by)"))
+        {
+            cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+            cmd.Parameters.AddWithValue("r", version.RouteId);
+            cmd.Parameters.AddWithValue("v", version.Version);
+            cmd.Parameters.AddWithValue("from", version.EffectiveFrom);
+            cmd.Parameters.AddWithValue("note", version.Note);
+            cmd.Parameters.AddWithValue("at", version.CreatedAt);
+            cmd.Parameters.AddWithValue("by", version.CreatedBy);
+            await cmd.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        foreach (var step in version.Steps)
+        {
+            await using var cmd = s.Command(
+                "INSERT INTO approval_route_steps (tenant_id, route_id, version, step_no, name, role_code, min_amount, max_amount) VALUES (@t, @r, @v, @no, @n, @role, @min, @max)");
+            cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+            cmd.Parameters.AddWithValue("r", version.RouteId);
+            cmd.Parameters.AddWithValue("v", version.Version);
+            cmd.Parameters.AddWithValue("no", step.No);
+            cmd.Parameters.AddWithValue("n", step.Name);
+            cmd.Parameters.AddWithValue("role", step.RoleCode);
+            cmd.Parameters.AddWithValue("min", step.MinAmount);
+            cmd.Parameters.Add(Money("max", step.MaxAmount));
+            await cmd.ExecuteNonQueryAsync(cancellationToken);
+        }
+    }
+
+    public async Task<AppliedRoute?> ApplicableRouteAsync(IUnitOfWork unit, string documentType, Guid unitId, DateTime now, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        Guid routeId;
+        string name;
+        int version;
+        await using (var cmd = s.Command(
+            """
+            SELECT r.id, r.name, v.version
+            FROM approval_routes r
+            JOIN org_unit_paths p ON p.tenant_id = r.tenant_id AND p.ancestor_id = r.scope_unit_id AND p.descendant_id = @unit
+            JOIN LATERAL (
+                SELECT version FROM approval_route_versions v
+                WHERE v.tenant_id = r.tenant_id AND v.route_id = r.id AND v.effective_from <= @now
+                ORDER BY v.version DESC LIMIT 1) v ON true
+            WHERE r.tenant_id = @t AND r.document_type = @d
+            ORDER BY p.depth
+            LIMIT 1
+            """))
+        {
+            cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+            cmd.Parameters.AddWithValue("d", documentType);
+            cmd.Parameters.AddWithValue("unit", unitId);
+            cmd.Parameters.AddWithValue("now", now);
+            await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+            if (!await r.ReadAsync(cancellationToken))
+            {
+                return null;
+            }
+
+            (routeId, name, version) = (r.GetGuid(0), r.GetString(1), r.GetInt32(2));
+        }
+
+        var steps = (await VersionsAsync(unit, routeId, cancellationToken)).Single(v => v.Version == version).Steps;
+        return new AppliedRoute(routeId, name, version, steps);
+    }
+
+    public async Task<bool> HasOpenRequestAsync(IUnitOfWork unit, string documentType, Guid documentId, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command(
+            "SELECT EXISTS (SELECT 1 FROM approval_requests WHERE tenant_id = @t AND document_type = @d AND document_id = @id AND status = 'pending')");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("d", documentType);
+        cmd.Parameters.AddWithValue("id", documentId);
+        return await cmd.ExecuteScalarAsync(cancellationToken) is true;
+    }
+
+    public async Task InsertRequestAsync(IUnitOfWork unit, RequestRow request, IReadOnlyList<PlannedStep> plan, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using (var cmd = s.Command(
+            """
+            INSERT INTO approval_requests (tenant_id, id, document_type, document_id, document_ref, unit_id, amount, requested_by, requested_at, route_id, route_version, status)
+            VALUES (@t, @id, @d, @doc, @ref, @unit, @amount, @by, @at, @route, @version, 'pending')
+            """))
+        {
+            cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+            cmd.Parameters.AddWithValue("id", request.Id);
+            cmd.Parameters.AddWithValue("d", request.DocumentType);
+            cmd.Parameters.AddWithValue("doc", request.DocumentId);
+            cmd.Parameters.AddWithValue("ref", request.DocumentRef);
+            cmd.Parameters.AddWithValue("unit", request.UnitId);
+            cmd.Parameters.AddWithValue("amount", request.Amount);
+            cmd.Parameters.AddWithValue("by", request.RequestedBy);
+            cmd.Parameters.AddWithValue("at", request.RequestedAt);
+            cmd.Parameters.AddWithValue("route", request.RouteId);
+            cmd.Parameters.AddWithValue("version", request.RouteVersion);
+            await cmd.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        foreach (var p in plan)
+        {
+            await using var cmd = s.Command(
+                """
+                INSERT INTO approval_request_steps (tenant_id, request_id, step_no, name, role_code, min_amount, max_amount, status)
+                VALUES (@t, @r, @no, @n, @role, @min, @max, @status)
+                """);
+            cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+            cmd.Parameters.AddWithValue("r", request.Id);
+            cmd.Parameters.AddWithValue("no", p.Step.No);
+            cmd.Parameters.AddWithValue("n", p.Step.Name);
+            cmd.Parameters.AddWithValue("role", p.Step.RoleCode);
+            cmd.Parameters.AddWithValue("min", p.Step.MinAmount);
+            cmd.Parameters.Add(Money("max", p.Step.MaxAmount));
+            cmd.Parameters.AddWithValue("status", ApprovalRules.StatusCode(p.Status));
+            await cmd.ExecuteNonQueryAsync(cancellationToken);
+        }
+    }
+
+    public Task<RequestRow?> RequestForUpdateAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken) =>
+        ReadRequestAsync(unit, requestId, " FOR UPDATE", cancellationToken);
+
+    public Task<RequestRow?> RequestAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken) =>
+        ReadRequestAsync(unit, requestId, string.Empty, cancellationToken);
+
+    public async Task<IReadOnlyList<PlannedStep>> PlanAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command($"SELECT {StepColumns} FROM approval_request_steps s WHERE s.tenant_id = @t AND s.request_id = @r ORDER BY s.step_no");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("r", requestId);
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        var list = new List<PlannedStep>();
+        while (await r.ReadAsync(cancellationToken))
+        {
+            list.Add(ReadStep(r, 0));
+        }
+
+        return list;
+    }
+
+    public async Task UpdateStepAsync(IUnitOfWork unit, Guid requestId, int stepNo, StepStatus status, Guid? actedBy, DateTime? actedAt, string comment, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command(
+            "UPDATE approval_request_steps SET status = @status, acted_by = @by, acted_at = @at, comment = @comment WHERE tenant_id = @t AND request_id = @r AND step_no = @no");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("r", requestId);
+        cmd.Parameters.AddWithValue("no", stepNo);
+        cmd.Parameters.AddWithValue("status", ApprovalRules.StatusCode(status));
+        cmd.Parameters.Add(new NpgsqlParameter("by", NpgsqlDbType.Uuid) { Value = actedBy is { } b ? b : DBNull.Value });
+        cmd.Parameters.Add(new NpgsqlParameter("at", NpgsqlDbType.TimestampTz) { Value = actedAt is { } a ? a : DBNull.Value });
+        cmd.Parameters.AddWithValue("comment", comment);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    public async Task CloseRequestAsync(IUnitOfWork unit, Guid requestId, string status, DateTime decidedAt, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command("UPDATE approval_requests SET status = @status, decided_at = @at WHERE tenant_id = @t AND id = @id");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("id", requestId);
+        cmd.Parameters.AddWithValue("status", status);
+        cmd.Parameters.AddWithValue("at", decidedAt);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, int limit, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command(
+            $"""
+            SELECT {RequestColumns}, {StepColumns}
+            FROM approval_requests q
+            JOIN approval_request_steps s ON s.tenant_id = q.tenant_id AND s.request_id = q.id AND s.status = 'pending'
+            WHERE q.tenant_id = @t AND q.status = 'pending'
+            ORDER BY q.requested_at
+            LIMIT @limit
+            """);
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("limit", limit);
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        var list = new List<(RequestRow, PlannedStep)>();
+        while (await r.ReadAsync(cancellationToken))
+        {
+            list.Add((ReadRequest(r), ReadStep(r, 12)));
+        }
+
+        return list;
+    }
+
+    public async Task<IReadOnlyList<RequestRow>> RequestsByAsync(IUnitOfWork unit, Guid requestedBy, int limit, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command($"SELECT {RequestColumns} FROM approval_requests q WHERE q.tenant_id = @t AND q.requested_by = @u ORDER BY q.requested_at DESC LIMIT @limit");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("u", requestedBy);
+        cmd.Parameters.AddWithValue("limit", limit);
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        var list = new List<RequestRow>();
+        while (await r.ReadAsync(cancellationToken))
+        {
+            list.Add(ReadRequest(r));
+        }
+
+        return list;
+    }
+
+    public async Task InsertGeneralRequestAsync(IUnitOfWork unit, GeneralRequestRow request, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command(
+            "INSERT INTO general_requests (tenant_id, id, unit_id, subject, details, amount, created_by, created_at) VALUES (@t, @id, @unit, @subject, @details, @amount, @by, @at)");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("id", request.Id);
+        cmd.Parameters.AddWithValue("unit", request.UnitId);
+        cmd.Parameters.AddWithValue("subject", request.Subject);
+        cmd.Parameters.AddWithValue("details", request.Details);
+        cmd.Parameters.AddWithValue("amount", request.Amount);
+        cmd.Parameters.AddWithValue("by", request.CreatedBy);
+        cmd.Parameters.AddWithValue("at", request.CreatedAt);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    public async Task<GeneralRequestRow?> GeneralRequestAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command("SELECT id, unit_id, subject, details, amount, created_by, created_at FROM general_requests WHERE tenant_id = @t AND id = @id");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("id", id);
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        return await r.ReadAsync(cancellationToken)
+            ? new GeneralRequestRow(r.GetGuid(0), r.GetGuid(1), r.GetString(2), r.GetString(3), r.GetDecimal(4), r.GetGuid(5), r.GetDateTime(6))
+            : null;
+    }
+
+    public async Task<RequestRow?> OpenRequestForUpdateAsync(IUnitOfWork unit, string documentType, Guid documentId, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command($"SELECT {RequestColumns} FROM approval_requests q WHERE q.tenant_id = @t AND q.document_type = @d AND q.document_id = @doc AND q.status = 'pending' FOR UPDATE");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("d", documentType);
+        cmd.Parameters.AddWithValue("doc", documentId);
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        return await r.ReadAsync(cancellationToken) ? ReadRequest(r) : null;
+    }
+
+    public async Task<RequestRow?> LatestRequestAsync(IUnitOfWork unit, string documentType, Guid documentId, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command($"SELECT {RequestColumns} FROM approval_requests q WHERE q.tenant_id = @t AND q.document_type = @d AND q.document_id = @doc ORDER BY q.requested_at DESC LIMIT 1");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("d", documentType);
+        cmd.Parameters.AddWithValue("doc", documentId);
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        return await r.ReadAsync(cancellationToken) ? ReadRequest(r) : null;
+    }
+
+    public async Task<bool> ActiveUnitAsync(IUnitOfWork unit, Guid unitId, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command("SELECT EXISTS (SELECT 1 FROM org_units WHERE tenant_id = @t AND id = @id AND closed_at IS NULL)");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("id", unitId);
+        return await cmd.ExecuteScalarAsync(cancellationToken) is true;
+    }
+
+    private static async Task<RequestRow?> ReadRequestAsync(IUnitOfWork unit, Guid requestId, string suffix, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command($"SELECT {RequestColumns} FROM approval_requests q WHERE q.tenant_id = @t AND q.id = @id{suffix}");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("id", requestId);
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        return await r.ReadAsync(cancellationToken) ? ReadRequest(r) : null;
+    }
+
+    private static async Task<RouteRow?> SingleRouteAsync(NpgsqlCommand cmd, CancellationToken cancellationToken)
+    {
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        return await r.ReadAsync(cancellationToken) ? ReadRoute(r) : null;
+    }
+
+    private static RouteRow ReadRoute(NpgsqlDataReader r) =>
+        new(r.GetGuid(0), r.GetString(1), r.GetGuid(2), r.GetString(3), r.GetDateTime(4), r.GetString(5), r.IsDBNull(6) ? string.Empty : r.GetString(6));
+
+    private static RequestRow ReadRequest(NpgsqlDataReader r) => new(
+        r.GetGuid(0), r.GetString(1), r.GetGuid(2), r.GetString(3), r.GetGuid(4), r.GetDecimal(5), r.GetGuid(6), r.GetDateTime(7),
+        r.GetGuid(8), r.GetInt32(9), r.GetString(10), r.IsDBNull(11) ? null : r.GetDateTime(11));
+
+    private static PlannedStep ReadStep(NpgsqlDataReader r, int o) => new(
+        new RouteStep(r.GetInt32(o), r.GetString(o + 1), r.GetString(o + 2), r.GetDecimal(o + 3), r.IsDBNull(o + 4) ? null : r.GetDecimal(o + 4)),
+        ApprovalRules.ParseStatus(r.GetString(o + 5)),
+        r.IsDBNull(o + 6) ? null : r.GetGuid(o + 6),
+        r.IsDBNull(o + 7) ? null : r.GetDateTime(o + 7),
+        r.GetString(o + 8));
+
+    private static NpgsqlParameter Money(string name, decimal? value) => new(name, NpgsqlDbType.Numeric) { Value = value is { } v ? v : DBNull.Value };
+
+    private static INpgsqlTransactionScope Scope(IUnitOfWork unit) => (INpgsqlTransactionScope)unit;
+}

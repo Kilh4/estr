@@ -33,3 +33,21 @@ public sealed record RoleCreatedV1(string RoleCode, IReadOnlyList<string> Permis
 
     public int SchemaVersion => 1;
 }
+
+/// <summary>A role as another module reads it: its name and the permissions it carries.</summary>
+public sealed record RoleRef(string Code, string Name, IReadOnlyList<string> Permissions);
+
+/// <summary>
+/// Who holds a role over a unit, for modules that route work to roles (Workflow). An assignment at a unit covers the unit
+/// and everything under it, the same rule as permissions. All reads run inside the caller's unit of work.
+/// </summary>
+public interface IRoleDirectory
+{
+    Task<RoleRef?> RoleAsync(IUnitOfWork unit, string roleCode, CancellationToken cancellationToken);
+
+    /// <summary>Whether the user holds the role, live now, over the organization unit.</summary>
+    Task<bool> HoldsRoleAsync(IUnitOfWork unit, Guid userId, string roleCode, Guid orgUnitId, CancellationToken cancellationToken);
+
+    /// <summary>The users who hold the role, live now, over the organization unit.</summary>
+    Task<IReadOnlyList<Guid>> HoldersAsync(IUnitOfWork unit, string roleCode, Guid orgUnitId, CancellationToken cancellationToken);
+}

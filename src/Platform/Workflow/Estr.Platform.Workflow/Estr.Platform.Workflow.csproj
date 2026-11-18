@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The approval engine: routes, versions, steps by role and amount, separation of duties (slice 13, docs/business-rules/workflow.md). -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Application\Estr.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Persistence\Estr.Persistence.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Web\Estr.Web.csproj" />
+    <ProjectReference Include="..\..\Access\Estr.Platform.Access.Contracts\Estr.Platform.Access.Contracts.csproj" />
+    <ProjectReference Include="..\..\Identity\Estr.Platform.Identity.Contracts\Estr.Platform.Identity.Contracts.csproj" />
+    <ProjectReference Include="..\Estr.Platform.Workflow.Contracts\Estr.Platform.Workflow.Contracts.csproj" />
+  </ItemGroup>
+</Project>

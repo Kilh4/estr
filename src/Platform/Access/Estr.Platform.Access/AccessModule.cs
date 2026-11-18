@@ -1,5 +1,6 @@
 using Estr.Application;
 using Estr.Platform.Access.Application;
+using Estr.Platform.Access.Contracts;
 using Estr.Platform.Access.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,6 +13,7 @@ public static class AccessModule
     {
         services.AddSingleton<IAccessStore, NpgsqlAccessStore>();
         services.AddSingleton<IAccessGuard, AccessGuard>();
+        services.AddSingleton<IRoleDirectory, RoleDirectory>();
         services.AddSingleton<AccessCommands>();
         services.AddSingleton<AccessQueries>();
         return services;

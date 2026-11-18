@@ -1,0 +1,108 @@
+using Estr.Kernel;
+using Estr.Platform.Workflow.Domain;
+
+namespace Estr.UnitTests;
+
+/// <summary>Slice 13: the approval rules without a database (docs/business-rules/workflow.md).</summary>
+public sealed class ApprovalRulesTests
+{
+    private static readonly RouteStep Manager = new(1, "مدير المشروع", "approver", 0m, null);
+
+    private static readonly RouteStep Director = new(2, "المدير المالي", "approver", 50_000m, null);
+
+    private static readonly RouteStep Small = new(3, "اعتماد صغير", "approver", 0m, 999.99m);
+
+    [Fact]
+    public void Amounts_are_riyal_text_with_at_most_two_decimals()
+    {
+        Assert.Equal(1500.5m, ApprovalRules.Amount(" 1500.5 ", "المبلغ"));
+        Assert.Equal("1500.50", ApprovalRules.AmountText(1500.5m));
+        foreach (var bad in new[] { "-1", "1,500", "1500.555", "١٥٠٠", "1e3", "", null })
+        {
+            Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.Amount(bad, "المبلغ")).Code);
+        }
+    }
+
+    [Fact]
+    public void A_route_has_one_to_ten_named_steps_with_a_role_and_a_sane_range()
+    {
+        var steps = ApprovalRules.Steps([new StepInput(" مدير ", "approver", null, null), new StepInput("مالي", "approver", "50000", "")]);
+        Assert.Equal([new RouteStep(1, "مدير", "approver", 0m, null), new RouteStep(2, "مالي", "approver", 50_000m, null)], steps);
+        Assert.Equal("workflow.steps_count", Assert.Throws<DomainException>(() => ApprovalRules.Steps([])).Code);
+        Assert.Equal("workflow.steps_count", Assert.Throws<DomainException>(() => ApprovalRules.Steps(Enumerable.Repeat(new StepInput("س", "approver", null, null), 11).ToList())).Code);
+        Assert.Equal("workflow.step_name", Assert.Throws<DomainException>(() => ApprovalRules.Steps([new StepInput(" ", "approver", null, null)])).Code);
+        Assert.Equal("workflow.step_role", Assert.Throws<DomainException>(() => ApprovalRules.Steps([new StepInput("س", null, null, null)])).Code);
+        Assert.Equal("workflow.step_range", Assert.Throws<DomainException>(() => ApprovalRules.Steps([new StepInput("س", "approver", "100", "99.99")])).Code);
+    }
+
+    [Fact]
+    public void The_plan_skips_steps_outside_the_amount_and_waits_on_the_first_that_applies()
+    {
+        var small = ApprovalRules.Plan([Manager, Director], 49_999.99m, "م");
+        Assert.Equal([StepStatus.Pending, StepStatus.Skipped], small.Select(p => p.Status));
+        var large = ApprovalRules.Plan([Manager, Director], 50_000m, "م");
+        Assert.Equal([StepStatus.Pending, StepStatus.Waiting], large.Select(p => p.Status));
+        var onlyBig = ApprovalRules.Plan([Small with { No = 1 }, Director], 60_000m, "م");
+        Assert.Equal([StepStatus.Skipped, StepStatus.Pending], onlyBig.Select(p => p.Status));
+        Assert.Equal(2, ApprovalRules.Next(large, 1)!.Step.No);
+        Assert.Null(ApprovalRules.Next(small, 1));
+    }
+
+    [Fact]
+    public void An_amount_no_step_covers_is_refused_never_approved_silently()
+    {
+        var gap = Assert.Throws<DomainException>(() => ApprovalRules.Plan([Small, Director with { No = 4 }], 10_000m, "مسار المشتريات"));
+        Assert.Equal("workflow.no_applicable_step", gap.Code);
+        Assert.Contains("10000.00", gap.Message, StringComparison.Ordinal);
+        Assert.Contains("مسار المشتريات", gap.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Nobody_decides_their_own_request_or_approves_two_steps_of_it()
+    {
+        var requester = Guid.NewGuid();
+        var first = Guid.NewGuid();
+        var plan = new[]
+        {
+            new PlannedStep(Manager, StepStatus.Approved, first, DateTime.UnixEpoch, string.Empty),
+            new PlannedStep(Director, StepStatus.Pending, null, null, string.Empty),
+        };
+        Assert.Equal("workflow.self_approval", Assert.Throws<DomainException>(() => ApprovalRules.EnsureSeparateDuties(requester, requester, plan)).Code);
+        Assert.Equal("workflow.second_step", Assert.Throws<DomainException>(() => ApprovalRules.EnsureSeparateDuties(first, requester, plan)).Code);
+        ApprovalRules.EnsureSeparateDuties(Guid.NewGuid(), requester, plan);
+    }
+
+    [Fact]
+    public void A_rejection_needs_a_reason_and_an_approval_does_not()
+    {
+        Assert.Equal("workflow.reason_required", Assert.Throws<DomainException>(() => ApprovalRules.Comment("  ", required: true)).Code);
+        Assert.Equal(string.Empty, ApprovalRules.Comment(null, required: false));
+        Assert.Equal("workflow.comment_too_long", Assert.Throws<DomainException>(() => ApprovalRules.Comment(new string('ن', 1001), required: false)).Code);
+    }
+
+    [Fact]
+    public void A_new_version_starts_now_or_later_and_after_the_one_before()
+    {
+        var now = new DateTime(2026, 11, 18, 8, 0, 0, DateTimeKind.Utc);
+        Assert.Equal(now, ApprovalRules.EffectiveFrom(null, now, null));
+        Assert.Equal(now.AddDays(2), ApprovalRules.EffectiveFrom(new DateTimeOffset(now.AddDays(2)), now, null));
+        Assert.Equal("workflow.effective_in_past", Assert.Throws<DomainException>(() => ApprovalRules.EffectiveFrom(new DateTimeOffset(now.AddHours(-1)), now, null)).Code);
+        Assert.Equal("workflow.effective_order", Assert.Throws<DomainException>(() => ApprovalRules.EffectiveFrom(new DateTimeOffset(now.AddDays(1)), now, now.AddDays(3))).Code);
+    }
+
+    [Fact]
+    public void A_revision_reads_as_a_list_of_changes()
+    {
+        var after = new[] { Manager with { Name = "مدير الموقع" }, Director with { MinAmount = 25_000m }, Small with { RoleCode = "auditor" } };
+        var changes = ApprovalRules.Diff([Manager, Director], after);
+        Assert.Equal(
+            [
+                "الخطوة 1: الاسم من «مدير المشروع» إلى «مدير الموقع».",
+                "الخطوة 2: المبالغ من (من 50000.00 ريال فأكثر) إلى (من 25000.00 ريال فأكثر).",
+                "أضيفت الخطوة 3 «اعتماد صغير» للدور auditor (من 0.00 إلى 999.99 ريال).",
+            ],
+            changes);
+        Assert.Equal(["حُذفت الخطوة 2 «المدير المالي»."], ApprovalRules.Diff([Manager, Director], [Manager]));
+        Assert.Equal(["لا فرق في الخطوات."], ApprovalRules.Diff([Manager], [Manager]));
+    }
+}

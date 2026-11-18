@@ -1,0 +1,233 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+using Estr.Kernel;
+
+namespace Estr.Platform.Workflow.Domain;
+
+/// <summary>A step of a route version: who decides (a role over the request's unit) and for which amounts.</summary>
+public sealed record RouteStep(int No, string Name, string RoleCode, decimal MinAmount, decimal? MaxAmount)
+{
+    public bool AppliesTo(decimal amount) => amount >= MinAmount && (MaxAmount is null || amount <= MaxAmount.Value);
+}
+
+public enum StepStatus
+{
+    Skipped,
+    Waiting,
+    Pending,
+    Approved,
+    Rejected,
+    NotReached,
+}
+
+/// <summary>A step of a request, frozen from the route version when it was sent.</summary>
+public sealed record PlannedStep(RouteStep Step, StepStatus Status, Guid? ActedBy, DateTime? ActedAt, string Comment);
+
+/// <summary>A step as the definer sends it; amounts are SAR text.</summary>
+public sealed record StepInput(string? Name, string? RoleCode, string? MinAmount, string? MaxAmount);
+
+/// <summary>The rules of slice 13 (docs/business-rules/workflow.md), free of storage.</summary>
+public static partial class ApprovalRules
+{
+    public const int MaxSteps = 10;
+
+    public static string StatusCode(StepStatus status) => status switch
+    {
+        StepStatus.Skipped => "skipped",
+        StepStatus.Waiting => "waiting",
+        StepStatus.Pending => "pending",
+        StepStatus.Approved => "approved",
+        StepStatus.Rejected => "rejected",
+        StepStatus.NotReached => "not_reached",
+        _ => throw new ArgumentOutOfRangeException(nameof(status)),
+    };
+
+    public static StepStatus ParseStatus(string code) => code switch
+    {
+        "skipped" => StepStatus.Skipped,
+        "waiting" => StepStatus.Waiting,
+        "pending" => StepStatus.Pending,
+        "approved" => StepStatus.Approved,
+        "rejected" => StepStatus.Rejected,
+        "not_reached" => StepStatus.NotReached,
+        _ => throw new InvalidOperationException($"Unknown step status '{code}'."),
+    };
+
+    /// <summary>SAR text, at most two decimals, never negative: "1500", "1500.5", "1500.50" (constitution 2: no floating point).</summary>
+    public static decimal Amount(string? text, string what)
+    {
+        var value = (text ?? string.Empty).Trim();
+        if (!AmountPattern().IsMatch(value))
+        {
+            throw new DomainException("workflow.amount_invalid", $"{what} مبلغ بالريال، أرقام إنجليزية، وحتى خانتين بعد الفاصلة (مثل 1500.00).");
+        }
+
+        return decimal.Parse(value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture);
+    }
+
+    public static string AmountText(decimal amount) => Money.Of(amount, Currency.Sar).ToAmountText();
+
+    /// <summary>BR-WF02: one to ten steps, each with a name, a role, and an amount range.</summary>
+    public static IReadOnlyList<RouteStep> Steps(IReadOnlyList<StepInput>? input)
+    {
+        if (input is null || input.Count is 0 or > MaxSteps)
+        {
+            throw new DomainException("workflow.steps_count", $"المسار يحتاج من خطوة واحدة إلى {MaxSteps} خطوات.");
+        }
+
+        var steps = new List<RouteStep>(input.Count);
+        for (var i = 0; i < input.Count; i++)
+        {
+            var s = input[i];
+            var no = i + 1;
+            var name = (s.Name ?? string.Empty).Trim();
+            if (name.Length is 0 or > 80)
+            {
+                throw new DomainException("workflow.step_name", $"اكتب اسم الخطوة {no}، حتى 80 حرفًا.");
+            }
+
+            var role = (s.RoleCode ?? string.Empty).Trim();
+            if (role.Length == 0)
+            {
+                throw new DomainException("workflow.step_role", $"اختر الدور الذي يعتمد الخطوة «{name}».");
+            }
+
+            var min = string.IsNullOrWhiteSpace(s.MinAmount) ? 0m : Amount(s.MinAmount, $"الحد الأدنى للخطوة «{name}»");
+            decimal? max = string.IsNullOrWhiteSpace(s.MaxAmount) ? null : Amount(s.MaxAmount, $"الحد الأعلى للخطوة «{name}»");
+            if (max < min)
+            {
+                throw new DomainException("workflow.step_range", $"في الخطوة «{name}» الحد الأعلى أقل من الأدنى.");
+            }
+
+            steps.Add(new RouteStep(no, name, role, min, max));
+        }
+
+        return steps;
+    }
+
+    /// <summary>
+    /// BR-WF03: the plan of a request. Steps outside the amount are skipped; the first that applies is pending, the rest wait.
+    /// No step applying is refused, never approved silently (ADR-approval-auto-and-postpone is still open).
+    /// </summary>
+    public static IReadOnlyList<PlannedStep> Plan(IReadOnlyList<RouteStep> steps, decimal amount, string routeName)
+    {
+        ArgumentNullException.ThrowIfNull(steps);
+        var first = true;
+        var plan = new List<PlannedStep>(steps.Count);
+        foreach (var step in steps.OrderBy(s => s.No))
+        {
+            var status = !step.AppliesTo(amount) ? StepStatus.Skipped : first ? StepStatus.Pending : StepStatus.Waiting;
+            first &= status == StepStatus.Skipped;
+            plan.Add(new PlannedStep(step, status, null, null, string.Empty));
+        }
+
+        if (first)
+        {
+            throw new DomainException("workflow.no_applicable_step",
+                $"لا خطوة في مسار «{routeName}» تشمل مبلغ {AmountText(amount)} ريال، فلا يُرسل الطلب ولا يُعتمد آليًا. يصحح مسؤول المسارات حدود الخطوات.");
+        }
+
+        return plan;
+    }
+
+    /// <summary>
+    /// BR-WF04, BR-WF05 (constitution 6): the requester never decides their request, and nobody approves two steps of it.
+    /// No role, not even the system administrator's, passes over this.
+    /// </summary>
+    public static void EnsureSeparateDuties(Guid actor, Guid requestedBy, IEnumerable<PlannedStep> plan)
+    {
+        ArgumentNullException.ThrowIfNull(plan);
+        if (actor == requestedBy)
+        {
+            throw new DomainException("workflow.self_approval", "لا يقرر صاحب الطلب في طلبه (فصل المهام). يقرره من يحمل دور الخطوة غيرك، ولك أن تسحب الطلب.");
+        }
+
+        if (plan.Any(p => p.Status == StepStatus.Approved && p.ActedBy == actor))
+        {
+            throw new DomainException("workflow.second_step", "اعتمدتَ خطوة سابقة من هذا الطلب، فالخطوة التالية يقررها شخص آخر.");
+        }
+    }
+
+    /// <summary>The next step after an approval, or null when the request is fully approved.</summary>
+    public static PlannedStep? Next(IReadOnlyList<PlannedStep> plan, int afterNo) =>
+        plan.Where(p => p.Step.No > afterNo && p.Status == StepStatus.Waiting).OrderBy(p => p.Step.No).FirstOrDefault();
+
+    public static string Comment(string? text, bool required)
+    {
+        var comment = (text ?? string.Empty).Trim();
+        if (required && comment.Length == 0)
+        {
+            throw new DomainException("workflow.reason_required", "اكتب سبب الرفض، فصاحب الطلب يقرؤه.");
+        }
+
+        if (comment.Length > 1000)
+        {
+            throw new DomainException("workflow.comment_too_long", "الملاحظة حتى 1000 حرف.");
+        }
+
+        return comment;
+    }
+
+    /// <summary>A new version starts now or later, after the version before it (target-architecture §17.1.8).</summary>
+    public static DateTime EffectiveFrom(DateTimeOffset? requested, DateTime now, DateTime? previous)
+    {
+        var from = requested?.UtcDateTime ?? now;
+        if (from < now.AddMinutes(-1))
+        {
+            throw new DomainException("workflow.effective_in_past", "لا تبدأ نسخة مسار في وقت مضى، فالطلبات المرسلة سابقًا تبقى على نسختها. اختر الآن أو وقتًا قادمًا.");
+        }
+
+        if (previous is { } p && from <= p)
+        {
+            throw new DomainException("workflow.effective_order", "النسخة الجديدة تبدأ بعد بدء النسخة التي قبلها.");
+        }
+
+        return from < now ? now : from;
+    }
+
+    /// <summary>The readable difference between two versions, one Arabic sentence per change (target-architecture §17.1.8).</summary>
+    public static IReadOnlyList<string> Diff(IReadOnlyList<RouteStep> before, IReadOnlyList<RouteStep> after)
+    {
+        ArgumentNullException.ThrowIfNull(before);
+        ArgumentNullException.ThrowIfNull(after);
+        var changes = new List<string>();
+        for (var no = 1; no <= Math.Max(before.Count, after.Count); no++)
+        {
+            var a = before.FirstOrDefault(s => s.No == no);
+            var b = after.FirstOrDefault(s => s.No == no);
+            if (a is null && b is not null)
+            {
+                changes.Add($"أضيفت الخطوة {no} «{b.Name}» للدور {b.RoleCode} ({Range(b)}).");
+            }
+            else if (a is not null && b is null)
+            {
+                changes.Add($"حُذفت الخطوة {no} «{a.Name}».");
+            }
+            else if (a is not null && b is not null)
+            {
+                if (a.Name != b.Name)
+                {
+                    changes.Add($"الخطوة {no}: الاسم من «{a.Name}» إلى «{b.Name}».");
+                }
+
+                if (a.RoleCode != b.RoleCode)
+                {
+                    changes.Add($"الخطوة {no}: الدور من {a.RoleCode} إلى {b.RoleCode}.");
+                }
+
+                if (a.MinAmount != b.MinAmount || a.MaxAmount != b.MaxAmount)
+                {
+                    changes.Add($"الخطوة {no}: المبالغ من ({Range(a)}) إلى ({Range(b)}).");
+                }
+            }
+        }
+
+        return changes.Count == 0 ? ["لا فرق في الخطوات."] : changes;
+    }
+
+    public static string Range(RouteStep s) =>
+        s.MaxAmount is { } max ? $"من {AmountText(s.MinAmount)} إلى {AmountText(max)} ريال" : $"من {AmountText(s.MinAmount)} ريال فأكثر";
+
+    [GeneratedRegex(@"^[0-9]{1,16}(\.[0-9]{1,2})?$", RegexOptions.CultureInvariant)]
+    private static partial Regex AmountPattern();
+}

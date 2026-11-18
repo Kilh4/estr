@@ -52,13 +52,13 @@ public sealed class AccessTests(DatabaseFixture fx)
     {
         var w = await WorldAsync();
         var permissions = (await SendAsync(w.Admin, HttpMethod.Get, "v1/access/permissions")).Body.GetProperty("permissions").EnumerateArray().ToList();
-        Assert.Equal(9, permissions.Count);
+        Assert.Equal(13, permissions.Count);
         Assert.Equal("company", permissions.Single(p => p.GetProperty("code").GetString() == "organization.legal_entity.manage").GetProperty("scope").GetString());
 
         var roles = (await SendAsync(w.Admin, HttpMethod.Get, "v1/access/roles")).Body.GetProperty("roles").EnumerateArray().ToList();
-        Assert.Equal(["access_manager", "auditor", "reference_data_manager", "structure_manager", "system_administrator"], roles.Select(r => r.GetProperty("code").GetString()));
+        Assert.Equal(["access_manager", "approver", "auditor", "reference_data_manager", "requester", "structure_manager", "system_administrator", "workflow_administrator"], roles.Select(r => r.GetProperty("code").GetString()));
         Assert.All(roles, r => Assert.True(r.GetProperty("isSystem").GetBoolean()));
-        Assert.Equal(9, roles.Single(r => r.GetProperty("code").GetString() == "system_administrator").GetProperty("permissions").GetArrayLength());
+        Assert.Equal(13, roles.Single(r => r.GetProperty("code").GetString() == "system_administrator").GetProperty("permissions").GetArrayLength());
 
         var me = (await SendAsync(w.Admin, HttpMethod.Get, "v1/access/me")).Body;
         var mine = Assert.Single(me.GetProperty("assignments").EnumerateArray());

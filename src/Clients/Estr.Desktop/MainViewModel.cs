@@ -58,6 +58,31 @@ public sealed record ChoiceItemRow(string Title, string Detail)
     }
 }
 
+/// <summary>A unit a request can be sent in.</summary>
+public sealed record UnitChoice(Guid Id, string Title)
+{
+    public static IEnumerable<UnitChoice> Flatten(OrgTreeNode node, int depth = 0)
+    {
+        if (node.Status == "active")
+        {
+            yield return new UnitChoice(node.Id, new string(' ', depth * 2) + $"{node.Code} — {node.Name}");
+        }
+
+        foreach (var child in node.Children.SelectMany(c => Flatten(c, depth + 1)))
+        {
+            yield return child;
+        }
+    }
+}
+
+/// <summary>An approval request in a list.</summary>
+public sealed record ApprovalRow(Guid Id, int? Step, string Title, string Detail)
+{
+    public static ApprovalRow From(ApprovalSummary a) => new(
+        a.Id, a.PendingStep, $"{a.DocumentRef} — {a.Amount} ريال",
+        $"{a.DocumentTypeName} · {a.StatusName}{(a.PendingStepName is { } step ? $" · الخطوة: {step}" : string.Empty)} · أُرسل {a.RequestedAt.ToLocalTime():yyyy-MM-dd HH:mm}");
+}
+
 public sealed partial class MainViewModel : ObservableObject, IDisposable
 {
     private readonly HttpClient http;
@@ -105,6 +130,38 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     public ObservableCollection<ListChoice> Lists { get; } = [];
 
+    public ObservableCollection<UnitChoice> Units { get; } = [];
+
+    public ObservableCollection<ApprovalRow> Inbox { get; } = [];
+
+    public ObservableCollection<ApprovalRow> MyRequests { get; } = [];
+
+    [ObservableProperty]
+    private ApprovalRow? selectedInbox;
+
+    [ObservableProperty]
+    private string decisionComment = string.Empty;
+
+    [ObservableProperty]
+    private string approvalDetail = string.Empty;
+
+    [ObservableProperty]
+    private UnitChoice? newRequestUnit;
+
+    [ObservableProperty]
+    private string newRequestSubject = string.Empty;
+
+    [ObservableProperty]
+    private string newRequestAmount = string.Empty;
+
+    [ObservableProperty]
+    private string newRequestDetails = string.Empty;
+
+    [ObservableProperty]
+    private string approvalsNote = string.Empty;
+
+    partial void OnSelectedInboxChanged(ApprovalRow? value) => _ = ShowApprovalCommand.ExecuteAsync(null);
+
     public ObservableCollection<ChoiceItemRow> Items { get; } = [];
 
     [ObservableProperty]
@@ -140,6 +197,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             Status = string.Empty;
             await RefreshTreeAsync(cancellationToken);
             await RefreshListsAsync(cancellationToken);
+            await RefreshApprovalsAsync(cancellationToken);
         }
         catch (EstrApiException ex)
         {
@@ -226,6 +284,14 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                     : $"{a.RoleName} في {a.UnitCode}"));
             Tree.Clear();
             Tree.Add(OrgTreeItem.From(tree.Root));
+            var keepUnit = NewRequestUnit?.Id;
+            Units.Clear();
+            foreach (var u in UnitChoice.Flatten(tree.Root))
+            {
+                Units.Add(u);
+            }
+
+            NewRequestUnit = Units.FirstOrDefault(u => u.Id == keepUnit) ?? Units.FirstOrDefault();
             TreeWarning = string.Join(Environment.NewLine, tree.Warnings);
         }
         catch (EstrApiException ex) when (ex.Status == 401)
@@ -287,6 +353,93 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
             ListNote = Items.Count == 0 ? list.Note + " لا عناصر سارية اليوم." : list.Note;
         }, "تعذّر تحميل عناصر القائمة. اضغط «حدّث القوائم» وأعد المحاولة.");
+    }
+
+    /// <summary>Loads the steps waiting for the user and the user's own requests.</summary>
+    [RelayCommand]
+    private async Task RefreshApprovalsAsync(CancellationToken cancellationToken)
+    {
+        await GuardAsync(async () =>
+        {
+            var inbox = await client.GetInboxAsync(cancellationToken);
+            var mine = await client.GetMyRequestsAsync(cancellationToken);
+            Inbox.Clear();
+            foreach (var a in inbox)
+            {
+                Inbox.Add(ApprovalRow.From(a));
+            }
+
+            MyRequests.Clear();
+            foreach (var a in mine)
+            {
+                MyRequests.Add(ApprovalRow.From(a));
+            }
+
+            ApprovalsNote = Inbox.Count == 0 ? "لا طلبات بانتظار قرارك." : $"{Inbox.Count} طلب بانتظار قرارك.";
+        }, "تعذّر تحميل الاعتمادات. تأكد أن الخادم يعمل ثم اضغط «حدّث الاعتمادات».");
+    }
+
+    [RelayCommand]
+    private async Task ShowApprovalAsync(CancellationToken cancellationToken)
+    {
+        if (SelectedInbox is not { } row)
+        {
+            ApprovalDetail = string.Empty;
+            return;
+        }
+
+        await GuardAsync(async () =>
+        {
+            var d = await client.GetApprovalAsync(row.Id, cancellationToken);
+            var steps = string.Join(Environment.NewLine, d.Steps.Select(s =>
+                $"{s.No}. {s.Name} ({s.RoleName}، {s.Range}): {s.StatusName}{(s.ActedBy is { } by ? " — " + by : string.Empty)}{(s.Comment.Length > 0 ? " — " + s.Comment : string.Empty)}"));
+            ApprovalDetail = $"مقدّم الطلب: {d.RequestedBy}{Environment.NewLine}{steps}";
+        }, "تعذّر فتح الطلب.");
+    }
+
+    [RelayCommand]
+    private Task ApproveAsync(CancellationToken cancellationToken) => DecideAsync("approve", cancellationToken);
+
+    [RelayCommand]
+    private Task RejectAsync(CancellationToken cancellationToken) => DecideAsync("reject", cancellationToken);
+
+    private async Task DecideAsync(string decision, CancellationToken cancellationToken)
+    {
+        if (SelectedInbox is not { Step: { } step } row)
+        {
+            ApprovalsNote = "اختر طلبًا من القائمة أولًا.";
+            return;
+        }
+
+        await GuardAsync(async () =>
+        {
+            var d = await client.DecideAsync(row.Id, decision, DecisionComment, step, Guid.NewGuid().ToString(), cancellationToken);
+            DecisionComment = string.Empty;
+            await RefreshApprovalsAsync(cancellationToken);
+            ApprovalsNote = $"«{d.Request.DocumentRef}»: {d.Request.StatusName}{(d.Request.PendingStepName is { } next ? " — الخطوة التالية: " + next : string.Empty)}.";
+            Status = string.Empty;
+        }, "تعذّر إرسال القرار. أعد المحاولة.");
+    }
+
+    [RelayCommand]
+    private async Task SendRequestAsync(CancellationToken cancellationToken)
+    {
+        if (NewRequestUnit is not { } unit)
+        {
+            ApprovalsNote = "اختر الوحدة التي يُقدَّم فيها الطلب.";
+            return;
+        }
+
+        await GuardAsync(async () =>
+        {
+            var created = await client.CreateGeneralRequestAsync(unit.Id, NewRequestSubject, NewRequestDetails, NewRequestAmount, Guid.NewGuid().ToString(), cancellationToken);
+            NewRequestSubject = string.Empty;
+            NewRequestAmount = string.Empty;
+            NewRequestDetails = string.Empty;
+            await RefreshApprovalsAsync(cancellationToken);
+            ApprovalsNote = $"أُرسل «{created.Subject}». الخطوة الآن: {created.Approval.Request.PendingStepName}، ويقررها: {string.Join("، ", created.Approval.CanDecideNow)}.";
+            Status = string.Empty;
+        }, "تعذّر إرسال الطلب. أعد المحاولة.");
     }
 
     /// <summary>Runs a read; a failure becomes an Arabic status line, a lost session shows the sign-in again.</summary>

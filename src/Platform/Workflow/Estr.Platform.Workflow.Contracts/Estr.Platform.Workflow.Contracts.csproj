@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The only part of the Workflow module other modules may use (constitution 10). -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Application\Estr.Application.csproj" />
+  </ItemGroup>
+</Project>
