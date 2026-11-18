@@ -31,6 +31,12 @@ public static partial class ApprovalRules
 {
     public const int MaxSteps = 10;
 
+    /// <summary>The exception kind for a step nobody may decide (BR-WF11).</summary>
+    public const string NoApproverKind = "workflow.no_approver";
+
+    /// <summary>How long the owner has to settle it. Calendar days for now; the Friday-Saturday work calendar is TD-047.</summary>
+    public static readonly TimeSpan ExceptionDue = TimeSpan.FromDays(2);
+
     public static string StatusCode(StepStatus status) => status switch
     {
         StepStatus.Skipped => "skipped",

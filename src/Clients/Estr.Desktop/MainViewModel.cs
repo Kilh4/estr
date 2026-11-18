@@ -160,6 +160,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private string approvalsNote = string.Empty;
 
+    [ObservableProperty]
+    private string myExceptions = string.Empty;
+
     partial void OnSelectedInboxChanged(ApprovalRow? value) => _ = ShowApprovalCommand.ExecuteAsync(null);
 
     public ObservableCollection<ChoiceItemRow> Items { get; } = [];
@@ -376,6 +379,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             }
 
             ApprovalsNote = Inbox.Count == 0 ? "لا طلبات بانتظار قرارك." : $"{Inbox.Count} طلب بانتظار قرارك.";
+            var items = await client.GetMyExceptionsAsync(cancellationToken);
+            MyExceptions = items.Count == 0 ? string.Empty
+                : "بنود الاستثناءات لك:" + Environment.NewLine + string.Join(Environment.NewLine, items.Select(e =>
+                    $"• {e.Title} — {(e.Overdue ? "متأخر" : "مستحق")} {e.DueAt.ToLocalTime():yyyy-MM-dd HH:mm}. {e.Detail}"));
         }, "تعذّر تحميل الاعتمادات. تأكد أن الخادم يعمل ثم اضغط «حدّث الاعتمادات».");
     }
 
@@ -419,6 +426,25 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             ApprovalsNote = $"«{d.Request.DocumentRef}»: {d.Request.StatusName}{(d.Request.PendingStepName is { } next ? " — الخطوة التالية: " + next : string.Empty)}.";
             Status = string.Empty;
         }, "تعذّر إرسال القرار. أعد المحاولة.");
+    }
+
+    /// <summary>Shows what sending would do, without sending: the path, the approvers, and what would stall it.</summary>
+    [RelayCommand]
+    private async Task PreviewRequestAsync(CancellationToken cancellationToken)
+    {
+        if (NewRequestUnit is not { } unit)
+        {
+            ApprovalsNote = "اختر الوحدة التي يُقدَّم فيها الطلب.";
+            return;
+        }
+
+        await GuardAsync(async () =>
+        {
+            var p = await client.PreviewAsync("workflow.general_request", unit.Id, NewRequestAmount, cancellationToken);
+            var steps = p.Steps.Where(s => s.Applies).Select(s => $"{s.No}. {s.Name}: {(s.Approvers.Count == 0 ? "لا أحد" : string.Join("، ", s.Approvers))}");
+            var problems = p.Problems.Select(x => "تنبيه: " + x.Message);
+            ApprovalsNote = string.Join(Environment.NewLine, new[] { p.RouteName is { } r ? $"المسار: {r} (النسخة {p.Version})" : "لا مسار." }.Concat(steps).Concat(problems));
+        }, "تعذّر التحقق قبل الإرسال.");
     }
 
     [RelayCommand]

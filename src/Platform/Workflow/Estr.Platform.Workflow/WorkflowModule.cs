@@ -15,6 +15,7 @@ public static class WorkflowModule
         services.AddSingleton<IApprovals>(sp => sp.GetRequiredService<ApprovalEngine>());
         services.AddSingleton<RouteCommands>();
         services.AddSingleton<GeneralRequestCommands>();
+        services.AddSingleton<ExceptionCommands>();
         services.AddSingleton<WorkflowQueries>();
         return services;
     }

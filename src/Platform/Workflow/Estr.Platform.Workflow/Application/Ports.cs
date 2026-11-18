@@ -3,12 +3,17 @@ using Estr.Platform.Workflow.Domain;
 
 namespace Estr.Platform.Workflow.Application;
 
-public sealed record RouteRow(Guid Id, string DocumentType, Guid ScopeUnitId, string Name, DateTime CreatedAt, string CreatedBy, string ScopeUnitName = "");
+public sealed record RouteRow(Guid Id, string DocumentType, Guid ScopeUnitId, string Name, DateTime CreatedAt, string CreatedBy, Guid? OwnerUserId, string ScopeUnitName = "");
+
+/// <summary>An item of the exceptions list (constitution 17): work that cannot finish on its own, with an owner and a due time.</summary>
+public sealed record ExceptionRow(
+    Guid Id, string Kind, string SubjectType, Guid SubjectId, int? StepNo, string Title, string Detail, Guid? OwnerUserId, DateTime DueAt,
+    string Status, DateTime RaisedAt, DateTime? ResolvedAt, string? ResolvedBy, string? Resolution);
 
 public sealed record RouteVersionRow(Guid RouteId, int Version, DateTime EffectiveFrom, string Note, DateTime CreatedAt, string CreatedBy, IReadOnlyList<RouteStep> Steps);
 
 /// <summary>The route and version that apply to a request: the nearest route up the tree, its latest version in force.</summary>
-public sealed record AppliedRoute(Guid RouteId, string Name, int Version, IReadOnlyList<RouteStep> Steps);
+public sealed record AppliedRoute(Guid RouteId, string Name, int Version, IReadOnlyList<RouteStep> Steps, Guid? OwnerUserId);
 
 public sealed record RequestRow(
     Guid Id, string DocumentType, Guid DocumentId, string DocumentRef, Guid UnitId, decimal Amount, Guid RequestedBy,
@@ -69,6 +74,19 @@ public interface IWorkflowStore
 
     /// <summary>The latest request of a document, whatever its status.</summary>
     Task<RequestRow?> LatestRequestAsync(IUnitOfWork unit, string documentType, Guid documentId, CancellationToken cancellationToken);
+
+    Task<bool> HasOpenExceptionAsync(IUnitOfWork unit, string kind, Guid subjectId, int? stepNo, CancellationToken cancellationToken);
+
+    Task InsertExceptionAsync(IUnitOfWork unit, ExceptionRow item, CancellationToken cancellationToken);
+
+    /// <summary>Open items, oldest due first; of one owner when given.</summary>
+    Task<IReadOnlyList<ExceptionRow>> OpenExceptionsAsync(IUnitOfWork unit, Guid? owner, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<ExceptionRow>> OpenExceptionsForAsync(IUnitOfWork unit, Guid subjectId, CancellationToken cancellationToken);
+
+    Task<ExceptionRow?> ExceptionForUpdateAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken);
+
+    Task ResolveExceptionAsync(IUnitOfWork unit, Guid id, DateTime at, string by, string resolution, CancellationToken cancellationToken);
 
     /// <summary>Whether the unit exists and is open (Organization's published read model, TD-036).</summary>
     Task<bool> ActiveUnitAsync(IUnitOfWork unit, Guid unitId, CancellationToken cancellationToken);

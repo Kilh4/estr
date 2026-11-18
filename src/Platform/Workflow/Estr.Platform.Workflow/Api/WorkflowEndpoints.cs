@@ -36,6 +36,12 @@ public static class WorkflowEndpoints
         read.MapGet("/requests/{id:guid}", async (HttpContext http, Guid id, WorkflowQueries queries, CancellationToken cancellationToken) =>
             Results.Ok(await queries.RequestAsync(http.CommandContext(), id, cancellationToken)));
 
+        read.MapGet("/exceptions", async (HttpContext http, bool? all, WorkflowQueries queries, CancellationToken cancellationToken) =>
+            Results.Ok(new { exceptions = await queries.ExceptionsAsync(http.CommandContext(), all ?? false, cancellationToken) }));
+
+        read.MapGet("/preview", async (HttpContext http, string documentType, Guid unitId, string? amount, WorkflowQueries queries, CancellationToken cancellationToken) =>
+            Results.Ok(await queries.PreviewAsync(http.CommandContext(), documentType, unitId, amount, cancellationToken)));
+
         read.MapGet("/general-requests/{id:guid}", async (HttpContext http, Guid id, WorkflowQueries queries, CancellationToken cancellationToken) =>
             Results.Ok(await queries.GeneralRequestAsync(http.CommandContext(), id, cancellationToken)));
 
@@ -56,6 +62,12 @@ public static class WorkflowEndpoints
                 ? http.Answer(await engine.DecideAsync(http.CommandContext(), id, body, key, cancellationToken))
                 : EstrProblems.MissingIdempotencyKey())
             .RequireEstrPermission(WorkflowPermissions.TasksDecide);
+
+        routes.MapPost("/v1/workflow/exceptions/{id:guid}/resolve", async (HttpContext http, Guid id, CloseItem body, ExceptionCommands commands, CancellationToken cancellationToken) =>
+            http.IdempotencyKey() is { } key
+                ? http.Answer(await commands.ResolveAsync(http.CommandContext(), id, body, key, cancellationToken))
+                : EstrProblems.MissingIdempotencyKey())
+            .RequireEstrPermission(WorkflowPermissions.RoutesManage);
 
         routes.MapPost("/v1/workflow/general-requests", async (HttpContext http, NewGeneralRequest body, GeneralRequestCommands commands, CancellationToken cancellationToken) =>
             http.IdempotencyKey() is { } key

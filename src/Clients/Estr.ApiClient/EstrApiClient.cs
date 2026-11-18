@@ -48,6 +48,15 @@ public sealed record ApprovalStepInfo(int No, string Name, string RoleCode, stri
 /// <summary>A request with its frozen steps; <c>CanDecideNow</c> names who may decide the pending step.</summary>
 public sealed record ApprovalDetail(ApprovalSummary Request, string RequestedBy, int RouteVersion, IReadOnlyList<ApprovalStepInfo> Steps, IReadOnlyList<string> CanDecideNow, bool YouCanDecide);
 
+public sealed record PreviewStepInfo(int No, string Name, string RoleName, string Range, bool Applies, IReadOnlyList<string> Approvers);
+
+public sealed record PreviewProblemInfo(string Code, string Message);
+
+/// <summary>What sending would do (slice 14): the route, the steps that apply with their approvers, and the problems.</summary>
+public sealed record PreviewInfo(bool CanSend, string? RouteName, int? Version, IReadOnlyList<PreviewStepInfo> Steps, IReadOnlyList<PreviewProblemInfo> Problems);
+
+public sealed record ExceptionInfo(Guid Id, string Kind, string Title, string Detail, string? Owner, DateTime DueAt, bool Overdue, string Status, string SubjectType, Guid SubjectId, int? StepNo, DateTime RaisedAt, string? Resolution);
+
 public sealed record GeneralRequestInfo(Guid Id, Guid UnitId, string Subject, string Details, string Amount, DateTime CreatedAt, ApprovalDetail Approval);
 
 /// <summary>An error the server answered with: stable code and an Arabic message that says what to do.</summary>
@@ -196,6 +205,12 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
     public Task<GeneralRequestInfo> CreateGeneralRequestAsync(Guid unitId, string subject, string details, string amount, string idempotencyKey, CancellationToken cancellationToken) =>
         PostAsync<GeneralRequestInfo>("v1/workflow/general-requests", new { unitId, subject, details, amount }, idempotencyKey, cancellationToken);
 
+    public Task<PreviewInfo> PreviewAsync(string documentType, Guid unitId, string amount, CancellationToken cancellationToken) =>
+        GetAsync<PreviewInfo>($"v1/workflow/preview?documentType={Uri.EscapeDataString(documentType)}&unitId={unitId}&amount={Uri.EscapeDataString(amount)}", cancellationToken);
+
+    public async Task<IReadOnlyList<ExceptionInfo>> GetMyExceptionsAsync(CancellationToken cancellationToken) =>
+        (await GetAsync<ExceptionsBody>("v1/workflow/exceptions", cancellationToken).ConfigureAwait(false)).Exceptions;
+
     private async Task<T> PostAsync<T>(string path, object body, string idempotencyKey, CancellationToken cancellationToken)
     {
         using var request = Request(HttpMethod.Post, path);
@@ -242,6 +257,8 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
     private sealed record SignInBody(SignInUserBody User, Guid SessionId, string? DeviceToken);
 
     private sealed record PingBody(Guid Id, string Message, string CreatedBy, string CreatedAt, long AuditSeq);
+
+    private sealed record ExceptionsBody(IReadOnlyList<ExceptionInfo> Exceptions);
 
     private sealed record ApprovalsBody(IReadOnlyList<ApprovalSummary> Requests);
 

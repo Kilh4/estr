@@ -7,7 +7,11 @@ using Estr.Platform.Workflow.Domain;
 
 namespace Estr.Platform.Workflow.Application;
 
-public sealed record DefineRoute(string? DocumentType, Guid? ScopeUnitId, string? Name, IReadOnlyList<StepInput>? Steps, DateTimeOffset? EffectiveFrom);
+/// <summary><c>OwnerUsername</c>: who receives the route's exceptions; the definer when empty.</summary>
+public sealed record DefineRoute(string? DocumentType, Guid? ScopeUnitId, string? Name, IReadOnlyList<StepInput>? Steps, DateTimeOffset? EffectiveFrom, string? OwnerUsername = null);
+
+/// <summary><c>Action</c>: "approver_available" (someone may decide now) or "withdraw_request".</summary>
+public sealed record CloseItem(string? Action, string? Note);
 
 public sealed record ReviseRoute(IReadOnlyList<StepInput>? Steps, DateTimeOffset? EffectiveFrom, string? Note);
 
@@ -18,7 +22,7 @@ public sealed record NewGeneralRequest(Guid? UnitId, string? Subject, string? De
 public sealed record Withdraw(string? Reason);
 
 /// <summary>Defining routes (BR-WF01, BR-WF02, BR-WF07). Company-wide permission; every change is a new dated version.</summary>
-public sealed class RouteCommands(IUnitOfWorkFactory units, IWorkflowStore store, IAccessGuard access, IRoleDirectory roles, WorkflowViews views, TimeProvider clock)
+public sealed class RouteCommands(IUnitOfWorkFactory units, IWorkflowStore store, IAccessGuard access, IRoleDirectory roles, Estr.Platform.Identity.Contracts.IUserDirectory users, WorkflowViews views, TimeProvider clock)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
@@ -49,8 +53,16 @@ public sealed class RouteCommands(IUnitOfWorkFactory units, IWorkflowStore store
                 throw new DomainException("workflow.route_exists", $"لهذا النوع مسار في هذه الوحدة («{existing.Name}»). أضف له نسخة جديدة بدل مسار ثانٍ.");
             }
 
+            Guid? owner = Actors.UserId(context.Actor);
+            if (!string.IsNullOrWhiteSpace(command.OwnerUsername))
+            {
+                var user = await users.FindByUsernameAsync(unit, command.OwnerUsername, cancellationToken);
+                owner = user is { IsActive: true } ? user.Id
+                    : throw new DomainException("workflow.owner_unknown", "مالك المسار مستخدم نشط في المنشأة، يتسلم ما يتعطل في المسار.");
+            }
+
             var now = Now();
-            var route = new RouteRow(Guid.NewGuid(), type, scope, name, now, context.Actor);
+            var route = new RouteRow(Guid.NewGuid(), type, scope, name, now, context.Actor, owner);
             var version = new RouteVersionRow(route.Id, 1, ApprovalRules.EffectiveFrom(command.EffectiveFrom, now, null), string.Empty, now, context.Actor, steps);
             await store.InsertRouteAsync(unit, route, cancellationToken);
             await store.InsertVersionAsync(unit, version, cancellationToken);
@@ -152,6 +164,7 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
         await unit.EnqueueAsync(new ApprovalRequestedV1(request.Id, request.DocumentType, request.DocumentId, request.UnitId, ApprovalRules.AmountText(amount)),
             "workflow.request.submit:" + request.Id, cancellationToken);
         var pending = plan.First(p => p.Status == StepStatus.Pending);
+        await EnsureApproverAsync(unit, request, plan, pending, route.OwnerUserId, now, cancellationToken);
         return new ApprovalStarted(request.Id, "pending", pending.Step.No, pending.Step.Name);
     }
 
@@ -194,9 +207,18 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
             var now = Clock.Now(clock);
             await store.UpdateStepAsync(unit, request.Id, pending.Step.No, approve ? StepStatus.Approved : StepStatus.Rejected, actor, now, comment, cancellationToken);
             string? outcome = null;
+            foreach (var item in (await store.OpenExceptionsForAsync(unit, request.Id, cancellationToken)).Where(e => e.StepNo == pending.Step.No))
+            {
+                await store.ResolveExceptionAsync(unit, item.Id, now, "system:workflow", "قُرِّرت الخطوة.", cancellationToken);
+            }
+
             if (approve && ApprovalRules.Next(plan, pending.Step.No) is { } next)
             {
                 await store.UpdateStepAsync(unit, request.Id, next.Step.No, StepStatus.Pending, null, null, string.Empty, cancellationToken);
+                var after = plan.Select(p => p.Step.No == pending.Step.No ? p with { Status = StepStatus.Approved, ActedBy = actor, ActedAt = now }
+                    : p.Step.No == next.Step.No ? p with { Status = StepStatus.Pending } : p).ToList();
+                var owner = (await store.RouteAsync(unit, request.RouteId, cancellationToken))?.OwnerUserId;
+                await EnsureApproverAsync(unit, request, after, after.Single(p => p.Step.No == next.Step.No), owner, now, cancellationToken);
             }
             else
             {
@@ -212,6 +234,28 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
         }, cancellationToken);
     }
 
+    /// <summary>
+    /// BR-WF11 (constitution 17): a step nobody may decide does not wait in silence. It becomes an exception item for the
+    /// route's owner, due in two days, that names the role and what to do.
+    /// </summary>
+    internal async Task EnsureApproverAsync(IUnitOfWork unit, RequestRow request, IReadOnlyList<PlannedStep> plan, PlannedStep pending, Guid? owner, DateTime now, CancellationToken cancellationToken)
+    {
+        if ((await views.EligibleAsync(unit, request, plan, pending, cancellationToken)).Count > 0
+            || await store.HasOpenExceptionAsync(unit, ApprovalRules.NoApproverKind, request.Id, pending.Step.No, cancellationToken))
+        {
+            return;
+        }
+
+        var role = await roles.RoleAsync(unit, pending.Step.RoleCode, cancellationToken);
+        var item = new ExceptionRow(Guid.NewGuid(), ApprovalRules.NoApproverKind, "approval_request", request.Id, pending.Step.No,
+            $"لا أحد يستطيع قرار «{pending.Step.Name}» في «{request.DocumentRef}»",
+            $"الخطوة تحتاج دور «{role?.Name ?? pending.Step.RoleCode}» على وحدة الطلب أو فوقها، ولا يحمله اليوم غير صاحب الطلب أو من اعتمد خطوة قبلها. أسنِد الدور لشخص آخر ثم أغلق البند، أو اسحب الطلب.",
+            owner, now.Add(ApprovalRules.ExceptionDue), "open", now, null, null, null);
+        await store.InsertExceptionAsync(unit, item, cancellationToken);
+        await unit.AuditAsync(new AuditEntry("workflow.exception.raise", "exception_item", item.Id.ToString(), new { item.Kind, request = request.Id, step = pending.Step.No, owner }), cancellationToken);
+        await unit.EnqueueAsync(new ExceptionRaisedV1(item.Id, item.Kind, request.Id, owner, item.DueAt), "workflow.exception.raise:" + item.Id, cancellationToken);
+    }
+
     /// <summary>The request ends: the steps not reached say so, and the owning module hears the outcome.</summary>
     internal async Task EndAsync(IUnitOfWork unit, RequestRow request, IReadOnlyList<PlannedStep> plan, int? decidedStep, string outcome, DateTime now, CancellationToken cancellationToken)
     {
@@ -221,6 +265,11 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
         }
 
         await store.CloseRequestAsync(unit, request.Id, outcome, now, cancellationToken);
+        foreach (var item in await store.OpenExceptionsForAsync(unit, request.Id, cancellationToken))
+        {
+            await store.ResolveExceptionAsync(unit, item.Id, now, "system:workflow", $"انتهى الطلب: {WorkflowNames.RequestStatus(outcome)}.", cancellationToken);
+        }
+
         await unit.EnqueueAsync(new ApprovalDecidedV1(request.Id, request.DocumentType, request.DocumentId, outcome), "workflow.request.decided:" + request.Id, cancellationToken);
     }
 }
@@ -286,6 +335,63 @@ public sealed class GeneralRequestCommands(IUnitOfWorkFactory units, IWorkflowSt
             await engine.EndAsync(unit, request, plan, null, "cancelled", Clock.Now(clock), cancellationToken);
             await unit.AuditAsync(new AuditEntry(operation, "approval_request", request.Id.ToString(), new { reason }), cancellationToken);
             return new StoredResponse(200, JsonSerializer.Serialize(await views.GeneralRequestAsync(unit, context, id, cancellationToken), Json));
+        }, cancellationToken);
+    }
+}
+
+/// <summary>Closing exception items (BR-WF12): with a stated resolution, and only when the cause is really gone.</summary>
+public sealed class ExceptionCommands(IUnitOfWorkFactory units, IWorkflowStore store, IAccessGuard access, ApprovalEngine engine, WorkflowViews views, TimeProvider clock)
+{
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+
+    public Task<CommandResult> ResolveAsync(ICommandContext context, Guid id, CloseItem command, string idempotencyKey, CancellationToken cancellationToken)
+    {
+        const string operation = "workflow.exception.resolve";
+        return IdempotentCommand.RunAsync(units, context, idempotencyKey, operation, RequestFingerprint.Of(new { id, command }), async unit =>
+        {
+            await access.DemandCompanyAsync(unit, context, WorkflowPermissions.RoutesManage, cancellationToken);
+            var item = await store.ExceptionForUpdateAsync(unit, id, cancellationToken)
+                ?? throw new NotFoundException("workflow.exception_unknown", "البند غير موجود.");
+            if (item.Status != "open")
+            {
+                throw new DomainException("workflow.exception_closed", "أُغلق هذا البند من قبل.");
+            }
+
+            var note = ApprovalRules.Comment(command.Note, required: false);
+            if (note.Length == 0)
+            {
+                throw new DomainException("workflow.resolution_required", "اكتب ما فُعل لإغلاق البند، فهو سجل لمن يأتي بعدك.");
+            }
+
+            var now = Clock.Now(clock);
+            var request = await store.RequestForUpdateAsync(unit, item.SubjectId, cancellationToken)
+                ?? throw new NotFoundException("workflow.request_unknown", "طلب هذا البند غير ظاهر لك؛ تحتاج الاطلاع على طلبات وحدته.");
+            var plan = await store.PlanAsync(unit, request.Id, cancellationToken);
+            switch (command.Action)
+            {
+                case "approver_available":
+                    var pending = plan.FirstOrDefault(p => p.Status == StepStatus.Pending);
+                    if (request.Status == "pending" && pending is not null && (await views.EligibleAsync(unit, request, plan, pending, cancellationToken)).Count == 0)
+                    {
+                        throw new DomainException("workflow.still_no_approver", $"ما زال لا أحد يستطيع قرار «{pending.Step.Name}». أسنِد دور الخطوة لشخص غير صاحب الطلب أولًا، أو اسحب الطلب.");
+                    }
+
+                    await store.ResolveExceptionAsync(unit, item.Id, now, context.Actor, note, cancellationToken);
+                    break;
+                case "withdraw_request":
+                    await store.ResolveExceptionAsync(unit, item.Id, now, context.Actor, note, cancellationToken);
+                    if (request.Status == "pending")
+                    {
+                        await engine.EndAsync(unit, request, plan, null, "cancelled", now, cancellationToken);
+                    }
+
+                    break;
+                default:
+                    throw new DomainException("workflow.resolution_action", "الإغلاق «صار هناك من يقرر» (approver_available) أو «سحب الطلب» (withdraw_request).");
+            }
+
+            await unit.AuditAsync(new AuditEntry(operation, "exception_item", item.Id.ToString(), new { command.Action, note, request = request.Id }), cancellationToken);
+            return new StoredResponse(200, JsonSerializer.Serialize(await views.ExceptionAsync(unit, item.Id, cancellationToken), Json));
         }, cancellationToken);
     }
 }

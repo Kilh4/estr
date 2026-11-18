@@ -33,3 +33,6 @@ GRANT SELECT, INSERT ON approval_routes, approval_route_versions, approval_route
 GRANT SELECT, INSERT ON approval_requests, approval_request_steps TO {{app_role}};
 GRANT UPDATE (status, decided_at) ON approval_requests TO {{app_role}};
 GRANT UPDATE (status, acted_by, acted_at, comment) ON approval_request_steps TO {{app_role}};
+-- Exceptions (slice 14): raised once, closed once with a resolution, never deleted.
+GRANT SELECT, INSERT ON exception_items TO {{app_role}};
+GRANT UPDATE (status, resolved_at, resolved_by, resolution) ON exception_items TO {{app_role}};

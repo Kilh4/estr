@@ -53,6 +53,14 @@ public sealed record ApprovalDecidedV1(Guid RequestId, string DocumentType, Guid
     public int SchemaVersion => 1;
 }
 
+/// <summary>An item joined the exceptions list (constitution 17). Schema version 1.</summary>
+public sealed record ExceptionRaisedV1(Guid ExceptionId, string Kind, Guid SubjectId, Guid? OwnerUserId, DateTime DueAt) : IIntegrationEvent
+{
+    public string EventType => "workflow.exception.raised";
+
+    public int SchemaVersion => 1;
+}
+
 /// <summary>A step was decided ("approve" or "reject"). Schema version 1.</summary>
 public sealed record ApprovalStepDecidedV1(Guid RequestId, int Step, string Decision) : IIntegrationEvent
 {

@@ -31,4 +31,11 @@ UNION ALL
 -- BR-WF01: every route has a first version.
 SELECT 'route ' || r.id, 'has no version'
 FROM approval_routes r
-WHERE NOT EXISTS (SELECT 1 FROM approval_route_versions v WHERE v.tenant_id = r.tenant_id AND v.route_id = r.id);
+WHERE NOT EXISTS (SELECT 1 FROM approval_route_versions v WHERE v.tenant_id = r.tenant_id AND v.route_id = r.id)
+
+UNION ALL
+-- BR-WF12: an open exception about a request points at a request that is still waiting (the engine closes it otherwise).
+SELECT 'exception ' || e.id, 'open for request ' || e.subject_id || ' which is ' || coalesce(q.status, 'missing')
+FROM exception_items e
+LEFT JOIN approval_requests q ON q.tenant_id = e.tenant_id AND q.id = e.subject_id
+WHERE e.status = 'open' AND e.subject_type = 'approval_request' AND (q.id IS NULL OR q.status <> 'pending')

@@ -10,7 +10,7 @@ namespace Estr.Platform.Workflow.Infrastructure;
 /// <summary>Workflow tables in the tenant schema. Every query also filters on tenant_id; RLS is the second wall.</summary>
 public sealed class NpgsqlWorkflowStore : IWorkflowStore
 {
-    private const string RouteColumns = "r.id, r.document_type, r.scope_unit_id, r.name, r.created_at, r.created_by, (SELECT o.name FROM org_units o WHERE o.tenant_id = r.tenant_id AND o.id = r.scope_unit_id)";
+    private const string RouteColumns = "r.id, r.document_type, r.scope_unit_id, r.name, r.created_at, r.created_by, r.owner_user_id, (SELECT o.name FROM org_units o WHERE o.tenant_id = r.tenant_id AND o.id = r.scope_unit_id)";
 
     private const string RequestColumns =
         "q.id, q.document_type, q.document_id, q.document_ref, q.unit_id, q.amount, q.requested_by, q.requested_at, q.route_id, q.route_version, q.status, q.decided_at";
@@ -123,7 +123,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
     {
         var s = Scope(unit);
         await using var cmd = s.Command(
-            "INSERT INTO approval_routes (tenant_id, id, document_type, scope_unit_id, name, created_at, created_by) VALUES (@t, @id, @d, @u, @n, @at, @by)");
+            "INSERT INTO approval_routes (tenant_id, id, document_type, scope_unit_id, name, created_at, created_by, owner_user_id) VALUES (@t, @id, @d, @u, @n, @at, @by, @owner)");
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("id", route.Id);
         cmd.Parameters.AddWithValue("d", route.DocumentType);
@@ -131,6 +131,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         cmd.Parameters.AddWithValue("n", route.Name);
         cmd.Parameters.AddWithValue("at", route.CreatedAt);
         cmd.Parameters.AddWithValue("by", route.CreatedBy);
+        cmd.Parameters.Add(new NpgsqlParameter("owner", NpgsqlDbType.Uuid) { Value = route.OwnerUserId is { } o ? o : DBNull.Value });
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
@@ -172,9 +173,10 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         Guid routeId;
         string name;
         int version;
+        Guid? owner;
         await using (var cmd = s.Command(
             """
-            SELECT r.id, r.name, v.version
+            SELECT r.id, r.name, v.version, r.owner_user_id
             FROM approval_routes r
             JOIN org_unit_paths p ON p.tenant_id = r.tenant_id AND p.ancestor_id = r.scope_unit_id AND p.descendant_id = @unit
             JOIN LATERAL (
@@ -196,11 +198,11 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
                 return null;
             }
 
-            (routeId, name, version) = (r.GetGuid(0), r.GetString(1), r.GetInt32(2));
+            (routeId, name, version, owner) = (r.GetGuid(0), r.GetString(1), r.GetInt32(2), r.IsDBNull(3) ? null : r.GetGuid(3));
         }
 
         var steps = (await VersionsAsync(unit, routeId, cancellationToken)).Single(v => v.Version == version).Steps;
-        return new AppliedRoute(routeId, name, version, steps);
+        return new AppliedRoute(routeId, name, version, steps, owner);
     }
 
     public async Task<bool> HasOpenRequestAsync(IUnitOfWork unit, string documentType, Guid documentId, CancellationToken cancellationToken)
@@ -395,6 +397,97 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         return await r.ReadAsync(cancellationToken) ? ReadRequest(r) : null;
     }
 
+    private const string ExceptionColumns =
+        "id, kind, subject_type, subject_id, step_no, title, detail, owner_user_id, due_at, status, raised_at, resolved_at, resolved_by, resolution";
+
+    public async Task<bool> HasOpenExceptionAsync(IUnitOfWork unit, string kind, Guid subjectId, int? stepNo, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command(
+            "SELECT EXISTS (SELECT 1 FROM exception_items WHERE tenant_id = @t AND kind = @k AND subject_id = @s AND coalesce(step_no, 0) = coalesce(@n, 0) AND status = 'open')");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("k", kind);
+        cmd.Parameters.AddWithValue("s", subjectId);
+        cmd.Parameters.Add(new NpgsqlParameter("n", NpgsqlDbType.Integer) { Value = stepNo is { } n ? n : DBNull.Value });
+        return await cmd.ExecuteScalarAsync(cancellationToken) is true;
+    }
+
+    public async Task InsertExceptionAsync(IUnitOfWork unit, ExceptionRow item, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command(
+            """
+            INSERT INTO exception_items (tenant_id, id, kind, subject_type, subject_id, step_no, title, detail, owner_user_id, due_at, status, raised_at)
+            VALUES (@t, @id, @k, @st, @s, @n, @title, @detail, @owner, @due, 'open', @at)
+            """);
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("id", item.Id);
+        cmd.Parameters.AddWithValue("k", item.Kind);
+        cmd.Parameters.AddWithValue("st", item.SubjectType);
+        cmd.Parameters.AddWithValue("s", item.SubjectId);
+        cmd.Parameters.Add(new NpgsqlParameter("n", NpgsqlDbType.Integer) { Value = item.StepNo is { } n ? n : DBNull.Value });
+        cmd.Parameters.AddWithValue("title", item.Title);
+        cmd.Parameters.AddWithValue("detail", item.Detail);
+        cmd.Parameters.Add(new NpgsqlParameter("owner", NpgsqlDbType.Uuid) { Value = item.OwnerUserId is { } o ? o : DBNull.Value });
+        cmd.Parameters.AddWithValue("due", item.DueAt);
+        cmd.Parameters.AddWithValue("at", item.RaisedAt);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<ExceptionRow>> OpenExceptionsAsync(IUnitOfWork unit, Guid? owner, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command($"SELECT {ExceptionColumns} FROM exception_items WHERE tenant_id = @t AND status = 'open' AND (@o::uuid IS NULL OR owner_user_id = @o::uuid) ORDER BY due_at LIMIT 500");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.Add(new NpgsqlParameter("o", NpgsqlDbType.Uuid) { Value = owner is { } o ? o : DBNull.Value });
+        return await ExceptionsAsync(cmd, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<ExceptionRow>> OpenExceptionsForAsync(IUnitOfWork unit, Guid subjectId, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command($"SELECT {ExceptionColumns} FROM exception_items WHERE tenant_id = @t AND status = 'open' AND subject_id = @s ORDER BY due_at");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("s", subjectId);
+        return await ExceptionsAsync(cmd, cancellationToken);
+    }
+
+    public async Task<ExceptionRow?> ExceptionForUpdateAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command($"SELECT {ExceptionColumns} FROM exception_items WHERE tenant_id = @t AND id = @id FOR UPDATE");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("id", id);
+        var rows = await ExceptionsAsync(cmd, cancellationToken);
+        return rows.Count > 0 ? rows[0] : null;
+    }
+
+    public async Task ResolveExceptionAsync(IUnitOfWork unit, Guid id, DateTime at, string by, string resolution, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command("UPDATE exception_items SET status = 'resolved', resolved_at = @at, resolved_by = @by, resolution = @r WHERE tenant_id = @t AND id = @id AND status = 'open'");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("id", id);
+        cmd.Parameters.AddWithValue("at", at);
+        cmd.Parameters.AddWithValue("by", by);
+        cmd.Parameters.AddWithValue("r", resolution);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    private static async Task<IReadOnlyList<ExceptionRow>> ExceptionsAsync(NpgsqlCommand cmd, CancellationToken cancellationToken)
+    {
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        var list = new List<ExceptionRow>();
+        while (await r.ReadAsync(cancellationToken))
+        {
+            list.Add(new ExceptionRow(r.GetGuid(0), r.GetString(1), r.GetString(2), r.GetGuid(3), r.IsDBNull(4) ? null : r.GetInt32(4), r.GetString(5), r.GetString(6),
+                r.IsDBNull(7) ? null : r.GetGuid(7), r.GetDateTime(8), r.GetString(9), r.GetDateTime(10), r.IsDBNull(11) ? null : r.GetDateTime(11),
+                r.IsDBNull(12) ? null : r.GetString(12), r.IsDBNull(13) ? null : r.GetString(13)));
+        }
+
+        return list;
+    }
+
     public async Task<bool> ActiveUnitAsync(IUnitOfWork unit, Guid unitId, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
@@ -421,7 +514,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
     }
 
     private static RouteRow ReadRoute(NpgsqlDataReader r) =>
-        new(r.GetGuid(0), r.GetString(1), r.GetGuid(2), r.GetString(3), r.GetDateTime(4), r.GetString(5), r.IsDBNull(6) ? string.Empty : r.GetString(6));
+        new(r.GetGuid(0), r.GetString(1), r.GetGuid(2), r.GetString(3), r.GetDateTime(4), r.GetString(5), r.IsDBNull(6) ? null : r.GetGuid(6), r.IsDBNull(7) ? string.Empty : r.GetString(7));
 
     private static RequestRow ReadRequest(NpgsqlDataReader r) => new(
         r.GetGuid(0), r.GetString(1), r.GetGuid(2), r.GetString(3), r.GetGuid(4), r.GetDecimal(5), r.GetGuid(6), r.GetDateTime(7),

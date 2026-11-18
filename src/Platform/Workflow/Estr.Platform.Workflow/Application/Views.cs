@@ -21,6 +21,17 @@ public sealed record RequestDetailView(RequestSummaryView Request, string Reques
 
 public sealed record GeneralRequestView(Guid Id, Guid UnitId, string Subject, string Details, string Amount, DateTime CreatedAt, RequestDetailView Approval);
 
+public sealed record ExceptionView(
+    Guid Id, string Kind, string Title, string Detail, string? Owner, DateTime DueAt, bool Overdue, string Status, string SubjectType, Guid SubjectId,
+    int? StepNo, DateTime RaisedAt, string? Resolution);
+
+public sealed record PreviewStepView(int No, string Name, string RoleName, string Range, bool Applies, IReadOnlyList<string> Approvers);
+
+public sealed record PreviewProblemView(string Code, string Message);
+
+/// <summary>What sending would do, before sending (target-architecture §17.1.6: the checker shows the path and its names).</summary>
+public sealed record PreviewView(bool CanSend, string? RouteName, int? Version, IReadOnlyList<PreviewStepView> Steps, IReadOnlyList<PreviewProblemView> Problems);
+
 public static class WorkflowNames
 {
     public static string RequestStatus(string status) => status switch

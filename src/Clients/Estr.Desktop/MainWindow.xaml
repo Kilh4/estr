@@ -103,6 +103,7 @@
               <TextBlock Text="بانتظار قرارك" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource Estr.Ink}" />
             </DockPanel>
             <TextBlock Text="{Binding ApprovalsNote}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Muted}" AutomationProperties.AutomationId="ApprovalsNote" />
+            <TextBlock Text="{Binding MyExceptions}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Danger}" AutomationProperties.AutomationId="MyExceptions" />
             <ListBox ItemsSource="{Binding Inbox}" SelectedItem="{Binding SelectedInbox}" MaxHeight="160" BorderBrush="{StaticResource Estr.Line}" Padding="4" AutomationProperties.AutomationId="Inbox">
               <ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem">
@@ -135,7 +136,10 @@
             <TextBox Text="{Binding NewRequestAmount, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" FlowDirection="LeftToRight" AutomationProperties.Name="المبلغ" AutomationProperties.AutomationId="NewRequestAmount" />
             <TextBlock Text="التفاصيل" Margin="0,8,0,4" Foreground="{StaticResource Estr.Muted}" />
             <TextBox Text="{Binding NewRequestDetails, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" MinHeight="48" TextWrapping="Wrap" AcceptsReturn="True" AutomationProperties.Name="التفاصيل" AutomationProperties.AutomationId="NewRequestDetails" />
-            <Button HorizontalAlignment="Left" Padding="16,6" Margin="0,8,0,0" Content="أرسل للاعتماد" Command="{Binding SendRequestCommand}" Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.AutomationId="SendRequest" />
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+              <Button Padding="16,6" Content="أرسل للاعتماد" Command="{Binding SendRequestCommand}" Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.AutomationId="SendRequest" />
+              <Button Padding="16,6" Margin="8,0,0,0" Content="تحقق قبل الإرسال" Command="{Binding PreviewRequestCommand}" Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.AutomationId="PreviewRequest" />
+            </StackPanel>
 
             <TextBlock Text="طلباتي" FontWeight="SemiBold" Margin="0,20,0,8" Foreground="{StaticResource Estr.Ink}" />
             <ItemsControl ItemsSource="{Binding MyRequests}" AutomationProperties.AutomationId="MyRequests">

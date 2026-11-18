@@ -80,6 +80,81 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
             await RequestAsync(unit, context, request.Id, cancellationToken));
     }
 
+    public async Task<ExceptionView> ExceptionAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken)
+    {
+        var row = await store.ExceptionForUpdateAsync(unit, id, cancellationToken)
+            ?? throw new NotFoundException("workflow.exception_unknown", "البند غير موجود.");
+        return await ExceptionViewAsync(unit, row, cancellationToken);
+    }
+
+    public async Task<ExceptionView> ExceptionViewAsync(IUnitOfWork unit, ExceptionRow e, CancellationToken cancellationToken) =>
+        new(e.Id, e.Kind, e.Title, e.Detail, e.OwnerUserId is { } o ? await NameAsync(unit, o, cancellationToken) : null, e.DueAt,
+            e.Status == "open" && e.DueAt < clock.GetUtcNow().UtcDateTime, e.Status, e.SubjectType, e.SubjectId, e.StepNo, e.RaisedAt, e.Resolution);
+
+    /// <summary>
+    /// BR-WF13: what sending would do for this sender, document type, unit and amount, without writing anything: the route,
+    /// the steps that apply, who may decide each (not the sender), and every problem that would block or stall it.
+    /// </summary>
+    public async Task<PreviewView> PreviewAsync(IUnitOfWork unit, Guid sender, string documentType, Guid unitId, string? amountText, CancellationToken cancellationToken)
+    {
+        var problems = new List<PreviewProblemView>();
+        var typeName = await store.DocumentTypeNameAsync(unit, documentType, cancellationToken);
+        if (typeName is null)
+        {
+            return new PreviewView(false, null, null, [], [new("workflow.document_type_unknown", $"«{documentType}» ليس من أنواع المستندات التي تُرسل للاعتماد.")]);
+        }
+
+        decimal amount;
+        try
+        {
+            amount = ApprovalRules.Amount(amountText, "المبلغ");
+        }
+        catch (Estr.Kernel.DomainException e)
+        {
+            return new PreviewView(false, null, null, [], [new(e.Code, e.Message)]);
+        }
+
+        var route = await store.ApplicableRouteAsync(unit, documentType, unitId, clock.GetUtcNow().UtcDateTime, cancellationToken);
+        if (route is null)
+        {
+            return new PreviewView(false, null, null, [], [new("workflow.no_route", $"لا مسار اعتماد لـ«{typeName}» في هذه الوحدة ولا فيما فوقها.")]);
+        }
+
+        var roleNames = new Dictionary<string, string>(StringComparer.Ordinal);
+        var steps = new List<PreviewStepView>();
+        foreach (var step in route.Steps)
+        {
+            var applies = step.AppliesTo(amount);
+            var approvers = new List<string>();
+            if (applies)
+            {
+                foreach (var id in (await roles.HoldersAsync(unit, step.RoleCode, unitId, cancellationToken)).Where(h => h != sender))
+                {
+                    approvers.Add(await NameAsync(unit, id, cancellationToken));
+                }
+
+                if (approvers.Count == 0)
+                {
+                    problems.Add(new("workflow.step_without_approver", $"لا أحد غيرك يحمل دور «{await RoleNameAsync(unit, step.RoleCode, roleNames, cancellationToken)}» لخطوة «{step.Name}»، فسيقف الطلب عندها ويذهب بندًا لمالك المسار."));
+                }
+                else if (approvers.Count == 1 && steps.Any(p => p.Applies && p.Approvers.Count == 1 && p.Approvers[0] == approvers[0]))
+                {
+                    problems.Add(new("workflow.same_person_twice", $"«{approvers[0]}» وحده يحمل دور خطوتين، ولا يعتمد شخص خطوتين، فستقف الثانية."));
+                }
+            }
+
+            steps.Add(new PreviewStepView(step.No, step.Name, await RoleNameAsync(unit, step.RoleCode, roleNames, cancellationToken), ApprovalRules.Range(step), applies, approvers));
+        }
+
+        if (!steps.Any(s => s.Applies))
+        {
+            problems.Add(new("workflow.no_applicable_step", $"لا خطوة في مسار «{route.Name}» تشمل مبلغ {ApprovalRules.AmountText(amount)} ريال."));
+        }
+
+        var canSend = steps.Any(s => s.Applies);
+        return new PreviewView(canSend, route.Name, route.Version, steps, problems);
+    }
+
     /// <summary>
     /// BR-WF04, BR-WF05: who may decide the pending step: holders of its role over the request's unit, less the requester and
     /// whoever approved an earlier step.
@@ -108,7 +183,7 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
 public sealed record DocumentTypeView(string Code, string Name);
 
 /// <summary>Reads. Routes are configuration every signed-in user may read; requests follow RLS (requester, deciders, viewers).</summary>
-public sealed class WorkflowQueries(IUnitOfWorkFactory units, IWorkflowStore store, WorkflowViews views)
+public sealed class WorkflowQueries(IUnitOfWorkFactory units, IWorkflowStore store, WorkflowViews views, IAccessGuard access)
 {
     public async Task<(IReadOnlyList<DocumentTypeView> Types, IReadOnlyList<RouteSummaryView> Routes)> RoutesAsync(ICommandContext context, CancellationToken cancellationToken)
     {
@@ -181,5 +256,36 @@ public sealed class WorkflowQueries(IUnitOfWorkFactory units, IWorkflowStore sto
     {
         await using var unit = await units.BeginAsync(context, cancellationToken);
         return await views.GeneralRequestAsync(unit, context, id, cancellationToken);
+    }
+
+    /// <summary>Open items of the caller; with <c>all</c>, every open item, for whoever looks after routes.</summary>
+    public async Task<IReadOnlyList<ExceptionView>> ExceptionsAsync(ICommandContext context, bool all, CancellationToken cancellationToken)
+    {
+        await using var unit = await units.BeginAsync(context, cancellationToken);
+        if (all)
+        {
+            await access.DemandCompanyAsync(unit, context, Contracts.WorkflowPermissions.RoutesManage, cancellationToken);
+        }
+
+        var me = Actors.UserId(context.Actor);
+        if (!all && me is null)
+        {
+            return [];
+        }
+
+        var list = new List<ExceptionView>();
+        foreach (var e in await store.OpenExceptionsAsync(unit, all ? null : me, cancellationToken))
+        {
+            list.Add(await views.ExceptionViewAsync(unit, e, cancellationToken));
+        }
+
+        return list;
+    }
+
+    public async Task<PreviewView> PreviewAsync(ICommandContext context, string documentType, Guid unitId, string? amount, CancellationToken cancellationToken)
+    {
+        await using var unit = await units.BeginAsync(context, cancellationToken);
+        var me = Actors.UserId(context.Actor) ?? Guid.Empty;
+        return await views.PreviewAsync(unit, me, documentType, unitId, amount, cancellationToken);
     }
 }
