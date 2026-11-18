@@ -124,7 +124,13 @@
             <TextBox Text="{Binding DecisionComment, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" AutomationProperties.Name="ملاحظة القرار" AutomationProperties.AutomationId="DecisionComment" />
             <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
               <Button Padding="16,6" Content="اعتمد الخطوة" Command="{Binding ApproveCommand}" Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.AutomationId="Approve" />
+              <Button Padding="16,6" Margin="8,0,0,0" Content="أرجعه للاستيضاح" Command="{Binding ReturnCommand}" Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.AutomationId="Return" />
               <Button Padding="16,6" Margin="8,0,0,0" Content="ارفض الطلب" Command="{Binding RejectCommand}" Background="Transparent" Foreground="{StaticResource Estr.Danger}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.AutomationId="Reject" />
+            </StackPanel>
+            <TextBlock Text="اعتماد جزئي: المبلغ المعتمد بالريال (أقل من المطلوب، والملاحظة إلزامية)" Margin="0,8,0,4" Foreground="{StaticResource Estr.Muted}" />
+            <StackPanel Orientation="Horizontal">
+              <TextBox Text="{Binding PartialAmount, UpdateSourceTrigger=PropertyChanged}" Width="160" Padding="8,6" FlowDirection="LeftToRight" AutomationProperties.Name="المبلغ المعتمد جزئيًا" AutomationProperties.AutomationId="PartialAmount" />
+              <Button Padding="16,6" Margin="8,0,0,0" Content="اعتمد جزءًا" Command="{Binding ApprovePartCommand}" Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.AutomationId="ApprovePart" />
             </StackPanel>
 
             <TextBlock Text="طلب اعتماد عام جديد" FontWeight="SemiBold" Margin="0,20,0,8" Foreground="{StaticResource Estr.Ink}" />
@@ -142,16 +148,19 @@
             </StackPanel>
 
             <TextBlock Text="طلباتي" FontWeight="SemiBold" Margin="0,20,0,8" Foreground="{StaticResource Estr.Ink}" />
-            <ItemsControl ItemsSource="{Binding MyRequests}" AutomationProperties.AutomationId="MyRequests">
-              <ItemsControl.ItemTemplate>
+            <ListBox ItemsSource="{Binding MyRequests}" SelectedItem="{Binding SelectedMine}" MaxHeight="200" BorderBrush="{StaticResource Estr.Line}" Padding="4" AutomationProperties.AutomationId="MyRequests">
+              <ListBox.ItemTemplate>
                 <DataTemplate>
                   <StackPanel Margin="0,4">
                     <TextBlock Text="{Binding Title}" Foreground="{StaticResource Estr.Ink}" />
                     <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{StaticResource Estr.Muted}" />
                   </StackPanel>
                 </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Text="ردك على طلب مُرجَع إليك" Margin="0,8,0,4" Foreground="{StaticResource Estr.Muted}" />
+            <TextBox Text="{Binding ResponseText, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="40" AutomationProperties.Name="الرد" AutomationProperties.AutomationId="ResponseText" />
+            <Button HorizontalAlignment="Left" Padding="16,6" Margin="0,8,0,0" Content="أرسل الرد" Command="{Binding RespondCommand}" Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.AutomationId="Respond" />
           </StackPanel>
         </ScrollViewer>
       </TabItem>

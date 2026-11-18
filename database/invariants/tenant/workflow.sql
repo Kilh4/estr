@@ -3,7 +3,7 @@
 -- BR-WF06: an open request has exactly one step to decide now.
 SELECT 'request ' || r.id, 'pending with ' || count(s.step_no) FILTER (WHERE s.status = 'pending') || ' pending steps'
 FROM approval_requests r JOIN approval_request_steps s ON s.tenant_id = r.tenant_id AND s.request_id = r.id
-WHERE r.status = 'pending'
+WHERE r.status IN ('pending', 'returned')
 GROUP BY r.id
 HAVING count(s.step_no) FILTER (WHERE s.status = 'pending') <> 1
 
@@ -11,7 +11,7 @@ UNION ALL
 -- BR-WF06: an approved request was approved at every step that applied.
 SELECT 'request ' || r.id, 'approved with a step ' || s.status
 FROM approval_requests r JOIN approval_request_steps s ON s.tenant_id = r.tenant_id AND s.request_id = r.id
-WHERE r.status = 'approved' AND s.status NOT IN ('approved', 'skipped')
+WHERE r.status IN ('approved', 'partially_approved') AND s.status NOT IN ('approved', 'skipped')
 
 UNION ALL
 -- BR-WF04 (constitution 6): nobody approved their own request.
@@ -38,4 +38,19 @@ UNION ALL
 SELECT 'exception ' || e.id, 'open for request ' || e.subject_id || ' which is ' || coalesce(q.status, 'missing')
 FROM exception_items e
 LEFT JOIN approval_requests q ON q.tenant_id = e.tenant_id AND q.id = e.subject_id
-WHERE e.status = 'open' AND e.subject_type = 'approval_request' AND (q.id IS NULL OR q.status <> 'pending')
+WHERE e.status = 'open' AND e.subject_type = 'approval_request' AND (q.id IS NULL OR q.status NOT IN ('pending', 'returned'))
+
+
+UNION ALL
+-- BR-WF16: what was finally approved is what the last approving step approved, and no step approved more than the one before.
+SELECT 'request ' || r.id, 'approved ' || r.approved_amount || ' but its last step approved ' || last.approved_amount
+FROM approval_requests r
+JOIN LATERAL (SELECT s.approved_amount FROM approval_request_steps s WHERE s.tenant_id = r.tenant_id AND s.request_id = r.id AND s.status = 'approved'
+              ORDER BY s.step_no DESC LIMIT 1) last ON true
+WHERE r.status IN ('approved', 'partially_approved') AND last.approved_amount <> r.approved_amount
+
+UNION ALL
+SELECT 'request ' || a.request_id || ' step ' || b.step_no, 'approved more than an earlier step'
+FROM approval_request_steps a
+JOIN approval_request_steps b ON b.tenant_id = a.tenant_id AND b.request_id = a.request_id AND b.step_no > a.step_no
+WHERE a.status = 'approved' AND b.status = 'approved' AND b.approved_amount > a.approved_amount

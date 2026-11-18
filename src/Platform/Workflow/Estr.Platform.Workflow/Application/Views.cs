@@ -10,14 +10,19 @@ public sealed record RouteSummaryView(Guid Id, string DocumentType, string Docum
 
 public sealed record RouteDetailView(RouteSummaryView Route, IReadOnlyList<RouteVersionView> Versions);
 
-public sealed record RequestStepView(int No, string Name, string RoleCode, string RoleName, string Range, string Status, string StatusName, string? ActedBy, DateTime? ActedAt, string Comment);
+public sealed record RequestStepView(int No, string Name, string RoleCode, string RoleName, string Range, string Status, string StatusName, string? ActedBy, DateTime? ActedAt, string Comment, string? ApprovedAmount);
+
+/// <summary>A return ("return") or an answer ("response") in the request's conversation.</summary>
+public sealed record RequestNoteView(int Seq, int StepNo, string Kind, string KindName, string Actor, DateTime At, string Text);
 
 public sealed record RequestSummaryView(
     Guid Id, string DocumentType, string DocumentTypeName, Guid DocumentId, string DocumentRef, Guid UnitId, string Amount, string Status,
     string StatusName, DateTime RequestedAt, int? PendingStep, string? PendingStepName);
 
 /// <summary>A request with its frozen plan. <c>CanDecideNow</c>: who may decide the pending step (not the requester, not an earlier approver).</summary>
-public sealed record RequestDetailView(RequestSummaryView Request, string RequestedBy, int RouteVersion, IReadOnlyList<RequestStepView> Steps, IReadOnlyList<string> CanDecideNow, bool YouCanDecide);
+public sealed record RequestDetailView(
+    RequestSummaryView Request, string RequestedBy, int RouteVersion, IReadOnlyList<RequestStepView> Steps, IReadOnlyList<string> CanDecideNow, bool YouCanDecide,
+    string? ApprovedAmount, IReadOnlyList<RequestNoteView> Notes, bool YouMustRespond);
 
 public sealed record GeneralRequestView(Guid Id, Guid UnitId, string Subject, string Details, string Amount, DateTime CreatedAt, RequestDetailView Approval);
 
@@ -37,6 +42,8 @@ public static class WorkflowNames
     public static string RequestStatus(string status) => status switch
     {
         "pending" => "بانتظار الاعتماد",
+        "returned" => "مُرجَع لصاحبه للرد",
+        "partially_approved" => "معتمد جزئيًا",
         "approved" => "معتمد",
         "rejected" => "مرفوض",
         "cancelled" => "مسحوب",

@@ -199,8 +199,12 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
         GetAsync<ApprovalDetail>("v1/workflow/requests/" + id, cancellationToken);
 
     /// <summary>"approve" or "reject"; <paramref name="step"/> is the step the user saw, so a request that moved is not decided blind.</summary>
-    public Task<ApprovalDetail> DecideAsync(Guid id, string decision, string comment, int step, string idempotencyKey, CancellationToken cancellationToken) =>
-        PostAsync<ApprovalDetail>("v1/workflow/requests/" + id + "/decisions", new { decision, comment, step }, idempotencyKey, cancellationToken);
+    public Task<ApprovalDetail> DecideAsync(Guid id, string decision, string comment, int step, string idempotencyKey, CancellationToken cancellationToken, string? approvedAmount = null) =>
+        PostAsync<ApprovalDetail>("v1/workflow/requests/" + id + "/decisions", new { decision, comment, step, approvedAmount }, idempotencyKey, cancellationToken);
+
+    /// <summary>The requester's answer to a return of a general request.</summary>
+    public Task<GeneralRequestInfo> RespondToGeneralRequestAsync(Guid generalRequestId, string text, string idempotencyKey, CancellationToken cancellationToken) =>
+        PostAsync<GeneralRequestInfo>("v1/workflow/general-requests/" + generalRequestId + "/responses", new { text }, idempotencyKey, cancellationToken);
 
     public Task<GeneralRequestInfo> CreateGeneralRequestAsync(Guid unitId, string subject, string details, string amount, string idempotencyKey, CancellationToken cancellationToken) =>
         PostAsync<GeneralRequestInfo>("v1/workflow/general-requests", new { unitId, subject, details, amount }, idempotencyKey, cancellationToken);

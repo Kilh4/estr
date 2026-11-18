@@ -15,7 +15,13 @@ public sealed record CloseItem(string? Action, string? Note);
 
 public sealed record ReviseRoute(IReadOnlyList<StepInput>? Steps, DateTimeOffset? EffectiveFrom, string? Note);
 
-public sealed record Decide(string? Decision, string? Comment, int? Step);
+/// <summary>
+/// <c>Decision</c>: "approve", "approve_partial" (with <c>ApprovedAmount</c>), "reject", or "return" (to the requester for an
+/// answer). Reject, partial and return need a comment.
+/// </summary>
+public sealed record Decide(string? Decision, string? Comment, int? Step, string? ApprovedAmount = null);
+
+public sealed record Respond(string? Text);
 
 public sealed record NewGeneralRequest(Guid? UnitId, string? Subject, string? Details, string? Amount);
 
@@ -175,14 +181,16 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
         {
             var actor = Actors.UserId(context.Actor)
                 ?? throw new AccessDeniedException("access.denied", "يقرر في الاعتماد مستخدمٌ داخل باسمه.");
-            var approve = command.Decision switch
-            {
-                "approve" => true,
-                "reject" => false,
-                _ => throw new DomainException("workflow.decision_invalid", "القرار «اعتماد» (approve) أو «رفض» (reject)."),
-            };
+            var decision = command.Decision is "approve" or "approve_partial" or "reject" or "return" ? command.Decision
+                : throw new DomainException("workflow.decision_invalid", "القرار «اعتماد» (approve) أو «اعتماد جزئي» (approve_partial) أو «رفض» (reject) أو «إرجاع للاستيضاح» (return).");
+            var approve = decision is "approve" or "approve_partial";
             var request = await store.RequestForUpdateAsync(unit, requestId, cancellationToken)
                 ?? throw new NotFoundException("workflow.request_unknown", "الطلب غير موجود في وحداتك.");
+            if (request.Status == "returned")
+            {
+                throw new DomainException("workflow.awaiting_response", "الطلب مُرجَع لصاحبه وينتظر رده، فلا قرار فيه حتى يرد.");
+            }
+
             if (request.Status != "pending")
             {
                 throw new DomainException("workflow.not_pending", $"هذا الطلب {WorkflowNames.RequestStatus(request.Status)} من قبل، فلا قرار فيه.");
@@ -203,9 +211,22 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
                 throw new AccessDeniedException("workflow.not_your_step", $"الخطوة «{pending.Step.Name}» يقررها من يحمل دور «{role?.Name ?? pending.Step.RoleCode}» في وحدة الطلب أو فوقها.");
             }
 
-            var comment = ApprovalRules.Comment(command.Comment, required: !approve);
+            var comment = ApprovalRules.Comment(command.Comment, required: decision != "approve");
             var now = Clock.Now(clock);
-            await store.UpdateStepAsync(unit, request.Id, pending.Step.No, approve ? StepStatus.Approved : StepStatus.Rejected, actor, now, comment, cancellationToken);
+            if (decision == "return")
+            {
+                // BR-WF15: back to the requester with a reason; the step keeps waiting for the same deciders.
+                await store.AddNoteAsync(unit, request.Id, pending.Step.No, "return", actor, now, comment, cancellationToken);
+                await store.SetOpenStatusAsync(unit, request.Id, "returned", cancellationToken);
+                await unit.AuditAsync(new AuditEntry(operation, "approval_request", request.Id.ToString(), new { step = pending.Step.No, decision, comment }), cancellationToken);
+                await unit.EnqueueAsync(new ApprovalReturnedV1(request.Id, pending.Step.No, request.RequestedBy), $"{operation}:{request.Id}:{pending.Step.No}:return:{now.Ticks}", cancellationToken);
+                return new StoredResponse(200, JsonSerializer.Serialize(await views.RequestAsync(unit, context, request.Id, cancellationToken), Json));
+            }
+
+            var soFar = ApprovalRules.ApprovedSoFar(plan, request.Amount);
+            var approved = decision == "approve_partial" ? ApprovalRules.PartialAmount(command.ApprovedAmount, soFar) : soFar;
+            await store.UpdateStepAsync(unit, request.Id, pending.Step.No, approve ? StepStatus.Approved : StepStatus.Rejected, actor, now, comment, cancellationToken,
+                approve ? approved : null);
             string? outcome = null;
             foreach (var item in (await store.OpenExceptionsForAsync(unit, request.Id, cancellationToken)).Where(e => e.StepNo == pending.Step.No))
             {
@@ -215,23 +236,53 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
             if (approve && ApprovalRules.Next(plan, pending.Step.No) is { } next)
             {
                 await store.UpdateStepAsync(unit, request.Id, next.Step.No, StepStatus.Pending, null, null, string.Empty, cancellationToken);
-                var after = plan.Select(p => p.Step.No == pending.Step.No ? p with { Status = StepStatus.Approved, ActedBy = actor, ActedAt = now }
+                var after = plan.Select(p => p.Step.No == pending.Step.No ? p with { Status = StepStatus.Approved, ActedBy = actor, ActedAt = now, ApprovedAmount = approved }
                     : p.Step.No == next.Step.No ? p with { Status = StepStatus.Pending } : p).ToList();
                 var owner = (await store.RouteAsync(unit, request.RouteId, cancellationToken))?.OwnerUserId;
                 await EnsureApproverAsync(unit, request, after, after.Single(p => p.Step.No == next.Step.No), owner, now, cancellationToken);
             }
             else
             {
-                outcome = approve ? "approved" : "rejected";
-                await EndAsync(unit, request, plan, pending.Step.No, outcome, now, cancellationToken);
+                outcome = approve ? ApprovalRules.ApprovedOutcome(approved, request.Amount) : "rejected";
+                await EndAsync(unit, request, plan, pending.Step.No, outcome, now, cancellationToken, approve ? approved : null);
             }
 
             await unit.AuditAsync(new AuditEntry(operation, "approval_request", request.Id.ToString(),
-                new { step = pending.Step.No, decision = command.Decision, comment, outcome }), cancellationToken);
-            await unit.EnqueueAsync(new ApprovalStepDecidedV1(request.Id, pending.Step.No, command.Decision!), $"{operation}:{request.Id}:{pending.Step.No}", cancellationToken);
+                new { step = pending.Step.No, decision, comment, approved = approve ? ApprovalRules.AmountText(approved) : null, outcome }), cancellationToken);
+            await unit.EnqueueAsync(new ApprovalStepDecidedV1(request.Id, pending.Step.No, decision), $"{operation}:{request.Id}:{pending.Step.No}", cancellationToken);
             var view = await views.RequestAsync(unit, context, request.Id, cancellationToken);
             return new StoredResponse(200, JsonSerializer.Serialize(view, Json));
         }, cancellationToken);
+    }
+
+    public async Task RespondAsync(IUnitOfWork unit, ICommandContext context, string documentType, Guid documentId, string? text, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        var actor = Actors.UserId(context.Actor)
+            ?? throw new AccessDeniedException("access.denied", "يرد صاحب الطلب باسمه.");
+        var request = await store.OpenRequestForUpdateAsync(unit, documentType, documentId, cancellationToken);
+        if (request is not { Status: "returned" })
+        {
+            throw new DomainException("workflow.not_returned", "الطلب ليس مُرجَعًا للرد.");
+        }
+
+        if (request.RequestedBy != actor)
+        {
+            throw new AccessDeniedException("workflow.not_your_request", "يرد على الإرجاع صاحب الطلب وحده.");
+        }
+
+        var answer = (text ?? string.Empty).Trim();
+        if (answer.Length is 0 or > 1000)
+        {
+            throw new DomainException("workflow.response_required", "اكتب ردك على سبب الإرجاع، حتى 1000 حرف.");
+        }
+
+        var pending = (await store.PlanAsync(unit, request.Id, cancellationToken)).Single(p => p.Status == StepStatus.Pending);
+        var now = Clock.Now(clock);
+        await store.AddNoteAsync(unit, request.Id, pending.Step.No, "response", actor, now, answer, cancellationToken);
+        await store.SetOpenStatusAsync(unit, request.Id, "pending", cancellationToken);
+        await unit.AuditAsync(new AuditEntry("workflow.request.respond", "approval_request", request.Id.ToString(), new { step = pending.Step.No, answer }), cancellationToken);
+        await unit.EnqueueAsync(new ApprovalRespondedV1(request.Id, pending.Step.No), $"workflow.request.respond:{request.Id}:{now.Ticks}", cancellationToken);
     }
 
     /// <summary>
@@ -257,20 +308,21 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
     }
 
     /// <summary>The request ends: the steps not reached say so, and the owning module hears the outcome.</summary>
-    internal async Task EndAsync(IUnitOfWork unit, RequestRow request, IReadOnlyList<PlannedStep> plan, int? decidedStep, string outcome, DateTime now, CancellationToken cancellationToken)
+    internal async Task EndAsync(IUnitOfWork unit, RequestRow request, IReadOnlyList<PlannedStep> plan, int? decidedStep, string outcome, DateTime now, CancellationToken cancellationToken, decimal? approvedAmount = null)
     {
         foreach (var open in plan.Where(p => p.Step.No != decidedStep && p.Status is StepStatus.Waiting or StepStatus.Pending))
         {
             await store.UpdateStepAsync(unit, request.Id, open.Step.No, StepStatus.NotReached, null, null, string.Empty, cancellationToken);
         }
 
-        await store.CloseRequestAsync(unit, request.Id, outcome, now, cancellationToken);
+        await store.CloseRequestAsync(unit, request.Id, outcome, now, cancellationToken, approvedAmount);
         foreach (var item in await store.OpenExceptionsForAsync(unit, request.Id, cancellationToken))
         {
             await store.ResolveExceptionAsync(unit, item.Id, now, "system:workflow", $"انتهى الطلب: {WorkflowNames.RequestStatus(outcome)}.", cancellationToken);
         }
 
-        await unit.EnqueueAsync(new ApprovalDecidedV1(request.Id, request.DocumentType, request.DocumentId, outcome), "workflow.request.decided:" + request.Id, cancellationToken);
+        await unit.EnqueueAsync(new ApprovalDecidedV2(request.Id, request.DocumentType, request.DocumentId, outcome, approvedAmount is { } a ? ApprovalRules.AmountText(a) : null),
+            "workflow.request.decided:" + request.Id, cancellationToken);
     }
 }
 
@@ -315,6 +367,19 @@ public sealed class GeneralRequestCommands(IUnitOfWorkFactory units, IWorkflowSt
         }, cancellationToken);
     }
 
+    /// <summary>BR-WF15: the author answers a return; the request waits at the same step again.</summary>
+    public Task<CommandResult> RespondAsync(ICommandContext context, Guid id, Respond command, string idempotencyKey, CancellationToken cancellationToken)
+    {
+        const string operation = "workflow.general_request.respond";
+        return IdempotentCommand.RunAsync(units, context, idempotencyKey, operation, RequestFingerprint.Of(new { id, command }), async unit =>
+        {
+            _ = await store.GeneralRequestAsync(unit, id, cancellationToken)
+                ?? throw new NotFoundException("workflow.request_unknown", "الطلب غير موجود في وحداتك.");
+            await engine.RespondAsync(unit, context, DocumentType, id, command.Text, cancellationToken);
+            return new StoredResponse(200, JsonSerializer.Serialize(await views.GeneralRequestAsync(unit, context, id, cancellationToken), Json));
+        }, cancellationToken);
+    }
+
     /// <summary>The author withdraws a request still waiting; the decisions already made stay on record.</summary>
     public Task<CommandResult> WithdrawAsync(ICommandContext context, Guid id, Withdraw command, string idempotencyKey, CancellationToken cancellationToken)
     {
@@ -331,6 +396,7 @@ public sealed class GeneralRequestCommands(IUnitOfWorkFactory units, IWorkflowSt
             var reason = ApprovalRules.Comment(command.Reason, required: false);
             var request = await store.OpenRequestForUpdateAsync(unit, DocumentType, id, cancellationToken)
                 ?? throw new DomainException("workflow.not_pending", "قُرِّر هذا الطلب من قبل، فلا يُسحب.");
+            // A returned request may be withdrawn too: its requester decided not to answer.
             var plan = await store.PlanAsync(unit, request.Id, cancellationToken);
             await engine.EndAsync(unit, request, plan, null, "cancelled", Clock.Now(clock), cancellationToken);
             await unit.AuditAsync(new AuditEntry(operation, "approval_request", request.Id.ToString(), new { reason }), cancellationToken);
@@ -371,7 +437,7 @@ public sealed class ExceptionCommands(IUnitOfWorkFactory units, IWorkflowStore s
             {
                 case "approver_available":
                     var pending = plan.FirstOrDefault(p => p.Status == StepStatus.Pending);
-                    if (request.Status == "pending" && pending is not null && (await views.EligibleAsync(unit, request, plan, pending, cancellationToken)).Count == 0)
+                    if (request.Status is "pending" or "returned" && pending is not null && (await views.EligibleAsync(unit, request, plan, pending, cancellationToken)).Count == 0)
                     {
                         throw new DomainException("workflow.still_no_approver", $"ما زال لا أحد يستطيع قرار «{pending.Step.Name}». أسنِد دور الخطوة لشخص غير صاحب الطلب أولًا، أو اسحب الطلب.");
                     }
@@ -380,7 +446,7 @@ public sealed class ExceptionCommands(IUnitOfWorkFactory units, IWorkflowStore s
                     break;
                 case "withdraw_request":
                     await store.ResolveExceptionAsync(unit, item.Id, now, context.Actor, note, cancellationToken);
-                    if (request.Status == "pending")
+                    if (request.Status is "pending" or "returned")
                     {
                         await engine.EndAsync(unit, request, plan, null, "cancelled", now, cancellationToken);
                     }

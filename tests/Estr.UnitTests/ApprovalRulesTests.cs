@@ -105,4 +105,24 @@ public sealed class ApprovalRulesTests
         Assert.Equal(["حُذفت الخطوة 2 «المدير المالي»."], ApprovalRules.Diff([Manager, Director], [Manager]));
         Assert.Equal(["لا فرق في الخطوات."], ApprovalRules.Diff([Manager], [Manager]));
     }
+
+    [Fact]
+    public void A_partial_approval_only_lowers_what_stands_and_the_outcome_says_whether_anything_was_cut()
+    {
+        var plan = new[]
+        {
+            new PlannedStep(Manager, StepStatus.Approved, Guid.NewGuid(), DateTime.UnixEpoch, "خُفّض", 8_000m),
+            new PlannedStep(Director, StepStatus.Pending, null, null, string.Empty),
+        };
+        Assert.Equal(8_000m, ApprovalRules.ApprovedSoFar(plan, 10_000m));
+        Assert.Equal(10_000m, ApprovalRules.ApprovedSoFar([new PlannedStep(Manager, StepStatus.Pending, null, null, string.Empty)], 10_000m));
+        Assert.Equal(7_500m, ApprovalRules.PartialAmount("7500", 8_000m));
+        foreach (var bad in new[] { "8000", "9000", "0", "0.00" })
+        {
+            Assert.Equal("workflow.partial_amount", Assert.Throws<DomainException>(() => ApprovalRules.PartialAmount(bad, 8_000m)).Code);
+        }
+
+        Assert.Equal("approved", ApprovalRules.ApprovedOutcome(10_000m, 10_000m));
+        Assert.Equal("partially_approved", ApprovalRules.ApprovedOutcome(8_000m, 10_000m));
+    }
 }

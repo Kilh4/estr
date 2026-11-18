@@ -21,7 +21,8 @@ public enum StepStatus
 }
 
 /// <summary>A step of a request, frozen from the route version when it was sent.</summary>
-public sealed record PlannedStep(RouteStep Step, StepStatus Status, Guid? ActedBy, DateTime? ActedAt, string Comment);
+/// <summary>A step of a request, frozen from the route version when it was sent. <c>ApprovedAmount</c>: what an approval let through.</summary>
+public sealed record PlannedStep(RouteStep Step, StepStatus Status, Guid? ActedBy, DateTime? ActedAt, string Comment, decimal? ApprovedAmount = null);
 
 /// <summary>A step as the definer sends it; amounts are SAR text.</summary>
 public sealed record StepInput(string? Name, string? RoleCode, string? MinAmount, string? MaxAmount);
@@ -153,6 +154,30 @@ public static partial class ApprovalRules
             throw new DomainException("workflow.second_step", "اعتمدتَ خطوة سابقة من هذا الطلب، فالخطوة التالية يقررها شخص آخر.");
         }
     }
+
+    /// <summary>What stands approved so far: the last approving step's amount, or the whole amount before any approval.</summary>
+    public static decimal ApprovedSoFar(IEnumerable<PlannedStep> plan, decimal requested)
+    {
+        ArgumentNullException.ThrowIfNull(plan);
+        return plan.Where(p => p.Status == StepStatus.Approved && p.ApprovedAmount is not null).OrderBy(p => p.Step.No).LastOrDefault()?.ApprovedAmount ?? requested;
+    }
+
+    /// <summary>
+    /// BR-WF16: a partial approval lets through less than what stands so far, more than nothing; a later step can only lower it.
+    /// </summary>
+    public static decimal PartialAmount(string? text, decimal soFar)
+    {
+        var amount = Amount(text, "المبلغ المعتمد جزئيًا");
+        if (amount <= 0m || amount >= soFar)
+        {
+            throw new DomainException("workflow.partial_amount", $"الاعتماد الجزئي بمبلغ أكبر من صفر وأقل من {AmountText(soFar)} ريال. للمبلغ كله اختر «اعتماد».");
+        }
+
+        return amount;
+    }
+
+    /// <summary>The end of a fully approved request: approved when nothing was cut, partially approved otherwise.</summary>
+    public static string ApprovedOutcome(decimal approved, decimal requested) => approved == requested ? "approved" : "partially_approved";
 
     /// <summary>The next step after an approval, or null when the request is fully approved.</summary>
     public static PlannedStep? Next(IReadOnlyList<PlannedStep> plan, int afterNo) =>

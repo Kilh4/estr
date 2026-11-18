@@ -17,7 +17,10 @@ public sealed record AppliedRoute(Guid RouteId, string Name, int Version, IReadO
 
 public sealed record RequestRow(
     Guid Id, string DocumentType, Guid DocumentId, string DocumentRef, Guid UnitId, decimal Amount, Guid RequestedBy,
-    DateTime RequestedAt, Guid RouteId, int RouteVersion, string Status, DateTime? DecidedAt);
+    DateTime RequestedAt, Guid RouteId, int RouteVersion, string Status, DateTime? DecidedAt, decimal? ApprovedAmount = null);
+
+/// <summary>A return or a response in a request's conversation.</summary>
+public sealed record NoteRow(int Seq, int StepNo, string Kind, Guid Actor, DateTime At, string Text);
 
 public sealed record GeneralRequestRow(Guid Id, Guid UnitId, string Subject, string Details, decimal Amount, Guid CreatedBy, DateTime CreatedAt);
 
@@ -56,9 +59,16 @@ public interface IWorkflowStore
 
     Task<IReadOnlyList<PlannedStep>> PlanAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken);
 
-    Task UpdateStepAsync(IUnitOfWork unit, Guid requestId, int stepNo, StepStatus status, Guid? actedBy, DateTime? actedAt, string comment, CancellationToken cancellationToken);
+    Task UpdateStepAsync(IUnitOfWork unit, Guid requestId, int stepNo, StepStatus status, Guid? actedBy, DateTime? actedAt, string comment, CancellationToken cancellationToken, decimal? approvedAmount = null);
 
-    Task CloseRequestAsync(IUnitOfWork unit, Guid requestId, string status, DateTime decidedAt, CancellationToken cancellationToken);
+    Task CloseRequestAsync(IUnitOfWork unit, Guid requestId, string status, DateTime decidedAt, CancellationToken cancellationToken, decimal? approvedAmount = null);
+
+    /// <summary>Moves an open request between pending and returned.</summary>
+    Task SetOpenStatusAsync(IUnitOfWork unit, Guid requestId, string status, CancellationToken cancellationToken);
+
+    Task AddNoteAsync(IUnitOfWork unit, Guid requestId, int stepNo, string kind, Guid actor, DateTime at, string text, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<NoteRow>> NotesAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken);
 
     /// <summary>Open requests the caller can see (RLS), with their pending step, oldest first.</summary>
     Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, int limit, CancellationToken cancellationToken);

@@ -75,6 +75,12 @@ public static class WorkflowEndpoints
                 : EstrProblems.MissingIdempotencyKey())
             .RequireEstrPermission(WorkflowPermissions.RequestsCreate);
 
+        routes.MapPost("/v1/workflow/general-requests/{id:guid}/responses", async (HttpContext http, Guid id, Respond body, GeneralRequestCommands commands, CancellationToken cancellationToken) =>
+            http.IdempotencyKey() is { } key
+                ? http.Answer(await commands.RespondAsync(http.CommandContext(), id, body, key, cancellationToken))
+                : EstrProblems.MissingIdempotencyKey())
+            .RequireEstrPermission(WorkflowPermissions.RequestsCreate);
+
         routes.MapPost("/v1/workflow/general-requests/{id:guid}/withdraw", async (HttpContext http, Guid id, Withdraw body, GeneralRequestCommands commands, CancellationToken cancellationToken) =>
             http.IdempotencyKey() is { } key
                 ? http.Answer(await commands.WithdrawAsync(http.CommandContext(), id, body, key, cancellationToken))

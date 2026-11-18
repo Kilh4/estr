@@ -76,11 +76,11 @@ public sealed record UnitChoice(Guid Id, string Title)
 }
 
 /// <summary>An approval request in a list.</summary>
-public sealed record ApprovalRow(Guid Id, int? Step, string Title, string Detail)
+public sealed record ApprovalRow(Guid Id, int? Step, string Title, string Detail, Guid DocumentId, string Status, string DocumentType = "")
 {
     public static ApprovalRow From(ApprovalSummary a) => new(
         a.Id, a.PendingStep, $"{a.DocumentRef} — {a.Amount} ريال",
-        $"{a.DocumentTypeName} · {a.StatusName}{(a.PendingStepName is { } step ? $" · الخطوة: {step}" : string.Empty)} · أُرسل {a.RequestedAt.ToLocalTime():yyyy-MM-dd HH:mm}");
+        $"{a.DocumentTypeName} · {a.StatusName}{(a.PendingStepName is { } step ? $" · الخطوة: {step}" : string.Empty)} · أُرسل {a.RequestedAt.ToLocalTime():yyyy-MM-dd HH:mm}", a.DocumentId, a.Status, a.DocumentType);
 }
 
 public sealed partial class MainViewModel : ObservableObject, IDisposable
@@ -162,6 +162,15 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     [ObservableProperty]
     private string myExceptions = string.Empty;
+
+    [ObservableProperty]
+    private string partialAmount = string.Empty;
+
+    [ObservableProperty]
+    private ApprovalRow? selectedMine;
+
+    [ObservableProperty]
+    private string responseText = string.Empty;
 
     partial void OnSelectedInboxChanged(ApprovalRow? value) => _ = ShowApprovalCommand.ExecuteAsync(null);
 
@@ -410,6 +419,31 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private Task RejectAsync(CancellationToken cancellationToken) => DecideAsync("reject", cancellationToken);
 
+    [RelayCommand]
+    private Task ReturnAsync(CancellationToken cancellationToken) => DecideAsync("return", cancellationToken);
+
+    [RelayCommand]
+    private Task ApprovePartAsync(CancellationToken cancellationToken) => DecideAsync("approve_partial", cancellationToken);
+
+    /// <summary>Answers a return of one of the user's general requests.</summary>
+    [RelayCommand]
+    private async Task RespondAsync(CancellationToken cancellationToken)
+    {
+        if (SelectedMine is not { Status: "returned" } row || row.DocumentType != "workflow.general_request")
+        {
+            ApprovalsNote = "اختر من «طلباتي» طلبًا مُرجَعًا إليك للرد.";
+            return;
+        }
+
+        await GuardAsync(async () =>
+        {
+            var answered = await client.RespondToGeneralRequestAsync(row.DocumentId, ResponseText, Guid.NewGuid().ToString(), cancellationToken);
+            ResponseText = string.Empty;
+            await RefreshApprovalsAsync(cancellationToken);
+            ApprovalsNote = $"أُرسل ردك على «{answered.Subject}»، وعاد الطلب إلى خطوة «{answered.Approval.Request.PendingStepName}».";
+        }, "تعذّر إرسال الرد.");
+    }
+
     private async Task DecideAsync(string decision, CancellationToken cancellationToken)
     {
         if (SelectedInbox is not { Step: { } step } row)
@@ -420,8 +454,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
         await GuardAsync(async () =>
         {
-            var d = await client.DecideAsync(row.Id, decision, DecisionComment, step, Guid.NewGuid().ToString(), cancellationToken);
+            var d = await client.DecideAsync(row.Id, decision, DecisionComment, step, Guid.NewGuid().ToString(), cancellationToken,
+                decision == "approve_partial" ? PartialAmount : null);
             DecisionComment = string.Empty;
+            PartialAmount = string.Empty;
             await RefreshApprovalsAsync(cancellationToken);
             ApprovalsNote = $"«{d.Request.DocumentRef}»: {d.Request.StatusName}{(d.Request.PendingStepName is { } next ? " — الخطوة التالية: " + next : string.Empty)}.";
             Status = string.Empty;

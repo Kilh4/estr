@@ -55,10 +55,17 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
         {
             steps.Add(new RequestStepView(p.Step.No, p.Step.Name, p.Step.RoleCode, await RoleNameAsync(unit, p.Step.RoleCode, roleNames, cancellationToken),
                 ApprovalRules.Range(p.Step), ApprovalRules.StatusCode(p.Status), WorkflowNames.StepStatus(p.Status),
-                p.ActedBy is { } by ? await NameAsync(unit, by, cancellationToken) : null, p.ActedAt, p.Comment));
+                p.ActedBy is { } by ? await NameAsync(unit, by, cancellationToken) : null, p.ActedAt, p.Comment,
+                p.ApprovedAmount is { } a ? ApprovalRules.AmountText(a) : null));
         }
 
-        var eligible = pending is null ? [] : await EligibleAsync(unit, request, plan, pending, cancellationToken);
+        var eligible = pending is null || request.Status != "pending" ? [] : await EligibleAsync(unit, request, plan, pending, cancellationToken);
+        var notes = new List<RequestNoteView>();
+        foreach (var n in await store.NotesAsync(unit, request.Id, cancellationToken))
+        {
+            notes.Add(new RequestNoteView(n.Seq, n.StepNo, n.Kind, n.Kind == "return" ? "إرجاع للاستيضاح" : "رد صاحب الطلب", await NameAsync(unit, n.Actor, cancellationToken), n.At, n.Text));
+        }
+
         var me = Actors.UserId(context.Actor);
         var names = new List<string>();
         foreach (var id in eligible)
@@ -67,7 +74,9 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
         }
 
         return new RequestDetailView(await RequestSummaryAsync(unit, request, pending, cancellationToken), await NameAsync(unit, request.RequestedBy, cancellationToken),
-            request.RouteVersion, steps, names, me is { } m && eligible.Contains(m));
+            request.RouteVersion, steps, names, me is { } m && eligible.Contains(m),
+            request.ApprovedAmount is { } approved ? ApprovalRules.AmountText(approved) : null, notes,
+            request.Status == "returned" && me == request.RequestedBy);
     }
 
     public async Task<GeneralRequestView> GeneralRequestAsync(IUnitOfWork unit, ICommandContext context, Guid id, CancellationToken cancellationToken)
@@ -239,7 +248,7 @@ public sealed class WorkflowQueries(IUnitOfWorkFactory units, IWorkflowStore sto
 
         foreach (var r in await store.RequestsByAsync(unit, me, 100, cancellationToken))
         {
-            var pending = r.Status == "pending" ? (await store.PlanAsync(unit, r.Id, cancellationToken)).FirstOrDefault(p => p.Status == StepStatus.Pending) : null;
+            var pending = r.Status is "pending" or "returned" ? (await store.PlanAsync(unit, r.Id, cancellationToken)).FirstOrDefault(p => p.Status == StepStatus.Pending) : null;
             list.Add(await views.RequestSummaryAsync(unit, r, pending, cancellationToken));
         }
 

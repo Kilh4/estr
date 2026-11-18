@@ -13,9 +13,9 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
     private const string RouteColumns = "r.id, r.document_type, r.scope_unit_id, r.name, r.created_at, r.created_by, r.owner_user_id, (SELECT o.name FROM org_units o WHERE o.tenant_id = r.tenant_id AND o.id = r.scope_unit_id)";
 
     private const string RequestColumns =
-        "q.id, q.document_type, q.document_id, q.document_ref, q.unit_id, q.amount, q.requested_by, q.requested_at, q.route_id, q.route_version, q.status, q.decided_at";
+        "q.id, q.document_type, q.document_id, q.document_ref, q.unit_id, q.amount, q.requested_by, q.requested_at, q.route_id, q.route_version, q.status, q.decided_at, q.approved_amount";
 
-    private const string StepColumns = "s.step_no, s.name, s.role_code, s.min_amount, s.max_amount, s.status, s.acted_by, s.acted_at, s.comment";
+    private const string StepColumns = "s.step_no, s.name, s.role_code, s.min_amount, s.max_amount, s.status, s.acted_by, s.acted_at, s.comment, s.approved_amount";
 
     public async Task<string?> DocumentTypeNameAsync(IUnitOfWork unit, string code, CancellationToken cancellationToken)
     {
@@ -209,7 +209,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
     {
         var s = Scope(unit);
         await using var cmd = s.Command(
-            "SELECT EXISTS (SELECT 1 FROM approval_requests WHERE tenant_id = @t AND document_type = @d AND document_id = @id AND status = 'pending')");
+            "SELECT EXISTS (SELECT 1 FROM approval_requests WHERE tenant_id = @t AND document_type = @d AND document_id = @id AND status IN ('pending', 'returned'))");
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("d", documentType);
         cmd.Parameters.AddWithValue("id", documentId);
@@ -280,11 +280,12 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         return list;
     }
 
-    public async Task UpdateStepAsync(IUnitOfWork unit, Guid requestId, int stepNo, StepStatus status, Guid? actedBy, DateTime? actedAt, string comment, CancellationToken cancellationToken)
+    public async Task UpdateStepAsync(IUnitOfWork unit, Guid requestId, int stepNo, StepStatus status, Guid? actedBy, DateTime? actedAt, string comment, CancellationToken cancellationToken, decimal? approvedAmount = null)
     {
         var s = Scope(unit);
         await using var cmd = s.Command(
-            "UPDATE approval_request_steps SET status = @status, acted_by = @by, acted_at = @at, comment = @comment WHERE tenant_id = @t AND request_id = @r AND step_no = @no");
+            "UPDATE approval_request_steps SET status = @status, acted_by = @by, acted_at = @at, comment = @comment, approved_amount = @approved WHERE tenant_id = @t AND request_id = @r AND step_no = @no");
+        cmd.Parameters.Add(Money("approved", approvedAmount));
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("r", requestId);
         cmd.Parameters.AddWithValue("no", stepNo);
@@ -295,15 +296,60 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
-    public async Task CloseRequestAsync(IUnitOfWork unit, Guid requestId, string status, DateTime decidedAt, CancellationToken cancellationToken)
+    public async Task CloseRequestAsync(IUnitOfWork unit, Guid requestId, string status, DateTime decidedAt, CancellationToken cancellationToken, decimal? approvedAmount = null)
     {
         var s = Scope(unit);
-        await using var cmd = s.Command("UPDATE approval_requests SET status = @status, decided_at = @at WHERE tenant_id = @t AND id = @id");
+        await using var cmd = s.Command("UPDATE approval_requests SET status = @status, decided_at = @at, approved_amount = @approved WHERE tenant_id = @t AND id = @id");
+        cmd.Parameters.Add(Money("approved", approvedAmount));
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("id", requestId);
         cmd.Parameters.AddWithValue("status", status);
         cmd.Parameters.AddWithValue("at", decidedAt);
         await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    public async Task SetOpenStatusAsync(IUnitOfWork unit, Guid requestId, string status, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command("UPDATE approval_requests SET status = @status WHERE tenant_id = @t AND id = @id");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("id", requestId);
+        cmd.Parameters.AddWithValue("status", status);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    public async Task AddNoteAsync(IUnitOfWork unit, Guid requestId, int stepNo, string kind, Guid actor, DateTime at, string text, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command(
+            """
+            INSERT INTO approval_request_notes (tenant_id, request_id, seq, step_no, kind, actor, at, text)
+            VALUES (@t, @r, (SELECT coalesce(max(seq), 0) + 1 FROM approval_request_notes WHERE tenant_id = @t AND request_id = @r), @no, @k, @a, @at, @text)
+            """);
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("r", requestId);
+        cmd.Parameters.AddWithValue("no", stepNo);
+        cmd.Parameters.AddWithValue("k", kind);
+        cmd.Parameters.AddWithValue("a", actor);
+        cmd.Parameters.AddWithValue("at", at);
+        cmd.Parameters.AddWithValue("text", text);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<NoteRow>> NotesAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command("SELECT seq, step_no, kind, actor, at, text FROM approval_request_notes WHERE tenant_id = @t AND request_id = @r ORDER BY seq");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("r", requestId);
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        var list = new List<NoteRow>();
+        while (await r.ReadAsync(cancellationToken))
+        {
+            list.Add(new NoteRow(r.GetInt32(0), r.GetInt32(1), r.GetString(2), r.GetGuid(3), r.GetDateTime(4), r.GetString(5)));
+        }
+
+        return list;
     }
 
     public async Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, int limit, CancellationToken cancellationToken)
@@ -324,7 +370,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         var list = new List<(RequestRow, PlannedStep)>();
         while (await r.ReadAsync(cancellationToken))
         {
-            list.Add((ReadRequest(r), ReadStep(r, 12)));
+            list.Add((ReadRequest(r), ReadStep(r, 13)));
         }
 
         return list;
@@ -378,7 +424,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
     public async Task<RequestRow?> OpenRequestForUpdateAsync(IUnitOfWork unit, string documentType, Guid documentId, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
-        await using var cmd = s.Command($"SELECT {RequestColumns} FROM approval_requests q WHERE q.tenant_id = @t AND q.document_type = @d AND q.document_id = @doc AND q.status = 'pending' FOR UPDATE");
+        await using var cmd = s.Command($"SELECT {RequestColumns} FROM approval_requests q WHERE q.tenant_id = @t AND q.document_type = @d AND q.document_id = @doc AND q.status IN ('pending', 'returned') FOR UPDATE");
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("d", documentType);
         cmd.Parameters.AddWithValue("doc", documentId);
@@ -518,14 +564,15 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
 
     private static RequestRow ReadRequest(NpgsqlDataReader r) => new(
         r.GetGuid(0), r.GetString(1), r.GetGuid(2), r.GetString(3), r.GetGuid(4), r.GetDecimal(5), r.GetGuid(6), r.GetDateTime(7),
-        r.GetGuid(8), r.GetInt32(9), r.GetString(10), r.IsDBNull(11) ? null : r.GetDateTime(11));
+        r.GetGuid(8), r.GetInt32(9), r.GetString(10), r.IsDBNull(11) ? null : r.GetDateTime(11), r.IsDBNull(12) ? null : r.GetDecimal(12));
 
     private static PlannedStep ReadStep(NpgsqlDataReader r, int o) => new(
         new RouteStep(r.GetInt32(o), r.GetString(o + 1), r.GetString(o + 2), r.GetDecimal(o + 3), r.IsDBNull(o + 4) ? null : r.GetDecimal(o + 4)),
         ApprovalRules.ParseStatus(r.GetString(o + 5)),
         r.IsDBNull(o + 6) ? null : r.GetGuid(o + 6),
         r.IsDBNull(o + 7) ? null : r.GetDateTime(o + 7),
-        r.GetString(o + 8));
+        r.GetString(o + 8),
+        r.IsDBNull(o + 9) ? null : r.GetDecimal(o + 9));
 
     private static NpgsqlParameter Money(string name, decimal? value) => new(name, NpgsqlDbType.Numeric) { Value = value is { } v ? v : DBNull.Value };
 
