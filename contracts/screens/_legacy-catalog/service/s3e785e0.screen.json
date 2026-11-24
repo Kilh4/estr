@@ -1,0 +1,145 @@
+{
+  "id": "legacy.service.s3e785e0",
+  "module": "service",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "توجيهات مستندات السيارات والتأمين والتأجير",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "إضافات جانب المشتريات"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إضافات جانب المشتريات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إنشاء مصاريف استلام بأصناف خدمية"
+              },
+              "help": {
+                "ar": "يبني مستند مصاريف الاستلام من سطور الخدمات في الفاتورة — ٠٠٠٬٩ شحن بحري و٠٠٢٬٤ تخليص جمركي و٠٠٨٬١ نقل داخلي في SIPI-2026-021"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "دفتر وتوجيه مستند المصاريف الإضافية"
+              },
+              "help": {
+                "ar": "دفتر وتوجيه ذلك المستند RAC-2026-009 —"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "توزيع التكلفة على أساس كمية الاستلام"
+              },
+              "help": {
+                "ar": "يوزع الـ٠٠٠٬٥١ حسب الكمية المستلمة: ٠٠٥٬٢ لكل سيارة على ست سيارات"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مطابقة كمية الفاتورة للمستند المخزني"
+              },
+              "help": {
+                "ar": "يرفض فاتورة تختلف كمياتها عن الاستلامات التي جّمعتها"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s3e785e0",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

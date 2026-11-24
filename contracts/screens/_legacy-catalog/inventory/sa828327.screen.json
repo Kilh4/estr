@@ -1,0 +1,67 @@
+{
+  "id": "legacy.inventory.sa828327",
+  "module": "inventory",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "توجيه مستندات سلسلة الإمداد",
+    "en": "Supply Chain Document Terms"
+  },
+  "group": "الإعدادات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الهوية والبيانات الأساسية (Identity & Basic Info"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "required": true,
+              "label": {
+                "ar": "نوع المستند"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "required": true,
+              "label": {
+                "ar": "الكود"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "required": true,
+              "label": {
+                "ar": "الكود البديل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "required": true,
+              "label": {
+                "ar": "السماح بطباعة المسودات"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sa828327",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,347 @@
+{
+  "id": "legacy.service.sfa3908b",
+  "module": "service",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "سجل قراءة العداد",
+    "en": ""
+  },
+  "group": "المستندات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الأرقام الثلاثة في ملف المركبة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قراءة العداد السابقة وتاريخها"
+              },
+              "help": {
+                "ar": "القراءة المقبولة السابقة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قراءة العداد الحالية وتاريخها"
+              },
+              "help": {
+                "ar": "آخر قراءة مقبولة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "متوسط استهلاك الكيلومتر يوميا"
+              },
+              "help": {
+                "ar": "محسوب — المسافة بين القراءتين مقسومة على الأيام بينهما ولسيف ٦٫١ التي يملكها فهد، المركبة: VEH-2031"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "القراءة"
+              },
+              "help": {
+                "ar": "التاريخ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قراءة العداد السابقة 41,600"
+              },
+              "help": {
+                "ar": "١ يناير ٦٢٠٢"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قراءة العداد الحالية 45,300"
+              },
+              "help": {
+                "ar": "٣ مارس ٦٢٠٢"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الفرق 3,700 كم ف ١٦ يومًا ي"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "سجل قراءة العداد"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المنتج"
+              },
+              "help": {
+                "ar": "مكتوب"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ القراءة السابقة"
+              },
+              "help": {
+                "ar": "ُيملأ من ملف المركبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "القراءة السابقة"
+              },
+              "help": {
+                "ar": "ُيملأ من ملف المركبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "القراءة الحالية"
+              },
+              "help": {
+                "ar": "مكتوب — القراءة الجديدة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المهمة المستحقة ١ … ٥"
+              },
+              "help": {
+                "ar": "ُتملأ — انظر أدناه"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "تأسيس التاريخ للمركبات الموروثة"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "تأسيس التاريخ للمركبات الموروثة"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المنتج"
+              },
+              "help": {
+                "ar": "مكتوب"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مهمة عمل",
+              "label": {
+                "ar": "المهمة"
+              },
+              "help": {
+                "ar": "مكتوب"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "القراءة عند تنفيذ المهمة"
+              },
+              "help": {
+                "ar": "إجباري — القراءة يوم ُنِّفذت الخدمة آخر مرة"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ المهمة"
+              },
+              "help": {
+                "ar": "إجباري"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تكرر كل / كم"
+              },
+              "help": {
+                "ar": "للعرض فقط — ُيملأ من قواعد تكرار المهمة لهذه المركبة"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sfa3908b",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

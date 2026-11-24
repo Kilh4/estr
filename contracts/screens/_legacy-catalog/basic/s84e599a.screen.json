@@ -1,0 +1,253 @@
+{
+  "id": "legacy.basic.s84e599a",
+  "module": "basic",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "الإعدادات العامة",
+    "en": "Global Configuration"
+  },
+  "group": "الإعدادات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعمال الفرنسية بدلا من الإنجليزية",
+                "en": "Use French Instead Of English"
+              },
+              "help": {
+                "ar": "اللغة والإعدادات الإقليمية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لغة التعرف على الصوت",
+                "en": "Audio Speech Context Language"
+              },
+              "help": {
+                "ar": "اللغة والإعدادات الإقليمية"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "الساعات المضافة للوقت (Time Zone Diff(",
+                "en": "Added Hours To Time )Time Zone Diff)"
+              },
+              "help": {
+                "ar": "اللغة والإعدادات الإقليمية"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد خانات الكسر الافتراضي",
+                "en": "Default Display Decimal Places"
+              },
+              "help": {
+                "ar": "الأرقام والكسور العشرية"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد خانات النسب المئوية",
+                "en": "Percentage Fractional Decimal Places"
+              },
+              "help": {
+                "ar": "الأرقام والكسور العشرية"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد خانات معدل العملة",
+                "en": "Rate Fractional Decimal Places"
+              },
+              "help": {
+                "ar": "الأرقام والكسور العشرية"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم استعمال اليوم و الأمس في التواريخ بعرض القوائم",
+                "en": "Do Not Use Today and Yesterday in List Views"
+              },
+              "help": {
+                "ar": "الأرقام والكسور العشرية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "موقع اليوم",
+                "en": "Day Position"
+              },
+              "help": {
+                "ar": "صيغة التاريخ الهجري"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "موقع الشهر",
+                "en": "Month Position"
+              },
+              "help": {
+                "ar": "صيغة التاريخ الهجري"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "موقع السنة",
+                "en": "Year Position"
+              },
+              "help": {
+                "ar": "صيغة التاريخ الهجري"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الفاصل",
+                "en": "Separator"
+              },
+              "help": {
+                "ar": "صيغة التاريخ الهجري"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "إضافة صفر قبل الارقام اقل من 10",
+                "en": "Add Zero To Numbers Less Than 10"
+              },
+              "help": {
+                "ar": "صيغة التاريخ الهجري"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقول الهجري دائما",
+                "en": "Hijri Fields"
+              },
+              "help": {
+                "ar": "حقول التاريخ التي ُتعرض دائمًا، أيًا كان التقويم الذي دخل به بالتاريخ الهجري المستخدم."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع",
+                "en": "Entity Type"
+              },
+              "help": {
+                "ar": "الشاشة التي ينطبق عليها السطر؛ اتركه فارغًا ليشمل الحقل في كل الشاشات."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "On Field"
+              },
+              "help": {
+                "ar": "حقل التاريخ الذي ُيعرض هجريًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الأبعاد | الطول",
+                "en": "Measures | Length"
+              },
+              "help": {
+                "ar": "المقاسات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الأبعاد | العرض",
+                "en": "Measures | Width"
+              },
+              "help": {
+                "ar": "المقاسات"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الأبعاد | الارتفاع",
+                "en": "Measures | Height"
+              },
+              "help": {
+                "ar": "المقاسات"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "حساب العدد بناءا على الكمية في الفواتير",
+                "en": "Calculate Count Based On Qty in Invoices"
+              },
+              "help": {
+                "ar": "المقاسات"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s84e599a",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

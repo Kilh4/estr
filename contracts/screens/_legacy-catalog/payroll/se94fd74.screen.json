@@ -1,0 +1,308 @@
+{
+  "id": "legacy.payroll.se94fd74",
+  "module": "payroll",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "إذن انصراف مجمع",
+    "en": ""
+  },
+  "group": "حضور",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "عمودان بالعنوان نفسه"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصى عدد ساعات إذون انصراف شهريا Max( )Permission",
+                "en": "Hours Per Month"
+              },
+              "help": {
+                "ar": "إجمالي ساعات إذن الانصراف التي يمكن للموظف أخذها في الشهر."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصى عدد ساعات للإذن الواحد Max Single( )Permission",
+                "en": "Hours"
+              },
+              "help": {
+                "ar": "أطول مدة يمكن أن يكون عليها إذن واحد."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصى عدد إذون انصراف شهريا Max Permissions( )Per",
+                "en": "Month"
+              },
+              "help": {
+                "ar": "عدد الأذون المنفصلة المسموح بها في الشهر، بصرف النظر عن طول كل منها."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "إذن الانصراف"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي لسند الإذن — من تاريخ / إلى تاريخ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معيار سند الإذن / استعلام سند الإذن"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "محددات الموظف — الشركة، الفرع، القطاع"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إدارة موظف (محدد الإدارة في ملف الموظف )"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "محددات الموظف — المجموعة التحليلية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إدارة موظف (سجل إدارة الموظف في الموارد البشرية )"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "se94fd74",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

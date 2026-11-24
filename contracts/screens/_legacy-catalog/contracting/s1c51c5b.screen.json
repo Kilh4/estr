@@ -1,0 +1,356 @@
+{
+  "id": "legacy.contracting.s1c51c5b",
+  "module": "contracting",
+  "kind": "master",
+  "tier": "A",
+  "title": {
+    "ar": "وحدة قياس مقاولات",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "وحدات قياس المقاولات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الكود، المجموعة، الاسم العربي، الاسم الإنجليزي"
+              },
+              "help": {
+                "ar": "التعريف المعتاد"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل الطول، تجاهل العرض، تجاهل الارتفاع"
+              },
+              "help": {
+                "ar": "استثناء هذا البعد من حساب الكمية"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد خانات الكسر"
+              },
+              "help": {
+                "ar": "عدد الكسور التي ُتحَفظ وُتعَرض بها كميات البنود في هذه الوحدة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "وحدة قياس",
+              "label": {
+                "ar": "الوحدة"
+              },
+              "help": {
+                "ar": "تتجاهل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "M متر"
+              },
+              "help": {
+                "ar": "العرض والارتفاع"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "M2 متر مربع"
+              },
+              "help": {
+                "ar": "الارتفاع"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "M3 متر مكعب"
+              },
+              "help": {
+                "ar": "لا شيء"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "NO عدد"
+              },
+              "help": {
+                "ar": "الطول والعرض والارتفاع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "بنود تكلفة المقاولات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الكود، المجموعة، الاسم العربي، الاسم الإنجليزي"
+              },
+              "help": {
+                "ar": "التعريف المعتاد"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع"
+              },
+              "help": {
+                "ar": "إجباري — مواد خام أو عمالة أو مقاول باطن أو أخرى. وهو ما يوّجه العنصر إلى إحدى عائلات التكلفة الأربع"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "صنف",
+              "label": {
+                "ar": "الصنف"
+              },
+              "help": {
+                "ar": "ربط اختياري بصنف مخزني، لعنصر تكلفة هو فعلًا خامة تحفظها كذلك"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب"
+              },
+              "help": {
+                "ar": "حساب المصروف أو التكلفة الذي ُيحَّمل عليه العنصر"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سعر الشراء الافتراضي"
+              },
+              "help": {
+                "ar": "السعر الذي ينزل على السطر عند اختيار العنصر"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سياسة الضريبة"
+              },
+              "help": {
+                "ar": "سياسة الضريبة للسطور المبنية عليه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الجانب الدائن"
+              },
+              "help": {
+                "ar": "إلى أين يذهب الطرف الدائن: حساب المورد، أو حساب محدد، أو ذمة محددة، أو ذمة المستخدم الحالي، أو التوصيف الخاص ببند الشراء المتنوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الحافظة، الذمة"
+              },
+              "help": {
+                "ar": "الطرف المقابل، حيث يتطلبه الجانب الدائن"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بند الشراء"
+              },
+              "help": {
+                "ar": "الربط ببنية بنود الشراء"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الوحدة، وحدة بند التكلفة"
+              },
+              "help": {
+                "ar": "الوحدة التي ُيشترى بها العنصر وُيستهلك"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s1c51c5b",
+    "file": "data.js",
+    "logicFiles": [
+      "server/reference-data.cjs"
+    ]
+  },
+  "extraFields": true
+}

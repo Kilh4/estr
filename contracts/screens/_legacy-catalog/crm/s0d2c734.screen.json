@@ -1,0 +1,245 @@
+{
+  "id": "legacy.crm.s0d2c734",
+  "module": "crm",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "هدف تشغيل",
+    "en": ""
+  },
+  "group": "التسويق",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "سطر لكل موظف ولكل نوع نشاط"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              },
+              "help": {
+                "ar": "الإدارة التي يخصها الهدف"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف",
+                "en": "Employee"
+              },
+              "help": {
+                "ar": "صاحب الحصة في هذا السطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع",
+                "en": "Type"
+              },
+              "help": {
+                "ar": "ما يجري عّده"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مخطط · فعلي · الانحراف، اثنتي عشرة مرة"
+              },
+              "help": {
+                "ar": "العدد المخطط والعدد الفعلي والانحراف لكل شهر"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي المخطط",
+                "en": "Total Planned"
+              },
+              "help": {
+                "ar": "مجموع الأعداد المخططة الاثني عشر"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي المنفذ",
+                "en": "Total Executed"
+              },
+              "help": {
+                "ar": "مجموع الأعداد الفعلية الاثني عشر"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "DPT-SLS"
+              },
+              "help": {
+                "ar": "EMP-1042 هالة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "DPT-MNT"
+              },
+              "help": {
+                "ar": "EMP-1055 كريم"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s0d2c734",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

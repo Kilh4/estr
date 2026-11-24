@@ -1,0 +1,347 @@
+{
+  "id": "legacy.contracting.s3921f7d",
+  "module": "contracting",
+  "kind": "master",
+  "tier": "A",
+  "title": {
+    "ar": "مشروع مقاولات",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ما يحمله السجل"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "مسئول المبيعات"
+              },
+              "help": {
+                "ar": "من يملك العلاقة التجارية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إستشاري",
+              "label": {
+                "ar": "الإستشاري"
+              },
+              "help": {
+                "ar": "المكتب الاستشاري المشرف — انظر المقاولون والاستشاريون"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "عميل",
+              "label": {
+                "ar": "العميل"
+              },
+              "help": {
+                "ar": "صاحب المشروع الذي ُتطالبه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الوسيط"
+              },
+              "help": {
+                "ar": "الوسيط أو السمسار حيث يوجد"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الحالة"
+              },
+              "help": {
+                "ar": "وصف تحفظه بيدك"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مرفق 5 … 1"
+              },
+              "help": {
+                "ar": "مخططات الموقع، وخطاب الإسناد، والتصريح"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "برج A"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي / الإنجليزي"
+              },
+              "help": {
+                "ar": "برج A / Tower A"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "عميل",
+              "label": {
+                "ar": "العميل"
+              },
+              "help": {
+                "ar": "الفنار للتطوير"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "مدير المشروع"
+              },
+              "help": {
+                "ar": "مدير موقع البرج"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إستشاري",
+              "label": {
+                "ar": "الإستشاري"
+              },
+              "help": {
+                "ar": "مكتب الميزان الهندسي"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الحالة"
+              },
+              "help": {
+                "ar": "قيد التنفيذ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "التأمين"
+              },
+              "help": {
+                "ar": "الوثيقة CAR-2026-118، صادرة 1 يناير 2026 وتنتهي 31 ديسمبر 2027"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العنوان"
+              },
+              "help": {
+                "ar": "عنوان القطعة، والموقع على الخريطة مثَّبت على بوابة الموقع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "بيانات المشروع"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ البداية",
+                "en": "Start Date"
+              },
+              "help": {
+                "ar": "لا تُحمَّل تكلفة قبل هذا التاريخ"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ النهاية",
+                "en": "Finish Date"
+              },
+              "help": {
+                "ar": "لا تُحمَّل تكلفة بعد هذا التاريخ"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة المشروع",
+                "en": "Project Value"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s3921f7d",
+    "file": "data.js",
+    "logicFiles": [
+      "server/access.cjs",
+      "server/costs.cjs",
+      "server/equipment.cjs",
+      "server/flow.cjs",
+      "server/links.cjs",
+      "server/retention.cjs"
+    ]
+  },
+  "extraFields": true
+}

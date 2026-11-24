@@ -1,0 +1,79 @@
+{
+  "id": "legacy.pos.s6a0067e",
+  "module": "pos",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إعدادات أولوية نقل البيانات للماكينة",
+    "en": ""
+  },
+  "group": "الإعدادات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "تصحيح قاعدة بيانات الماكينة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "جملة التحديث",
+                "en": "Update Statement"
+              },
+              "help": {
+                "ar": "الجملة المطلوب تنفيذها."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مسلسل التنفيذ",
+                "en": "Execution Serial"
+              },
+              "help": {
+                "ar": "تنّفذ الماكينة الجملة مرة واحدة لكل مسلسل. ولتنفيذها مرة أخرى ارفع المسلسل واحفظ."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صالح حتي",
+                "en": "Valid until"
+              },
+              "help": {
+                "ar": "بعد هذا التاريخ والوقت ترفض الماكينات تنفيذها. ويجب أن يكون في المستقبل عند الحفظ."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الماكينات المستهدفة",
+                "en": "Target Registers"
+              },
+              "help": {
+                "ar": "الماكينات التي تستلمها. الفارغ يعني كلها."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s6a0067e",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,375 @@
+{
+  "id": "legacy.payroll.s71c6006",
+  "module": "payroll",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "سند إنهاء الخدمة",
+    "en": ""
+  },
+  "group": "التصفية وانهاء الخدمات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الطلب أولاً، ثم المستند"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف",
+                "en": "Employee"
+              },
+              "help": {
+                "ar": "الموظف المنتهية خدمته."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الدرجة الوظيفية",
+                "en": "Organization Position"
+              },
+              "help": {
+                "ar": "درجته وقت المغادرة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ بدء العمل",
+                "en": "Work Start Date"
+              },
+              "help": {
+                "ar": "بدء الخدمة — مرتكز مدة الخدمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ إنتهاء العمل",
+                "en": "Work End Date"
+              },
+              "help": {
+                "ar": "آخر يوم عمل؛ ُتحتسب التصفية حتى هنا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "سبب إنهاء الخدمة",
+                "en": "Firing Reason"
+              },
+              "help": {
+                "ar": "سبب المغادرة — وهو ما يقود حساب المكافأة (أدناه)."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل عمل سند مباشرة عمل للأجازات …",
+                "en": "Ignore Vacation Work Starting Document"
+              },
+              "help": {
+                "ar": "يتجاوز إنشاء سند عودة من أجازة للأجازات التي كانت ستتطلبه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مرفق ١–٥",
+                "en": "Attachment 1–5"
+              },
+              "help": {
+                "ar": "المستندات الداعمة (خطاب الاستقالة، إخلاء الطرف، إلخ )."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "أسباب نهاية الخدمة"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "من سنة / إلى سنة",
+                "en": "From Year / To Year"
+              },
+              "help": {
+                "ar": "شريحة مدة الخدمة التي ينطبق عليها هذا السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد شهور استحقاق بدل نهاية الخدمة",
+                "en": "Due Months"
+              },
+              "help": {
+                "ar": "شهور الراتب المكتسبة عن كل سنة داخل هذه الشريحة."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الايام عن كل سنة (مضروبا في )",
+                "en": "Days Per Year (Multiplied by)"
+              },
+              "help": {
+                "ar": "عامل بديل بالأيام: الأيام المحتسبة عن كل سنة."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الايام للسنة (مقسوما علي )",
+                "en": "Days Of Year (Divided on)"
+              },
+              "help": {
+                "ar": "المقسوم عليه الذي يحّول تلك الأيام إلى كسٍر من السنة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مضروب في",
+                "en": "Multiply By"
+              },
+              "help": {
+                "ar": "بسط كسر الاستحقاق."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مقسوما علي",
+                "en": "Divide On"
+              },
+              "help": {
+                "ar": "مقام كسر الاستحقاق."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s71c6006",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

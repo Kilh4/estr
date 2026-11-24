@@ -1,0 +1,77 @@
+{
+  "id": "legacy.crm.sca09b25",
+  "module": "crm",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إعدادات حجز المواعيد",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول التفاصيل"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "من تاريخ"
+              },
+              "help": {
+                "ar": "بداية المدة التي يحكمها هذا السطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "إلى تاريخ"
+              },
+              "help": {
+                "ar": "نهايتها"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ملف الدوام"
+              },
+              "help": {
+                "ar": "ملف الدوام لهذه المدة. وإن كان ملف الدوام في المعلومات الأساسية مملوءًا ُنسخ إلى هذا العمود في كل السطور عند الحفظ"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مدة الفترة بالدقائق"
+              },
+              "help": {
+                "ar": "ارتفاع السطر الواحد في شبكة التقويم"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sca09b25",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

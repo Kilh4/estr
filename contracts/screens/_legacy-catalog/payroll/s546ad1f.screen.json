@@ -1,0 +1,368 @@
+{
+  "id": "legacy.payroll.s546ad1f",
+  "module": "payroll",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "سند مأمورية",
+    "en": ""
+  },
+  "group": "حضور",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "سند مأمورية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف",
+                "en": "Employee"
+              },
+              "help": {
+                "ar": "من في المأمورية."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على From( )Document"
+              },
+              "help": {
+                "ar": "السجل المصدر الاختياري، نفس فكرة إذن الانصراف."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "من تاريخ / إلى تاريخ، من ساعة / إلي ساعة"
+              },
+              "help": {
+                "ar": "مدى المأمورية."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مدة المأمورية — القيمة / الوحدة Mission Period —( )Value",
+                "en": "Unit"
+              },
+              "help": {
+                "ar": "طول المأمورية المحسوب."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة البدلات Allowance( )Value"
+              },
+              "help": {
+                "ar": "بدل مالي مرتبط بالمأمورية (كبدل انتقال أو بدل يومية )، يمكن لمعادلة راتب أن تلتقطه."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "لا تشمل العطله الأسبوعية",
+                "en": "Not Include Week Ends"
+              },
+              "help": {
+                "ar": "في مأمورية بساعات تمتد عبر أيام — انتداب لأسبوعين في الإسكندرية — يترك أيام الراحة الأسبوعية الواقعة داخل المدة خارج المدة المحتسبة. أما المأمورية التي تقع داخل يوم واحد فُتحتسب دائمًا، يوم راحة كان أو لا: فقد حدثت فعلًا. ولا يجتمع هذا الخيار مع «مهمه يوم كامل»."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مهمه يوم كامل Full Day( )Mission"
+              },
+              "help": {
+                "ar": "المأمورية متصلة على مدار الساعة وليست لساعات محددة — رحلة توصيل لأسوان تستغرق ثلاثة أيام — ولذلك ُيحتسب كل يوم بين من تاريخ وإلى تاريخ يوم عمل، ومنها أيام الراحة الأسبوعية."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "السبب",
+                "en": "Reason"
+              },
+              "help": {
+                "ar": "نوع سبب محَّدد النطاق بـمأمورية."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مرفق 5–1"
+              },
+              "help": {
+                "ar": "مستندات مساندة (أمر انتداب، تقرير زيارة عميل، وما شابه)."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "نفس الساعات محسوبة مرتين"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "اولوية المأموريات عند التداخل",
+                "en": "Mission Document Priority With Overlap"
+              },
+              "help": {
+                "ar": "1"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "اولوية الحضور و الانصراف عند التداخل",
+                "en": "Time Attendance Priority With Overlap"
+              },
+              "help": {
+                "ar": "2"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "اولوية الأذون عند التداخل",
+                "en": "Leave Permission Priority With Overlap"
+              },
+              "help": {
+                "ar": "3"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "اولوية الاجازات الجزئية عند التداخل",
+                "en": "Partial Vacation Priority With Overlap"
+              },
+              "help": {
+                "ar": "4"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s546ad1f",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

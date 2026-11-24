@@ -1,0 +1,199 @@
+{
+  "id": "legacy.education.sb91c5fd",
+  "module": "education",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "الوجبات",
+    "en": ""
+  },
+  "group": "السيارات والتعليم",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "دليل الوجبات (Meal Type)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الأولوية",
+                "en": "Priority"
+              },
+              "help": {
+                "ar": "رقم ترتيب للوجبة، مطلوب في كل نوع وجبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة البدلات",
+                "en": "Allowance Value"
+              },
+              "help": {
+                "ar": "القيمة النقدية للوجبة حين ُتمنح بدلًا منها"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "التكلفة",
+                "en": "Meal Cost"
+              },
+              "help": {
+                "ar": "ما تكّلفه الوجبة المدرسة"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "وقت التوصيل",
+                "en": "Time"
+              },
+              "help": {
+                "ar": "وقت تقديم الوجبة من اليوم"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sb91c5fd",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

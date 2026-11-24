@@ -1,0 +1,233 @@
+{
+  "id": "legacy.purchasing.sca5146a",
+  "module": "purchasing",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "قائمة أسعار المشتريات",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "قائمة أسعار المشتريات (Purchase Price List)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مورد",
+              "label": {
+                "ar": "مورد",
+                "en": "Supplier"
+              },
+              "help": {
+                "ar": "المورد الذي تخّص ه القائمة. ويقبل الحقل مورًدا واحًدا أو تصنيف موردين كامًلا. اتركه فارًغا فتسري القائمة على كل الموردين."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "من تاريخ / إلى تاريخ"
+              },
+              "help": {
+                "ar": "الفترة التي تسري فيها الأسعار. وكلاهما إجباري."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "العملة (Currency( الأولوية )Priority)"
+              },
+              "help": {
+                "ar": "إجبارية؛ وتسّجل العملة التي ُعِّبر بها عن الأسعار. تحسم أي قائمة تفوز حين تغطي أكثر من واحدة الصنف نفسه — انظر أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف",
+                "en": "Employee"
+              },
+              "help": {
+                "ar": "اختياري؛ يقصر القائمة على مشتٍر واحد. ويقبل موظًفا أو إدارة موظفين أو مجموعة موظفين أو وظيفة أو منصًبا تنظيمًيا أو مجموعة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تصنيف الفاتورة Invoice( )Classification"
+              },
+              "help": {
+                "ar": "اختياري؛ يقصر القائمة على المستندات الحاملة لذلك التصنيف."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المصدر",
+                "en": "Source"
+              },
+              "help": {
+                "ar": "من أين جاءت القائمة — قائمة أسعار أخرى، أو مستند شراء أو بيع، أو ملف تصويت على الأسعار. واختياره يملأ الجدول فوًرا؛ انظر أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تعطيل",
+                "en": "Deactivate"
+              },
+              "help": {
+                "ar": "ُيحيل القائمة إلى التقاعد دون حذفها."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sca5146a",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

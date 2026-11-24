@@ -1,0 +1,330 @@
+{
+  "id": "legacy.sales.s0e03194",
+  "module": "sales",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "الفاتورة الإلكترونية والإيصال الإلكتروني في مصر",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الاتصال بالبوابة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "اسم المستخدم ( )"
+              },
+              "help": {
+                "ar": "الـ Client ID الخاص بنظام الـ ERP المسَّجل على البوابة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "كلمة المرور ( )"
+              },
+              "help": {
+                "ar": "الـ Client Secret المرتبط به"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم التسجيل الضريبى ( )"
+              },
+              "help": {
+                "ar": "رقم التسجيل الضريبي لشركتك 9( أرقام("
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع النشاط للفرع ( )"
+              },
+              "help": {
+                "ar": "كود النشاط الذي صدر به تسجيلك، من قائمة أنشطة المصلحة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "فاتورة أم إيصال؟"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "دائما فاتورة (وهو أيًضا معنى الحقل الفارغ )"
+              },
+              "help": {
+                "ar": "كل شيء فاتورة إلكترونية."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "دائما إيصال"
+              },
+              "help": {
+                "ar": "كل شيء إيصال إلكتروني؛ والمرتجعات تصبح إيصالات مرتجع."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "إيصال في حالة إصدارها لفرد"
+              },
+              "help": {
+                "ar": "الشركات والجهات الحكومية تأخذ فواتير إلكترونية؛ والأفراد والأجانب يأخذون إيصالات إلكترونية."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "مراجع أوامر الشراء والبيع ورقم الفاتورة المبدئية"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "النوع، قائمة الأنواع"
+              },
+              "help": {
+                "ar": "أنواع المستندات التي ينطبق عليها السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر، توجيه المستند"
+              },
+              "help": {
+                "ar": "يقصر السطر على دفتر واحد أو توجيه واحد."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "من تاريخ، إلى تاريخ"
+              },
+              "help": {
+                "ar": "يقصر السطر على المستندات التي يقع تاريخها الفعلي في المدى."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تطبيق عندما، عدم التطبيق عندما"
+              },
+              "help": {
+                "ar": "معايير يجب أن يطابقها المستند، أو ألا يطابقها."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Purchase Order Preference Template"
+              },
+              "help": {
+                "ar": "مرجع أمر الشراء الُمرسل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Purchase Order Description Template"
+              },
+              "help": {
+                "ar": "وصف أمر الشراء الُمرسل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Sales Order Preference Template"
+              },
+              "help": {
+                "ar": "مرجع أمر البيع الُمرسل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Sales Order Description Template"
+              },
+              "help": {
+                "ar": "وصف أمر البيع الُمرسل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Proforma Invoice Number Template"
+              },
+              "help": {
+                "ar": "رقم الفاتورة المبدئية الُمرسل."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s0e03194",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

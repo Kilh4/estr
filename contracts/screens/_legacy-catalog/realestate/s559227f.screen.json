@@ -1,0 +1,289 @@
+{
+  "id": "legacy.realestate.s559227f",
+  "module": "realestate",
+  "kind": "document",
+  "tier": "C",
+  "title": {
+    "ar": "توزيع تكاليف المشروع على العقارات",
+    "en": ""
+  },
+  "group": "تكاليف العقارات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "سند التكلفة"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بند شراء",
+                "en": "Purchase Element"
+              },
+              "help": {
+                "ar": "بند التكلفة — إجباري، وهو مصدر قاعدة التوزيع"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العقار",
+                "en": "Estate"
+              },
+              "help": {
+                "ar": "العقار الذي تحّمل التكلفة: وحدة سكنية أو أرض أو بلوك أو مبنى أو طابق أو مجموعة وحدات"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الكمية",
+                "en": "Quantity"
+              },
+              "help": {
+                "ar": "إجباري"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سعر الوحدة والسعر وثمانية مستويات خصم وأربع ضرائب"
+              },
+              "help": {
+                "ar": "كتلة الأموال المعتادة في الفاتورة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الصافي",
+                "en": "Net value"
+              },
+              "help": {
+                "ar": "َّز هذا هو الرقم الذي ُيو ع — بعد خصوم السطر وضرائبه، لا الإجمالي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "حساب (Account( و الجانب الدائن  و الذمة )Subsidiary)",
+                "en": "Credit side"
+              },
+              "help": {
+                "ar": "أين يقع الطرف الدائن"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s559227f",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

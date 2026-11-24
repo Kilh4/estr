@@ -1,0 +1,317 @@
+{
+  "id": "legacy.basic.sfb1843a",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "مرجع",
+    "en": ""
+  },
+  "group": "ذكاء الأعمال",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "التقرير (Report)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تعريف التقرير"
+              },
+              "help": {
+                "ar": "التقرير المطلوب تشغيله"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة البدء"
+              },
+              "help": {
+                "ar": "مباشر يشّغل التقرير بمجرد فتح اللوحة ويعرض النتيجة. طلب مدخلات يعرض نموذج مدخلات التقرير داخل العنصر؛ يملؤه المستخدم ويشّغل التقرير من هناك"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "التقويم (Calendar)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "Title"
+              },
+              "help": {
+                "ar": "العمود الذي يظهر نصه على المدخل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "FromDateTime"
+              },
+              "help": {
+                "ar": "العمود الذي يحمل تاريخ البداية ووقتها"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "ToDateTime"
+              },
+              "help": {
+                "ar": "العمود الذي يحمل تاريخ النهاية ووقتها. إن ُترك فارًغا يأخذ كل مدخل المدة الافتراضية للتقويم"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "LinkToType وLinkToID"
+              },
+              "help": {
+                "ar": "العمود الذي يحمل نوع الكيان )مثل ) SalesInvoice والعمود الذي يحمل معّرف السجل. املأ الاثنين، فيفتح الضغُط على المدخل ذلك السجل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "URL"
+              },
+              "help": {
+                "ar": "بدًلا من:LinkToType/LinkToID عمود يحمل عنوان ويب ُيفتح عند الضغط على المدخل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "minTime وmaxTime"
+              },
+              "help": {
+                "ar": "ليسا اسمي عمودين بل وقتين ثابتين، مثل 08:00:00 و. 18:00:00 يحّدان الساعات الظاهرة في عرضي الأسبوع واليوم. إن ُتركا فارغين يظهر اليوم كله"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "Resource View"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "ResourceID"
+              },
+              "help": {
+                "ar": "العمود الذي يمّيز المورد، مثل كود الموظف. المدخلات ذات القيمة نفسها تتشارك صًفا. والصف الذي يكون ResourceID فيه فارًغا لا يوضع على أي مورد"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "ResourceNa me"
+              },
+              "help": {
+                "ar": "العمود الذي يحمل الاسم الظاهر في بداية صف المورد"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "ParentReso urceID"
+              },
+              "help": {
+                "ar": "اختياري: قيمة ResourceID لأٍب، لتجميع الموارد تحت صف عنوان، مثل الفنيين تحت فريقهم. ُيظهر العنوان اسم الأب إذا كان الأب نفسه مورًدا في الاستعلام، وإلا أظهر قيمة ResourceID الخاصة به"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "قائمة بطاقات (Card Menu)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع وأعمدة الهدف"
+              },
+              "help": {
+                "ar": "ما يفتحه الزر، تماًما كوصلة القائمة: قائمة، أو سجل جديد (مع قالب القيم الافتراضية اختيارًيا)، أو سجل واحد، أو تقرير، أو لوحة، أو رابط. انظر كيف ُتبنى القائمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود الأيقونة"
+              },
+              "help": {
+                "ar": "اسم أيقونة.Material إن ُترك فارًغا ُتختار أيقونة حسب النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "اللون"
+              },
+              "help": {
+                "ar": "لون خلفية الزر. ويصير النص أبيض أو أسود ليبقى مقروًءا"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sfb1843a",
+    "file": "data.js",
+    "logicFiles": [
+      "server/docs/index.cjs"
+    ]
+  },
+  "extraFields": true
+}

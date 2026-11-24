@@ -1,0 +1,88 @@
+{
+  "id": "legacy.pos.secf9fa1",
+  "module": "pos",
+  "kind": "transaction",
+  "tier": "C",
+  "title": {
+    "ar": "الطاولات والحجوزات",
+    "en": "Tables and Reservations"
+  },
+  "group": "الماكينة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "بيانات التشغيل"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "البيان",
+                "en": "Description"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ",
+                "en": "Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "المسئول",
+                "en": "Owner"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الحالة",
+                "en": "State"
+              },
+              "help": {
+                "ar": "جديد أو قيد التنفيذ أو منتهٍ"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "secf9fa1",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,237 @@
+{
+  "id": "legacy.basic.s1b233c3",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "جانب محاسبي",
+    "en": ""
+  },
+  "group": "الإعدادات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ماذا يحمل السجل"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مصدر الحساب / الحساب Account( )source"
+              },
+              "help": {
+                "ar": "إما حساب ثابت، أو حساب ُيحّل من مصدر على المستند. وعندما يأتي من سجل مرجعي يحّدد accountSource.entityType نوع ذلك السجل، ويحّدد accountSource.fieldID الحقل الذي ُينتج الحساب."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الحساب من عملة الحافظة"
+              },
+              "help": {
+                "ar": "يحّل الحساب عبر عملة الحافظة.(bag)"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الحافظة Subsidiary( )account type"
+              },
+              "help": {
+                "ar": "نوع الحافظة (عميل، مورد، …) الذي ُيشتق منه الحساب الفرعي، ومعّرف حساب الحافظة."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "البيان / البيان 2",
+                "en": "Narration"
+              },
+              "help": {
+                "ar": "سطرا وصف القيد، كٌّل منهما من قالب أو من استعلام."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "مصادر المحددات"
+              },
+              "help": {
+                "ar": "من أين يأتي كل محِّدد مركز تكلفة — قيمة ثابتة أو حقل على المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "البعد الكياني والمراجع"
+              },
+              "help": {
+                "ar": "البعد الكياني العام والمراجع العامة الثلاثة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل الحقول غير الموجودة"
+              },
+              "help": {
+                "ar": "أّلا يفشل القيد عندما يكون حقل مصدر مذكور أعلاه غير موجود على المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "حقل مصدر العملة / سعر التحويل"
+              },
+              "help": {
+                "ar": "الحقلان اللذان ُتقرأ منهما عملة السطر وسعر تحويله. ويجب أن يبدأ كلاهما بـ .doc$ أو. .line$"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s1b233c3",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

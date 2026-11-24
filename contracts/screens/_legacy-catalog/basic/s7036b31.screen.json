@@ -1,0 +1,833 @@
+{
+  "id": "legacy.basic.s7036b31",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "المستندات والدفاتر",
+    "en": ""
+  },
+  "group": "الإعدادات العامة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم السماح بتغيير الكود في المستندات",
+                "en": "Do Not Allow Changing Document Code"
+              },
+              "help": {
+                "ar": "الدفاتر والتوجيهات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بترك بادئة التكويد فارغة في الدفاتر اليدوية",
+                "en": "Allow Empty Prefix For Manual Book"
+              },
+              "help": {
+                "ar": "الدفاتر والتوجيهات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح باستعمال دفاتر مسموح بها دون حد أقصى في التوجيه",
+                "en": "Unlimited Allowed Books in Terms"
+              },
+              "help": {
+                "ar": "الدفاتر والتوجيهات"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اذا وجد دفتر واحد لمستند يتم استعماله مباشرة عند إنشاء جديد",
+                "en": "If Single Book Is Defined For Entity Use It With New"
+              },
+              "help": {
+                "ar": "الدفاتر والتوجيهات"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اذا وجد توجيه واحد لمستند يتم استعماله مباشرة عند إنشاء جديد",
+                "en": "If Single Term Is Defined For Entity Use It With New"
+              },
+              "help": {
+                "ar": "الدفاتر والتوجيهات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل محددات الدخول عند البحث عن دفتر و توجيه واحد",
+                "en": "Do Not Consider Dimensions When Searching For Single Term An"
+              },
+              "help": {
+                "ar": "الدفاتر والتوجيهات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "اظهار دفاتر المحددات الحالية فقط حتي لو كانت عام",
+                "en": "Show Only Current Dimensions Books (Even if they are PUBLIC)"
+              },
+              "help": {
+                "ar": "الدفاتر والتوجيهات"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة تفاصيل القطاع للتوجيه",
+                "en": "Add Sector Source To Terms"
+              },
+              "help": {
+                "ar": "القيم المشتقة من التوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة تفاصيل الفرع للتوجيه",
+                "en": "Add Branch Source To Terms"
+              },
+              "help": {
+                "ar": "القيم المشتقة من التوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة تفاصيل المجموعة التحليلية للتوجيه",
+                "en": "Add AnalysisSet Source To Terms"
+              },
+              "help": {
+                "ar": "القيم المشتقة من التوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة تفاصيل الإدارة للتوجيه",
+                "en": "Add Department Source To Terms"
+              },
+              "help": {
+                "ar": "القيم المشتقة من التوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة تفاصيل مصدر السجل للتوجيه",
+                "en": "Add Entity Dimension Source To Terms"
+              },
+              "help": {
+                "ar": "القيم المشتقة من التوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة تفاصيل مصدر مرجع 1 للتوجيه",
+                "en": "Add Ref1 Source To Terms"
+              },
+              "help": {
+                "ar": "القيم المشتقة من التوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة تفاصيل مصدر مرجع 2 للتوجيه",
+                "en": "Add Ref2 Source To Terms"
+              },
+              "help": {
+                "ar": "القيم المشتقة من التوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة تفاصيل مصدر مرجع 3 للتوجيه",
+                "en": "Add Ref3 Source To Terms"
+              },
+              "help": {
+                "ar": "القيم المشتقة من التوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إضافة مصدر العملة و المعدل للتوجيه",
+                "en": "Add Currency And Rate Source To Terms"
+              },
+              "help": {
+                "ar": "القيم المشتقة من التوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "استعمال الرقم التالي الحقيقي للمسودات",
+                "en": "Use Next Real Number For Drafts"
+              },
+              "help": {
+                "ar": "سلوك المستندات والمسودات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Create Entity System Entry For Draft Records",
+                "en": "Create Entity System Entry For Draft Records"
+              },
+              "help": {
+                "ar": "سلوك المستندات والمسودات"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "منع تغيير التاريخ مع النسخة المماثلة",
+                "en": "Do Not Change Date With Duplicate"
+              },
+              "help": {
+                "ar": "سلوك المستندات والمسودات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل منع مستند بناءا على من الاستعمال عند حفظ المسودة",
+                "en": "Apply Prevent Usage Of From Doc With Drafts"
+              },
+              "help": {
+                "ar": "سلوك المستندات والمسودات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Enable Record View Entity Flows",
+                "en": "Enable Record View Entity Flows"
+              },
+              "help": {
+                "ar": "سلوك المستندات والمسودات"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصى عدد لسطور السندات والملفات",
+                "en": "Max Lines Count For Documents And Files"
+              },
+              "help": {
+                "ar": "سلوك المستندات والمسودات"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اقصي عدد من السطور عند إنشاء مستندات",
+                "en": ".Max. Lines Per Generated Doc"
+              },
+              "help": {
+                "ar": "سلوك المستندات والمسودات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقول المستبعدة من القوالب",
+                "en": "Template Excluded Fields"
+              },
+              "help": {
+                "ar": "سلوك المستندات والمسودات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع التكويد اليدوي للدفاتر الالية",
+                "en": "Prevent Manual Coding for Autocoded books"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "صيغة حساب الكود",
+                "en": "Code Calculation Formula"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بادئة حساب التسلسل",
+                "en": "Code Sequence Prefix"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "طول لاحقة الكود",
+                "en": "Code Suffix Length"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "أول رقم في لاحقة الكود",
+                "en": "Suffix First Number"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "صيغة حساب الاسم العربي",
+                "en": "Name1 Calculation Formula"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "صيغة حساب الاسم الإنجليزي",
+                "en": "Name2 Calculation Formula"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "صيغه الكود البديل",
+                "en": "Alternate Code Formula"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "صيغة حساب الكود للإصدارات",
+                "en": "Revision Code Calculation Formula"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صيغة تكويد اسم 1 للاصدارة",
+                "en": "Name 1 Encoding Formula For Revision"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صيغة تكويد اسم 2 للاصدارة",
+                "en": "Name 2 Encoding Formula For Revision"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "صيغة حساب الكود للمقاس و اللون",
+                "en": "Size And Color Code Calculation Formula"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صيغة تكويد اسم 1 للون والمقاس",
+                "en": "Name 1 Encoding Formula For Colour And Size"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صيغة تكويد اسم 2 للون والمقاس",
+                "en": "Name 2 Encoding Formula For Colour And Size"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "عدم تحديث الكود مع التعديل",
+                "en": "Do Not Reset Code With Update"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تحديث الإصدار إذا كان فارغا فقط",
+                "en": "Update Revision If Empty Only"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تحديث اللون والمقاس إذا كانا فارغين فقط",
+                "en": "Update Color and Size If Empty Only"
+              },
+              "help": {
+                "ar": "التكويد الآلي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة تكويد الأقساط",
+                "en": "Installment Coding Method"
+              },
+              "help": {
+                "ar": "الأقساط"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "معادلة حساب كود القسط",
+                "en": "Installment Coding Formula"
+              },
+              "help": {
+                "ar": "الأقساط"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المتجاهلة عند مقارنة المدفوع بالأقساط (الدفعات )",
+                "en": "Ignored Value When Paying Installments"
+              },
+              "help": {
+                "ar": "الأقساط"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم مقارنة المتبقي بإجمالي الدفعات في الفواتير",
+                "en": "Do Not Compare Remaining With Payment Total In Invoices"
+              },
+              "help": {
+                "ar": "الأقساط"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "السماح بتعديل المستندات قبل تاريخ القيد الختامى",
+                "en": "Do Not Prevent Modifying Documents Before Last Close Entry D"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Allow Reprocessing Of Ledger Trans Requests Before Closing Entry",
+                "en": "Allow Reprocessing Of Ledger Trans Requests Before Closing E"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل تحديث حالة السنة المالية",
+                "en": "Enable Fiscal Year Status Update"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل الفترات المغلقة في",
+                "en": "Ignore Closed Periods In"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع",
+                "en": "Entity Type"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "السنة المالية",
+                "en": "Fiscal Year"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مستخدم",
+              "label": {
+                "ar": "المستخدم",
+                "en": "User"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح ل",
+                "en": "Allow For"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis set"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              },
+              "help": {
+                "ar": "الفترات المالية والإقفال"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s7036b31",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

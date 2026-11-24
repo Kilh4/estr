@@ -1,0 +1,127 @@
+{
+  "id": "legacy.inventory.s5584f5c",
+  "module": "inventory",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات الصنف الفرعي",
+    "en": "Sub-Item"
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "نسب الضرائب (Tax Percentages)"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "نسب الضرائب (Tax Percentages)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "نسخ نسبة الضريبة الأولى إلى الصنف الفرعي",
+                "en": "Copy Tax 1 Percentage To Sub-Item"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "نسخ نسبة الضريبة الثانية إلى الصنف الفرعي",
+                "en": "Copy Tax 2 Percentage To Sub-Item"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "نسخ نسبة الضريبة الثالثة إلى الصنف الفرعي",
+                "en": "Copy Tax 3 Percentage To Sub-Item"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s5584f5c",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

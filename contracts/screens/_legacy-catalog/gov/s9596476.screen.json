@@ -1,0 +1,445 @@
+{
+  "id": "legacy.gov.s9596476",
+  "module": "gov",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "مستند إرسال التزام",
+    "en": "Eltezam Sending Document"
+  },
+  "group": "التزام",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تعبئة المستند"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "كود المستند، الفترة المالية، التاريخ"
+              },
+              "help": {
+                "ar": "كما في أي مستند. والتاريخ هو أيضًا التاريخ الذي ُتحسب فيه أرصدة الإجازات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "إعدادات التزام",
+                "en": "Eltezam Configuration"
+              },
+              "help": {
+                "ar": "إجباري. الإعدادات التي يتم الإرسال بها"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مجموعة موظفين",
+                "en": "Employee Group"
+              },
+              "help": {
+                "ar": "الموظفون الُمبَلغ عنهم. اتركها فارغة لاستخدام مجموعة الإعدادات خانات إرسال … السبع العمليات التي يرسلها هذا المستند. اتركها كلها غير مفّعلة لأخذ اختيار الإعدادات"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الطلبات الناجحة، عدد الطلبات الفاشلة"
+              },
+              "help": {
+                "ar": "يملؤها النظام بعد كل إرسال"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإرسال عند الاعتماد"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "MCS Server .1",
+                "en": "IP, host or full URL"
+              },
+              "help": {
+                "ar": "إجباري. العنوان الذي ُيرسل إليه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Eltezam Configuration Code .2",
+                "en": "Can be Empty"
+              },
+              "help": {
+                "ar": "إعدادات ُتستخدم بدلًا من إعدادات المستند"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "From Date .3",
+                "en": "yyyy-MM-dd, Can be Empty"
+              },
+              "help": {
+                "ar": "يحل محل «من تاريخ » في المستند لهذا التشغيل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "To Date .4",
+                "en": "yyyy-MM-dd, Can be Empty"
+              },
+              "help": {
+                "ar": "يحل محل «إلى تاريخ » في المستند"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "HR Period Code .5",
+                "en": "Can be Empty"
+              },
+              "help": {
+                "ar": "يحل محل فترة الرواتب في المستند"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "HR Year Code .6",
+                "en": "Can be Empty"
+              },
+              "help": {
+                "ar": "يحل محل سنة الرواتب في المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإرسال بجدول زمني"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Eltezam Configuration Code",
+                "en": "Can be Empty when.1 documents are given"
+              },
+              "help": {
+                "ar": "الإعدادات التي يتم الإرسال بها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "MCS Server .2",
+                "en": "IP, host or full URL"
+              },
+              "help": {
+                "ar": "إجباري. العنوان الذي ُيرسل إليه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Eltezam Submission Document Codes",
+                "en": "Comma Separated,.3 Can be Empty"
+              },
+              "help": {
+                "ar": "مستندات الإرسال المعتمدة المطلوب إرسالها، مثلًا EZS-0012,EZS-0013"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "HR Year Code.7–4 ،Code HR Period،Date To،Date From"
+              },
+              "help": {
+                "ar": "ُمدخلات الفترة نفسها كما سبق"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول التفاصيل"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف"
+              },
+              "help": {
+                "ar": "الموظف الُمبَلغ عنه في هذا السطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "حالة الإرسال لالتزام"
+              },
+              "help": {
+                "ar": "لم يرسل بعد أو نجح أو فشل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العمليات الناجحة"
+              },
+              "help": {
+                "ar": "العمليات التي قبلتها الوزارة لهذا الموظف"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العمليات الفاشلة"
+              },
+              "help": {
+                "ar": "العمليات التي فشلت"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "آخر خطأ من التزام"
+              },
+              "help": {
+                "ar": "آخر خطأ لهذا الموظف"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s9596476",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

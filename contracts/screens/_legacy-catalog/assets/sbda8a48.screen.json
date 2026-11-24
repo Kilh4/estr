@@ -1,0 +1,216 @@
+{
+  "id": "legacy.assets.sbda8a48",
+  "module": "assets",
+  "kind": "master",
+  "tier": "A",
+  "title": {
+    "ar": "نوع مكون أصل",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "وضع المكونات على الأصل"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع مكون الأصل"
+              },
+              "help": {
+                "ar": "نوع مكون الأصل — أنت (أو نوع الأصل). مطلوب."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الصيانة"
+              },
+              "help": {
+                "ar": "نوع الصيانة — أنت. والقائمة المعروضة محصورة في أنواع الصيانة التي يقبلها نوع المكّون المختار."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الرقم المسلسل"
+              },
+              "help": {
+                "ar": "الرقم المسلسل — أنت — الرقم المسلسل للجزء نفسه، وهو غالًبا الرقم المهّم عند المطالبة بالضمان."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ بدء الصيانة"
+              },
+              "help": {
+                "ar": "تاريخ بدء الصيانة — سجل الصيانة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ انتهاء الصيانة"
+              },
+              "help": {
+                "ar": "تاريخ انتهاء الصيانة — سجل الصيانة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ الصيانة التالية المتوقعة"
+              },
+              "help": {
+                "ar": "تاريخ الصيانة التالية المتوقعة — سجل الصيانة."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sbda8a48",
+    "file": "data.js",
+    "logicFiles": [
+      "server/reference-data.cjs"
+    ]
+  },
+  "extraFields": true
+}

@@ -1,0 +1,394 @@
+{
+  "id": "legacy.travel.sc7da887",
+  "module": "travel",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "الدفعات والأقساط وشروط التعاقد",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "جدول الســداد"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول الســداد"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة الدفع",
+                "en": "Payment Method"
+              },
+              "help": {
+                "ar": "ملف طريقة الدفع — درج النقدية، جهاز بطاقات بعينه، محفظة إلكترونية، نوع شيك. وهو العمود الإلزامي الوحيد"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "المبلغ",
+                "en": "Payment Value"
+              },
+              "help": {
+                "ar": "ما دخل عبر هذه الطريقة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "النقدية المدفوعة / النقدية المتبقية"
+              },
+              "help": {
+                "ar": "ما سّلمه العميل فعلًا والباقي الذي ُأعيد إليه — في سطور النقدية فقط"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة الرسوم، قيمة ضريبة الرسوم، المبلغ بعد الرسوم"
+              },
+              "help": {
+                "ar": "عمولة طريقة الدفع وضريبتها وما يتبقى بعدهما"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم العملية",
+                "en": "Authorization Number"
+              },
+              "help": {
+                "ar": "رقم الموافقة من الجهاز أو من البنك"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "جهة الإصدار",
+                "en": "Issuer"
+              },
+              "help": {
+                "ar": "ُمصدر الأداة — بنك البطاقة، بنك الشيك"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع العملية",
+                "en": "Transaction Type"
+              },
+              "help": {
+                "ar": "نوع العملية التي نّفذها الجهاز"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم التأثير على المتبقي"
+              },
+              "help": {
+                "ar": "يسجل الدفعة دون أن ُتنقص متبقي المستند"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "الدفعات"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "الدفعات"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "كود القسط"
+              },
+              "help": {
+                "ar": "أنت أو الموّلد — إلزامي، والأكواد يجب ألا تتكرر في المستند. والكود الناقص ُيملأ تلقائيًا عند الحفظ"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "اختيار، وصف القسط، ملاحظات"
+              },
+              "help": {
+                "ar": "أنت"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "نسبة الدفعة والمبلغ"
+              },
+              "help": {
+                "ar": "الموّلد، أو أنت"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ الدفع"
+              },
+              "help": {
+                "ar": "الموّلد، أو أنت — إلزامي"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المدفوعة، المحصل نظاميا، المتبقي، ُمسددة"
+              },
+              "help": {
+                "ar": "النظام، كلما سددت السندات القسط"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "البنود القياسية"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "البنود القياسية"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند قياسي",
+              "label": {
+                "ar": "البند القياسي"
+              },
+              "help": {
+                "ar": "البند المرتبط بالمستند"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ نهاية عمل البند المخططة"
+              },
+              "help": {
+                "ar": "التاريخ الذي يجب أن يتحقق البند قبله"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ نهاية عمل البند بعد التمديد"
+              },
+              "help": {
+                "ar": "التاريخ المعدل بعد منح تمديد — يملؤه النظام"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحقق"
+              },
+              "help": {
+                "ar": "متى تحقق البند فعلًا — يملؤه النظام"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مجموع غرامات التمديد"
+              },
+              "help": {
+                "ar": "الغرامات المتراكمة نتيجة التمديد — يملؤه النظام"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات"
+              },
+              "help": {
+                "ar": "ما يخص هذا العقد بعينه"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sc7da887",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

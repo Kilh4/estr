@@ -1,0 +1,403 @@
+{
+  "id": "legacy.basic.s08fa430",
+  "module": "basic",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "مستند إنشاء روابط الدفع",
+    "en": "Payment Links Creation Document"
+  },
+  "group": "المستندات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "سطور الروابط (Link Lines Fields)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الذمة",
+                "en": "Subsidiary"
+              },
+              "help": {
+                "ar": "العميل/المورد"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "عميل",
+              "label": {
+                "ar": "إسم العميل"
+              },
+              "help": {
+                "ar": "ُيملأ تلقائًيا من الذمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الإيميل"
+              },
+              "help": {
+                "ar": "البريد الإلكتروني لتسليم رابط الدفع"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود الدولة"
+              },
+              "help": {
+                "ar": "رمز الدولة لتسليم الرسائل النصية"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم الموبايل"
+              },
+              "help": {
+                "ar": "رقم الهاتف لتسليم الرسائل النصية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مرجع العميل"
+              },
+              "help": {
+                "ar": "مرجعك الخاص للعميل، ُيمَّرر إلى MyFatoorah مع الرابط"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة"
+              },
+              "help": {
+                "ar": "إجمالي المبلغ المطلوب تحصيله"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "رابط الدفع"
+              },
+              "help": {
+                "ar": "الرابط الُمنشأ )بعد النقر على )\"Create Payment Links\""
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "مستند إنشاء روابط الدفع"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "اسم المستخدم / كلمة المرور"
+              },
+              "help": {
+                "ar": "بيانات دخولك إلى.GoPay مطلوبان."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع رابط",
+                "en": "GoPay"
+              },
+              "help": {
+                "ar": "Test URL (الافتراضي ) لمنصة الاختبار، وURL Production عند التشغيل الفعلي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معرف النشاط"
+              },
+              "help": {
+                "ar": "نشاط GoPay الذي ُتصدر الفواتير تحته. مطلوب، ومتى كان في جدول الأنشطة سطور وجب أن يكون أحدها."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بالدفع الجزئي"
+              },
+              "help": {
+                "ar": "يسمح للعميل بدفع الفاتورة على أجزاء."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "استخدام الفواتير المتكررة"
+              },
+              "help": {
+                "ar": "ُيصدر الفواتير على حساب GoPay لكل عميل بدل فواتير مفردة؛ انظر أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Public Key"
+              },
+              "help": {
+                "ar": "المفتاح الذي أعطاك إياه.GoPay يستعمله نما للتحقق من أن كل إشعار دفع صادر فعًلا من.GoPay مطلوب."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إنشاء سند قبض بعد الدفع"
+              },
+              "help": {
+                "ar": "حين ُيبلغ GoPay بدفعة، ينشئ نما سند قبض مسودة لها."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حفظ سند القبض كـ"
+              },
+              "help": {
+                "ar": "المستخدم الذي ُينشأ السند باسمه، ومنه يأخذ السند محدداته. مطلوب إن ُفّعل الخيار السابق."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حقول سند القبض"
+              },
+              "help": {
+                "ar": "ينسخ قيًما من المستند المدفوع إلى سند القبض، بالصيغة نفسها لخريطة الحقول في مسارات الكيان. ويجب أن يعطي السند دفتًرا، وإلا لم ُينشأ."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s08fa430",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

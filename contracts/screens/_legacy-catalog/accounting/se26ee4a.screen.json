@@ -1,0 +1,281 @@
+{
+  "id": "legacy.accounting.se26ee4a",
+  "module": "accounting",
+  "kind": "master",
+  "tier": "A",
+  "title": {
+    "ar": "تصنيف الحساب",
+    "en": "Account Category"
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تصنيف الحساب"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "قائمة التدفقات النقدية"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "required": true,
+              "label": {
+                "ar": "نوع التدفق النقدي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "أنشطة تشغيل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "أنشطة تمويلية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "required": true,
+              "label": {
+                "ar": "حساب نقدية"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "ربح - خسارة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "required": true,
+              "label": {
+                "ar": "نوع المعادلة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الايرادات الأخرى"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "القسم وطبيعة الجانب"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "required": true,
+              "label": {
+                "ar": "إظهار الضرائب"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "required": true,
+              "label": {
+                "ar": "إظهار تفاصيل التصنيف"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تصنيف الحساب الضريبي"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "required": true,
+              "label": {
+                "ar": "الحساب الضريبي"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "required": true,
+              "label": {
+                "ar": "نوع التدفق"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "النقدي والقسم وطبيعة الجانب"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "se26ee4a",
+    "file": "data.js",
+    "logicFiles": [
+      "server/reference-data.cjs"
+    ]
+  },
+  "extraFields": true
+}

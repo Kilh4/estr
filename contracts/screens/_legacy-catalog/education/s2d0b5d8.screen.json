@@ -1,0 +1,379 @@
+{
+  "id": "legacy.education.s2d0b5d8",
+  "module": "education",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "مادة دراسية",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تعريف الدورة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المستوى الرئيسي / (Main Level( المستوى الفرعي )Sub Level)"
+              },
+              "help": {
+                "ar": "المستوى الأكاديمي الذي تقع فيه الدورة — «متوسط»، وتحته «متوسط – مالي »"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "اللغة الرئيسية للمحاضرة",
+                "en": "Lecture Main Language"
+              },
+              "help": {
+                "ar": "نص حر: إنجليزي، عربي، عربي بمادة إنجليزية — كما يقول دليلك تمامًا"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة التدريس (Teaching Method("
+              },
+              "help": {
+                "ar": "Online أو الحضور — )Attendance) عبر الإنترنت، أو داخل قاعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد ساعات الدورة",
+                "en": "Session Total Hours"
+              },
+              "help": {
+                "ar": "عدد الساعات التدريسية التي تعادلها الدورة — الثلاثون في «دورة من ثلاثين ساعة »"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "شهادة حضور",
+                "en": "Attendance Certificate"
+              },
+              "help": {
+                "ar": "نعم أو لا — هل يستحق من أتّم الدورة شهادة حضور؟"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "وصف الدورة",
+                "en": "Course Description"
+              },
+              "help": {
+                "ar": "النص المطّول الذي تضعه في الُكتّيب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مرفق  5..1",
+                "en": "Attachment 1..5"
+              },
+              "help": {
+                "ar": "المنهج، وخطاب الاعتماد، ونموذج المادة العلمية"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "سجلاّ ن، والمسمّ يات متداخلة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المرحلة التعليمية",
+                "en": "Educational Stage"
+              },
+              "help": {
+                "ar": "المرحلة التي تنتمي إليها هذه الدورة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "ترم دراسى",
+                "en": "Semester"
+              },
+              "help": {
+                "ar": "الاول، الثاني، الثالث، الرابع أو سنوى"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تعريف دورة",
+                "en": "Course Definition"
+              },
+              "help": {
+                "ar": "بطاقة الكتالوج التي ُتعّد هذه الدورة تنفيذًا لها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المحاضر",
+                "en": "Lecturer"
+              },
+              "help": {
+                "ar": "من ُيدّرسها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المنسق",
+                "en": "Coordinator"
+              },
+              "help": {
+                "ar": "من يتوّلى تنظيمها إداريًا"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "التكلفة",
+                "en": "Cost"
+              },
+              "help": {
+                "ar": "ما ُيتوَّقع أن يكّلفك تشغيل هذه الدفعة — رقم ُتسّجله"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سعر البيع",
+                "en": "Sales Price"
+              },
+              "help": {
+                "ar": "ما يدفعه الطالب الواحد. وهذا الحقل هو الذي ينتقل — انظر أدناه"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "وصف الدورة (Course Description( ومرفق )Attachment 1..5) 5..1"
+              },
+              "help": {
+                "ar": "كما في تعريف الدورة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول المواد"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مادة دراسية",
+                "en": "Course"
+              },
+              "help": {
+                "ar": "اسم المادة — نص حر ُيكتب باليد، وليس مرجعًا إلى سجل آخر"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الدرجة العظمى",
+                "en": "Up Mark"
+              },
+              "help": {
+                "ar": "الدرجة القصوى التي ُتحسب المادة منها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الدرجة الصغرى",
+                "en": "Down Mark"
+              },
+              "help": {
+                "ar": "درجة النجاح — أقل درجة ُتعّد نجاحًا"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مدرس المادة",
+                "en": "Staff"
+              },
+              "help": {
+                "ar": "الموظف الذي ُيدّرس تلك المادة"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s2d0b5d8",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

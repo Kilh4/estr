@@ -1,0 +1,402 @@
+{
+  "id": "legacy.inventory.sbf0296a",
+  "module": "inventory",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "خيارات خاصة بأنواع المستندات",
+    "en": "Document-Specific"
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "طلب التحويل المخزني المجمع (Aggregated Stock Tra"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "طلب التحويل المخزني المجمع (Aggregated Stock Tra"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "دفتر طلب التحويل المخزني Stock transfer( )Request",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر الطلبات المنشأة. إلزامي."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه طلب التحويل المخزني Stock transfer( )Request",
+                "en": "Term"
+              },
+              "help": {
+                "ar": "توجيه الطلبات المنشأة. إلزامي."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تجميع من مخزن",
+                "en": "Group by From Warehouse"
+              },
+              "help": {
+                "ar": "طلب منشأ واحد لكل مخزن مصدر."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تجميع إلى مخزن",
+                "en": "Group by To Warehouse"
+              },
+              "help": {
+                "ar": "طلب منشأ واحد لكل مخزن وجهة؛ ومع تعليم الاثنين، طلب لكل زوج."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصي عدد سطور لطلب التحويل المخزني المنشأ Max( )Lines for",
+                "en": "Generated Stock Transfer Req"
+              },
+              "help": {
+                "ar": "يقسم المجموعة الأكبر إلى طلبات لا يزيد كل منها عن هذا العدد من السطور. الفارغ أو الصفر يعني بلا حد."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الفواتير (Invoices)"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الفواتير (Invoices)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "حقل الحساب البنكي في الفاتورة الإلكترونية E-( )Invoice",
+                "en": "Bank Account Field"
+              },
+              "help": {
+                "ar": "الحقل المرجع في الفاتورة الذي يختار فيه المستخدم الحساب البنكي الُمبَّلغ لمصلحة الضرائب."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "حقل شروط الدفع في الفاتورة الإلكترونية E-( )Invoice",
+                "en": "Payment Terms Field"
+              },
+              "help": {
+                "ar": "الحقل النصي في الفاتورة الذي يكتب فيه المستخدم شروط الدفع الُمبَّلغة لمصلحة الضرائب."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "سند التعبئة المتعدد (Aggregated Packaging Docume"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "سند التعبئة المتعدد (Aggregated Packaging Docume"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "دفتر / توجيه سند الصرف Stock Issue Document( )Book",
+                "en": "Term"
+              },
+              "help": {
+                "ar": "دفتر وتوجيه سند الصرف المنشأ من جدول قطع الغيار."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "دفتر / توجيه سند التوريد Stock Receipt( Document Book / )Term"
+              },
+              "help": {
+                "ar": "دفتر وتوجيه سند التوريد المنشأ من سطور الاستلام وسطور اليوم السابق والفرزة والهالك."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "بيانات الفرزة Farza( — Dimensions termConfig.farzaDim ) ensions"
+              },
+              "help": {
+                "ar": "الإصدار والشحنة والصندوق والمقاس واللون الافتراضية لسطور الفرزة. ُتستخدم كل قيمة فقط إذا كان الصنف يتتبع ذلك المحدد."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "بيانات الهالك Stale( — Dimensions termConfig.halekDim ) ensions"
+              },
+              "help": {
+                "ar": "القيم الافتراضية نفسها لسطور الهالك التي ُتنشأ عند الحفظ."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الإصدارات ذات التكلفة المثبتة Fixed Cost( )Revisions"
+              },
+              "help": {
+                "ar": "سطر لكل إصدار؛ ويحصل جدول التكاليف الثابتة في السند على سطر لكل خامة رئيسية وإصدار مذكور."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "مقارنة أسعار المشتريات (Purchase Price Comparing"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "مقارنة أسعار المشتريات (Purchase Price Comparing"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "دفتر أمر الشراء",
+                "en": "Purchase Order Book"
+              },
+              "help": {
+                "ar": "دفتر الأوامر المنشأة. إلزامي: ُيرفض الإجراء وهو فارغ بالرسالة «الحقل }0{ الموجود في التوجية لا يمكن أن يكون فارغًا»."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه أمر الشراء",
+                "en": "Purchase Order Term"
+              },
+              "help": {
+                "ar": "توجيه الأوامر المنشأة. إلزامي، بالرسالة نفسها."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "Purchase Order Fields Map"
+              },
+              "help": {
+                "ar": "حقول إضافية ُتنسخ إلى كل أمر منشأ، مكتوبة على هيئة خريطة حقول. لا يوجد لهذا الحقل عنوان عربي فيظهر بالإنجليزية."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "Run Fields Map on First Origin Doc from Details"
+              },
+              "help": {
+                "ar": "يقرأ قيم المصدر في خريطة الحقول من تم النسخ من سند في أول سطر بدًلا من سند المقارنة. يظهر عنوانه بالإنجليزية كذلك."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "سند المعالجة (Processing Document)"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "سند المعالجة (Processing Document)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "دفتر / توجيه المواد الخام (مجموعة المواد الخام )"
+              },
+              "help": {
+                "ar": "دفتر وتوجيه سند الصرف المنشأ من جدول المواد الخام."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "دفتر / توجيه الأصناف المستلمة (مجموعة المخرجات )"
+              },
+              "help": {
+                "ar": "دفتر وتوجيه سند التوريد المنشأ من المخرجات."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "مدين / دائن (تبويب التأثير)"
+              },
+              "help": {
+                "ar": "جانبا قيد التكاليف غير المباشرة. لا ُيسَّجل القيد إلا عند ضبط الاثنين. وكل منهما جانب محاسبي كامل؛ انظر تشريح الجانب المحاسبي في إعدادات التأثيرات المحاسبية."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "مستندات الميزان (Weight Scale Documents)"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "مستندات الميزان (Weight Scale Documents)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "دفتر طلب الصرف Stock Issue Request( )Book"
+              },
+              "help": {
+                "ar": "يقصر إجراء المستندات التي سيتم تجهيزها على طلبات الصرف في هذا الدفتر، ما لم يحدد سند الموِّلد دفتًرا خاًص ا به."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sbf0296a",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

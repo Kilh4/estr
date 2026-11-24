@@ -1,0 +1,32 @@
+# حالة بانتظار مثال: صيغة تجزئة أول فاتورة تُحسم من SDK الهيئة في تجربة المرحلة 0.
+# المرشحان (محسوبان بـ estr_ref.py pih_candidates):
+#   Base64 لبايتات SHA-256("0")      = X+zrZv/IbzjZUnhsbWlsecLbwjndTpG0ZynXOif7V+k=
+#   Base64 لسلسلة hex لـ SHA-256("0") = NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ==
+# خطأ معروف: 47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU= هي تجزئة النص الفارغ.
+id: BR-ZTC01
+title: أول فاتورة لوحدة EGS تحمل تجزئة البداية، والعدّاد يتتابع بلا فجوة
+status: needs_example
+source:
+  rule: docs/target-architecture.md#18.11
+actors:
+  accountant: { job: accountant, place: company:SHB, money_classes: [billing] }
+given:
+  - egs_unit: { code: EGS-HQ-1, invoices_issued: 0 }
+when:
+  - as: accountant
+    do: zatca.invoice.issue
+    with: { egs_unit: EGS-HQ-1, invoice_type: standard }
+    save_as: inv1
+  - as: accountant
+    do: zatca.invoice.issue
+    with: { egs_unit: EGS-HQ-1, invoice_type: standard }
+    save_as: inv2
+then:
+  - as: accountant
+    query: zatca.invoice.get
+    with: { document: $inv1 }
+    expect: { icv: 1, pih: "<SEED_FROM_SDK>" }
+  - as: accountant
+    query: zatca.invoice.get
+    with: { document: $inv2 }
+    expect: { icv: 2, pih: "<HASH_OF_INV1>" }

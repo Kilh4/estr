@@ -1,0 +1,559 @@
+{
+  "id": "legacy.crm.s2bff5a9",
+  "module": "crm",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "الة",
+    "en": ""
+  },
+  "group": "ملفات الصيانة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ما هي الوحدة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود الإنجليزي",
+                "en": "English Code"
+              },
+              "help": {
+                "ar": "كود بديل ثاٍن."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي / الاسم الإنجليزي Name1 /( )Name2"
+              },
+              "help": {
+                "ar": "تشيلر رقم – 1 مارينا بلازا.Chiller No. 1 – Marina Plaza /"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "صنف",
+              "label": {
+                "ar": "الصنف",
+                "en": "Item"
+              },
+              "help": {
+                "ar": "المخزني الذي ُتعد هذه الوحدة نسخة منه. AC-CHL-300 — وهو أيًضا ما يحصر قائمة الصنف ة أنواع الآلات المعروض."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الآلة",
+                "en": "Machine Type"
+              },
+              "help": {
+                "ar": ". MT-CHL300 ولا يعرض البحث إلا الأنواع التي يطابق صنفها صنف الآلة، أو التي بلا صنف."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تصنيف آلة",
+                "en": "Machine Category"
+              },
+              "help": {
+                "ar": "MCT-CHL، أي العائلة العريضة."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الرقم المسلسل",
+                "en": "Serial Number"
+              },
+              "help": {
+                "ar": "نص حر. CHL300-2026-0021 —"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الرقم المسلسل الثاني",
+                "en": "Second Serial"
+              },
+              "help": {
+                "ar": "رقم مسلسل حر ثاٍن للوحدات التي تحمل لوحتين."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لديه آلات تابعة Has Dependent( )Machines"
+              },
+              "help": {
+                "ar": "عّلم عليه لتفعيل جدول الآلات التابعة أسفل الشاشة."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "حالة الضمان",
+                "en": "Warranty Status"
+              },
+              "help": {
+                "ar": "تصنيف يدوي — انظر التحذير أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مرفق  10..1",
+                "en": "Attachment 1..10"
+              },
+              "help": {
+                "ar": "عشر خانات مرفقات للكتّيبات والصور وأذون التسليم."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "من يملكها وأين هي"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "عميل",
+              "label": {
+                "ar": "العميل",
+                "en": "Customer"
+              },
+              "help": {
+                "ar": "C-01188 فنادق مارينا بلازا. أهم حقل في الشاشة على الإطلاق — انظر أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "العميل الأصلي",
+                "en": "Original Customer"
+              },
+              "help": {
+                "ar": "المالك الأول. يختمه النظام مرة واحدة ثم لا يغّيره."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "جهة اتصال",
+              "label": {
+                "ar": "جهة إتصال",
+                "en": "Contact"
+              },
+              "help": {
+                "ar": "CNT-0904 م. رامي عبد المنعم. ولا يعرض البحث إلا جهات اتصال العميل المختار."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "جهة الإتصال الأصلية",
+                "en": "Original Contact"
+              },
+              "help": {
+                "ar": "أول جهة اتصال، ُتختم مع العميل الأصلي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المبنى / الطابق / الغرفة Building / Floor /( )Room"
+              },
+              "help": {
+                "ar": ". RM-MP01-R1 / FLR-MP01-R / BLD-MP01 اختر الغرفة تملأ لك الشاشة الطابق والمبنى والعميل."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تصنيف آلة  5..1",
+                "en": "Machine Classification1..5"
+              },
+              "help": {
+                "ar": "خمسة تصنيفات حرة."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "التواريخ والضمان والعداد"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التصنيع",
+                "en": "Manufacturing Date"
+              },
+              "help": {
+                "ar": "مكتوب."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ البيع",
+                "en": "Sale Date"
+              },
+              "help": {
+                "ar": "مكتوب 16-02-2026. للوحدات الثلاث."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التركيب",
+                "en": "Installation Date"
+              },
+              "help": {
+                "ar": "مكتوب 24-02-2026. لوحدتي التبريد و26-02-2026 لوحدة المناولة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ آخر زيارة",
+                "en": "Last Visit Date"
+              },
+              "help": {
+                "ar": "مكتوب، ولا شيء غير ذلك — انظر التحذير أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "عقد الضمان",
+                "en": "Warranty Contract"
+              },
+              "help": {
+                "ar": "مرجع إلى عقد الصيانة الذي يحمل ضمان هذه الوحدة. وأمر التركيب يملؤه تلقائًيا، وإلا فهو مكتوب."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مدة الضمان الافتراضي (Default Warranty Period("
+              },
+              "help": {
+                "ar": "مكتوبة رقًما ووحدة 3( شهر)، وُتملأ افتراضًيا من نوع الآلة عند اختياره."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ بداية الضمان الافتراضي Default Warranty( )Start",
+                "en": "Date"
+              },
+              "help": {
+                "ar": "محسوب — تاريخ البيع + مدة الضمان الافتراضي."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ بداية الضمان",
+                "en": "Warranty Start Date"
+              },
+              "help": {
+                "ar": "محسوب — الأقدم من تاريخ التركيب وتاريخ بداية الضمان الافتراضي."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مدة الضمان (Warranty Period("
+              },
+              "help": {
+                "ar": "مكتوبة رقًما ووحدة 12( شهر)، وُتملأ افتراضًيا من نوع الآلة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ نهاية الضمان",
+                "en": "Warranty End Date"
+              },
+              "help": {
+                "ar": "محسوب — تاريخ بداية الضمان + مدة الضمان."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "حالة الضمان",
+                "en": "Warranty Status"
+              },
+              "help": {
+                "ar": "مكتوبة، ولا ُتشتق أبًدا من التواريخ أعلاه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قراءة العداد السابقة وتاريخها",
+                "en": "Last Odometer"
+              },
+              "help": {
+                "ar": "معّط لة على الشاشة، ويرّحل إليها النظام القراءة الحالية عند ورود قراءة أحدث."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قراءة العداد الحالية وتاريخها",
+                "en": "Current Odometer"
+              },
+              "help": {
+                "ar": "ُتكتب هنا، وتكتبها أيًضا زيارة الصيانة حين يسجل الفني قراءة."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الحركات"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول ضمانات الأعطال"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العطل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المستند"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع فترة الضمان"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "بداية الضمان"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الأيام"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "نهاية الضمان"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s2bff5a9",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

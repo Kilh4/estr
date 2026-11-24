@@ -1,0 +1,252 @@
+{
+  "id": "legacy.inventory.s89d78a1",
+  "module": "inventory",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات اقتراح الكميات",
+    "en": "Quantity Suggestion Configuration"
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "عدم اقتراح أي شيء عند عدم وجود مخزون"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "عدم اقتراح أي شيء عند عدم وجود مخزون"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اقتراح أي أبعاد في حالة عدم وجود كميات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اقتراح أي صناديق في حالة عدم وجود كميات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اقتراح أي شحنات في حالة عدم وجود كميات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اقتراح أي إصدارات في حالة عدم وجود كميات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اقتراح أي مقاسات أو ألوان في حالة عدم وجود كميات"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "تجميع السطور المتشابهة"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "تجميع السطور المتشابهة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجميع بالإصدار"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجميع بالمقاس"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجميع بالصندوق"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجميع باللون"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجميع بالشحنة"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تجميع بالنسبة الفّعالة"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تجميع بالنسبة غير الفّعالة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تجميع بالصنف الفرعي"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تجميع بمحدد السعر 1"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تجميع بمحدد السعر 2"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تجميع بمحدد السعر 3"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تجميع بمحدد السعر 4"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تجميع بمحدد السعر 5"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s89d78a1",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

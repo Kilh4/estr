@@ -1,0 +1,181 @@
+{
+  "id": "legacy.crm.s4cd74e3",
+  "module": "crm",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إعدادات خدمة العملاء",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الخيارات"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الخيارات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "مصدر الشكوي",
+                "en": "Compliant Source"
+              },
+              "help": {
+                "ar": "يملأ حقل المصدر مسبقًا في الشكوى الجديدة. والقيمة الافتراضية «فاتورة مبيعات ». اضبطه على ما يراه مكتب الدعم عندك أكثر."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بجعل القيمة الافتراضية للموظف بالمسئول بالحالي",
+                "en": "fill Responsible Employee With Current Employee"
+              },
+              "help": {
+                "ar": "في خيط البيع الجديد، يجعل الموظف المسؤول هو الموظف المرتبط بالمستخدم الحالي. ومفّعل افتراضيًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد مصادر الشكوى",
+                "en": "Number Of Result Sources Of Complaint"
+              },
+              "help": {
+                "ar": "يحدد أقصى عدد سطور يعيدها زر البحث في شاشة الشكوى حين يبحث عن مستندات العميل."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إنشاء فاتورة الصيانة بعميل مختلف عن العميل الموجود في الآلة",
+                "en": "Allow Creating Maintenance Invoice With Customer Different F"
+              },
+              "help": {
+                "ar": "يخفف قاعدة تطابق عميل فاتورة الصيانة مع عميل الآلة. فّعله إن كنت تفوتر مالك العقار أو الإدارة الرئيسية أو شركة تأمين مقابل عمل على آلة غيرهم."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بتعديل خيط البيع بعد ربطه",
+                "en": "Allow Editing CRM Lead After Connection"
+              },
+              "help": {
+                "ar": "يبقي خيط البيع قابلًا للتعديل بعد تحويله. وبدونه ُيقفل الخيط المحَّول."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم الفلترة على الآلة بالعميل",
+                "en": "Do Not Filter Machine By Customer"
+              },
+              "help": {
+                "ar": "يزيل فلتر العميل من قائمة اختيار الآلة في ة مستندات الصيانة، فتصبح كل الآلات قابل للاختيار أيًا كان مالكها."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إضافة صفحة الاستبيانات الي (جدول)",
+                "en": "Add Questionairs Page To"
+              },
+              "help": {
+                "ar": "يسرد الشاشات التي ينبغي أن تكتسب صفحة استبيانات مرتبطة. أضف نوع كيان هنا فتنمو شاشة تحريره بصفحة تعرض الاستبيانات المرتبطة بذلك السجل."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s4cd74e3",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

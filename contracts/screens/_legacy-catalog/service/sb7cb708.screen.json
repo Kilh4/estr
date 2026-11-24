@@ -1,0 +1,247 @@
+{
+  "id": "legacy.service.sb7cb708",
+  "module": "service",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "أصل تأجيرى",
+    "en": ""
+  },
+  "group": "أصول تأجيرىة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "بيانات الرأس"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود / الاسم العربي / الاسم الإنجليزي / المجموعة",
+                "en": "Code / Name / Group"
+              },
+              "help": {
+                "ar": "هوية الملف الرئيسي القياسية."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "تصنيف سجل",
+              "label": {
+                "ar": "التصنيف",
+                "en": "Classification"
+              },
+              "help": {
+                "ar": "يشير إلى تصنيف أصل تأجيري، ويوّفر شرائح أسعار احتياطية ومددًا افتراضية — انظر أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة الأصل",
+                "en": "Asset Value"
+              },
+              "help": {
+                "ar": "قيمة الأصل، محفوظة على السجل لمرجعيتك الخاصة. تسّجل الصحراء ٠٠٠٬٢٦ هنا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "صنف الخدمة",
+                "en": "Service Item"
+              },
+              "help": {
+                "ar": "الذي يصبح سطر الإيراد في كل فاتورة ُتنشأ لهذا الأصل. تستخدم إجباري. الصنف أ ة الصحراء SRV-RENT-CAR ت جير مركب."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "فترة الراحة",
+                "en": "Rest Time"
+              },
+              "help": {
+                "ar": "فاصل بالدقائق ُيضاف على جانَبي كل حجز قائم عند فحص التعارض. تضبطه الصحراء على ٠٦ — ساعة للتنظيف والتزود بالوقود بين عميل وآخر."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل قوائم الأسعار للأصل التأجيري",
+                "en": "Ignore Pricing List"
+              },
+              "help": {
+                "ar": "يسمح بالحجز حين لا تغطي شرائح الأسعار مدته كاملة. انظر التسعير أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الساعات الافتراضي",
+                "en": "Default Number of Hours"
+              },
+              "help": {
+                "ar": "يظهر فقط حين يكون التسعير بالساعة. مدة الحجز التي ُتملأ تلقائيًا عند اختيار الأصل."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الأيام الافتراضي",
+                "en": "Default Number of Days"
+              },
+              "help": {
+                "ar": "يظهر فقط حين يكون التسعير باليوم."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sb7cb708",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,445 @@
+{
+  "id": "legacy.realestate.s29ecf51",
+  "module": "realestate",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "إنشاء خطة الأقساط",
+    "en": ""
+  },
+  "group": "المبيعات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "بيانات إنشاء الأقساط"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة القسط / نسبة القسط"
+              },
+              "help": {
+                "ar": "حجم القسط الواحد: مبلغ، أو نسبة من المبلغ الجاري تقسيطه"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الاقساط"
+              },
+              "help": {
+                "ar": "كم قسطًا"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "فترة الاقساط"
+              },
+              "help": {
+                "ar": "المسافة بينها: سنوية، نصف سنوي، ربع سنوية، شهرية، ثلث سنوي، سنتين، ثلاث سنوات، خمس سنوات، مرة واحدة، مع كل قسط"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ بداية التقسيط"
+              },
+              "help": {
+                "ar": "متى يستحق أول قسط"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة أول قسط / قيمة أخر قسط"
+              },
+              "help": {
+                "ar": "تجاوز قيمة السطر الأول أو الأخير، للخطط التي ُتثقل البداية أو تنتهي بدفعة كبيرة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "جعل الأقساط مضاعفات للرقم + طريقة تقريب المضاعفات"
+              },
+              "help": {
+                "ar": "تقريب كل قسط إلى رقم صحيح مستدير: التقريب لأعلى، التقريب لأسفل، لأقرب رقم"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سياسة معالجة المبلغ المتبقي"
+              },
+              "help": {
+                "ar": "أين يذهب باقي التقريب: يضاف للقسط الأول، يضاف للقسط الأخير، قسط أول منفرد، قسط أخير منفرد"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع القسط"
+              },
+              "help": {
+                "ar": "ما نوع هذه السطور (انظر أدناه)"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "توزيع كامل القيمة المتبقية على عدد الأقساط"
+              },
+              "help": {
+                "ar": "تجاهل القيمة والعدد أعلاه ووّزع ما تبقى"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة القسط إجمالية وليست لكل قسط"
+              },
+              "help": {
+                "ar": "القيمة المكتوبة هي إجمالي هذا المقطع وُتقسم على العدد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العمل بالتاريخ الهجري"
+              },
+              "help": {
+                "ar": "توليد تواريخ الاستحقاق على التقويم الهجري"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "سطر القسط عموداً عموداً"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "اختيار"
+              },
+              "help": {
+                "ar": "لتحديد السطور التي تعمل عليها الأزرار أعلى الجدول"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "كود القسط"
+              },
+              "help": {
+                "ar": "المعّرف الفريد للالتزام — ومستندات التحصيل تشير إليه بهذا الكود"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "وصف القسط"
+              },
+              "help": {
+                "ar": "نص حر"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة"
+              },
+              "help": {
+                "ar": "المبلغ الإجمالي للسطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "نسبة الخصم / قيمة الخصم"
+              },
+              "help": {
+                "ar": "خصم متفق عليه مسبقًا ومبني داخل السطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "خصم التحصيل"
+              },
+              "help": {
+                "ar": "نظامي — خصم تسوية ُيمنح لاحقًا عند التحصيل"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "غرامة"
+              },
+              "help": {
+                "ar": "نظامي — غرامة تأخير مضافة على السطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الصافي"
+              },
+              "help": {
+                "ar": "القيمة ناقص الخصومات زائد الغرامة، وهو المستحق فعلًا"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع رسم استثمار عقاري"
+              },
+              "help": {
+                "ar": "ُيملأ حين يمثل السطر رسمًا لا جزءًا من الثمن"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع القسط"
+              },
+              "help": {
+                "ar": "راجع القائمة أدناه"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ الاستحقاق"
+              },
+              "help": {
+                "ar": "متى يستحق"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مدفوع بالكامل"
+              },
+              "help": {
+                "ar": "ُيقفل السطر دون تحصيل عليه — ُيستخدم عند ترحيل التاريخ السابق"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الورقة التجارية"
+              },
+              "help": {
+                "ar": "نظامي — الشيك أو الورقة التي تغطي السطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سعر التحويل"
+              },
+              "help": {
+                "ar": "السعر المطبق على السطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة مدمجة 5 … 1"
+              },
+              "help": {
+                "ar": "نظامية — ما ُدمج في هذا السطر عند السداد العاجل"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات"
+              },
+              "help": {
+                "ar": "نص حر"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s29ecf51",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

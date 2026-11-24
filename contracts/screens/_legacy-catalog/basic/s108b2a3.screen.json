@@ -1,0 +1,468 @@
+{
+  "id": "legacy.basic.s108b2a3",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "الحقول المحسوبة وتلوين الصفوف",
+    "en": ""
+  },
+  "group": "أعدادات الحقول و الشاشات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلامات الحقول المحسوبة",
+                "en": "calculated Fields Queries"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معرف السطور",
+                "en": "Detail Field"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 1",
+                "en": "Field1 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 2",
+                "en": "Field2 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 3",
+                "en": "Field3 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 4",
+                "en": "Field4 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 5",
+                "en": "Field5 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 6",
+                "en": "Field6 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 7",
+                "en": "Field7 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 8",
+                "en": "Field8 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 9",
+                "en": "Field9 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 10",
+                "en": "Field10 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 11",
+                "en": "Field1 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 12",
+                "en": "Field2 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 13",
+                "en": "Field3 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 14",
+                "en": "Field4 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 15",
+                "en": "Field5 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 16",
+                "en": "Field6 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 17",
+                "en": "Field7 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 18",
+                "en": "Field8 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 19",
+                "en": "Field9 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام الحقل المحسوب 20",
+                "en": "Field20 Query"
+              },
+              "help": {
+                "ar": "استعلامات الحقول المحسوبة calculated( )Fields Queries"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Style Overrider Details",
+                "en": "Style Overrider Details"
+              },
+              "help": {
+                "ar": "Style Overrider Details"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام لون خلفية السطر",
+                "en": "Row Background Color Query"
+              },
+              "help": {
+                "ar": "Style Overrider Details"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "— Style Overrider Details تلوين خلفية الصفوف"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "للنوع",
+                "en": "For Type"
+              },
+              "help": {
+                "ar": "نوع الكيان الذي تحمل شاشته الجدول (مثلًا أمر بيع)."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قائمة الأنواع",
+                "en": "Entity List"
+              },
+              "help": {
+                "ar": "قائمة مسماة قابلة لإعادة الاستخدام بأنواع الكيانات، ليغطي سطر واحد عدة شاشات."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "Field"
+              },
+              "help": {
+                "ar": "معرف حقل الجدول الذي ُتلَّون صفوفه، مثلًا. details إلزامي — السطر بلا حقل لا يفعل شيئًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام لون خلفية السطر Row Background Colour( )Query"
+              },
+              "help": {
+                "ar": "الاستعلام الذي يعيد لون الصف."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s108b2a3",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,41 @@
+# محسوبة بـ tools/reference-calcs/estr_ref.py (cpm) ويجب أن يراجعها مخطط المشروع يدويًا قبل الاعتماد.
+# الأيام أيام عمل على تقويم المشروع؛ اليوم 0 أول يوم عمل. FF في الروابط = Finish-to-Finish، وFF في النتائج = العائم الحر.
+id: BR-SCH01
+title: المسار الأمامي والخلفي والعوائم لشبكة فيها SS وFF وتأخير سالب
+status: new_behaviour
+source:
+  rule: docs/target-architecture.md#18.1
+actors:
+  planner: { job: project_planner, place: project:P-101 }
+given:
+  - activities: { A: 3, B: 5, C: 4, D: 6, E: 2, F: 3 }
+  - links:
+      - { pred: A, succ: B, type: FS, lag: 0 }
+      - { pred: A, succ: C, type: SS, lag: 1 }
+      - { pred: B, succ: D, type: FS, lag: 2 }
+      - { pred: C, succ: D, type: FF, lag: 1 }
+      - { pred: C, succ: E, type: FS, lag: -1 }
+      - { pred: D, succ: F, type: FS, lag: 0 }
+      - { pred: E, succ: F, type: FS, lag: 0 }
+when:
+  - as: planner
+    do: project_control.schedule.calculate
+    with: { project: P-101 }
+then:
+  - as: planner
+    query: project_control.schedule.result
+    with: { project: P-101 }
+    expect:
+      project_duration: 19
+      critical_path: [A, B, D, F]
+      A: { ES: 0, EF: 3, LS: 0, LF: 3, TF: 0, FF: 0 }
+      B: { ES: 3, EF: 8, LS: 3, LF: 8, TF: 0, FF: 0 }
+      C: { ES: 1, EF: 5, LS: 11, LF: 15, TF: 10, FF: 0 }
+      D: { ES: 10, EF: 16, LS: 10, LF: 16, TF: 0, FF: 0 }
+      E: { ES: 4, EF: 6, LS: 14, LF: 16, TF: 10, FF: 10 }
+      F: { ES: 16, EF: 19, LS: 16, LF: 19, TF: 0, FF: 0 }
+refusals:
+  - as: planner
+    do: project_control.schedule.add_link
+    with: { pred: F, succ: A, type: FS, lag: 0 }
+    expect_error: { status: 422, code: schedule.cycle }

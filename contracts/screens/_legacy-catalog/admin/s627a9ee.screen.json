@@ -1,0 +1,261 @@
+{
+  "id": "legacy.admin.s627a9ee",
+  "module": "admin",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "مهمة مجدولة",
+    "en": "Task Schedule"
+  },
+  "group": "الأتمتة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الجدولة المتقدمة (Cron Mode)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Minute (الدقيقة )"
+              },
+              "help": {
+                "ar": "59 - 0، أو  لكل دقيقة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Hour (الساعة )"
+              },
+              "help": {
+                "ar": "23 - 0، أو  لكل ساعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Day of Month (يوم الشهر)"
+              },
+              "help": {
+                "ar": "31 - 1، أو  لكل يوم"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Month (الشهر)"
+              },
+              "help": {
+                "ar": "12 - 1 (أو DEC - JAN )، أو  لكل شهر"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Day of Week (يوم الأسبوع)"
+              },
+              "help": {
+                "ar": "7 - 0 حيث 0 و 7 كلاهما الأحد )أو ) SAT , FRI , THU , WED , TUE , MON , SUN"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "اصطلاحات أعمدة نتيجة الاستعلام"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "subject"
+              },
+              "help": {
+                "ar": "سطر موضوع البريد الإلكتروني لذلك الصف"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "sendto"
+              },
+              "help": {
+                "ar": "عنوان بريد إلكتروني عادي لإرسال ذلك الصف إليه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "sendto#type و sendto#id"
+              },
+              "help": {
+                "ar": "مرجع (موظف /منصب /مجموعة ) يستلم أعضاؤه ذلك الصف"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "parameterName#type و parameterName#id"
+              },
+              "help": {
+                "ar": "قيمة مرجع لمدخل التقرير المسمى parameterName"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "parameterName"
+              },
+              "help": {
+                "ar": "قيمة عادية لمدخل التقرير المسمى parameterName"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s627a9ee",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

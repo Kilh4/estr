@@ -1,0 +1,157 @@
+{
+  "id": "legacy.manufacturing.sc948110",
+  "module": "manufacturing",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "توجيهات مستندات التكاليف والموارد والقوالب",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "سند موارد"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "سند موارد"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "خاضع للضريبة"
+              },
+              "help": {
+                "ar": "مع تعطيله ُتصَّفر كل نسب الضريبة في السند."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سياسة الضريبة"
+              },
+              "help": {
+                "ar": "نسبتاها الأولى والثانية تصبحان ضريبة 3 وضريبة 4 في السطور. أما ضريبة 1 وضريبة 2 فتأتيان من سياسة ضريبة كل مورد."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "يمكن تعديل الضريبة"
+              },
+              "help": {
+                "ar": "مع تعطيله ُتعاد النسب من سياسات الضريبة في كل حفظ. ومع تفعيله ُتحفظ النسب التي كتبها المستخدم."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مدين ضريبة … 1 دائن ضريبة 4"
+              },
+              "help": {
+                "ar": "الجوانب التي ُتسَّجل عليها كل ضريبة، حين لا تكون للمورد جوانب ضريبة خاصة به. ولا ُتسَّجل الضريبة إلا إذا وصل جانباها إلى حساب."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم إضافة ضريبة 1 للتكلفة … عدم إضافة ضريبة 4 للتكلفة"
+              },
+              "help": {
+                "ar": "يستبعد تلك الضريبة من إجمالي السطر بعد الضرائب، وهو الرقم المستخدم كتكلفة المورد حين ُيكَّلف الأمر لكل شحنة أو مع الانحرافات."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sc948110",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

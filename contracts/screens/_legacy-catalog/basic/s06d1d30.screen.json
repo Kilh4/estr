@@ -1,0 +1,230 @@
+{
+  "id": "legacy.basic.s06d1d30",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "ملف مستندات دورية",
+    "en": ""
+  },
+  "group": "المستندات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "بناء التعريف"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المستند",
+                "en": "Document"
+              },
+              "help": {
+                "ar": "النموذج المراد نسخه. وهو مرجع لأي مستند قائم في النظام — فاتورة، أو قيد يومية، أو سند، وهكذا. إلزامي."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "طريقة حساب التاريخ Date Calculation( )Method"
+              },
+              "help": {
+                "ar": "كيف ُيحتسب تاريخ النسخة الجديدة انطلاًقا من تاريخ التشغيل. انظر قسم «اختيار التاريخ » أدناه. إلزامي."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر / (Book( توجيه المستند )Term)"
+              },
+              "help": {
+                "ar": "اختيارًيا تفرض على النسخ الُموَّلدة دفتر مستند وتوجيًها محددين بدًلا من وراثتها من النموذج. ولا تعرض نافذة الاختيار إلا الدفاتر والتوجيهات الصالحة لنوع ذلك المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود الافتراضي",
+                "en": "Default Code"
+              },
+              "help": {
+                "ar": "مسّمى قصير ُيعّرف هذه السلسلة. يوسم كل نسخة ُينِتجها هذا السطر ليتمكن النظام من التمييز بين سلسلة وأخرى (ولتتّبع النسخ رجوًعا إلى السطر الذي أنشأها). وإن تركته فارًغا ملأه النظام برقم السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "نسخ الكود الافتراضي إلى الملاحظات Set( )Default",
+                "en": "Code to Remark"
+              },
+              "help": {
+                "ar": "ينسخ الكود الافتراضي إلى ملاحظات المستند الُموَّلد، وهو مفيد لتمييز النسخ المتكررة بلمحة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "منع التكرار في نفس التاريخ Prevent( )Recurring in",
+                "en": "Same Date"
+              },
+              "help": {
+                "ar": "صّمام أمان: إن ُوجدت بالفعل نسخة لهذه السلسلة في التاريخ المستهدف، فتخّط اها. وهذا يستلزم تعبئة الكود الافتراضي — والنظام يفرض ذلك."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع التعديل",
+                "en": "Prevent Editing"
+              },
+              "help": {
+                "ar": "يقفل النسخ الُموَّلدة ضد التعديل لاحًقا."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s06d1d30",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

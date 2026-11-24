@@ -1,0 +1,55 @@
+# ESTR CI (slice 0.1). Runs on every push and pull request.
+# Test projects use the in-repo harness until xUnit is available (TD-001): each is an executable whose exit code is the verdict.
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build (warnings are errors)
+        run: dotnet build Estr.sln -warnaserror
+      - name: Unit tests
+        run: |
+          dotnet run --no-build --project tests/Estr.Kernel.Tests
+          dotnet run --no-build --project src/Platform/Ping/Estr.Ping.Tests
+      - name: Fitness functions FF-01..FF-04, FF-17
+        run: dotnet run --no-build --project tests/Estr.ArchitectureTests
+      - name: Reference calculator agrees with golden cases
+        run: |
+          python3 -m pip install --user pyyaml==6.0.2
+          python3 tools/reference-calcs/verify_golden.py
+      - name: Golden runner (phase 0 — every case must fail with "not built yet", none may pass or crash)
+        run: |
+          set +e
+          dotnet run --no-build --project tests/Estr.GoldenTests > golden.out; rc=$?
+          cat golden.out
+          set -e
+          test "$rc" -eq 1
+          grep -q "^golden: 0 passed, " golden.out
+          ! grep -E "^FAIL" golden.out | grep -v "not built yet"
+      - name: Isolation spike (write skew) on real PostgreSQL
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: ci-only-not-a-secret
+        run: bash tools/spikes/isolation/run.sh

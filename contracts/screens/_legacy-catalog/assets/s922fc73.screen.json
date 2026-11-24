@@ -1,0 +1,167 @@
+{
+  "id": "legacy.assets.s922fc73",
+  "module": "assets",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "توجيهات اقتناء الأصول",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الصفحة الأولى"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الصفحة الأولى"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "خاضع للضريبة"
+              },
+              "help": {
+                "ar": "ُيظهر أعمدة الضريبة على المستندات التي تستخدم التوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سياسة الضريبة"
+              },
+              "help": {
+                "ar": "السياسة التي ُتحسب منها ضرائب الرأس"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة قابلة للتعديل"
+              },
+              "help": {
+                "ar": "هل يجوز للمستخدم أن يكتب فوق قيمة ضريبة محسوبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تعديل ضريبة الرأس في التفاصيل"
+              },
+              "help": {
+                "ar": "هل يجوز لسطر أن يخالف ضرائب الرأس"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع إضافة الضريبة 1 إلى 4"
+              },
+              "help": {
+                "ar": "يمنع إضافة ضريبة بعينها على السطر مهما قالت السياسة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "الربط مع أسطر الفاتورة في المستند المحاسبي"
+              },
+              "help": {
+                "ar": "يربط كل سطر قيد بسطر الفاتورة الذي أنتجه، فُيقرأ القيد سطًرا بسطر"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s922fc73",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

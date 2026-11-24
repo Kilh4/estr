@@ -1,0 +1,241 @@
+{
+  "id": "legacy.crm.sb2da800",
+  "module": "crm",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "حملة",
+    "en": ""
+  },
+  "group": "التسويق",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ما تملؤه بيدك"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ البداية",
+                "en": "Start Date"
+              },
+              "help": {
+                "ar": "تاريخ بدء الحملة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الحملة",
+                "en": "Campaign Type"
+              },
+              "help": {
+                "ar": "مرجع إلى ملف نوع حملة — معرض، بريد مباشر، جولة ترويجية"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ الإغلاق المتوقع",
+                "en": "Expected Closing Date"
+              },
+              "help": {
+                "ar": "«النهاية » الوحيدة للحملة؛ ولا يوجد تاريخ انتهاء ملزم"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الجمهور المستهدف",
+                "en": "Target Kind"
+              },
+              "help": {
+                "ar": "قائمة ثابتة: مصانع، مشاريع، معارض"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحجم المستهدف",
+                "en": "Target Size"
+              },
+              "help": {
+                "ar": "نص حر — ٠٢١ زائًرا مؤهاًل قيمة طبيعية تماًما"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الراعي",
+                "en": "Sponsor"
+              },
+              "help": {
+                "ar": "نص حر — إدارة، أو شريك، أو صاحب الميزانية"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "حالة الحملة",
+                "en": "Campaign Status"
+              },
+              "help": {
+                "ar": "في فترة التخطيط، فعال، غير فعال، تمت، ملغي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مرفق",
+                "en": "Attachment"
+              },
+              "help": {
+                "ar": "خانة ملف واحدة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sb2da800",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,61 @@
+# مثال لشكل الحالة الذهبية فقط. أرقامه للتوضيح وليست مسجلة من النظام.
+# الحالات الفعلية يكتبها tools/golden-extractor من تشغيل إستر 5.0.
+id: BR-F06
+title: أمر الشراء المعتمد يلتزم بموازنة البند، وإعادة الطلب لا تكرر الأثر
+status: recorded
+source:
+  rule: docs/business-rules/project-control.md#BR-F06
+  test: legacy/test/costs4.test.cjs
+  legacy_version: 5.0.0
+
+actors:
+  buyer:
+    job: purchasing_officer
+    place: project:P-101
+  approver:
+    job: project_manager
+    place: project:P-101
+    approval_limit: "500000.00"
+    money_classes: [prices, costs]
+  outsider:
+    job: project_manager
+    place: project:P-202
+
+given:
+  - supplier: { code: SUP-1, name: مورد الاختبار }
+  - item: { code: CEM-42, name: أسمنت, unit: كيس }
+  - budget: { project: P-101, cost_code: 03-CONC, amount: "100000.00" }
+
+when:
+  - as: buyer
+    do: procurement.purchase_order.create
+    with:
+      supplier: SUP-1
+      project: P-101
+      lines:
+        - { item: CEM-42, quantity: "200.000000", unit_price: "150.000000", cost_code: 03-CONC }
+    save_as: po
+  - as: buyer
+    do: workflow.submit
+    with: { document: $po }
+  - as: approver
+    do: workflow.approve
+    with: { document: $po }
+    idempotency_key: approve-po-1
+    repeat: 2
+
+then:
+  - as: approver
+    query: project_control.forecast
+    with: { project: P-101, cost_code: 03-CONC }
+    expect: { budget: "100000.00", committed: "30000.00", actual: "0.00" }
+
+refusals:
+  - as: buyer
+    do: workflow.approve
+    with: { document: $po }
+    expect_error: { status: 403 }
+  - as: outsider
+    do: procurement.purchase_order.get
+    with: { document: $po }
+    expect_error: { status: 404 }

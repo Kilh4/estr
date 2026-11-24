@@ -1,0 +1,252 @@
+{
+  "id": "legacy.assets.sa2b52bb",
+  "module": "assets",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "سند إنشاء أصول",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول التفاصيل"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع"
+              },
+              "help": {
+                "ar": "المشروع — مشروع المقاولات الذي تجري رسملته. وهو محور المستند كله."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود الأصل"
+              },
+              "help": {
+                "ar": "كود الأصل — الكود الذي سيحمله الأصل الجديد. BLD-0003 — واتركه فارًغا فُيكَّود الأصل تلقائًيا من مجموعة التكويد على نوعه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الإسم العربي للأصل / الإسم الإنجليزي للأصل"
+              },
+              "help": {
+                "ar": "الإسم العربي للأصل / الإسم الإنجليزي للأصل — اسما الأصل الجديد."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة"
+              },
+              "help": {
+                "ar": "المجموعة — المجموعة التي ُيصَّنف الأصل تحتها، وُتستعمل حين لا يحمل النوع مجموعة تكويد."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع أصل"
+              },
+              "help": {
+                "ar": "نوع أصل — أهم عمود: يمنح الأصل الجديد حساباته ومجموعة تكويده ومفاتيح «له عدد» و«سيارة» و«له تأمين » و«غير قابل للإهلاك». انظر أنواع الأصول الثابتة."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "العمر الإفتراضي"
+              },
+              "help": {
+                "ar": "العمر الإفتراضي — بالـشهور. وهو 300 للمستودع."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة الأصل كخردة"
+              },
+              "help": {
+                "ar": "قيمة الأصل كخردة — . 250,000"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ بداية الاهلاك"
+              },
+              "help": {
+                "ar": "تاريخ بداية الاهلاك — . 01/10/2026"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "أصل ثابت",
+              "label": {
+                "ar": "الأصل الثابت"
+              },
+              "help": {
+                "ar": "الأصل الثابت — مخَرج — الأصل الذي أنشأه السطر. واملأه مقَّدًما فُيحَّدث ذلك الأصل القائم بدل إنشاء أصل جديد."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sa2b52bb",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

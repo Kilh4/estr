@@ -1,0 +1,236 @@
+{
+  "id": "legacy.assets.s152f25b",
+  "module": "assets",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "خطه الصيانة",
+    "en": ""
+  },
+  "group": "الصيانة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "الشاشة"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود"
+              },
+              "help": {
+                "ar": "معّرف السطر داخل هذه الخطة. فريد داخل الخطة، وُيوَّلد لك إن تركته فارغًا — انظر أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "أصل ثابت",
+              "label": {
+                "ar": "الأصل الثابت"
+              },
+              "help": {
+                "ar": "الماكينة المستحقة للخدمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ الصيانة المخطط"
+              },
+              "help": {
+                "ar": "التاريخ المخطط. إلزامي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "شركه الصيانة"
+              },
+              "help": {
+                "ar": "المقاول المتوقع أن ينّفذ العمل."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الصيانة"
+              },
+              "help": {
+                "ar": "صنف الصيانة في هذه الزيارة. إلزامي."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الحالة"
+              },
+              "help": {
+                "ar": "مخّط طة أو منفذه أو ملغي. تبدأ مخّط طة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "سجل الصيانة"
+              },
+              "help": {
+                "ar": "يملؤه النظام: السجل الذي نّفذ الزيارة."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات"
+              },
+              "help": {
+                "ar": "ملاحظات حرة — ترتيبات الدخول، أو القطعة التي يجب طلبها أولًا."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s152f25b",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

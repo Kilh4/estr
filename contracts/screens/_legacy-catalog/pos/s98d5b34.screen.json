@@ -1,0 +1,375 @@
+{
+  "id": "legacy.pos.s98d5b34",
+  "module": "pos",
+  "kind": "document",
+  "tier": "C",
+  "title": {
+    "ar": "جرد",
+    "en": "POS Cash Drawer"
+  },
+  "group": "المستندات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تتحكم في الغلق"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تصفير النقديه مع غلق الورديه",
+                "en": "Shift Close Reset Cash"
+              },
+              "help": {
+                "ar": "يصّفر رصيد النقدية مع كل غلق (انظر أعلاه)."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "مسح الفواتير المعلقه مع غلق الورديه",
+                "en": "Delete Held Invoices On Shift Closing"
+              },
+              "help": {
+                "ar": "يحذف الفواتير والمردودات والاستبدالات المعلقة على الماكينة عند غلق الوردية."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إرسال الفواتير المعلقة عند غلق الوردية أو حذف الفاتورة المعلقة",
+                "en": "Send Held Invoices On Shift Closing and On Deleting Held Inv"
+              },
+              "help": {
+                "ar": "يرسل الفواتير المعلقة إلى الخادم (كسجلات فاتورة معلقة ) عند غلق الوردية حتى لا تضيع."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع الاغلاق في وجود مستندات معلقة",
+                "en": "Prevent Close If Hold Documents Exist"
+              },
+              "help": {
+                "ar": "يرفض معَّلق. الغلق ما دامت هناك فاتورة أو مردود أو استبدال"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع إغلاق الوردية عند وجود فواتير معلقة",
+                "en": "Prevent Shift Close On Held Invoices"
+              },
+              "help": {
+                "ar": "مثله، لكن الفواتير المعلقة وحدها هي التي تمنع الغلق."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الساعات المضافه لاخر ورديه (بعد الساعه )00:00",
+                "en": "Count of added hours to last shift )After 00:00 O'clock)"
+              },
+              "help": {
+                "ar": "للأنشطة التي تغلق بعد منتصف الليل. اجعله 3، فُيؤَّرخ المستند المحفوظ الساعة 01:30 باليوم السابق الساعة 23:59، فتبقى إيرادات الليلة في يوم عمل واحد."
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "وقت وردية العمل",
+                "en": "Work Shift Time"
+              },
+              "help": {
+                "ar": "الوقت المتوقع لانتهاء الوردية. الوردية التي ُفتحت قبل هذا الوقت لا تستطيع البيع بعده، وُيطلب من الكاشير غلقها وفتح وردية جديدة. موجود أيًضا في الماكينة، وقيمة الماكينة هي المقَّدمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مدة الورديه",
+                "en": "Shift Period"
+              },
+              "help": {
+                "ar": "الطول المتوقع للوردية. ُيظهر كل سند غلق وردية عندئٍذ مدة الورديه تختلف عن المده المحدده ب — كم زادت الوردية أو نقصت بالساعات."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ملئ القيم الفعلية بالقيم الدفتريه في الورديات",
+                "en": "Fill Actual With System Value In Shifts"
+              },
+              "help": {
+                "ar": "يملأ الرصيد الفعلي مسبًقا بالرصيد الدفتري، فلا يغّير الكاشير إلا السطور المختلفة. اتركه غير مفَّعل إن أردت جرًدا أعمى."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع حفظ سند الوردية باختصار F2",
+                "en": "Prevent Saving Shift By F2 Shortcut"
+              },
+              "help": {
+                "ar": "لا ُتحفظ شاشة الوردية إلا بزرها، لا بالمفتاح.F2"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "الفئات النقدية (CSV(",
+                "en": "Cash Denominations )CSV)"
+              },
+              "help": {
+                "ar": "الأوراق والعملات المعدنية التي تظهر في مربع الفئات في شاشة الغلق، مفصولة بفواصل، مثل. 200,100,50,20,10,5,1,0.5"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "العناصر المجرودة مع كل وردية",
+                "en": "Taken Elements Per Shift"
+              },
+              "help": {
+                "ar": "أشياء إضافية ُتعّد مع كل فتح أو غلق — مفاتيح، قسائم، مخزون بطاقات هدايا. كل سطر يحدد المستند (فتح أو غلق ) والعنصر، وُيدخل الكاشير قيمته، فُتحفظ في جدول العناصر المجرودة مع كل وردية في المستند. موجود أيًضا في الماكينة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تحديث الفواتير التي لا تحتوي على فتح وردية مع حفظ الوردية",
+                "en": "Update Invoices Without ShiftOpening On Shift Save"
+              },
+              "help": {
+                "ar": "حين يصل سند فتح الوردية إلى الخادم بعد فواتيرها، يربط فواتير تلك الوردية التي وصلت من قبل به."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "البدء بالشكل الجديد لشاشة الورديات",
+                "en": "Start With New Shift UI"
+              },
+              "help": {
+                "ar": "يستخدم الشكل الأحدث لشاشة الورديات في جرد النقدية أثناء الوردية أيًضا."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s98d5b34",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

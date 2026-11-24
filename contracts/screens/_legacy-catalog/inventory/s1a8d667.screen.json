@@ -1,0 +1,154 @@
+{
+  "id": "legacy.inventory.s1a8d667",
+  "module": "inventory",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات التأثيرات المحاسبية",
+    "en": "Accounting Effects"
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعداد الجانب المحاسبي يحلّ محلّ الكتلة ولا يندمج"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "مصدر الحساب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "البعد الكياني والمراجع"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "المعدل"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المدين والدائن الرئيسي (Main Debit & Credit)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "مدين"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "دائن"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "القيود الرقابية (Control Journals)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "مدين"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "دائن"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "التأثيرات الضريبية (Tax Effects)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "سياسة الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "مدين"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "خصم التقريب (Approximation Discount)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "required": true,
+              "label": {
+                "ar": "عدم التأثير على المتبقي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "المتبقي"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s1a8d667",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,336 @@
+{
+  "id": "legacy.realestate.s91847e0",
+  "module": "realestate",
+  "kind": "document",
+  "tier": "C",
+  "title": {
+    "ar": "عقد إيجار",
+    "en": ""
+  },
+  "group": "الايجارات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "قيم التعاقد"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "اساس العقد السنوي",
+                "en": "Rent Value Per Year"
+              },
+              "help": {
+                "ar": "مطلوب — الأساس السنوي. كل رقم آخر في العقد ُيحسب منه، والجدول يوّزعه على الفترات بالتناسب."
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة الإيجار بالفترة الواحدة السعي % / قيمة السعي",
+                "en": "Rent Value per period Commission % / value"
+              },
+              "help": {
+                "ar": "حقل تيسيري، ومدخل لا أكثر. اكتب فيه إيجار الربع فتضربه نما في عدد الفترات في السنة لتملأ الأساس السنوي، وتغيير نوع الايجار يعيد الحساب. ولا شيء يعيد كتابته أبدًا، فيبقى كما كتبته — أو يبقى فارغًا — إذا ُملئ الأساس السنوي بعد ذلك من قائمة أسعار أو باستيراد. وهو ليس قيمة القسط كذلك: ما ُيطاَلب به المستأجر هو عمود الصافي بعد الضريبة في جدول الايجارات. عمولة الوساطة أو المكتب، وتخرج سطرًا مستقلًا مرة واحدة في أول تاريخ ف"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "التأمين % / التأمين",
+                "en": "Insurance % / value"
+              },
+              "help": {
+                "ar": "مبلغ التأمين المسترد، ويخرج كذلك مرة واحدة في التاريخ الأول."
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مصاريف الصيانة %",
+                "en": "Maintenance % / value"
+              },
+              "help": {
+                "ar": "مصاريف الصيانة التي يحملها العقد."
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مصاريف المياة %",
+                "en": "Water Expenses % / value"
+              },
+              "help": {
+                "ar": "مصاريف المياه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معاملة تكاليف الصيانة معاملة الأقساط",
+                "en": "Treat Maintenance Costs As Installments"
+              },
+              "help": {
+                "ar": "حين ُتفَّعل ُتوَّزع قيمة الصيانة على كل الأقساط بنسبة طول الفترة؛ وحين ُتطفأ ُتحَّمل مرة واحدة سنويًا في شهر بداية العقد."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معاملة المياه معاملة الأقساط",
+                "en": "Treat Water Costs As Installments"
+              },
+              "help": {
+                "ar": "الاختيار ذاته للمياه."
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عمولة التحصيل / نسبة عمولة التحصيل",
+                "en": "Commission Collection Value / Percentage"
+              },
+              "help": {
+                "ar": "عمولة التحصيل. موجودة على العقد ومخفية على عروض الأسعار."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي ايجارات العقد",
+                "en": "Total Rent Value"
+              },
+              "help": {
+                "ar": "محسوب. صافي أسطر الإيجار وحدها — أي الأسطر التي نوعها قسط."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي قيمة التعاقد",
+                "en": "Total Contract Value"
+              },
+              "help": {
+                "ar": "محسوب. صافي كل الأسطر، فيشمل السعي والتأمين والمياه والصيانة والمصروفات."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s91847e0",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

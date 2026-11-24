@@ -1,0 +1,271 @@
+{
+  "id": "legacy.ai.sc16b6ec",
+  "module": "ai",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "تعريف أداة ذكاء اصطناعي",
+    "en": "AI Tool Definition"
+  },
+  "group": "الذكاء الاصطناعي",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "البيانات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Tool Type"
+              },
+              "help": {
+                "ar": "نوع الأداة: Query Based أو Report Based أو Entity Flow Based أو — System Tool وهو ما يحدد أي صفحة من صفحات الشاشة سُتستخدم"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Alt Code"
+              },
+              "help": {
+                "ar": "الاسم الذي ُتعَلن به الأداة للنموذج اللغوي في الأنواع الثلاثة الأولى (استعلام/تقرير/مسار كيان )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Tool Name (Must Be Unique("
+              },
+              "help": {
+                "ar": "في أدوات النظام )System Tool) ُيستخدم كبادئة لأسماء الأدوات المتولدة — انظر «تسمية الأدوات » أدناه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Description"
+              },
+              "help": {
+                "ar": "وصف الأداة. هذا الحقل هو ما يقرؤه النموذج اللغوي ليقرر متى يستدعي الأداة وكيف — فكلما كان الوصف أدق وأوضح، كان استخدام النموذج للأداة أصوب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "In Active"
+              },
+              "help": {
+                "ar": "تعطيل الأداة دون حذفها — الأداة المعطلة لا ُتعرض على النموذج إطلاًقا"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول المدخلات"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Param Id"
+              },
+              "help": {
+                "ar": "معرف المدخل — يجب أن يطابق الاسم المستخدم في الاستعلام، ولا يجوز تكراره"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Parameter Description"
+              },
+              "help": {
+                "ar": "وصف المدخل الذي يقرؤه النموذج ليعرف ماذا يرسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Required"
+              },
+              "help": {
+                "ar": "هل المدخل إلزامي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Field Type"
+              },
+              "help": {
+                "ar": "نوع القيمة Text: أو Number أو Date أو Reference"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Allowed Values / Allowed Values Ar / Allowed Values En"
+              },
+              "help": {
+                "ar": "قائمة القيم المسموحة (إن وجدت ) مع ترجماتها — ُتعرض للنموذج ضمن وصف المدخل ليلتزم بها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Supported Reference Type"
+              },
+              "help": {
+                "ar": "عند اختيار النوع: Reference نوع الكيان الذي يشير إليه المدخل )مثل ) Customer"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sc16b6ec",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

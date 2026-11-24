@@ -1,0 +1,51 @@
+{
+  "id": "legacy.inventory.s1cef03e",
+  "module": "inventory",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات خصائص الصنف",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "أين يتم إدخال كل خاصية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "required": true,
+              "label": {
+                "ar": "الرقم المسلسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الإصدار"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s1cef03e",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

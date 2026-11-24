@@ -1,0 +1,326 @@
+{
+  "id": "legacy.projects.s085c4d9",
+  "module": "projects",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "مصاريف المشروع",
+    "en": ""
+  },
+  "group": "المصاريف",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تحرير المطالبة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم المستند (الدفتر / الكود)"
+              },
+              "help": {
+                "ar": "الدفتر والرقم المعتادان"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند"
+              },
+              "help": {
+                "ar": "التوجيه الذي يحدد الحسابات التي ستستخدمها المطالبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "الفترة، تاريخ التحرير، التاريخ الفعلي"
+              },
+              "help": {
+                "ar": "تواريخ المستند المعتادة. والتاريخ الفعلي هو أيًضا التاريخ الذي ُيختم به كل سطر"
+              }
+            },
+            {
+              "name": "project",
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "مشروع"
+              },
+              "help": {
+                "ar": "المشروع الذي سُيحَّمل بالمصروف. ُتضَّيق قائمة اختياره بالعميل إن كان مملوًءا، وإلا فبالمشاريع المسَّجل عليها الموظف"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "عميل",
+              "label": {
+                "ar": "العميل"
+              },
+              "help": {
+                "ar": "ُيملأ تلقائًيا بمجرد اختيار المشروع، وُيفَّرغ بتفريغه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف"
+              },
+              "help": {
+                "ar": "من صرف المبلغ"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الذمة"
+              },
+              "help": {
+                "ar": "الطرف الحسابي المستِحق — مورد أو عميل أو موظف. وهو ما يستخدمه أي جانب في التوجيه مضبوط على ذمة المستند Subsidiary( Document(، وغالًبا يكون الموظف صاحب المطالبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الإجمالى"
+              },
+              "help": {
+                "ar": "يجمعه النظام من السطور"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "مرفق، ملاحظات"
+              },
+              "help": {
+                "ar": "حزمة الإيصالات وملاحظة حرة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المحددات"
+              },
+              "help": {
+                "ar": "الشركة، مجموعة التحليل، الفرع، القطاع، الإدارة كل سطر في جدول التفاصيل يمثل شيًئا واحًدا تم شراؤه:"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العمود"
+              },
+              "help": {
+                "ar": "ما يحمله"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مهمة عمل",
+              "label": {
+                "ar": "المهمة"
+              },
+              "help": {
+                "ar": "المهمة التي سُتحَّمل. لا تعرض القائمة إلا مهام مشروع الرأس التي حالتها «قيد التنفيذ » أو «لم تبدأ»"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بند مصروف مشروع"
+              },
+              "help": {
+                "ar": "أي بند من الكتالوج — وبالتالي أي حساب"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة، العملة، المعدل، المبلغ محلي"
+              },
+              "help": {
+                "ar": "المبلغ المطالب به. القيمة إجبارية ولا يجوز أن تكون صفًرا، وُيعاد حساب المبلغ المحلي مع كل حفظ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مصروف داخلى"
+              },
+              "help": {
+                "ar": "هل يتحمل المكتب هذا السطر أم يعيد تحميله على العميل — انظر القسم التالي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مرفق"
+              },
+              "help": {
+                "ar": "إيصال هذا السطر بالذات"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s085c4d9",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

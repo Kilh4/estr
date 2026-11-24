@@ -1,0 +1,228 @@
+{
+  "id": "legacy.gov.sc00192b",
+  "module": "gov",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "الربط مع خدمة التزام",
+    "en": ""
+  },
+  "group": "التزام",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ما الذي يُرسل"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إرسال بيانات الموظف Send Employee( )Info"
+              },
+              "help": {
+                "ar": "الهوية، والأسماء، وتاريخ الميلاد، والجنسية، وتواريخ التعيين، والوظيفة الحالية، والحالة، وأرصدة الإجازات — ملف الموظف — طلب واحد لكل موظف"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "إرسال البيانات التاريخية للموظف Send( )Employee",
+                "en": "Historical Info"
+              },
+              "help": {
+                "ar": "الحركات الوظيفية السابقة برقم القرار وتاريخه — كل مستند «تحديث بيانات الموظف » معتمد في الفترة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إرسال بيانات الوظيفة",
+                "en": "Send Job Info"
+              },
+              "help": {
+                "ar": "الوظيفة التي يشغلها الموظف — الدرجة الوظيفية للموظف — طلب واحد لكل موظف"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إرسال بيانات مسير الرواتب Send( )Payslip",
+                "en": "Info"
+              },
+              "help": {
+                "ar": "صافي الراتب وكل عنصر من عناصر راتب الشهر — كل سند راتب معتمد في الفترة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إرسال بيانات المؤهلات Send( )Qualification",
+                "en": "Info"
+              },
+              "help": {
+                "ar": "مؤهلات الموظف — جدول المؤهلات في ملف الموظف"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إرسال بيانات الإجازات Send Vacation( )Info"
+              },
+              "help": {
+                "ar": "الإجازات التي أخذها الموظف — سندات الإجازة المعتمدة التي تبدأ في الفترة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إرسال بيانات تقييم الأداء Send( )Appraisal",
+                "en": "Info"
+              },
+              "help": {
+                "ar": "نتيجة تقييم الأداء وتقديره — كل تقييم موظف معتمد في الفترة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sc00192b",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

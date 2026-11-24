@@ -1,0 +1,891 @@
+{
+  "id": "legacy.basic.s2b79900",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "الضرائب والفاتورة الإلكترونية",
+    "en": ""
+  },
+  "group": "الإعدادات العامة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "إعدادات تأثير الخصومات و الضرائب",
+                "en": "Tax and Discounts Effects Configuration"
+              },
+              "help": {
+                "ar": "إعدادات الضرائب العامة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سياسة الضريبة الافتراضية لسعر الصنف",
+                "en": "Default Tax Plan For Item Price"
+              },
+              "help": {
+                "ar": "إعدادات الضرائب العامة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم احتساب ضريبة للصنف المجاني",
+                "en": "No Taxes For Free Item"
+              },
+              "help": {
+                "ar": "إعدادات الضرائب العامة"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود سبب الإعفاء - (E( هيئة الزكاة",
+                "en": "ZATCA Exempt )E) Reason Code"
+              },
+              "help": {
+                "ar": "إعدادات الضرائب العامة"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "كود سبب نسبة الصفر - (Z( هيئة الزكاة",
+                "en": "ZATCA Zero Rate )Z) Reason Code"
+              },
+              "help": {
+                "ar": "إعدادات الضرائب العامة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "نص سبب عدم الخضوع للضريبة - (O( هيئة الزكاة",
+                "en": "ZATCA Out Of Scope )O) Reason Text"
+              },
+              "help": {
+                "ar": "إعدادات الضرائب العامة"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "وقت حساب ضريبة 1",
+                "en": "Tax 1 Location"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "وعاء ضريبة 1",
+                "en": "Tax 1 Apply Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة 1 خصم",
+                "en": "Tax 1 Is Discount"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة 1 قيمة و ليست نسبة",
+                "en": "Tax 1 Is Value Not Percentage"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة ضريبة 1 للإجمالي و ليس لكل وحدة",
+                "en": "Tax 1 Value Is For Total Not Per Piece"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "السعر يشمل الضريبة 1",
+                "en": "Price Includes Tax 1"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة 1 غير مضافة الي الإجمالي",
+                "en": "Tax 1 Not Included In Total"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم إضافة قيمة إضافية 1 إلي إجمالي السعر",
+                "en": "Do Not Use Tax1 Percentage As Additional Value1"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 1 كود الضريبة 1",
+                "en": "Tax 1 Tax Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 1 كود الضريبة الفرعي 1",
+                "en": "Tax 1 Tax SubType"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 1 كود الضريبة الصفرية 1",
+                "en": "Tax 1 Zero Tax Auth Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 1 كود الضريبة الصفرية الفرعي 1",
+                "en": "Tax 1 Zero Tax Auth Sub Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إرسال الضريبة 1 بصفر",
+                "en": "Send Tax 1 With Zero"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "وقت حساب ضريبة 2",
+                "en": "Tax 2 Location"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "وعاء ضريبة 2",
+                "en": "Tax 2 Apply Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة 2 خصم",
+                "en": "Tax 2 Is Discount"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة 2 قيمة و ليست نسبة",
+                "en": "Tax 2 Is Value Not Percentage"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة ضريبة 2 للإجمالي و ليس لكل وحدة",
+                "en": "Tax 2 Value Is For Total Not Per Piece"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "السعر يشمل الضريبة 2",
+                "en": "Price Includes Tax 2"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة 2 غير مضافة الي الإجمالي",
+                "en": "Tax 2 Not Included In Total"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم إضافة قيمة إضافية 2 إلي إجمالي السعر",
+                "en": "Do Not Use Tax2 Percentage As Additional Value2"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 2 كود الضريبة 2",
+                "en": "Tax2 Tax Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 2 كود الضريبة الفرعي 2",
+                "en": "Tax2 Tax Sub Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 2 كود الضريبة الصفرية 2",
+                "en": "Tax 2 Zero Tax Auth Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 2 كود الضريبة الصفرية الفرعي 2",
+                "en": "Tax 2 Zero Tax Auth Sub Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إرسال الضريبة 2 بصفر",
+                "en": "Send Tax 2 With Zero"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "وقت حساب ضريبة 3",
+                "en": "Tax 3 Location"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "وعاء ضريبة 3",
+                "en": "Tax 3 Apply Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة 3 خصم",
+                "en": "Tax 3 Is Discount"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة 3 قيمة و ليست نسبة",
+                "en": "Tax 3 Is Value Not Percentage"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة ضريبة 3 للإجمالي و ليس لكل وحدة",
+                "en": "Tax 3 Value Is For Total Not Per Piece"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "السعر يشمل الضريبة 3",
+                "en": "Price Includes Tax 3"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة 3 غير مضافة الي الإجمالي",
+                "en": "Tax 3 Not Included In Total"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم إضافة قيمة إضافية 3 إلي إجمالي السعر",
+                "en": "Do Not Use Tax3 Percentage As Additional Value3"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 3 كود الضريبة 3",
+                "en": "Tax3 Tax Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 3 كود الضريبة الفرعي 3",
+                "en": "Tax3 Tax Sub Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 3 كود الضريبة الصفرية 3",
+                "en": "Tax 3 Zero Tax Auth Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 3 كود الضريبة الصفرية الفرعي 3",
+                "en": "Tax 3 Zero Tax Auth Sub Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إرسال الضريبة 3 بصفر",
+                "en": "Send Tax 3 With Zero"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "وقت حساب ضريبة 4",
+                "en": "Tax 4 Location"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "وعاء ضريبة 4",
+                "en": "Tax 4 Apply Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة 4 خصم",
+                "en": "Tax 4 Is Discount"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة 4 قيمة و ليست نسبة",
+                "en": "Tax 4 Is Value Not Percentage"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة ضريبة 4 للإجمالي و ليس لكل وحدة",
+                "en": "Tax 4 Value Is For Total Not Per Piece"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "السعر يشمل الضريبة 4",
+                "en": "Price Includes Tax 4"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة 4 غير مضافة الي الإجمالي",
+                "en": "Tax 4 Not Included In Total"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم إضافة قيمة إضافية 4 إلي إجمالي السعر",
+                "en": "Do Not Use Tax4 Percentage As Additional Value4"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 4 كود الضريبة 4",
+                "en": "Tax4 Tax Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 4 كود الضريبة الفرعي 4",
+                "en": "Tax4 Tax Sub Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 4 كود الضريبة الصفرية 4",
+                "en": "Tax 4 Zero Tax Auth Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الضريبة 4 كود الضريبة الصفرية الفرعي 4",
+                "en": "Tax 4 Zero Tax Auth Sub Type"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إرسال الضريبة 4 بصفر",
+                "en": "Send Tax 4 With Zero"
+              },
+              "help": {
+                "ar": "كيف ُتوصف الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل خصم التقريب",
+                "en": "Activate Approximation Discount"
+              },
+              "help": {
+                "ar": "خصم التقريب"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "خصم قيمة التقريب عندما تكون القيمة اقل من او تساوى",
+                "en": "Approximation Discount Value"
+              },
+              "help": {
+                "ar": "خصم التقريب"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إعتبار إجمالى المدفوع من السندات مع تفعيل خصم التقريب",
+                "en": "Consider Vouchers Payment With Activate Approximation Discou"
+              },
+              "help": {
+                "ar": "خصم التقريب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عرض صفحة الفاتورة الإلكترونية الخاصة بـ",
+                "en": "e-Invoice Page To Show"
+              },
+              "help": {
+                "ar": "الفاتورة الإلكترونية"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اقصي عدد للسطور عند تجميع مستندات الضرائب",
+                "en": "Max Number Of Lines When Collect Tax Auth Docs"
+              },
+              "help": {
+                "ar": "الفاتورة الإلكترونية"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s2b79900",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

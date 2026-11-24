@@ -1,0 +1,444 @@
+{
+  "id": "legacy.sales.s23276ec",
+  "module": "sales",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "سند إفتتاحي نقاط ولاء",
+    "en": "Opening Loyalty Points"
+  },
+  "group": "نقاط المكافأة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الصفحة الأولى"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "رابط",
+                "en": "URL"
+              },
+              "help": {
+                "ar": "عنوان المزّود. مطلوب لكل مزّود خارجي."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "اسم المستخدم / كلمة المرور"
+              },
+              "help": {
+                "ar": "معّرف العميل وكلمة سره كما أصدرهما المزّود. مطلوبان للراجحي والعربي الوطني وSTC وبونات وكانجارو؛ ولا يستعملهما داتانيوم."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Mobile Correction Query"
+              },
+              "help": {
+                "ar": "يتعّرف المزّود على العميل برقم جواله. فإن لم تكن الأرقام في نما مخّزنة بالصيغة التي يتوقعها المزّود، فاكتب هنا استعلاًما: يشّغله نما على القسيمة أو على العميل ويرسل العمود الأول من الصف الأول بدل الجوال المخّزن. اتركه فارًغا إن كانت الأرقام المخّزنة صحيحة أصًلا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Terminal and Branch ID Config"
+              },
+              "help": {
+                "ar": "انظر أدناه."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "صفحة Rajhi Rewards"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معرف التاجر Merchant( )Token"
+              },
+              "help": {
+                "ar": "رمز التاجر الذي أصدره الراجحي. مطلوب."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Partner Code"
+              },
+              "help": {
+                "ar": "كود الشريك لدى الراجحي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "POS Register ID"
+              },
+              "help": {
+                "ar": "معّرف نقطة البيع الذي ربطه الراجحي بك. ويستعمله العربي الوطني أيًضا، ويرفض العملية بدونه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Branch ID"
+              },
+              "help": {
+                "ar": "كود الموقع الذي ُيرَس ل حين لا يطابق أي سطر في الجدول السابق."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Certificate / Private Key / Public Key"
+              },
+              "help": {
+                "ar": "زوج المفاتيح الذي يوّقع به نما طلباته إلى الراجحي."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "صفحة STC Rewards"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "API Token"
+              },
+              "help": {
+                "ar": "رمز التاجر السري الذي أصدره STC، وُيرَس ل مع كل طلب. مطلوب."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معرف التاجر",
+                "en": "Merchant Token"
+              },
+              "help": {
+                "ar": "يجب ملؤه لُيحفظ السجل، لكن طلبات STC تستعمل .API Token"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Branch ID / Terminal ID"
+              },
+              "help": {
+                "ar": "ُيرسلان حين لا يطابق أي سطر في جدول.Terminal and Branch ID Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Certificate / Private Key"
+              },
+              "help": {
+                "ar": "الشهادة التي وّقعها STC والمفتاح الخاص الذي ُص نعت منه. كلاهما مطلوب، وطريقة توليدهما مشروحة في إعداد التكامل مع.STC Qitaf"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "صفحة Datanuum Rewards"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "API Token"
+              },
+              "help": {
+                "ar": "الرمز الذي أصدره داتانيوم. مطلوب مع رابط."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Branch ID"
+              },
+              "help": {
+                "ar": "كود الفرع الذي ُيرَس ل إلى داتانيوم. وفي نقاط البيع ُيرَس ل كود الكاشير بدًلا منه."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول Terminal and Branch ID Config"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "( branchesInfo.documentBook )"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "والتوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "( branchesInfo.documentTerm )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "والمحددات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الخمسة"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s23276ec",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

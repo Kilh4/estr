@@ -1,0 +1,368 @@
+{
+  "id": "legacy.basic.s7f91301",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "رفع القيود المدمجة",
+    "en": ""
+  },
+  "group": "أعدادات الحقول و الشاشات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح باستعمال السجلات الممنوعة من الاستعمال",
+                "en": "Allow Usage Of Prevented Records"
+              },
+              "help": {
+                "ar": "السماح باستعمال السجلات الممنوعة من الاستعمال Allow Usage Of Prevented( )Records"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مالك المستند",
+                "en": "Document Owner"
+              },
+              "help": {
+                "ar": "السماح باستعمال السجلات الممنوعة من الاستعمال Allow Usage Of Prevented( )Records"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل تناسق المحددات لحقول",
+                "en": "Ignore Dimensions Consistency for Fields"
+              },
+              "help": {
+                "ar": "تجاهل تناسق المحددات لحقول Ignore( )Dimensions Consistency for Fields"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل الشركة",
+                "en": "Ignore Legal Entity"
+              },
+              "help": {
+                "ar": "تجاهل تناسق المحددات لحقول Ignore( )Dimensions Consistency for Fields"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل المجموعة التحليلة",
+                "en": "Ignore Analysis Set"
+              },
+              "help": {
+                "ar": "تجاهل تناسق المحددات لحقول Ignore( )Dimensions Consistency for Fields"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل الفرع",
+                "en": "Ignore Branch"
+              },
+              "help": {
+                "ar": "تجاهل تناسق المحددات لحقول Ignore( )Dimensions Consistency for Fields"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل القطاع",
+                "en": "Ignore Sector"
+              },
+              "help": {
+                "ar": "تجاهل تناسق المحددات لحقول Ignore( )Dimensions Consistency for Fields"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل الإدارة",
+                "en": "Ignore Department"
+              },
+              "help": {
+                "ar": "تجاهل تناسق المحددات لحقول Ignore( )Dimensions Consistency for Fields"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل المسودات",
+                "en": "Ignore Drafts"
+              },
+              "help": {
+                "ar": "تجاهل تناسق المحددات لحقول Ignore( )Dimensions Consistency for Fields"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع المستهدف",
+                "en": "Tooltip Target Type"
+              },
+              "help": {
+                "ar": "الملفات المسموح بحفظها على العام Public( )Entities"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قائمة الأنواع",
+                "en": "Entity Type List"
+              },
+              "help": {
+                "ar": "الملفات المسموح بحفظها على العام Public( )Entities"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "تجاهل تناسق المحددات لحقول (Ignore Dimensions Co"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "للنوع",
+                "en": "For Type"
+              },
+              "help": {
+                "ar": "نوع الكيان الوحيد الذي ينطبق عليه السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لقوائم أنواع (For Type List( الحقل )On Field)"
+              },
+              "help": {
+                "ar": "قائمة مسماة من أنواع الكيانات، ليغطي السطر الواحد عدة مستندات. معّرف الحقل الذي ُيخَّفف فحص التناسق عليه، مثل warehouse أو. details.warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل الشركة",
+                "en": "Ignore Legal Entity"
+              },
+              "help": {
+                "ar": "يوقف مقارنة شركة السجل المشار إليه بشركة المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل المجموعة التحليلية Ignore Analysis( )Set"
+              },
+              "help": {
+                "ar": "يوقف مقارنة المجموعة التحليلية."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل الفرع",
+                "en": "Ignore Branch"
+              },
+              "help": {
+                "ar": "يوقف مقارنة الفرع."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل القطاع",
+                "en": "Ignore Sector"
+              },
+              "help": {
+                "ar": "يوقف مقارنة القطاع."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل الإدارة",
+                "en": "Ignore Department"
+              },
+              "help": {
+                "ar": "يوقف مقارنة الإدارة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل المسودات",
+                "en": "Ignore Drafts"
+              },
+              "help": {
+                "ar": "يسمح بالإشارة إلى سجل مسودة، وُيظهر المسودات في بحث هذا الحقل. انظر أدناه."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s7f91301",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

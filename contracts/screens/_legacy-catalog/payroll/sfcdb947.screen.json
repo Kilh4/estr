@@ -1,0 +1,264 @@
+{
+  "id": "legacy.payroll.sfcdb947",
+  "module": "payroll",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "التأشيرات",
+    "en": "HR Visas"
+  },
+  "group": "العلاقات الحكومية",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تمديد تأشيرة الخروج والعودة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف",
+                "en": "Employee"
+              },
+              "help": {
+                "ar": "الموظف الذي ُتمّد تأشيرته."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "الأقامة / تاريخ إنتهاء الإقامة",
+                "en": "Residency / Residency End Date"
+              },
+              "help": {
+                "ar": "سياق الإقامة الحالي."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم تأشيرة الخروج",
+                "en": "Number Of Exit Visa"
+              },
+              "help": {
+                "ar": "تأشيرة الخروج التي ُتمّد."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ الإنتهاء",
+                "en": "End Date"
+              },
+              "help": {
+                "ar": "الانتهاء الحالي للتأشيرة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تمديد إلى تاريخ",
+                "en": "Extend To Date"
+              },
+              "help": {
+                "ar": "الانتهاء الجديد الذي يمنحه التمديد."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تأشيرة الخروج النهائي"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف",
+                "en": "Employee"
+              },
+              "help": {
+                "ar": "الموظف المغادر."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "الأقامة / تاريخ إنتهاء الإقامة",
+                "en": "Residency / Residency End Date"
+              },
+              "help": {
+                "ar": "سياق الإقامة الحالي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "اخر يوم عمل",
+                "en": "Last Work Date"
+              },
+              "help": {
+                "ar": "آخر يوم عمل للموظف."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند الذي ُوِّلد منه هذا الطلب عند وجوده."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sfcdb947",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

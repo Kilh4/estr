@@ -1,0 +1,437 @@
+{
+  "id": "legacy.crm.s6d7613f",
+  "module": "crm",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "خيط بيع",
+    "en": "CRM Lead"
+  },
+  "group": "التسويق",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "صفحة الرئيسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الكود، الاسم العربي، الاسم الإنجليزي Code,( )Name"
+              },
+              "help": {
+                "ar": "هوية الملف الأساسي — LD-00417، فنادق مارينا بلازا، Marina Plaza Hotels"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              },
+              "help": {
+                "ar": "نص حر باسم شركة العميل المرتقب نفسه — فنادق مارينا بلازا"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف المسئول",
+                "en": "Responsible Employee"
+              },
+              "help": {
+                "ar": "مالك السجل — EMP-1042"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مندوب مبيعات",
+              "label": {
+                "ar": "مندوب المبيعات",
+                "en": "Salesman"
+              },
+              "help": {
+                "ar": "يجب أن يكون موظفًا معّلمًا كمندوب مبيعات — EMP-1042"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مدير المبيعات",
+                "en": "Sales Manager"
+              },
+              "help": {
+                "ar": "مرجع موظف حر — EMP-1001 طارق يوسف المنسي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الوسيط",
+                "en": "Mediator"
+              },
+              "help": {
+                "ar": "الوسيط أو المكتب الاستشاري الذي جاء بالصفقة — MED-07 مكتب الرواد للاستشارات الهندسية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المجال",
+                "en": "Industry"
+              },
+              "help": {
+                "ar": "ملف تصنيف — IND-04 الفنادق والضيافة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مصدر الخيط",
+                "en": "Lead Source"
+              },
+              "help": {
+                "ar": "من أين جاء خيط البيع — معرض تجاري"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحملة",
+                "en": "Campaign"
+              },
+              "help": {
+                "ar": "الحملة التسويقية التي ُينسب إليها — CAMP-2026-01"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الحالة",
+                "en": "Status"
+              },
+              "help": {
+                "ar": "أين وصلت المحادثة — مبدئي عند الإنشاء"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تصنيف العميل المرتقب Lead( )Classification"
+              },
+              "help": {
+                "ar": "ملف تصنيف — LC-B عميل متوسط"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع النشاط للفرع",
+                "en": "Activity Type"
+              },
+              "help": {
+                "ar": "نوع الاتصال التالي المخطط — AT-01 مكالمة متابعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "سبب الرفض",
+                "en": "Rejection Reason"
+              },
+              "help": {
+                "ar": "ُيملأ حين يموت خيط البيع — فارغ"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ المخطط لمعاودة الإتصال Planned Re-( )Call",
+                "en": "Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تنوي المعاودة فيه — يضبطه مستند الاتصال"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مرحلة البيع",
+                "en": "Sales Stage"
+              },
+              "help": {
+                "ar": "واحدة من اثنتي عشرة قيمة — تأهيل"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الإحتمالية (Probability( )%)"
+              },
+              "help": {
+                "ar": "رقم تكتبه بيدك — 40"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الخيط",
+                "en": "Lead Type"
+              },
+              "help": {
+                "ar": "جديد أو إتصال ارتجالي أو ثلاث قيم احتياطية — جديد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المنصة",
+                "en": "Platform"
+              },
+              "help": {
+                "ar": "القناة التي وصل منها — زيارة مباشرة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تصنيف العميل",
+                "en": "Customer Classification"
+              },
+              "help": {
+                "ar": "ُينقل إلى ملف العميل عند التحويل — —"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المصدر الداخلي",
+                "en": "Internal Source"
+              },
+              "help": {
+                "ar": "موظف أو شريك أرشد إليه — —"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المشروع، المساحة",
+                "en": "Project, Area"
+              },
+              "help": {
+                "ar": "حقلان عقاريان: مرجع لمشروع عقاري ومساحة كنص حر — —"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الميزانية",
+                "en": "Budget"
+              },
+              "help": {
+                "ar": "نص حر — حوالي 4.5 مليون جنيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات وستة مرفقات"
+              },
+              "help": {
+                "ar": "نص حر وملفات — —"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مجموعة العملة",
+                "en": "Currency"
+              },
+              "help": {
+                "ar": "العملة وسعر الصرف — جنيه مصري"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المحددات",
+                "en": "Dimensions"
+              },
+              "help": {
+                "ar": "الشركة والقطاع والفرع والإدارة ومجموعة التحليل — NOK، SEC-SRV، BR-ALX، DPT-SLS"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s6d7613f",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,226 @@
+{
+  "id": "legacy.inventory.s77f781e",
+  "module": "inventory",
+  "kind": "master",
+  "tier": "A",
+  "title": {
+    "ar": "مخزن",
+    "en": "Warehouse"
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "سحب شحنة من التداول (Prevent Using Batch)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "صنف",
+              "label": {
+                "ar": "الصنف",
+                "en": "Item"
+              },
+              "help": {
+                "ar": "الصنف الذي ُتمنع شحنته. ولا تعرض لغيرها أصًلا. قائمة الاختيار إلا الأصناف المفّعل فيها له شحنات، إذ لا شحنات"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود الشحنة",
+                "en": "Lot ID"
+              },
+              "help": {
+                "ar": "الشحنة نفسها. والحقل يقترح أرقام الشحنات المسّجلة بالفعل على الصنف الذي اخترته."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن",
+                "en": "Warehouse"
+              },
+              "help": {
+                "ar": "يقصر المنع على مخزن واحد. اتركه فارًغا فُتمنع الشحنة أينما كانت."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موقع تخزيني",
+              "label": {
+                "ar": "الموقع",
+                "en": "Locator"
+              },
+              "help": {
+                "ar": "يضّيق النطاق أكثر إلى موقع تخزيني واحد، ويجب أن يتبع المخزن المذكور في السطر نفسه."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "من تاريخ / إلى تاريخ"
+              },
+              "help": {
+                "ar": "الفترة التي يمنع فيها هذا السطر. اترك كليهما فارغين فيكون المنع دائًما."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الصلاحيات Capability( )Types"
+              },
+              "help": {
+                "ar": "السبيل الوحيد لتجاوز المنع - انظر أدناه."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s77f781e",
+    "file": "data.js",
+    "logicFiles": [
+      "server/links.cjs"
+    ]
+  },
+  "extraFields": true
+}

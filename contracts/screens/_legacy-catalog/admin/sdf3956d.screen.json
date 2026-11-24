@@ -1,0 +1,1134 @@
+{
+  "id": "legacy.admin.sdf3956d",
+  "module": "admin",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "لوحة",
+    "en": ""
+  },
+  "group": "لوحات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "— clickEmitMapping.4 إصدار Cross-Filter"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "crossFilterCode"
+              },
+              "help": {
+                "ar": "نعم — الـ code لكيان BICrossFilter المراد تعيينه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "valueColumn"
+              },
+              "help": {
+                "ar": "لا — العمود للقيم العددية (للفلاتر غير المرجعية كالتواريخ والأرقام)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "idColumn"
+              },
+              "help": {
+                "ar": "لا — العمود الذي يحتوي على معّرف الكيان binary(16)( على Server SQL، ُمحَّول تلقائيًا("
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "codeColumn"
+              },
+              "help": {
+                "ar": "لا — العمود الذي يحتوي على كود الكيان"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "name1Column"
+              },
+              "help": {
+                "ar": "لا — العمود الذي يحتوي على الاسم العربي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "name2Column"
+              },
+              "help": {
+                "ar": "لا — العمود الذي يحتوي على الاسم الإنجليزي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "entityType"
+              },
+              "help": {
+                "ar": "لا — سلسلة نوع الكيان الثابتة )مثل \"InvItem\" أو ) \"Customer\""
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "entityTypeColumn"
+              },
+              "help": {
+                "ar": "لا — العمود الذي يحتوي على نوع الكيان (للمراجع العامة )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "wizardFieldId"
+              },
+              "help": {
+                "ar": "wizard mode — معّرف حقل wizard المرتبط بهذا الإصدار. انظر القسم.13"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "5a.2 clickAction على مستوى الـWidget (المخططات +"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "type"
+              },
+              "help": {
+                "ar": "نعم — أحد \"crossFilter\" أو \"link\" أو. \"drillDown\""
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "targetKey"
+              },
+              "help": {
+                "ar": "إذا link أو drillDown — الـ key للهدف في linkMappings )لـ ) \"link\" أو drillDownMapping )لـ.) \"drillDown\""
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "رابط مباشر (قائم على (URL"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "key"
+              },
+              "help": {
+                "ar": "نعم — معّرف فريد للرابط. ُمشار إليه من. clickAction.targetKey"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "enLabel"
+              },
+              "help": {
+                "ar": "لا — التسمية الإنجليزية في قائمة السياق"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "arLabel"
+              },
+              "help": {
+                "ar": "لا — التسمية العربية في قائمة السياق"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "linkColumn"
+              },
+              "help": {
+                "ar": "نعم — عمود SQL يحتوي على URL"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "column"
+              },
+              "help": {
+                "ar": "widgets الجداول فقط — يحصر المدخل في عمود محدد."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "onCellClick"
+              },
+              "help": {
+                "ar": "لا — widgets الجداول فقط. عندما true، ُيطلق النقر الأيسر على الخلية المطابقة هذا الرابط. انظر القسم.5a.1"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "رابط تنقل الكيان"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "key"
+              },
+              "help": {
+                "ar": "نعم — معّرف فريد للرابط. ُمشار إليه من. clickAction.targetKey"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "enLabel"
+              },
+              "help": {
+                "ar": "لا — التسمية الإنجليزية في قائمة السياق"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "arLabel"
+              },
+              "help": {
+                "ar": "لا — التسمية العربية في قائمة السياق"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "linkToEntityTypeColumn"
+              },
+              "help": {
+                "ar": "نعم — عمود SQL يحتوي على سلسلة نوع الكيان )مثل ) \"Customer\""
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "linkToIdColumn"
+              },
+              "help": {
+                "ar": "نعم — عمود SQL يحتوي على معّرف الكيان"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "entityType"
+              },
+              "help": {
+                "ar": "لا — سلسلة نوع الكيان الثابتة. استخدمها بدلًا من linkToEntityTypeColumn عند ارتباط كل الصفوف بنفس نوع الكيان."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "openMode"
+              },
+              "help": {
+                "ar": "لا — كيفية فتح الكيان \"popup\": (نافذة Quasar، الافتراضي (، أو \"navigate\" )نفس التبويب )، أو. \"newTab\""
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "labelColumn"
+              },
+              "help": {
+                "ar": "لا — عمود SQL ُيستخدم لإثراء تسمية قائمة السياق."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "column"
+              },
+              "help": {
+                "ar": "widgets الجداول فقط — يحصر المدخل في عمود محدد."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "onCellClick"
+              },
+              "help": {
+                "ar": "لا — widgets الجداول فقط. عندما true، يفتح النقر الأيسر على الخلية المطابقة الرابط. انظر القسم.5a.1"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تنسيق سلسلة ( dataMapping.series[].format ) ECha"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "type"
+              },
+              "help": {
+                "ar": "\"number\" أو \"currency\" أو \"percent\" أو \"compact\" — وضع التنسيق"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "decimals"
+              },
+              "help": {
+                "ar": "0 أو 1 أو 2 إلخ — الخانات العشرية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "compact"
+              },
+              "help": {
+                "ar": "false / true — استخدام الترميز المضغوط 1K( و1M و1B("
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "currency"
+              },
+              "help": {
+                "ar": "\"SAR\" أو \"USD\" إلخ — رمز العملة. إذا ُحذف والنوع \"currency\"، ُيستخدم العملة الافتراضية للنظام."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تنسيق سلسلة ( dataMapping.series[].format ) ECha"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "code"
+              },
+              "help": {
+                "ar": "نعم — معّرف فريد، ُمشار إليه من الـwidgets"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "name1name2"
+              },
+              "help": {
+                "ar": "نعم — الاسم العربي / الإنجليزي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "paramType"
+              },
+              "help": {
+                "ar": "نعم — النوع العددي الأساسي. القيم المسموح بها: \"Text\" و \"Integer\" و \"Long\" و \"Decimal\" و \"Boolean\" و \"Date\" و \"Time\" و \"Reference\" و \"Genericreference\" و \"BigText\" و \"Enum\" و \"ID\" و \"EntityType\" و \"Password\" و. \"LatLng\" (لا توجد قيمة — \"ListParam\" وضع متعدد القيم هو علامة listParam الأعمدية المنفصلة.)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "listParam"
+              },
+              "help": {
+                "ar": "لا — عندما true، يستطيع المستخدم اختيار عدة قيم. استخدمه مع \"operator: \"In؛ ويعمل فلتر In بدونه بالقيمة الواحدة المختارة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "listDisplayType"
+              },
+              "help": {
+                "ar": "لا — واجهة العرض لفلاتر \"Default\": listParam: true أو \"Dropdown\" أو \"Chips\" (شريط الرقائق هو الأكثر شيوعًا(. وُيظهر Chips مربع بحث وزر «عرض المزيد» عندما تتجاوز القائمة صفحة واحدة من الخيارات )حجم الصفحة 25)، فتبقى القوائم الطويلة قابلة للاختيار؛ ويظل Dropdown الخيار الأكثر اختصارًا للقوائم الطويلة جدًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "referencedEntityType"
+              },
+              "help": {
+                "ar": "إذا paramType=Refe — نوع الكيان )مثل \"Branch\" أو \"Customer\" أو ) \"InvItem\" rence"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "arTitl"
+              },
+              "help": {
+                "ar": "لا — التسميات الُمترَجمة المعروضة في شريط الفلتر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "eenTitle"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "sqlLeftHandSide"
+              },
+              "help": {
+                "ar": "نعم — الطرف الأيسر من شرط:WHERE عمود )مثل ) \"l.branch_id\" أو أي تعبير SQL بدءًا من إصدار 20260929؛ راجع الفلترة على قيمة محسوبة أدناه. لفلاتر Reference، أشر إلى عمود — ID ليس عمود اسم أو كود."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "operator"
+              },
+              "help": {
+                "ar": "نعم — مشِّغل المقارنة )انظر.)6§ وللاختيار المتعدد استخدم \"In\" مع. listParam: true"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "customWhereCla"
+              },
+              "help": {
+                "ar": "لا — جزء WHERE مخصص كامل )ُيلغي.) operator + sqlLeftHandSide use"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "require"
+              },
+              "help": {
+                "ar": "لا — يجب أن يكون للفلتر قيمة قبل تشغيل أي استعلام.widget"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "defaultValue"
+              },
+              "help": {
+                "ar": "لا — القيمة الأولية الُمطَّبقة عند تحميل لوحة البيانات. ويقبل فلتر Reference أيضًا )(currentUser$ و )(currentUserEmployee$؛ راجع القيمة الافتراضية بالمستخدم الحالي أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "allowedValues"
+              },
+              "help": {
+                "ar": "لا — قائمة بيضاء من القيم الحرفية المقبولة (للتحقق فقط)."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "hidden"
+              },
+              "help": {
+                "ar": "لا — إخفاء من شريط الفلتر )لا يزال قابلًا للتطبيق عبر URL أو.)click-emit"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "requiredGroup"
+              },
+              "help": {
+                "ar": "لا — كود مجموعة \"واحد على الأقل من \" للفلاتر المتعددة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "criteriaExpression"
+              },
+              "help": {
+                "ar": "لا — معايير من جانب الخادم لمنتقي مرجع الفلتر. والصيغة هي صيغة filter في مدخلات التقارير نفسها، ومنها استبدال — }otherFilterCode{$ راجع تضييق ما يستطيع المستخدم اختياره."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "suggestionQuery"
+              },
+              "help": {
+                "ar": "لا — SQL مخصص ُيعيد صفوف اقتراحات للمنتقيات التلقائية."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "comparisonConfig"
+              },
+              "help": {
+                "ar": "لا — كود BIPeriodComparisonConfig (الإزاحة وتسميتا الفترتين ) — راجع.10.5 ضعه على كل فلتر تاريخ يجب أن ُيزاح."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "showAsDateRange"
+              },
+              "help": {
+                "ar": "لا — عرض الفلتر كمنتقي نطاق واحد من /إلى يتوّس ع إلى ُمدخَلين مربوَط ين — انظر القسم.8a"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "autoCreateWidget"
+              },
+              "help": {
+                "ar": "لا — عند true، ُينشئ حفظ cross-filter أيضًا CrossFilterControl widget مقترنًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "عقد:Operator/listParam"
+              },
+              "help": {
+                "ar": "لا — إخفاء تسمية العنوان عبر جميع طرق العرض."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Contains / =< / < / => / > / NotEqual / EqualStartsWith"
+              },
+              "help": {
+                "ar": "false (أو محذوف ) — قيمة واحدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "In"
+              },
+              "help": {
+                "ar": "true — متعدد القيم؛ ُيصدر (...) IN بالقيم المختارة."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "10.2 مصفوفة DashBoardWidget"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "code"
+              },
+              "help": {
+                "ar": "نعم — كود widget فريد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "name1name2"
+              },
+              "help": {
+                "ar": "نعم — الاسم العربي / الإنجليزي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "chartTitl / eenglishChartTitle"
+              },
+              "help": {
+                "ar": "لا — العنوان الُمترَجم المعروض فوق المخطط."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "type"
+              },
+              "help": {
+                "ar": "نعم — أحد: \"EChart\" أو \"Table\" أو \"EnhancedTable\" أو \"EnhancedMetricsCard\" أو \"MetricsCards\" (قديم) أو \"CrossFilterControl\" أو \"TextBlock\" أو \"PieChart\" وغيرها. انظر.9§"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "dataSource"
+              },
+              "help": {
+                "ar": "معظم الأنواع — استعلام SQL مع. /AND-FILTERS/ placeholder ُيتخطى لـ CrossFilterControl و. TextBlock"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "chartConfigJSON"
+              },
+              "help": {
+                "ar": "إذا EChart / EnhancedTable / EnhancedMetricsCar d / TextBlock — كائن JSON متداخل ُيكتب مباشرًة بلا تهريب. يتوّلى الاستيراد تسلسله إلى السلسلة المخَّزنة نيابًة عنك. وتظل القيم القديمة على هيئة سلسلة ُمهَّربة مقبولة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "wizardDataSource"
+              },
+              "help": {
+                "ar": "لا — كود كيان DashBoardWidgetWizard (بديل لـSQL الخام). انظر.13§"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "horizontalMode"
+              },
+              "help": {
+                "ar": "لا — تلميح تخطيط. على true، = widgets CrossFilterControl شريط chip مضَّمن، = false محرر مكَّدس."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "crossFilterBindings"
+              },
+              "help": {
+                "ar": "لا — مصفوفة من }\"crossFilter\": \"filterCode\"{ )مستوى — widget انظر.)6§"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "metricsCardConfig"
+              },
+              "help": {
+                "ar": "إذا MetricsCards =type — كائن قيمة على المستوى الرئيسي )ليس داخل.) chartConfigJSON انظر.15.1§"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "crossFilterRef"
+              },
+              "help": {
+                "ar": "إذا CrossFilterC =type ontrol — سلسلة مجردة — كود الـ BICrossFilter )مثل.( \"branchFilter\" لا تستخدم كائنًا — ) }\"...\":\"code\"{ ) الاستيراد يرفضه برسالة \"لا يمكن ترك crossFilterRef فارغًا\". انظر.9a§"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "enableComparison"
+              },
+              "help": {
+                "ar": "لا — ُيبِّدل تنفيذ مقارنة الفترة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "mergeComparisonByColumns"
+              },
+              "help": {
+                "ar": "لا — CSV لأسماء الأعمدة التي ُتشِّكل مفتاح الدمج."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "comparisonDataMapping"
+              },
+              "help": {
+                "ar": "لا — جدول يقسم المقياس إلى عمود للفترة الحالية وعمود للفترة السابقة originalColumn\":\"{[:. ]}\"\"netValue\", \"previousPeriodColumn\": \"prevNetValue فصفوف الفترة السابقة تنقل قيمة netValue إلى prevNetValue، فيرسم المخطط الاثنين سلسلتين منفصلتين. راجع.10.5"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "10.3 مصفوفة DashBoardWidgetWizard (اختيارية)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "code"
+              },
+              "help": {
+                "ar": "نعم — كود wizard فريد (ُمشار إليه من wizardDataSource للـwidget)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "type"
+              },
+              "help": {
+                "ar": "نعم — دائمًا \"EChartDataSource\""
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "tableType"
+              },
+              "help": {
+                "ar": "نعم — \"Entity\" أو \"DetailLine\" أو \"SystemTable\" أو \"VirtualEntity\""
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "mainTable"
+              },
+              "help": {
+                "ar": "نعم — اسم جدول/نوع كيان قاعدة البيانات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "fields[].fieldId"
+              },
+              "help": {
+                "ar": "نعم — مسار الخاصية )مثل ) \"customer.customerCategory\""
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "fields[].chartUsageType"
+              },
+              "help": {
+                "ar": "نعم — \"Dimension\" أو \"Measure\""
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "fields[].sqlAggregationType"
+              },
+              "help": {
+                "ar": "إذا Measure — \"Sum\" أو \"Count\" أو \"DistinctCount\" أو \"Avg\" أو \"Min\" أو \"Max\""
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "مرجع الحقول"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "code"
+              },
+              "help": {
+                "ar": "نعم — كود لوحة بيانات فريد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "name1name2"
+              },
+              "help": {
+                "ar": "نعم — الاسم العربي / الإنجليزي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "kind"
+              },
+              "help": {
+                "ar": "نعم — \"Single\" أو \"Tabbed\""
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "rowsCo / untcolsCount"
+              },
+              "help": {
+                "ar": "نعم — مقاما قسمة لا عددا خلايا. الصف الواحد هو االرتفاع المتاح rowsCount ÷ والعمود الواحد هو العرضالمتاح ÷colsCount، ووضع الـ widgets يبدأ من 1 بالنسبة إليهما. رفع rowsCount ُيصّغر كل.widget اقرأ تحديد الأحجام والتمرير قبل اختيار القيم. الوضع الأبي:Tabbed اضبط كليهما على. 1"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "charts"
+              },
+              "help": {
+                "ar": "Sing le فقط — مصفوفة من أماكن الـwidgets element ( و rowNumber و columnNumber و heightInRows و.) widthInColumns"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "subDashboards"
+              },
+              "help": {
+                "ar": "Tab bed فقط — مصفوفة من. }subDashboard, arTitle, enTitle{"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "crossFilterBindings"
+              },
+              "help": {
+                "ar": "لا — تجاوزات مستوى لوحة البيانات — كل مدخل يحتاج element بالإضافة إلى. crossFilter عادًة ][. انظر.6§"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "totalDashboardRowsCount"
+              },
+              "help": {
+                "ar": "لا — حقل خاص بوقت التصميم فقط — ارتفاع لوحة الرسم في محرر التخطيط. تأخذ اللوحة المعروضة أحجامها وتمريرها من colsCount / rowsCount ومواضع الـ widgets، فاتركه فارغًا أو عند 0 عند التأليف بالاستيراد، ولا تحاول إبقاءه متسقًا مع rowsCount أو مع مدى الـ.widgets وفتح محرر التخطيط والضغط على OK يكتب فيه قيمة إن كان فارغًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "mobileMaxRowsCount"
+              },
+              "help": {
+                "ar": "لا — فقط: كم widget يظهر على شاشة ضيقة واحدة. على الهواتف ُتلغى الشبكة — ُترّص الـ widgets خاص بتخطيط الهاتف ُت بعرض كامل بترتيب الصف ثم العمود و تجاهل rowsCount و colsCount و heightInRows و — widthInColumns ويأخذ كل widget عادي mobileMaxRowsCount ÷ 1 من الارتفاع المرئي، وليس أقل من 260 بكسل أبدًا. وتركه فارغًا أو 0 يعني التوزيع الآلي widget: واحد لكل شاشة إن لم يكن في اللوحة إلا widget عادي واحد، وإلا فاثنان."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "refreshDashboardPer"
+              },
+              "help": {
+                "ar": "لا — كائن قيمة TimePeriod )مثل — ) }\"value\": 5, \"uom\": \"Minute\"{ فترة التحديث التلقائي."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "10.5 مصفوفة BIPeriodComparisonConfig (اختيارية)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "code"
+              },
+              "help": {
+                "ar": "نعم — ُيشار إليه من comparisonConfig في الفلتر المتقاطع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "name2 / name1"
+              },
+              "help": {
+                "ar": "نعم — الاسم العربي / الإنجليزي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "subtractedPeriod"
+              },
+              "help": {
+                "ar": "نعم — كم ترجع الفترة السابقة }\"value\": 1, \"uom\": \"Year\"{:، وقيمة uom إحدى Day و Week و Month و. Year فلتر التاريخ ُيزاح بهذه المدة؛ وفلتر السنة المالية أو الفترة المالية ينتقل إلى السنة أو الفترة التي تقع فيها بداية الفترة بعد الإزاحة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "periodColumnArNameperiodColumnEnName"
+              },
+              "help": {
+                "ar": "نعم — اسما العمودين اللذين ُيضافان إلى كل صف في النتيجة ويحملان تسمية الفترة. استعمل أحدهما labelColumn في المخطط لتحصل على سلسلة لكل فترة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "currentPeriodArValu / ecurrentPeriodEnValue"
+              },
+              "help": {
+                "ar": "نعم — التسمية التي ُتكتب في هذين العمودين للفترة الحالية."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "previousPeriodArVal / uepreviousPeriodEnValue"
+              },
+              "help": {
+                "ar": "نعم — التسمية التي ُتكتب فيهما للفترة السابقة."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sdf3956d",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

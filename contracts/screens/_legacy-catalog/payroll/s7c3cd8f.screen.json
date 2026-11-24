@@ -1,0 +1,437 @@
+{
+  "id": "legacy.payroll.s7c3cd8f",
+  "module": "payroll",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "الحضور والانصراف",
+    "en": "Time Attendance"
+  },
+  "group": "الحضور والإنصراف",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "حضور / إنصراف"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم المستند / الدفتر",
+                "en": "Document Code / Book"
+              },
+              "help": {
+                "ar": "ترقيم المستند الخاص به."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير / التاريخ الفعلي",
+                "en": "Issue Date / Value Date"
+              },
+              "help": {
+                "ar": "متى ُحِّرر المستند، والتاريخ المحاسبي /التشغيلي الذي يسري عليه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "فترة الرواتب التي تنتمي إليها هذه الدفعة من البصمات."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "آلة الحضور والإنصراف",
+                "en": "Attendance Machine Name"
+              },
+              "help": {
+                "ar": "صيغة تصدير أي جهاز يتوقعها هذا المستند — راجع أجهزة البصمة لمعرفة كيفية وصف تنسيق ملف الجهاز للنظام."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "من تاريخ / إلى تاريخ",
+                "en": "From Date / To Date"
+              },
+              "help": {
+                "ar": "نطاق التاريخ الذي يجب أن تقع البصمات المستوردة ضمنه."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "حذف السطور قبل/بعد تاريخ Remove Lines Before/After( )Date"
+              },
+              "help": {
+                "ar": "مفاتيح تنظيفية تحذف الأسطر الشاردة خارج النطاق المتوقع قبل الحفظ."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل اكواد الموظفين الغير موجودة في الاستيراد Ignore( )Unfound",
+                "en": "Employees In Import"
+              },
+              "help": {
+                "ar": "تخطي أسطر الملف التي لا يطابق كودها في الجهاز أي موظف، بدلًا من إيقاف الاستيراد بالكامل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مرفق  5–1",
+                "en": "Attachment 1–5"
+              },
+              "help": {
+                "ar": "ملف (أو ملفات ) تصدير الجهاز نفسها، حتى خمسة لكل مستند."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "حضور إلكتروني"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحضور/الإنصراف خارج النطاق Check In/Out Is Out( )Of",
+                "en": "Zone"
+              },
+              "help": {
+                "ar": "هل وقعت هذه البصمة خارج النطاق الجغرافي المسموح به."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "منطقة الحضور/الإنصراف",
+                "en": "Check In/Out Zone"
+              },
+              "help": {
+                "ar": "أي منطقة حضور إلكتروني (راجع القسم التالي ) جرت مطابقة البصمة معها."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Check In/Out Zone Distance"
+              },
+              "help": {
+                "ar": "المسافة بين إحداثيات البصمة GPS وموقع تلك المنطقة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Check In/Out At"
+              },
+              "help": {
+                "ar": "توقيت البصمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الموقع على الخريطة / رقم المبني Map Location /( )Building",
+                "en": "Number"
+              },
+              "help": {
+                "ar": "نقطة GPS والعنوان اللذان التقطا لحظة البصمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Fake Attendance/Departure Location"
+              },
+              "help": {
+                "ar": "َّل ُيع م حين يكتشف التطبيق احتمال تزييف موقع الجهاز."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Attendance/Departure Accuracy"
+              },
+              "help": {
+                "ar": "دقة تحديد الموقع GPS التي أبلغ عنها الجهاز في تلك اللحظة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "نسيان بصمة خروج / دخول Forgot Check Out /( )Forgot",
+                "en": "Check In"
+              },
+              "help": {
+                "ar": "ُيضبط حين لا ُيسَّجل النصف المقابل من الزوج أبدًا — سّجل الموظف حضوره ولم يسجل انصرافه، أو العكس."
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "إجمالي وقت الحضور",
+                "en": "Attendance Total Time"
+              },
+              "help": {
+                "ar": "المدة المحسوبة بين الحضور والانصراف."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "الحضور الالكتروني"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف"
+              },
+              "help": {
+                "ar": "يقصر السطر على موظف واحد."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إدارة موظف"
+              },
+              "help": {
+                "ar": "يقصر السطر على الموظفين الذين يسّمي ملفهم إدارة الموظف هذه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مجموعة موظفين"
+              },
+              "help": {
+                "ar": "يقصر السطر على أعضاء مجموعة موظفين."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "القسم الوظيفي"
+              },
+              "help": {
+                "ar": "يقصر السطر على قسم وظيفي واحد."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إخفاء السندات بعد تسجيل الحضور (بدون تسجيل خروج )"
+              },
+              "help": {
+                "ar": "ُيخفي تطبيق الجوال سجلات حضور الموظف ًق الخادم يرفض تسجيل حضور جديد لأن حضوًرا ساب ا ما زال مفتوًحا — بعد تسجيل حضوره، ولا يعود فيستطيع الموظف تسجيل الحضور دون تسجيل انصراف أبًدا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الموقع الوظيفي"
+              },
+              "help": {
+                "ar": "يقصر السطر على موقع وظيفي واحد."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الساعات المسموح بها قبل منع تسجيل الانصراف من خلال التطبيق"
+              },
+              "help": {
+                "ar": "كم ساعة بعد تسجيل الحضور يظل التطبيق يسمح للموظف بتسجيل الانصراف. والفارغ أو الصفر يرجع إلى وردية الحضور للموظف، ثم إلى إعدادات تطبيق الجوال، ثم إلى 24 ساعة."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الأولوية"
+              },
+              "help": {
+                "ar": "ُتستبدل بـالأولوية التي في الترويسة مع كل حفظ، فاضبط الأولوية في الترويسة."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s7c3cd8f",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

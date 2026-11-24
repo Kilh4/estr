@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Application\Estr.Application.csproj" />
+    <ProjectReference Include="..\Estr.Ping.Application\Estr.Ping.Application.csproj" />
+    <ProjectReference Include="..\Estr.Ping.Contracts\Estr.Ping.Contracts.csproj" />
+  </ItemGroup>
+</Project>

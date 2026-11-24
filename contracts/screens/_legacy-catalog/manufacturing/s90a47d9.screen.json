@@ -1,0 +1,52 @@
+{
+  "id": "legacy.manufacturing.s90a47d9",
+  "module": "manufacturing",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "توجيهات مستندات المواد الخام",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "صرف مواد خام"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الإنشاء التلقائي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "دفتر المستند وتوجيه"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s90a47d9",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

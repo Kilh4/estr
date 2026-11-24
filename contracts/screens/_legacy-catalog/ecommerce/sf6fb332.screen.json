@@ -1,0 +1,233 @@
+{
+  "id": "legacy.ecommerce.sf6fb332",
+  "module": "ecommerce",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "موقع شحن الكتروني",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "بيانات الدخول (صفحة الرئيسية)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "اسم المستخدم Usernam( )e"
+              },
+              "help": {
+                "ar": "رقم الحساب في سلاسه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "كلمة المرور Password( ("
+              },
+              "help": {
+                "ar": "الرمز السري (secret) في سلاسه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Nama API Key"
+              },
+              "help": {
+                "ar": "مفتاح API من نما. ُيسَّلم الرمز السري لهذا المفتاح إلى سلاسه عند إنشاء التنبيهات، وترسله سلاسه مع كل اتصال. لا يقبل نما الاتصال إلا بهذا المفتاح، وينّفذ العمل باسم المستخدم المرتبط به، لذلك يجب أن يملك هذا المستخدم صلاحية إنشاء سندات التحويل المخزني ومردودات المبيعات والصرف المخزني، وتعديل فواتير المبيعات وأوامر البيع."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإنشاء التلقائي بواسطة سلاسه (صفحة (Salasa"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Save Salasa Orders Using Magento Site"
+              },
+              "help": {
+                "ar": "سجل Magento Site من الخطوة 1، ويجب أن يكون نوعه.Salasa"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ملف ربط الأصناف بموقع ماجنتو"
+              },
+              "help": {
+                "ar": "ملف الربط الذي يحّول أكواد SKU في سلاسه إلى أصناف نما. يجب أن يكون كل SKU ترسله سلاسه موجوًدا فيه مرة واحدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المخزن / إلى مخزن"
+              },
+              "help": {
+                "ar": "مخزنا سند التحويل: تنتقل البضاعة من المخزن إلى مخزن. مثًلا من مخزنك الرئيسي إلى مخزن باسم «سلاسه الرياض » يمّثل الرصيد الموجود لدى سلاسه. كلاهما إلزامي."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة حفظ مردود المبيعات المنشأ"
+              },
+              "help": {
+                "ar": "هل ُيحفظ مردود المبيعات كمسودة (الافتراضي عندما يكون الحقل فارًغا) أم بـ الحفظ نهائيًا."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sf6fb332",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

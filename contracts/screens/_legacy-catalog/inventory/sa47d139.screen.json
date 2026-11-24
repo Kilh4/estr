@@ -1,0 +1,63 @@
+{
+  "id": "legacy.inventory.sa47d139",
+  "module": "inventory",
+  "kind": "report",
+  "tier": "B",
+  "title": {
+    "ar": "تقارير سلسلة التوريد والمبيعات",
+    "en": "Supply Chain Reports"
+  },
+  "group": "التقارير",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "تفاصيل المبيعات وإجمالياتها"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "ماذا يعرض"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sa47d139",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

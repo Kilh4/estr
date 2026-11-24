@@ -1,0 +1,133 @@
+{
+  "legacy_version": "5.0.0",
+  "recorded_at": "2026-11-24T13:00:57.609Z",
+  "node": "v22.23.5",
+  "prefixes": [
+    "BR-GL",
+    "BR-M",
+    "BR-F06",
+    "BR-F07"
+  ],
+  "rules_selected": [
+    {
+      "id": "BR-F06",
+      "test": "costs4",
+      "route": "اعتماد المستندات"
+    },
+    {
+      "id": "BR-F07",
+      "test": "costs4",
+      "route": "`/api/custody/*`"
+    },
+    {
+      "id": "BR-M01",
+      "test": "matching5",
+      "route": "إجراء `submit`/`approve`"
+    },
+    {
+      "id": "BR-M02",
+      "test": "matching5",
+      "route": "`GET /api/matching/invoices/{id}`، `PUT /api/matching/settings`"
+    },
+    {
+      "id": "BR-M03",
+      "test": "matching5",
+      "route": "`POST /api/matching/invoices/{id}/override`"
+    },
+    {
+      "id": "BR-GL01",
+      "test": "gl9",
+      "route": "`/api/gl/system-accounts`، `/exceptions`"
+    },
+    {
+      "id": "BR-GL02",
+      "test": "gl9",
+      "route": "`/blocks`"
+    },
+    {
+      "id": "BR-GL03",
+      "test": "gl9",
+      "route": "`/reverse/{id}`"
+    },
+    {
+      "id": "BR-GL04",
+      "test": "gl9",
+      "route": "`/prepaid`"
+    },
+    {
+      "id": "BR-GL05",
+      "test": "gl9",
+      "route": "`/commitments`"
+    },
+    {
+      "id": "BR-GL06",
+      "test": "gl9",
+      "route": "`/budgets`"
+    },
+    {
+      "id": "BR-GL07",
+      "test": "gl9",
+      "route": "`/distributions`"
+    },
+    {
+      "id": "BR-GL08",
+      "test": "gl9",
+      "route": "`/partners`، `/dividends`"
+    },
+    {
+      "id": "BR-GL09",
+      "test": "gl9",
+      "route": "`/reviews`"
+    },
+    {
+      "id": "BR-GL10",
+      "test": "gl9",
+      "route": "`/dividends`"
+    }
+  ],
+  "rules_without_test_file": [],
+  "runs": [
+    {
+      "file": "costs4.test.cjs",
+      "exit": 0,
+      "pass": 2,
+      "fail": 0,
+      "calls": 50,
+      "rules": [
+        "BR-F06",
+        "BR-F07"
+      ]
+    },
+    {
+      "file": "matching5.test.cjs",
+      "exit": 0,
+      "pass": 3,
+      "fail": 0,
+      "calls": 78,
+      "rules": [
+        "BR-M01",
+        "BR-M02",
+        "BR-M03"
+      ]
+    },
+    {
+      "file": "gl9.test.cjs",
+      "exit": 0,
+      "pass": 10,
+      "fail": 0,
+      "calls": 224,
+      "rules": [
+        "BR-GL01",
+        "BR-GL02",
+        "BR-GL03",
+        "BR-GL04",
+        "BR-GL05",
+        "BR-GL06",
+        "BR-GL07",
+        "BR-GL08",
+        "BR-GL09",
+        "BR-GL10"
+      ]
+    }
+  ]
+}

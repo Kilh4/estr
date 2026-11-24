@@ -1,0 +1,56 @@
+# المسرد: اللغة الموحدة لإستر
+
+يُعتمد هذا المسرد مع المحاسب ومدير مشروع ومسؤول المشتريات. أسماء الكود من العمود الإنجليزي حرفيًا. مصطلح جديد يدخل هنا قبل أن يدخل الكود (Domain-Driven Design).
+
+| العربي | الكود | التعريف | الوحدة |
+| --- | --- | --- | --- |
+| كيان قانوني | LegalEntity | الشركة أو الفرع المسجل الذي تصدر باسمه القيود والفواتير | Organization |
+| وحدة أعمال | BusinessUnit | تعالج معاملات كيان قانوني | Organization |
+| مشروع | Project | عقد أو مجموعة عقود لعميل في موقع، له خطة تكلفة | ProjectControl |
+| إدارة | Department | مشتريات، معدات، كميات، سلامة، موارد بشرية، داخل مشروع أو المركز | Organization |
+| وظيفة | JobPosition | دور في إدارة في مشروع؛ الصلاحية لها لا للشخص | Organization |
+| تفويض اعتماد | ApprovalAuthority | حد مالي لفئة مال لشخص بفترة، موقّع | Workflow |
+| مسار اعتماد | ApprovalPath | مراحل ومشاركون وقواعد مؤرخة | Workflow |
+| إرجاع | Return | إعادة المستند لصاحبه بسبب من قائمة | Workflow |
+| قرار جزئي | PartialDecision | قبول جزء بمبلغ أو كمية والباقي يُعكس | Workflow |
+| استثناء | ExceptionItem | ما خرج عن قاعدة، له مالك ومهلة ولا يُغلق إلا بقرار | Automation |
+| قيد | JournalEntry | مدين = دائن، يُرحَّل مرة ولا يُحذف | GeneralLedger |
+| قيد عكسي | ReversalEntry | التصحيح الوحيد لقيد مرحَّل | GeneralLedger |
+| فترة | FiscalPeriod | مفتوحة أو مقفلة؛ الإقفال بمراجعة | Close |
+| حساب تحكم | ControlAccount | تقاطع WBS مع المسؤول؛ مستوى الميزانية وEVM | ProjectControl |
+| هيكل تقسيم العمل | WbsNode | تسليم ← نظام فرعي ← حزمة عمل ← نشاط | ProjectControl |
+| رمز التكلفة | CostCode | مشروع-منطقة-نوع عمل-رمز توزيع | ProjectControl |
+| رمز التوزيع | DistributionCode | 1 عمالة، 2 مواد دائمة، 3 مؤقتة، 4 معدات مركبة، 5 معدات إنشاء، 8 باطن، 9 غير مباشر | ProjectControl |
+| خطة التكلفة | CostPlan | ميزانية المشروع بإصداراتها، والإصدار النشط واحد | ProjectControl |
+| بند خطة التكلفة | CostPlanItem | مسودة ← تسعير ← معتمد؛ بعد الاعتماد لا تعديل إلا بأمر تغيير | ProjectControl |
+| التزام | Commitment | مبلغ أمر شراء معتمد لم يُفوتر بعد على البند | ProjectControl |
+| ارتباط موازنة | BudgetEncumbrance | حجز من الميزانية منذ طلب الشراء | GeneralLedger |
+| تكلفة مؤقتة | ProvisionalCost | تكلفة سجلها موقع بلا شبكة، تظهر في EVM لا في القوائم المالية | ProjectControl |
+| القيمة المخططة | PlannedValue (PV) | ميزانية العمل المجدول حتى تاريخ | ProjectControl |
+| القيمة المكتسبة | EarnedValue (EV) | ميزانية العمل المنجز فعلًا | ProjectControl |
+| التكلفة الفعلية | ActualCost (AC) | ما صُرف فعلًا ومؤقتًا | ProjectControl |
+| العائم الكلي | TotalFloat | ما يمكن تأخير النشاط به دون تأخير المشروع | ProjectControl |
+| المسار الحرج | CriticalPath | سلسلة الأنشطة بعائم صفر | ProjectControl |
+| خط الأساس | ScheduleBaseline | البرنامج المعتمد الذي يُقاس عليه، لا يُعدَّل | ProjectControl |
+| أمر شراء العميل | ClientPurchaseOrder | التزام العميل داخل المشروع، له أوامر تغيير | Contracting |
+| أمر تغيير | VariationOrder | تعديل نطاق أو كمية أو سعر بتقييم مرتب | Contracting |
+| مستخلص | ProgressCertificate | تقييم الأعمال المنفذة للعميل، تراكميًا | Contracting |
+| مستخلص باطن | SubcontractCertificate | تقييم أعمال مقاول الباطن | Contracting |
+| محتجز | Retention | نسبة تُحجز من المستخلص حتى الاستلام والضمان | Contracting |
+| دفعة مقدمة | AdvancePayment | تُسترد بنسبة من المستخلصات | Contracting |
+| غرامة تأخير | LiquidatedDamages | معدل يومي بسقف بعد شهادة عدم الإنجاز | Contracting |
+| تمديد مدة | ExtensionOfTime | يحرك تاريخ الإنجاز ويعفي من الغرامة عنه | Contracting |
+| مطالبة | DelayClaim | طلب تعويض بإشعار في المهلة وسجل معاصر | Contracting |
+| طلب شراء | PurchaseRequisition | حاجة داخلية قبل اختيار المورد | Procurement |
+| مصدر التوريد | SourceOfSupply | فائض مشروع، قائمة مصادر، اتفاقية، منافسة | Procurement |
+| مطابقة ثلاثية | ThreeWayMatch | أمر × استلام × فاتورة | Procurement |
+| استلام غير مفوتر | GoodsReceiptNotInvoiced | ما استُلم ولم تصل فاتورته | Inventory |
+| نوع حركة | StockMovementType | رمز الحركة ومصفوفة أثرها | Inventory |
+| ورقة تشغيل | EquipmentTimesheet | ساعات المعدة اليومية ومشغّلها وموقعها | Equipment |
+| سعر الساعة الداخلي | HourlyRate | ملكية + تشغيل لمعدة مملوكة | Equipment |
+| سجل القيود | ConstraintLog | ما يمنع نشاطًا من دخول الخطة الأسبوعية | SiteOperations |
+| نسبة الخطة المنجزة | PercentPlanComplete (PPC) | المنجز من المخطط أسبوعيًا | SiteOperations |
+| خادم الفرع | BranchServer | خادم الموقع الذي يعمل بلا شبكة | SiteSync |
+| مالك السجل | RecordOwner | الموقع أو المركز الوحيد الذي يكتب السجل | SiteSync |
+| وحدة EGS | EgsUnit | وحدة توليد الفواتير ذات الشهادة والعدّاد وسلسلة التجزئة | Integrations.Zatca |
+| سياسة مؤرخة | DatedPolicy | قاعدة أو نسبة تسري من تاريخ إلى تاريخ، لا تُعدَّل بل تُستبدل | Configuration |

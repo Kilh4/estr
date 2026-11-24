@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Ports shared by every module's Application layer. No infrastructure here. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Estr.Kernel\Estr.Kernel.csproj" />
+  </ItemGroup>
+</Project>

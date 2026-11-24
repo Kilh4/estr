@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    GoldenCaseRunner (phase 0 task 4). Reads every golden/**/*.case.yaml and runs it against the system.
+    Phase 0: the system is not built, so every case fails with the operation that is missing. This is the intended state.
+    YAML is read with a deliberately small line reader (ids and operations only) until YamlDotNet is available (TD-001);
+    the full runner executes `when`/`then`/`refusals` through the real API from phase 1.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+</Project>

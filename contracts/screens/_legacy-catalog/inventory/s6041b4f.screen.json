@@ -1,0 +1,94 @@
+{
+  "id": "legacy.inventory.s6041b4f",
+  "module": "inventory",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات التسعير وقوائم الأسعار",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "آخر سعر بيع"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "المقاس"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "وحدة قياس",
+              "required": true,
+              "label": {
+                "ar": "الوحدة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الإصدار"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "آخر سعر شراء"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "المقاس"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "وحدة قياس",
+              "required": true,
+              "label": {
+                "ar": "الوحدة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الإصدار"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s6041b4f",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

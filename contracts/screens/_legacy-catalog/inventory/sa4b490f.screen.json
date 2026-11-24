@@ -1,0 +1,311 @@
+{
+  "id": "legacy.inventory.sa4b490f",
+  "module": "inventory",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "طلب تجميع",
+    "en": "Assembly Request"
+  },
+  "group": "التجميع",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تبويب التأثير في التوجيه"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "توزيع تكلفة الخامات بإجمالي متوسط سعر البيع و ليس الكمية"
+              },
+              "help": {
+                "ar": "يوّزع تكلفة المكونات على الأصناف الموردة بقيمة البيع بدل الكمية."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "حساب كمية الصنف المجمع من الأصناف الموردة"
+              },
+              "help": {
+                "ar": "السطر المسحوب المرتبط بصنف مورد (عمود التأثير فقط على تكلفة الصنف المجمع فيه يذكر ذلك الصنف ) يأخذ كميته من كمية ذلك الصنف في الأصناف الموردة بدل الكمية في الرأس."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "استخدام الأصناف المسحوبة المخططه في حساب التكاليف"
+              },
+              "help": {
+                "ar": "يحفظ المكونات المخططة لكل صنف مورد (قائمة الأصناف المسحوبة المخططة ) ويوّزع التكلفة حسب تلك الخطة."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "حساب الأصناف الموردة من خلال طريقة التجميع للأصناف المسحوبة"
+              },
+              "help": {
+                "ar": "يشّغل الفك (انظر «الفك» أدناه)."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بصرف وتوريد نفس الصنف في نفس سند التجميع"
+              },
+              "help": {
+                "ar": "يرفع قاعدة أن سطر المخزون الواحد لا ُيصرف وُيوَّرد مًعا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع الحفظ حال لم تحتوى عمليات التجميع على الأصناف الموردة"
+              },
+              "help": {
+                "ar": "يرفض صنًفا مورًدا لا يغطيه أي من ملفات عمليات التجميع في المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع الحفظ بدون أصناف مسحوبة عند إستحدام طريقة تجميع"
+              },
+              "help": {
+                "ar": "يرفض مستنًدا يذكر طريقة تجميع وليس فيه أصناف مسحوبة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "حساب متوسط سعر البيع من خلال تكلفة صرف سند الفك"
+              },
+              "help": {
+                "ar": "يملأ متوسط سعر البيع للأصناف الموردة من تكلفة صرف المستند المذكور في سند الفك. ويحتاج الخيار الأول مفّعًلا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تأثير كمية الاستلام الفعلية على الكمية المسحوبة"
+              },
+              "help": {
+                "ar": "يبقي الكميات المسحوبة مرتبطة بالكمية حتى لو اختلفت الكمية الموردة فعليا."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sa4b490f",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

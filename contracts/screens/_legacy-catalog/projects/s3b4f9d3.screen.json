@@ -1,0 +1,251 @@
+{
+  "id": "legacy.projects.s3b4f9d3",
+  "module": "projects",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "الاجراء",
+    "en": ""
+  },
+  "group": "مشاريع",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الشاشة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود والمجموعة"
+              },
+              "help": {
+                "ar": "زوج الهوية المعتاد، وتستطيع المجموعة توليد الكود تلقائيًا"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي / الاسم الإنجليزي"
+              },
+              "help": {
+                "ar": "عمليًا: نص المتابعة نفسه، مثل «استخراج موافقة البلدية »"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ الاجراء"
+              },
+              "help": {
+                "ar": "موعد استحقاقه، أو تاريخ حدوثه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف"
+              },
+              "help": {
+                "ar": "المسؤول عنه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "عميل",
+              "label": {
+                "ar": "العميل"
+              },
+              "help": {
+                "ar": "العميل الذي يخصه"
+              }
+            },
+            {
+              "name": "project",
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "مشروع"
+              },
+              "help": {
+                "ar": "المشروع الإداري الذي ينتمي إليه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مهمة عمل",
+              "label": {
+                "ar": "المهمة"
+              },
+              "help": {
+                "ar": "المهمة المعنية تحديدًا"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "حالة الاجراء"
+              },
+              "help": {
+                "ar": "أين وصل — انظر أدناه"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "الوصف وملاحظات 1 حتى ملاحظات 4"
+              },
+              "help": {
+                "ar": "خمسة حقول نصية واسعة ومراجع العمل الثلاثة يضّيق بعضها بعضًا كلما ملأتها: اختر العميل فلا تعرض تعرض قائمة المهمة إلا مهام ذلك المشروع. املأها بالترتيب تبَق القوائم قصيرة. وتعرض حالة الاجراء القيم: لم تبدأ وتحت التشغيل ومؤجلة ومنتهي وغير مسؤولين عنه ومعاد فتحه وأخري. وهي حالة وصفية تضبطها بنفسك، وتكسبك شاشة قائمة صالحة للعمل — فالحالة فلتر وعمود ترتيب معًا، فتصبح «كل ما هو تحت التشغيل في عيادة الرياض » بحثًا واحدًا. قا"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s3b4f9d3",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

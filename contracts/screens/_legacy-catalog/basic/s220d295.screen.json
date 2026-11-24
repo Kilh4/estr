@@ -1,0 +1,516 @@
+{
+  "id": "legacy.basic.s220d295",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "تنسيقات التقارير",
+    "en": "Report Styles"
+  },
+  "group": "التقارير والنماذج المطبوعة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "appearance"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Foreground Color"
+              },
+              "help": {
+                "ar": "لون الكتابة — — RRGGBB# الافتراضي أسود"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Background Color"
+              },
+              "help": {
+                "ar": "لون الخلفية خلف النص — — RRGGBB# الافتراضي أبيض"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Transparent"
+              },
+              "help": {
+                "ar": "هل ُترسم الخلفية أصلًا أم لا — Transparent،Opaque — الافتراضي Opaque"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "Field Style"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Blank When Null"
+              },
+              "help": {
+                "ar": "لا يطبع شيئًا إذا كانت القيمة فارغة — FALSE،TRUE،Default — الافتراضي TRUE"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Pattern"
+              },
+              "help": {
+                "ar": "تنسيق تنسيق الأرقام والتواريخ، مثل ##0.00,# أو dd/MM/yyyy — نص حر"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Fill"
+              },
+              "help": {
+                "ar": "كيفية ملء مساحة الخلفية — Solid،Default"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Border Radius"
+              },
+              "help": {
+                "ar": "يجعل زوايا صندوق الحقل مستديرة — رقم"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Horizontal Text Align"
+              },
+              "help": {
+                "ar": "موضع النص عرضيًا داخل الصندوق — Justified،Right،Center،Left — الافتراضي Center"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Vertical Text Align"
+              },
+              "help": {
+                "ar": "موضع النص رأسيًا داخل الصندوق — Justified،Bottom،Middle،Top — الافتراضي Middle"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Rotation"
+              },
+              "help": {
+                "ar": "يدير النص داخل صندوقه — مفيد لعناوين الأعمدة الضيقة — UpsideDown،Right،Left،None"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "Image Style"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Scale Image"
+              },
+              "help": {
+                "ar": "كيف ُتلاَئم الصورة المساحة المخصصة لها — RealSize،RealHeight،RetainShape،FillFrame،Clip،Default"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Horizontal Image Align"
+              },
+              "help": {
+                "ar": "موضع الصورة عرضيًا داخل الصندوق — Right،Center،Left"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Vertical Image Align"
+              },
+              "help": {
+                "ar": "موضع الصورة رأسيًا داخل الصندوق — Bottom،Middle،Top"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "Font Style"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Font"
+              },
+              "help": {
+                "ar": "اسم عائلة الخط كما هي مثَّبتة على الخادم تمامًا — نص حر — الافتراضي Times New Roman"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Font Size"
+              },
+              "help": {
+                "ar": "الحجم بالنقاط — رقم — الافتراضي 10"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Toggle Bold"
+              },
+              "help": {
+                "ar": "تشغيل الغامق أو إيقافه — FALSE،TRUE،Default"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Toggle Italic"
+              },
+              "help": {
+                "ar": "تشغيل المائل أو إيقافه — FALSE،TRUE،Default"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Toggle Underline"
+              },
+              "help": {
+                "ar": "تشغيل التسطير أو إيقافه — FALSE،TRUE،Default"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Line Through"
+              },
+              "help": {
+                "ar": "تشغيل الشطب أو إيقافه — FALSE،TRUE،Default"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "MarkUp"
+              },
+              "help": {
+                "ar": "كيف ُيفَّس ر محتوى نص الحقل — rtl،html،styled،None"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "Paragraph Style"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "First LineIndent"
+              },
+              "help": {
+                "ar": "إزاحة السطر الأول من الفقرة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Left Indent"
+              },
+              "help": {
+                "ar": "إزاحة كل السطور من جهة اليسار"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Right Indent"
+              },
+              "help": {
+                "ar": "إزاحة كل السطور من جهة اليمين"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Spacing Before"
+              },
+              "help": {
+                "ar": "مسافة فارغة فوق الفقرة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Spacing After"
+              },
+              "help": {
+                "ar": "مسافة فارغة تحت الفقرة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Tab Stop Width"
+              },
+              "help": {
+                "ar": "عرض علامة الجدولة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "Border Style"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Line Color"
+              },
+              "help": {
+                "ar": "لون الإطار — — RRGGBB# الافتراضي أسود"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Border Style"
+              },
+              "help": {
+                "ar": "نوع الخط المرسوم — Double،Dotted،Dashed،Solid"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Line Width"
+              },
+              "help": {
+                "ar": "ُس مك الخط؛ اضبطه على 0 لإلغاء الإطار — رقم — الافتراضي 0.5"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "Padding Style"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Use The Same Value For Every Padding"
+              },
+              "help": {
+                "ar": "يبّدل بين قيمة واحدة مشتركة وأربع قيم منفصلة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Padding"
+              },
+              "help": {
+                "ar": "القيمة الواحدة المطَّبقة على الجهات الأربع"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Left Padding و Top Padding و Right Padding و",
+                "en": "Bottom Padding"
+              },
+              "help": {
+                "ar": "القيم الأربع المنفصلة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s220d295",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,122 @@
+{
+  "id": "legacy.gov.sfd633f5",
+  "module": "gov",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعداد ربط الوطنية",
+    "en": "Alwatania Distributors Config"
+  },
+  "group": "موزعو الوطنية",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الكود، المجموعة، الاسم العربي، الاسم الإنجليزي"
+              },
+              "help": {
+                "ar": "رأس الملف المعتاد. احفظ الكود جيًدا: كل إجراءات الإرسال تأخذه كمدخل أول"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "رابط الحصول على التوكن Token( )URL"
+              },
+              "help": {
+                "ar": "الرابط الكامل الذي أعطته المنصة للحصول على رمز الدخول، مثل. https://auth.example.com/connect/token إلزامي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الرابط الأساسي للواجهة البرمجية",
+                "en": "API Base URL"
+              },
+              "help": {
+                "ar": "الرابط الجذري لواجهة المنصة، مثل. https://api.example.com نما يضيف باقي كل رابط بنفسه، فلا تكتب. .../api/v1/ وجود / في النهاية لا يضر. إلزامي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Client Id",
+                "en": "Can Be Ignored"
+              },
+              "help": {
+                "ar": "معّرف العميل الذي أصدرته الوطنية. رغم ما يقوله العنوان، لا ُيحفظ السجل بدونه، وهو ُيرَس ل مع كل تسجيل دخول"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "API Key",
+                "en": "Client Secret"
+              },
+              "help": {
+                "ar": "المفتاح السري الذي أصدرته الوطنية. حقل كلمة مرور، فُيخفى بعد كتابته. إلزامي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "النطاق",
+                "en": "Scope"
+              },
+              "help": {
+                "ar": "فقط إذا طلبت الوطنية نطاًقا محدًدا. اتركه فارًغا ويستخدم نما openid"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الفواتير في كل دفعة"
+              },
+              "help": {
+                "ar": "عدد المستندات في الطلب الواحد. اتركه فارًغا )أو )0 ليكون 5000"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "عدد سجلات البيانات الأساسية في كل دفعة"
+              },
+              "help": {
+                "ar": "عدد السجلات الأساسية في الطلب الواحد. اتركه فارًغا )أو )0 ليكون 1000"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sfd633f5",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

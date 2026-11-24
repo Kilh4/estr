@@ -1,0 +1,451 @@
+{
+  "id": "legacy.basic.s73a5fc9",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "الأيقونات والألوان",
+    "en": ""
+  },
+  "group": "أعدادات الحقول و الشاشات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Entity Icons",
+                "en": "Entity Icons"
+              },
+              "help": {
+                "ar": "Entity Icons"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود الأيقونة",
+                "en": "Icon Code"
+              },
+              "help": {
+                "ar": "Entity Icons"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود اللون في الوضع النهاري",
+                "en": "Light Color Code"
+              },
+              "help": {
+                "ar": "Entity Icons"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود اللون في الوضع الداكن",
+                "en": "Dark Color Code"
+              },
+              "help": {
+                "ar": "Entity Icons"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Enum Icons",
+                "en": "Enum Icons"
+              },
+              "help": {
+                "ar": "Enum Icons"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Enum Type",
+                "en": "Enum Type"
+              },
+              "help": {
+                "ar": "Enum Icons"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها",
+                "en": "Allowed Value"
+              },
+              "help": {
+                "ar": "Enum Icons"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Field Icons",
+                "en": "Field Icons"
+              },
+              "help": {
+                "ar": "Field Icons"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "— Entity Icons أيقونات الكيانات"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "— Entity Icons أيقونات الكيانات"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع",
+                "en": "Entity Type"
+              },
+              "help": {
+                "ar": "النوع الذي تخصه الأيقونة، مثل فاتورة المبيعات أو العميل. إلزامي."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود الأيقونة",
+                "en": "Icon Code"
+              },
+              "help": {
+                "ar": "الأيقونة نفسها — تختارها من القائمة التي تعرضها الخلية (انظر «اختيار الأيقونة » أدناه)."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود اللون في الوضع النهاري",
+                "en": "Light Color Code"
+              },
+              "help": {
+                "ar": "اللون المستعمل ما دام المستخدم على الوضع النهاري."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود اللون في الوضع الداكن",
+                "en": "Dark Color Code"
+              },
+              "help": {
+                "ar": "اللون المستعمل ما دام المستخدم على الوضع الداكن."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "— Enum Icons أيقونات القوائم المنسدلة"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "— Enum Icons أيقونات القوائم المنسدلة"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Enum Type"
+              },
+              "help": {
+                "ar": "القائمة المنسدلة التي تزّين قيمها. اختر من المقترحات."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها",
+                "en": "Allowed Value"
+              },
+              "help": {
+                "ar": "خيار واحد داخل تلك القائمة. إلزامي. وتظهر المقترحات بعد ملء.Enum Type"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود الأيقونة",
+                "en": "Icon Code"
+              },
+              "help": {
+                "ar": "الأيقونة التي تظهر بجوار تلك القيمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود اللون في الوضع النهاري",
+                "en": "Light Color Code"
+              },
+              "help": {
+                "ar": "اللون المستعمل على الوضع النهاري."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود اللون في الوضع الداكن",
+                "en": "Dark Color Code"
+              },
+              "help": {
+                "ar": "اللون المستعمل على الوضع الداكن."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "— Field Icons أيقونات الحقول"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "— Field Icons أيقونات الحقول"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع",
+                "en": "Entity Type"
+              },
+              "help": {
+                "ar": "نوع واحد تزّين أحد حقوله."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قائمة الأنواع",
+                "en": "Entity Type List"
+              },
+              "help": {
+                "ar": "قائمة مسماة قابلة لإعادة الاستعمال من الأنواع، فيغطي السطر الواحد عدة شاشات دفعة واحدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "On Field"
+              },
+              "help": {
+                "ar": "الحقل الذي تجلس عليه الأيقونة. وتتبع المقترحات النوع أو القائمة التي اخترتها."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود الأيقونة",
+                "en": "Icon Code"
+              },
+              "help": {
+                "ar": "الأيقونة التي تظهر بجوار عنوان الحقل."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود اللون في الوضع النهاري Light Color( )Code"
+              },
+              "help": {
+                "ar": "اللون المستعمل على الوضع النهاري."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود اللون في الوضع الداكن",
+                "en": "Dark Color Code"
+              },
+              "help": {
+                "ar": "اللون المستعمل على الوضع الداكن."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s73a5fc9",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

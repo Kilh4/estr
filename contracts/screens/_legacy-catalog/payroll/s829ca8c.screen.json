@@ -1,0 +1,457 @@
+{
+  "id": "legacy.payroll.s829ca8c",
+  "module": "payroll",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "سند مكافأة /جزاء",
+    "en": ""
+  },
+  "group": "نوع مكافأة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "كتالوج نوع مكافأة / جزاء"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة رئيسية اختيارية، لتنظيم كتالوج طويل."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الإجراء",
+                "en": "Operation Type"
+              },
+              "help": {
+                "ar": "مكافأة (Reward( أو جزاء — )Penalty) الأمران اللذان يمكن لهذا الكتالوج تعريفهما."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الصرفية",
+                "en": "Issuance"
+              },
+              "help": {
+                "ar": "تربط النوع بـصرفية راتب واحدة، عندما تشّغل الشركة أكثر من مسار رواتب."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عينية",
+                "en": "Power"
+              },
+              "help": {
+                "ar": "ُتعّلم النوع كمكافأة/جزاء عيني (منفعة أو استقطاع في صورة سلع أو خدمات ) لا كرقم نقدي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "النقدي",
+                "en": "Cash"
+              },
+              "help": {
+                "ar": "ُتعّلم النوع كمبلغ نقدي."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "يضاف إلى وعاء الضريبة",
+                "en": "Included In Tax"
+              },
+              "help": {
+                "ar": "هل ُتضاف القيمة إلى وعاء ضريبة الموظف أم لا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "حساب المعامل",
+                "en": "Factor Value"
+              },
+              "help": {
+                "ar": "طريقة القيمة: قيمة ثابتة — (Constant Value( رقم ثابت — أو متغير — )Variable Value) ُتحسب وقت السند، بنفس الفكرة المستخدمة في مفردات الراتب."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة",
+                "en": "Value"
+              },
+              "help": {
+                "ar": "المبلغ الثابت، عندما تكون طريقة القيمة ثابتة."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "معدل الأداء / معادلة حساب المفرد",
+                "en": "Performance Factor / Component Calculation Formula"
+              },
+              "help": {
+                "ar": "مدخلات ُتستخدم لحساب المبلغ عندما تكون طريقة القيمة متغيرة — نفس آلية معادلة الحساب التي تستخدمها مفردات الراتب."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المكونات (جدول)",
+                "en": "Components"
+              },
+              "help": {
+                "ar": "نوع مفرد راتب أو أكثر تستمد منه الحسابة المتغيرة رقمها الأساسي (مثلًا، \"يوم واحد من الراتب الأساسي \")."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "سند مكافأة/جزاء"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف",
+                "en": "Employee"
+              },
+              "help": {
+                "ar": "َمن يتلقى المكافأة أو الجزاء."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الصرفية",
+                "en": "Issuance"
+              },
+              "help": {
+                "ar": "ُتملأ تلقائيًا من النوع المختار إن كان يحملها."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع المستند",
+                "en": "Document Type"
+              },
+              "help": {
+                "ar": "مكافأة أو جزاء، منعكسة من النوع المختار."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع مكافأة / جزاء",
+                "en": "Reward / Penalty"
+              },
+              "help": {
+                "ar": "عنصر الكتالوج الذي يطّبقه هذا السند."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "معامل حساب المكافأة/الجزاء (عدد مرات التطبيق )",
+                "en": "Reward/Penalty Calculation Factor"
+              },
+              "help": {
+                "ar": "كم مرة ُتطَّبق قيمة النوع — مطلوب كلما كان النوع مكافأة/جزاء نقديًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد المكافأة/الجزاء السابق",
+                "en": "Previous Reward/Penalty No"
+              },
+              "help": {
+                "ar": "عّداد تلقائي لعدد مرات اعتماد هذا النوع نفسه سابقًا لهذا الموظف — مفيد لتصعيد الجزاءات."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المعرفة بنوع المكافأة/الجزاء",
+                "en": "Reward/Penalty Value"
+              },
+              "help": {
+                "ar": "القيمة لكل وحدة، مستمدة من النوع (ثابتة، أو محسوبة لنوع متغير)."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة النهائية",
+                "en": "Final Value"
+              },
+              "help": {
+                "ar": "معامل الحساب × قيمة المكافأة/الجزاء — الرقم النهائي."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الذمة",
+                "en": "Subsidiary"
+              },
+              "help": {
+                "ar": "جهة /حساب التسوية الذي ُيقَّيد عليه هذا السند."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة صرف المكافأة / الجزاء",
+                "en": "Reward And Penalty Issue Method"
+              },
+              "help": {
+                "ar": "تصرف اآلن (Issued Immediately( أو تصرف مع الراتب Issued) — )With Salary انظر أدناه."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s829ca8c",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

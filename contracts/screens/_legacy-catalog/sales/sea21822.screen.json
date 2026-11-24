@@ -1,0 +1,205 @@
+{
+  "id": "legacy.sales.sea21822",
+  "module": "sales",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "محدد سعر مبيعات",
+    "en": "Sales Price Classifier"
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "شاشة المحدد"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "الكود والاسم العربي والاسم الإنجليزي وملاحظات"
+              },
+              "help": {
+                "ar": "القيمة نفسها كما سيختارها المستخدمون في المستندات."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الصنف ( )"
+              },
+              "help": {
+                "ar": "يربط المحدد بصنف واحد. حين تختار محدًدا في سطر مستند، لا تعرض السطر والمحددات بلا صنف. اتركه فارًغا لمحدد ينطبق على كل شيء. القائمة إلا المحددات المربوطة بصنف ذلك"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "السعر الافتراضي في قائمة الأسعار ( )"
+              },
+              "help": {
+                "ar": "أي عمود سعر من سطر قائمة الأسعار المطابق يصبح سعر الوحدة — الافتراضي أو الأدنى أو الأقصى أو المخصص أو.N1–N5 وهو حلقة في سلسلة: ُيسأل العميل وتوجيه المستند وتصنيف العميل وفئة العميل وتصنيف الفواتير أوًلا، ثم المحددات من 1 إلى 5 بالترتيب، ثم إعدادات سلسلة التوريد. وأول من يسّمي عموًدا يفوز."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "جدول أسعار إضافية ( )"
+              },
+              "help": {
+                "ar": "إضافات مؤرخة: من تاريخ وإلى تاريخ ونوع قيمة السعر الإضافي (قيمة أو نسبة ) والسعر الإضافي. لا تقرؤها إلا قوائم أسعار المقاولات — انظر أدناه. ولا يجوز أن يسبق إلى تاريخ من تاريخ."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "جدول مواصفات المحدد ( )"
+              },
+              "help": {
+                "ar": "سطور ملحوظة حرة تصف ما يمثله المحدد. لا يقرؤها شيء."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sea21822",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,545 @@
+{
+  "id": "legacy.travel.s4f4201f",
+  "module": "travel",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "الملفات الرئيسية للسفر والرحلات",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "مدينة سفر (Travel City)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الدولة",
+                "en": "Country"
+              },
+              "help": {
+                "ar": "دولة السفر التي تتبعها المدينة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مدينة فرعية",
+                "en": "Sub City"
+              },
+              "help": {
+                "ar": "عّلم عليه حين يكون السجل حيًا أو منطقة منتجعات لا مدينة قائمة بذاتها."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "جزء من",
+                "en": "Sub City For"
+              },
+              "help": {
+                "ar": "المدينة الأم. تصير إلزامية بمجرد التعليم على مدينة فرعية."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "فندق (Hotel)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تصنيف الفندق",
+                "en": "Hotel Class"
+              },
+              "help": {
+                "ar": "درجة التصنيف أو الفئة، من قائمة تصنيفات الفنادق."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الدولة",
+                "en": "Country"
+              },
+              "help": {
+                "ar": "دولة السفر التي يقع فيها الفندق."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المدينة",
+                "en": "City"
+              },
+              "help": {
+                "ar": "مدينة السفر (أو المدينة الفرعية ) التي يقع فيها. ويجب أن تتبع الدولة المختارة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مندوب مبيعات",
+              "label": {
+                "ar": "مندوب المبيعات",
+                "en": "Salesman"
+              },
+              "help": {
+                "ar": "مرجع لموظف، متاح كذلك كفلتر على قائمة الفنادق."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم حساب البنك Bank( )Account"
+              },
+              "help": {
+                "ar": "رقم حساب بنكي كنص حر."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم الحساب البنكي / 5-1 العملة 5-1"
+              },
+              "help": {
+                "ar": "حتى خمسة حسابات بنكية، لكل منها عملته — وهو مفيد لفندق يقبض بالجنيه المصري محليًا وبالدولار من منّظمي الرحلات الأجانب."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مرفق  5-1",
+                "en": "Attachment"
+              },
+              "help": {
+                "ar": "خمس خانات مرفقات للعقد وقائمة الأسعار والترخيص وما إليها."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الفندق ذمة محاسبية قائمة بذاتها"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "حقيبة حسابات",
+                "en": "Accounts Bag"
+              },
+              "help": {
+                "ar": "حزمة حسابات جاهزة ُتطَّبق على هذا الفندق، فلا تضبط كل حساب يدويًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الرئيسي",
+                "en": "Main Account"
+              },
+              "help": {
+                "ar": "الحساب الذي يقوم عليه رصيد الفندق. وهو الحساب الذي يحمل ما تدين به للمنشأة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "حساب – 01 حساب Account( 05 )01-05"
+              },
+              "help": {
+                "ar": "خمسة حسابات إضافية تستطيع توجيهات المستندات أن تستدعيها — دفعات مقدمة، محتجزات، حساب مستقل لكل فرع، وهكذا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "عملة",
+              "label": {
+                "ar": "العملة",
+                "en": "Currency"
+              },
+              "help": {
+                "ar": "العملة التي يتعامل بها الفندق."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع متابعة أعمار الديون لهذه الذمة"
+              },
+              "help": {
+                "ar": "يستثني هذا الفندق من تحليل أعمار الديون."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الجهة الأعلى (البديل المحاسبي ( )Parent Party)"
+              },
+              "help": {
+                "ar": "جهة أخرى تحل محل هذه الجهة في الدفاتر. مفيدة مع السلاسل الفندقية: تحجز مع ثلاث منشآت مستقلة وتسّوي حسابًا واحدًا مع الإدارة الرئيسية."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "مرشد سياحي (Tour Guide)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الدولة",
+                "en": "Country"
+              },
+              "help": {
+                "ar": "دولة السفر التي يعمل فيها المرشد."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المدينة",
+                "en": "City"
+              },
+              "help": {
+                "ar": "مدينة السفر. ويجب أن تتبع الدولة المختارة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "اللغة 1 و2 و3 Language( )1-3"
+              },
+              "help": {
+                "ar": "اللغات التي يعمل بها المرشد. وهي نص حر، فاكتبها بصيغة موّحدة — «ألمانية » دائمًا، لا «ألمانية » مرة و«Deutsch» مرة — إن أردت البحث بها بثقة."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم حساب البنك Bank( )Account"
+              },
+              "help": {
+                "ar": "رقم حساب بنكي كنص حر."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم الحساب البنكي / العملة"
+              },
+              "help": {
+                "ar": "حساب المرشد البنكي وعملته."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مرفق  5-1",
+                "en": "Attachment"
+              },
+              "help": {
+                "ar": "خمس خانات مرفقات، غالبًا لترخيص المرشد ومستندات هويته."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "خدمة سياحية (Tour Service)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي / الاسم الإنجليزي"
+              },
+              "help": {
+                "ar": "الاسمان بالعربية والإنجليزية."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تصنيف الخدمة السياحية",
+                "en": "Tour Service Class"
+              },
+              "help": {
+                "ar": "أي فئة من فئات خدماتك تتبعها."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود مصلحة الضرائب",
+                "en": "Tax Authority Code"
+              },
+              "help": {
+                "ar": "الكود الذي تتوقعه مصلحة الضرائب لهذه الخدمة في الفاتورة الإلكترونية."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "فندق (Hotel)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الإسم",
+                "en": "Name"
+              },
+              "help": {
+                "ar": "اسم الشخص."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الوظيفة",
+                "en": "Job Title"
+              },
+              "help": {
+                "ar": "مدير الحجوزات، المحاسب، مدير مكتب الاستقبال."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الموبايل",
+                "en": "Mobile"
+              },
+              "help": {
+                "ar": "رقم الموبايل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "التليفون",
+                "en": "Phone"
+              },
+              "help": {
+                "ar": "الخط المباشر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الفاكس",
+                "en": "Fax"
+              },
+              "help": {
+                "ar": "رقم الفاكس."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الإيميل",
+                "en": "Email"
+              },
+              "help": {
+                "ar": "البريد الإلكتروني."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العنوان",
+                "en": "Address"
+              },
+              "help": {
+                "ar": "العنوان."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s4f4201f",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

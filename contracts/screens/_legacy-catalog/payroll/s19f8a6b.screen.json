@@ -1,0 +1,354 @@
+{
+  "id": "legacy.payroll.s19f8a6b",
+  "module": "payroll",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "مفرد",
+    "en": ""
+  },
+  "group": "إعدادات الراتب",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "نوع المفرد"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود / المجموعة / الاسم العربي / الاسم الإنجليزي",
+                "en": "Code / Group / Arabic Name / English Name"
+              },
+              "help": {
+                "ar": "التعريف."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "فّعال من / فّعال إلى",
+                "en": "Active From / To"
+              },
+              "help": {
+                "ar": "المدى الزمني الذي يكون فيه النوع نفسه ساري المفعول."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع التأثير",
+                "en": "Compone nt Effect Type"
+              },
+              "help": {
+                "ar": "هل ُتضاف مفردات هذا النوع إلى صافي الراتب، أم ُتخصم منه، أم لا هذا ولا ذاك — انظر الجدول أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "تصنيف سجل",
+              "label": {
+                "ar": "التصنيف",
+                "en": "Classificati on"
+              },
+              "help": {
+                "ar": "تصنيف أدق تستند إليه قواعد محددة في محرك الرواتب — انظر الجدول أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "ترتيب المفرد",
+                "en": "Compone nt Order"
+              },
+              "help": {
+                "ar": "تسلسل الحساب. بالغ الأهمية: فالمفرد الذي هو نسبة من مفرد آخر يجب أن يأتي ترتيبه بعد المفرد الذي يعتمد عليه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "التقويم الافتراضى",
+                "en": "Default Calendar"
+              },
+              "help": {
+                "ar": "تقويم الرواتب الذي تعمل به مفردات هذا النوع ما لم ُيستبَدل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الصرفية",
+                "en": "Issuance"
+              },
+              "help": {
+                "ar": "تربط نوع المفرد بـمجرى رواتب  معّين، فلا يغّذي إلا تشغيلته الخاصة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تخمين قيمة مفرد الراتب من المعادلة",
+                "en": "Estimate Salary Element Value From Formula"
+              },
+              "help": {
+                "ar": "للمفردات التي ُتحسب بمعادلة لا بقيمة ُتكتب يدويًا. في العرض الموظف، ُيملأ سطر مفرد الراتب من هذا النوع المتروك فارغًا بتشغيل المعادلة لذلك الموظف في تاريخ المستند، الوظيفي لموظف قائم وفي سند تحديث بيانات فيظهر في العرض رقم واقعي. وفي سند تحديث بيانات الموظف، ُيعاد حساب سطر هذا النوع الذي كانت للموظف قيمة سابقة فيه بالطريقة نفسها عند كل حفظ، فُتستبدل القيمة المكتوبة يدويًا فيه. ولا يحدث ذلك إلا إذا كان هذا الخيار ُمفّ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "إضافة",
+                "en": "Addition"
+              },
+              "help": {
+                "ar": "يزيد الراتب — الأساسي، البدلات، العمل الإضافي."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إستقطاع",
+                "en": "Deduction"
+              },
+              "help": {
+                "ar": "يخفض الراتب — الضريبة، التأمينات، الجزاءات، الأقساط."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "أخري",
+                "en": "Other"
+              },
+              "help": {
+                "ar": "للعلم فقط. ُيسَّجل، لكنه لا ُيضاف إلى صافي الراتب ولا ُيطرح منه أبدًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ويضّيق التصنيف الفئة أكثر، ولبعض"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عادية",
+                "en": "Normal"
+              },
+              "help": {
+                "ar": "عنصر استحقاق أو استقطاع عادي."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الراتب الأساسى",
+                "en": "Basic Salary"
+              },
+              "help": {
+                "ar": "الرقم الأساسي الذي تبني عليه معادلات كثيرة تعمل بالنسبة المئوية."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "بدل سكن",
+                "en": "Housing Allowance"
+              },
+              "help": {
+                "ar": "لا ُيصرف إلا لموظف ُفِّعل مفتاح السكن على سجله الخاص في بيانات شئون الموظفين — النوع وحده لا يكفي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "بدل مواصلات",
+                "en": "Transportation Allowance"
+              },
+              "help": {
+                "ar": "القاعدة ذاتها المطبقة على السكن: مرهون بسجل الموظف نفسه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "نهاية خدمة",
+                "en": "Work End"
+              },
+              "help": {
+                "ar": "صفر عمدًا في الراتب الشهري العادي؛ هذا التصنيف لا يحمل قيمة إلا داخل مستندات تصفية نهاية الخدمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قسط",
+                "en": "Installment"
+              },
+              "help": {
+                "ar": "صفر عمدًا أيضًا في التشغيلة الشهرية العادية؛ استرداد الأقساط يتم عبر مستندات القروض الخاصة به لا عبر آلية المفردات الشهرية."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s19f8a6b",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

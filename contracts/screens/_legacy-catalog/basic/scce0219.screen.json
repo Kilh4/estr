@@ -1,0 +1,747 @@
+{
+  "id": "legacy.basic.scce0219",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "قواعد الإدخال والحدود",
+    "en": ""
+  },
+  "group": "أعدادات الحقول و الشاشات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Field Formats",
+                "en": "Field Formats"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اقل طول",
+                "en": "Min length"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اقصي طول",
+                "en": "Max length"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "بادئة التكويد",
+                "en": "Prefix"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "نهاية التكويد",
+                "en": "Suffix"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بالحروف",
+                "en": "Allow alpha"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بالارقام",
+                "en": "Allow numbers"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحروف المسموح بها",
+                "en": "Letter Case Type"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل لاحقة المسودة",
+                "en": "Ignore Draft Suffix"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع وجود مسافة في البداية",
+                "en": "Prevent Leading White Space"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع وجود مسافة في النهاية",
+                "en": "Prevent Trailing White Space"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المعايير",
+                "en": "Criteria"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تطبيق عند التوافق مع الاستعلام",
+                "en": "Apply When Query"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "يجب مطابقة السطور",
+                "en": "Lines Should Match"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Regular Expression",
+                "en": "Regular Expression"
+              },
+              "help": {
+                "ar": "Field Formats"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "القيم المسموح بها للحقول",
+                "en": "Field Allowed Values"
+              },
+              "help": {
+                "ar": "القيم المسموح بها للحقول Field Allowed( )Values"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم السماح بكتابة القيم يدويا",
+                "en": "Restrict Selection"
+              },
+              "help": {
+                "ar": "القيم المسموح بها للحقول Field Allowed( )Values"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها 1",
+                "en": "Allowed Value 1"
+              },
+              "help": {
+                "ar": "القيم المسموح بها للحقول Field Allowed( )Values"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها 2",
+                "en": "Allowed Value 2"
+              },
+              "help": {
+                "ar": "القيم المسموح بها للحقول Field Allowed( )Values"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها 3",
+                "en": "Allowed Value 3"
+              },
+              "help": {
+                "ar": "القيم المسموح بها للحقول Field Allowed( )Values"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها 4",
+                "en": "Allowed Value 4"
+              },
+              "help": {
+                "ar": "القيم المسموح بها للحقول Field Allowed( )Values"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها 5",
+                "en": "Allowed Value 5"
+              },
+              "help": {
+                "ar": "القيم المسموح بها للحقول Field Allowed( )Values"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها 6",
+                "en": "Allowed Value 6"
+              },
+              "help": {
+                "ar": "القيم المسموح بها للحقول Field Allowed( )Values"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها 7",
+                "en": "Allowed Value 7"
+              },
+              "help": {
+                "ar": "القيم المسموح بها للحقول Field Allowed( )Values"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها 8",
+                "en": "Allowed Value 8"
+              },
+              "help": {
+                "ar": "القيم المسموح بها للحقول Field Allowed( )Values"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها 9",
+                "en": "Allowed Value 9"
+              },
+              "help": {
+                "ar": "القيم المسموح بها للحقول Field Allowed( )Values"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها 10",
+                "en": "Allowed Value 10"
+              },
+              "help": {
+                "ar": "القيم المسموح بها للحقول Field Allowed( )Values"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Disabled Fields",
+                "en": "Disabled Fields"
+              },
+              "help": {
+                "ar": "Disabled Fields"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصى عدد لسطور السندات والملفات",
+                "en": "Max Lines Counts For Documents And Files"
+              },
+              "help": {
+                "ar": "أقصى عدد لسطور السندات والملفات Max Lines( )Counts For Documents And Files"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Max Fields Length In DB",
+                "en": "Max Fields Length In DB"
+              },
+              "help": {
+                "ar": "Max Fields Length In DB"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Max POS Fields Length In DB",
+                "en": "Max POS Fields Length In DB"
+              },
+              "help": {
+                "ar": "Max POS Fields Length In DB"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع",
+                "en": "Entity Type"
+              },
+              "help": {
+                "ar": "Max POS Fields Length In DB"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الحقل",
+                "en": "Field Type"
+              },
+              "help": {
+                "ar": "Max POS Fields Length In DB"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "القيم المسموح بها للحقول (Field Allowed Values)"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "القيم المسموح بها للحقول (Field Allowed Values)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "للنوع",
+                "en": "For Type"
+              },
+              "help": {
+                "ar": "الكيان الذي تنطبق عليه القائمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قائمة الأنواع",
+                "en": "Entity List"
+              },
+              "help": {
+                "ar": "قائمة مسّماة بأنواع الكيانات، فيغطي السطر الواحد عدة شاشات."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "On Field"
+              },
+              "help": {
+                "ar": "الحقل الذي يتحول إلى قائمة اختيار."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المسموح بها ١ … القيمة المسموح بها ٠١",
+                "en": "Allowed Value 1 … 10"
+              },
+              "help": {
+                "ar": "القيم المعروضة، قيمة في كل عمود. اترك غير المستخدم فارًغا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم السماح بكتابة القيم يدويا",
+                "en": "Restrict Selection"
+              },
+              "help": {
+                "ar": "يحدد هل القائمة اقتراح أم قاعدة — انظر أدناه."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "أقصى عدد لسطور السندات والملفات (Max Lines Count"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "أقصى عدد لسطور السندات والملفات (Max Lines Count"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "Field"
+              },
+              "help": {
+                "ar": "الجدول المحدود، مثل. details"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "للنوع",
+                "en": "For Type"
+              },
+              "help": {
+                "ar": "الكيان المالك للجدول، مثل فاتورة المبيعات. أضف سطًرا لكل كيان."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصى عدد لسطور السندات والملفات",
+                "en": "Max Lines Count"
+              },
+              "help": {
+                "ar": "أكبر عدد سطور مسموح به. اتركه فارًغا أو صفًرا لإلغاء الحد."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "— Max Fields Length In DB أقصى طول للحقول في قاع"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "— Max Fields Length In DB أقصى طول للحقول في قاع"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "للنوع",
+                "en": "For Type"
+              },
+              "help": {
+                "ar": "الكيان المالك للحقل. أضف سطًرا لكل كيان."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "Field"
+              },
+              "help": {
+                "ar": "الحقل الذي يتغير طوله."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اقصي طول",
+                "en": "Max Length"
+              },
+              "help": {
+                "ar": "الطول الجديد بالأحرف."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "— Max POS Fields Length In DB أقصى طول لحقول نقا"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "— Max POS Fields Length In DB أقصى طول لحقول نقا"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع",
+                "en": "POS Entity Type"
+              },
+              "help": {
+                "ar": "سجل نقاط البيع الذي يتغير حجم حقله."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "Field"
+              },
+              "help": {
+                "ar": "الحقل الذي يتغير طوله."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اقصي طول",
+                "en": "Max Length"
+              },
+              "help": {
+                "ar": "الطول الجديد بالأحرف."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "scce0219",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

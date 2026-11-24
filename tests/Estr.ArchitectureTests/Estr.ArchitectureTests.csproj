@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Fitness functions FF-01..FF-04 and FF-17 (docs/engineering/fitness-functions.md).
+    Every src project is referenced by wildcard so a new module is inspected without editing this file;
+    FF-02 also fails if a src project has no assembly to inspect.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Estr.TestHarness\Estr.TestHarness.csproj" />
+    <ProjectReference Include="..\..\src\**\*.csproj" Exclude="..\..\src\**\*.Tests.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,55 @@
+{
+  "id": "legacy.accounting.s0b90d30",
+  "module": "accounting",
+  "kind": "report",
+  "tier": "A",
+  "title": {
+    "ar": "ميزان المراجعة",
+    "en": "Trial Balance"
+  },
+  "group": "التقارير",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "نماذج أخرى"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "ميزان مراجعة الذمم"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "ميزان مراجعة بتصنيف"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s0b90d30",
+    "file": "data.js",
+    "logicFiles": [
+      "server/close.cjs",
+      "server/docs/index.cjs"
+    ]
+  },
+  "extraFields": true
+}

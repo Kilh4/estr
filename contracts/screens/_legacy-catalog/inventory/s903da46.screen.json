@@ -1,0 +1,353 @@
+{
+  "id": "legacy.inventory.s903da46",
+  "module": "inventory",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات النسخ من المستند",
+    "en": "From-Document"
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "معايير الإنشاء (Creation Criteria)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع المستند المنشأ"
+              },
+              "help": {
+                "ar": "نوع المستند/الكيان الهدف الذي تنطبق عليه القاعدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عندما"
+              },
+              "help": {
+                "ar": "المعيار/الفلتر الذي تنطلق عنده قاعدة النسخ."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقول الإضافية عند النسخ"
+              },
+              "help": {
+                "ar": "مجموعة الحقول الإضافية التي ُتنسخ عند تطابق القاعدة."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "تجميع ودمج السطور المتشابهة (Collecting & Mergin"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "تجميع ودمج السطور المتشابهة (Collecting & Mergin"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار المقاس"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار اللون"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الإصدار"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الصندوق"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الشحنة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار النسبة الفعالة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار النسبة غير الفعالة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الصنف الفرعي"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار المخزن"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الأبعاد"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الرقم المسلسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الموقع"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "تجميع السندات المخزنية في الفواتير (Stock-Docume"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "تجميع السندات المخزنية في الفواتير (Stock-Docume"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تجميع سطور السندات المخزنية المتشابهة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار المقاس"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار اللون"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الإصدار"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الصندوق"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الشحنة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار النسبة الفعالة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار النسبة غير الفعالة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الصنف الفرعي"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار المخزن"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الأبعاد"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الرقم المسلسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار الموقع"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "اعتبار مرجع 1"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "اعتبار مرجع 2"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "اعتبار مرجع 3"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "اعتبار السائق"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "اعتبار سعر الوحدة بالسطر أو ببناًء على"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "يجب تطابق كمية الفاتورة مع المستندات المخزنية المرتبطة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "فك الارتباط بالسندات المخزنية التي ُربطت يدويًا آليًا عند حذفها"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفلترة بالقطاع"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفلترة بالفرع"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفلترة بالإدارة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفلترة بالمجموعة التحليلية"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s903da46",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

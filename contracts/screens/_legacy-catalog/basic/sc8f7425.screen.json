@@ -1,0 +1,328 @@
+{
+  "id": "legacy.basic.sc8f7425",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "سجل التعديل وتاريخ النسخ",
+    "en": "Audit Trail and Version History"
+  },
+  "group": "الرقابة والحوكمة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "قراءة سجل التعديل"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مستخدم",
+              "label": {
+                "ar": "المستخدم",
+                "en": "User"
+              },
+              "help": {
+                "ar": "من قام بالإجراء."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "السجل",
+                "en": "Record"
+              },
+              "help": {
+                "ar": "السجل الذي جرى عليه الإجراء."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم الإصدار",
+                "en": "Version Number"
+              },
+              "help": {
+                "ar": "النسخة التي أنتجها الإجراء، حيث أنتج واحدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ الحدث",
+                "en": "Action Date"
+              },
+              "help": {
+                "ar": "متى حدث، بدقة الثانية."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الإجراء",
+                "en": "Action Type"
+              },
+              "help": {
+                "ar": "نوع الإجراء — انظر القائمة أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "IP"
+              },
+              "help": {
+                "ar": "الجهاز الذي صدر عنه الإجراء."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "More Info"
+              },
+              "help": {
+                "ar": "سياق إضافي، إن ُوجد."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "التدقيق التفصيلي للحقول"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "التدقيق التفصيلي للحقول"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "Field"
+              },
+              "help": {
+                "ar": "الحقل الذي تغّير."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة القديمة / القيمة الجديدة"
+              },
+              "help": {
+                "ar": "ما قبل وما بعد، كنص."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الرقم القديم / الرقم الجديد"
+              },
+              "help": {
+                "ar": "ما قبل وما بعد حين يكون الحقل رقمًيا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المرجع القديم / المرجع الجديد"
+              },
+              "help": {
+                "ar": "ما قبل وما بعد حين يشير الحقل إلى سجل آخر."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ القديم / التاريخ الجديد"
+              },
+              "help": {
+                "ar": "ما قبل وما بعد حين يكون الحقل تاريًخا."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم الإصدار"
+              },
+              "help": {
+                "ar": "النسخة التي حدث فيها التغيير."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ الحدث"
+              },
+              "help": {
+                "ar": "متى حدث."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "سطر جديد / سطر محذوف"
+              },
+              "help": {
+                "ar": "يمّيز التغييرات التي هي إضافة سطر جدول أو حذفه لا تعديل سطر قائم."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sc8f7425",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

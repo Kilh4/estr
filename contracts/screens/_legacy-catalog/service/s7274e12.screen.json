@@ -1,0 +1,348 @@
+{
+  "id": "legacy.service.s7274e12",
+  "module": "service",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "الرحلات وخطوط السير والمحطات",
+    "en": ""
+  },
+  "group": "الفحوصات وحملات الاستدعاء والرحلات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحطات وخطوط السير"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "محطة القيام",
+                "en": "Departure Station"
+              },
+              "help": {
+                "ar": "STN-RUH مستودع الرياض"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "محطة الوصول",
+                "en": "Arrival Station"
+              },
+              "help": {
+                "ar": "STN-DMM فرع الدمام"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "وقت القيام",
+                "en": "Departure Time"
+              },
+              "help": {
+                "ar": "٠٠:٦٠"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "وقت الوصول",
+                "en": "Arrival Time"
+              },
+              "help": {
+                "ar": "٠٣:١١"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "المسافة بالكيلومتر",
+                "en": "Distance In KM"
+              },
+              "help": {
+                "ar": "٠٠٤"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الوقود المستهلك باللتر",
+                "en": "Consumed Fuel In Liters"
+              },
+              "help": {
+                "ar": "٨٣"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الرحلة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "خط سير السيارة",
+                "en": "Trip Route"
+              },
+              "help": {
+                "ar": "اختياره يعّبئ الأوقات وقيمة الوقود"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ / وقت القيام",
+                "en": "Departure Date / Time"
+              },
+              "help": {
+                "ar": "التاريخان يبدآن بتاريخ اليوم"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ / وقت الوصول",
+                "en": "Arrival Date / Time"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "السائق",
+                "en": "Driver"
+              },
+              "help": {
+                "ar": "موظف"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "سيارة",
+              "label": {
+                "ar": "السيارة",
+                "en": "Car"
+              },
+              "help": {
+                "ar": "سيارة من سجل سيارات مركز الخدمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "السيارة البديلة",
+                "en": "Replacement Car"
+              },
+              "help": {
+                "ar": "للجولة التي غابت عنها السيارة المعتادة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قراءة العداد عند القيام",
+                "en": "Counter At Departure"
+              },
+              "help": {
+                "ar": "العداد لحظة المغادرة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قراءة العداد عند الوصول",
+                "en": "Counter At Arrival"
+              },
+              "help": {
+                "ar": "العداد لحظة الوصول"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الرحلة",
+                "en": "Trip Type"
+              },
+              "help": {
+                "ar": "نص حر — بحسب حاجة تقاريرك"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الركاب",
+                "en": "Number Of Passengers"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "المسافة بالكيلومتر",
+                "en": "Distance In KM"
+              },
+              "help": {
+                "ar": "محسوبة ومقفلة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s7274e12",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

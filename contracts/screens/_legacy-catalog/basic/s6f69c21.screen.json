@@ -1,0 +1,690 @@
+{
+  "id": "legacy.basic.s6f69c21",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "المظهر",
+    "en": ""
+  },
+  "group": "الإعدادات العامة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "البدء دائما بال GUI الجديد",
+                "en": "Start Always By New Gui"
+              },
+              "help": {
+                "ar": "بدء التشغيل والتنقل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "استخدام الGUI الجديد دائمًا (يمنع الوصول إلى الGUI القديم)",
+                "en": "Always Use New GUI (Prevent Use Old GUI)"
+              },
+              "help": {
+                "ar": "بدء التشغيل والتنقل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "البدء بال GUI الجديد في الأجهزة المحمولة و اللوحية",
+                "en": "Start With New GUI on Mobile and Tablet Devices"
+              },
+              "help": {
+                "ar": "بدء التشغيل والتنقل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعمال الجداول التفصيليه بشكل افتراضي في الموبايل",
+                "en": "Use Detailed Grids In Mobile"
+              },
+              "help": {
+                "ar": "بدء التشغيل والتنقل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تثبيت القائمة دائما",
+                "en": "Fix Menu As Side Bar"
+              },
+              "help": {
+                "ar": "بدء التشغيل والتنقل"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة عرض الملفات عند اختيارها من القائمة",
+                "en": "Master Files Default Menu Item Behavior"
+              },
+              "help": {
+                "ar": "بدء التشغيل والتنقل"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة عرض المستندات عند اختيارها من القائمة",
+                "en": "Document Files Default Menu Item Behavior"
+              },
+              "help": {
+                "ar": "بدء التشغيل والتنقل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الذهاب الى الشاشة التى تم إنشاء السجل فيها عند فتحة",
+                "en": "Go To Screen Where Record Was Created When Opening It"
+              },
+              "help": {
+                "ar": "بدء التشغيل والتنقل"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "عرض اوبشن طباعة الباركود القديم في قائمة المزيد",
+                "en": "Show Old Print Barcode Option in More Menu"
+              },
+              "help": {
+                "ar": "بدء التشغيل والتنقل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "ثيم النظام الافتراضي",
+                "en": "Default System Theme"
+              },
+              "help": {
+                "ar": "بدء التشغيل والتنقل"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "اسم الشركة (للعرض عند تسجيل الدخول )",
+                "en": "Company Name For Login Page"
+              },
+              "help": {
+                "ar": "شاشة الدخول والخلفية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تعين خلفية",
+                "en": "Use Background Image"
+              },
+              "help": {
+                "ar": "شاشة الدخول والخلفية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صورة الخلفية",
+                "en": "Background Image"
+              },
+              "help": {
+                "ar": "شاشة الدخول والخلفية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاولوية 1",
+                "en": "First Priority"
+              },
+              "help": {
+                "ar": "شاشة الدخول والخلفية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاولوية 2",
+                "en": "Second Priority"
+              },
+              "help": {
+                "ar": "شاشة الدخول والخلفية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاولوية 3",
+                "en": "Third Priority"
+              },
+              "help": {
+                "ar": "شاشة الدخول والخلفية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاولوية 4",
+                "en": "Fourth Priority"
+              },
+              "help": {
+                "ar": "شاشة الدخول والخلفية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاولوية 5",
+                "en": "Fifth Priority"
+              },
+              "help": {
+                "ar": "شاشة الدخول والخلفية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاولوية 6",
+                "en": "Sixth Priority"
+              },
+              "help": {
+                "ar": "شاشة الدخول والخلفية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاولوية 7",
+                "en": "Seventh Priority"
+              },
+              "help": {
+                "ar": "شاشة الدخول والخلفية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "اسم الخط",
+                "en": "Font Name"
+              },
+              "help": {
+                "ar": "الخطوط"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حجم الخط",
+                "en": "Font Size"
+              },
+              "help": {
+                "ar": "الخطوط"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لون الخط",
+                "en": "Font Color"
+              },
+              "help": {
+                "ar": "الخطوط"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "اسم خط الحقل الغير قابل للتعديل",
+                "en": "Disabled Font Name"
+              },
+              "help": {
+                "ar": "الخطوط"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "حجم خط الحقل الغير قابل للتعديل",
+                "en": "Disabled Font Size"
+              },
+              "help": {
+                "ar": "الخطوط"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "لون خط الحقل الغير قابل للتعديل",
+                "en": "Disabled Font Color"
+              },
+              "help": {
+                "ar": "الخطوط"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "اسم خط القوائم",
+                "en": "Menu Font Name"
+              },
+              "help": {
+                "ar": "الخطوط"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "حجم خط القوائم",
+                "en": "Menu Font Size"
+              },
+              "help": {
+                "ar": "الخطوط"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "لون خط القوائم",
+                "en": "Menu Font Color"
+              },
+              "help": {
+                "ar": "الخطوط"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لون المستوي الأول للتفاصيل",
+                "en": "Grid Level 1 Color"
+              },
+              "help": {
+                "ar": "ألوان وأنماط الجداول"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لون المستوي الثاني للتفاصيل",
+                "en": "Grid Level 2 Color"
+              },
+              "help": {
+                "ar": "ألوان وأنماط الجداول"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لون المستوي الثالث للتفاصيل",
+                "en": "Grid Level 3 Color"
+              },
+              "help": {
+                "ar": "ألوان وأنماط الجداول"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لون السطر المجاني",
+                "en": "Free Line Color"
+              },
+              "help": {
+                "ar": "ألوان وأنماط الجداول"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لون السطر التابع",
+                "en": "Slave Line Color"
+              },
+              "help": {
+                "ar": "ألوان وأنماط الجداول"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "لون الصنف المرتجع",
+                "en": "Returned Item Color"
+              },
+              "help": {
+                "ar": "ألوان وأنماط الجداول"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لون السطور المرسلة",
+                "en": "Sent Line Style"
+              },
+              "help": {
+                "ar": "ألوان وأنماط الجداول"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لون السطور المرشلة بشكل غير صحيح",
+                "en": "Invalid Sent Line Style"
+              },
+              "help": {
+                "ar": "ألوان وأنماط الجداول"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بالتفاف النص في الجداول",
+                "en": "Allow Text Wrap In Grids"
+              },
+              "help": {
+                "ar": "ألوان وأنماط الجداول"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بالتفاف النص في جداول القوائم",
+                "en": "Allow Text Wrap In List Views"
+              },
+              "help": {
+                "ar": "ألوان وأنماط الجداول"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد السطور في الجدوال",
+                "en": "Lines Count In Grids"
+              },
+              "help": {
+                "ar": "ألوان وأنماط الجداول"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Legacy UI Extra Styles",
+                "en": "Legacy UI Extra Styles"
+              },
+              "help": {
+                "ar": "ألوان وأنماط الجداول"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إخفاء عمود اختيار السطر في قوائم الاختيار",
+                "en": "Hide Select Column In Selector Popup"
+              },
+              "help": {
+                "ar": "النوافذ المنبثقة والمحررات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إخفاء عمود عدد مرات الإدارج في قوائم الاختيار",
+                "en": "Hide Count Column In Selector Popup"
+              },
+              "help": {
+                "ar": "النوافذ المنبثقة والمحررات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Always Use Text Area In Serial Popup",
+                "en": "Always Use Text Area In Serial Popup"
+              },
+              "help": {
+                "ar": "النوافذ المنبثقة والمحررات"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "عدم استعمال الوصف في الحقول",
+                "en": "Do Not Use Descriptors In Fields"
+              },
+              "help": {
+                "ar": "النوافذ المنبثقة والمحررات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إنشاء المستند الارشيفي في شاشة منبثقة",
+                "en": "Create DMS Doc In Pop Up Window"
+              },
+              "help": {
+                "ar": "النوافذ المنبثقة والمحررات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "موضع المساعدة السريعة",
+                "en": "Tooltip Position"
+              },
+              "help": {
+                "ar": "المساعدات السريعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تثبيت المساعدة السريعة",
+                "en": "Pin Tool Tip"
+              },
+              "help": {
+                "ar": "المساعدات السريعة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s6f69c21",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

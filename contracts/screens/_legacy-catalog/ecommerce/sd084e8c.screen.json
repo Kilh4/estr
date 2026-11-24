@@ -1,0 +1,296 @@
+{
+  "id": "legacy.ecommerce.sd084e8c",
+  "module": "ecommerce",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إعدادات تكامل Omniful",
+    "en": "Omniful Integration"
+  },
+  "group": "المنصات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الحقول المطلوبة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "User Name"
+              },
+              "help": {
+                "ar": "اسم مستخدم Omniful API"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Password"
+              },
+              "help": {
+                "ar": "كلمة مرور Omniful API"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Seller Code"
+              },
+              "help": {
+                "ar": "اسم البائع — معرف البائع الفريد في Omniful"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Webhook Secret Key"
+              },
+              "help": {
+                "ar": "المفتاح السري لمصادقة webhook"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Tenant API Username"
+              },
+              "help": {
+                "ar": "المستخدم — اسم مستخدم Tenant API للعمليات المتقدمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Tenant API Password"
+              },
+              "help": {
+                "ar": "كلمة المرور — كلمة مرور Tenant API"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Nama API Key"
+              },
+              "help": {
+                "ar": "بيانات اعتماد API للوصول إلى نما"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "إعداد حقول المرجع"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Omniful Reference Field For Orders"
+              },
+              "help": {
+                "ar": "حقل مرجع أومنيفل في الطلبات — ربط أوامر البيع بمعرفات الطلبات في Omniful"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Omniful Reference Field For Issue Stock Transfer"
+              },
+              "help": {
+                "ar": "حقل مرجع أومنيفل في صرف تحويل مخزني — ربط تحويلات صرف المخزون"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Omniful Reference Field For Receipt Stock Transfer"
+              },
+              "help": {
+                "ar": "حقل مرجع أومنيفل في استلام تحويل مخزني — ربط تحويلات استلام المخزون"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Omniful Reference Field For Purchase Order"
+              },
+              "help": {
+                "ar": "حقل مرجع أومنيفل في أمر شراء — ربط أوامر الشراء"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Omniful Reference Field For Stock Transfer Request"
+              },
+              "help": {
+                "ar": "حقل مرجع أومنيفل في طلب التحويل المخزني — ربط طلبات تحويل المخزون"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Omniful Reference Field For Stock Receipt"
+              },
+              "help": {
+                "ar": "حقل مرجع أومنيفل في التوريد المخزني — ربط إيصالات المخزون"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الأسعار والتخفيضات والشحن"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Item Tax Plan Id Or Code"
+              },
+              "help": {
+                "ar": "معرف أو كود ملف سياسة ضريبة الأصناف — كود (أو معّرف ) سياسة ضريبة الأصناف التي تصل أصنافها من Omniful بأسعار شاملة للضريبة. للصنف التابع لهذه السياسة يقسم نما سعر الوحدة القادم من Omniful على — 1.15 إلا إذا أرسل Omniful مبلغ ضريبة على سطر غير ُمعَّلم بأنه شامل للضريبة. أصناف أي سياسة أخرى تبقى بسعر Omniful كما هو. وإن ُترك فارًغا لا ُيقَس م أي سعر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Discount Location"
+              },
+              "help": {
+                "ar": "مكان التخفيض — في السطر الذي يستقبل تخفيض عمود التخفيض وإن ُترك فارًغا يوضع في التخفيض.3 السطر القادم من Omniful )من التخفيض 1 إلى التخفيض.)8"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Shipping Item"
+              },
+              "help": {
+                "ar": "صنف الشحن — صنف خدمي؛ لا ُيحفظ الإعداد إن ُوضع هنا صنف مخزني. عند ضبطه، ُيضاف إلى أمر البيع الوارد الذي تحمل فاتورته في Omniful سعر شحن سطٌر إضافي بهذا الصنف، كميته 1 وسعره سعر الشحن (مقسوًما على 1.15 إذا عّلم Omniful الشحن بأنه شامل للضريبة ). وإعادة قراءة الطلب تستبدل هذا السطر ولا تضيف سطًرا ثانًيا."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "حقول الإعداد"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Entity Type"
+              },
+              "help": {
+                "ar": "اختر نوع المستند من القائمة المنسدلة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Apply When Query"
+              },
+              "help": {
+                "ar": "استعلام اختياري لتطبيق هذا الإعداد بشكل مشروط"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستند المراد تعيينه للمستندات الُمنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Term"
+              },
+              "help": {
+                "ar": "توجيه المستند المراد تعيينه للمستندات الُمنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Save Doc With Errors As Draft"
+              },
+              "help": {
+                "ar": "عند التفعيل، ُتحفظ المستندات التي تحتوي على أخطاء تحقق كمسودات بدلًا من الفشل"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "حالات الطلب المقبولة لكل قناة بيع (Accepted Orde"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قناة البيع (مصدر الطلب )",
+                "en": "Sales Channel"
+              },
+              "help": {
+                "ar": "جزء من اسم قناة البيع كما يرسله Omniful، مثل. Salla لا يهم حجم الأحرف، وينطبق السطر على كل قناة يحتوي اسمها على هذا النص. اتركه فارًغا لسطر ينطبق على الطلبات التي تصل بلا قناة بيع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حالات الطلب المقبولة (CSV(",
+                "en": "Accepted Order Statuses )CSV)"
+              },
+              "help": {
+                "ar": "حالات الطلب في Omniful التي يحق لها إنشاء مستند أو تحديثه لتلك القناة، مفصولة بفواصل، كما يسّميها Omniful تماًما. لا يهم حجم الأحرف."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sd084e8c",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

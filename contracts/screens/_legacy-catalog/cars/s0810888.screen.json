@@ -1,0 +1,276 @@
+{
+  "id": "legacy.cars.s0810888",
+  "module": "cars",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "السياره",
+    "en": ""
+  },
+  "group": "ملفات السيارات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الصفحة الأولى"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود / المجموعة",
+                "en": "Code / Group"
+              },
+              "help": {
+                "ar": "تكتبه قاعدة الترقيم للمجموعة المسماة في إعدادات الحالة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الموديل",
+                "en": "— Model نص حر لا ملف موديلات الورشة"
+              },
+              "help": {
+                "ar": "باليد أو منسوخًا من سطر المستند"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم الهيكل",
+                "en": "Chassis Number"
+              },
+              "help": {
+                "ar": "من سطر المستند أو هنا"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم المحرك",
+                "en": "Engine Number"
+              },
+              "help": {
+                "ar": "من سطر المستند أو هنا"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "ناقل الحركة / نوع الهيكل / عدد الركاب",
+                "en": "Gearbox / Body Type / Number of Passengers"
+              },
+              "help": {
+                "ar": "باليد"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "حمولة السيارة / السعة اللترية",
+                "en": "Pay Load / Liter Capacity"
+              },
+              "help": {
+                "ar": "باليد"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "قسم الصنف والتصنيفات والفئات",
+                "en": "Section, classes, categories"
+              },
+              "help": {
+                "ar": "منسوخة من الصنف أو السطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الحالة الرئيسية / الحالة",
+                "en": "Main Status / Status"
+              },
+              "help": {
+                "ar": "للقراءة فقط، يكتبها محرك الحالات وحده"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "نسب الضرائب ١–٤",
+                "en": "Tax percentages 1–4"
+              },
+              "help": {
+                "ar": "للقراءة فقط، ُتزاَمن مع السطر بخيارات التوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التسليم",
+                "en": "Delivery Date"
+              },
+              "help": {
+                "ar": "للقراءة فقط، يختمه مستند إذا نّص توجيهه على ذلك"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع البيع",
+                "en": "Prevent Sales"
+              },
+              "help": {
+                "ar": "باليد"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s0810888",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

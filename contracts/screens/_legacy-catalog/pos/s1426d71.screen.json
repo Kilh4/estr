@@ -1,0 +1,413 @@
+{
+  "id": "legacy.pos.s1426d71",
+  "module": "pos",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إعدادات نقاط البيع",
+    "en": ""
+  },
+  "group": "الإعدادات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الأساسيات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن",
+                "en": "Warehouse"
+              },
+              "help": {
+                "ar": "إجباري. المخزن الذي تبيع منه الماكينة وتستلم فيه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موقع تخزيني",
+              "label": {
+                "ar": "الموقع",
+                "en": "Locator"
+              },
+              "help": {
+                "ar": "الموقع الافتراضي داخل ذلك المخزن."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مجموعة عميل نقاط البيع",
+                "en": "POS Customer Group"
+              },
+              "help": {
+                "ar": "العملاء الذين ُينَشؤون على الماكينة ُيحفظون على الخادم في هذه المجموعة. يجب أن تكون مجموعة عملاء بلا تكويد آلي، لأن الماكينة تكّود عملاءها بنفسها."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "تصنيف سجل",
+              "label": {
+                "ar": "تصنيف الفاتورة",
+                "en": "Invoice Classification"
+              },
+              "help": {
+                "ar": "التصنيف الذي تبدأ به الفاتورة الجديدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تصنيف المستند الأفتراضي",
+                "en": "Default Document Category"
+              },
+              "help": {
+                "ar": "تصنيف السجل الذي يبدأ به المستند الجديد."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "غير نشط",
+                "en": "Inactive"
+              },
+              "help": {
+                "ar": "يوقف الماكينة. الماكينة غير النشطة لا تتزامن، ولا ُتحسب ضمن عدد الترخيص."
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "وقت وردية العمل",
+                "en": "Work Shift Time"
+              },
+              "help": {
+                "ar": "الوقت المتوقع لانتهاء الوردية (راجع إعدادات الوردية )."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "لوجو الماكينة / عنوان الدخول للماكينه",
+                "en": "Register Logo / Register Login Title"
+              },
+              "help": {
+                "ar": "الصورة والعنوان اللذان يظهران في شاشة الدخول على الماكينة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "متاح للاستخدام في تطبيق الموبايل",
+                "en": "Available In Mobile Application"
+              },
+              "help": {
+                "ar": "يسمح لتطبيق كابتن أوردر بالاتصال بهذه الماكينة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ماكينة فرعية لكابتن أوردر",
+                "en": "Subordinate Register For Captain Order"
+              },
+              "help": {
+                "ar": "يجعل السجل ماكينة فرعية تستخدمها أجهزة كابتن أوردر، وُتحسب هذه ضمن حد ترخيص خاص بها."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "وضع خدمة العملاء / قراءة الطلبات من مركز خدمة العملاء",
+                "en": "Call Center Mode / Read Orders From Call Center"
+              },
+              "help": {
+                "ar": "طرفا مسار مركز خدمة العملاء الموصوف في الطاولات والحجوزات وكابتن أوردر. يمكن أن تكون الماكينة أحدهما فقط، لا كليهما."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تعطيل الضرائب",
+                "en": "Stop Taxes"
+              },
+              "help": {
+                "ar": "لا تحسب الماكينة أي ضرائب."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الطباعة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "إسم الطابعه",
+                "en": "Printer Name"
+              },
+              "help": {
+                "ar": "الطابعة المتصل بها درج النقدية، وُيرسل إليها أمر فتح الدرج. الفواتير لا تستخدم هذا الحقل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "أمر فتح الدرج",
+                "en": "Open Cash Drawer Command"
+              },
+              "help": {
+                "ar": "الأمر الذي ُيرسل لفتح درج النقدية."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد مرات طباعه المستندات في كل أمر طباعه",
+                "en": "Documents Print Count"
+              },
+              "help": {
+                "ar": "عدد النسخ في كل طباعة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "طباعة الفاتورة الكامله دائمًا",
+                "en": "Always Print Full Invoice"
+              },
+              "help": {
+                "ar": "مربع «طباعة الفاتورة الكاملة » في نافذة الدفع يبدأ معَّلًما."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "طابعة الفاتورة الكاملة",
+                "en": "Full Invoice Printer"
+              },
+              "help": {
+                "ar": "الطابعة التي ترسل إليها هذه الماكينة الفاتورة الكاملة. إن كان فارًغا ُتستخدم طابعة نموذج الطباعة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "طابعة الفاتورة الصغيرة",
+                "en": "Small Invoice Printer"
+              },
+              "help": {
+                "ar": "الطابعة التي ترسل إليها هذه الماكينة الإيصال العادي (الفاتورة الصغيرة). إن كان فارًغا ُتستخدم طابعة نموذج الطباعة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم طباعه النموذج العادي في حالة طباعه النموذج الكامل",
+                "en": "Do Not Print Normal Form With Printing Full Form"
+              },
+              "help": {
+                "ar": "عند طباعة النموذج الكامل لا ُيطبع الإيصال العادي."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "إبقاء الجهاز متوافقً ا"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "رقم اصدار نقاط البيع الحالي / اخر وقت اتصال مع نقاط البيع",
+                "en": "POS Machine Current Release / POS Machine Last Connection Ti"
+              },
+              "help": {
+                "ar": "يملؤهما الجهاز: الإصدار الذي يعمل به وآخر مرة اتصل فيها بالخادم. أسرع فحص لحالة الماكينة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إعادة إرسال بيانات نقاط البيع الي نما",
+                "en": "Resend POS Data To Nama"
+              },
+              "help": {
+                "ar": "حين يستلم الجهاز سجل الماكينة في المرة التالية يصّفر عدادات إعادة المحاولة ويرسل كل مستنداته غير المرسلة من جديد، ثم يزيل العلامة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تحميل اخر اصدار",
+                "en": "Download Latest Release"
+              },
+              "help": {
+                "ar": "يحّمل الجهاز أحدث إصدار ويبدأ التحديث دون سؤال، ثم يزيل العلامة."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "خصائص أعمدة المبيعات / خصائص الأتصال",
+                "en": "Sales Lines Screen Properties / Connection Properties"
+              },
+              "help": {
+                "ar": "نص تريد كتابته في ملفي إعدادات الشاشة وإعدادات الاتصال على الجهاز."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "ارسال الخصائص الي ماكينة نقاط البيع",
+                "en": "Send Properties To POS Register"
+              },
+              "help": {
+                "ar": "يكتب الجهاز الحقلين السابقين في ملفاته، ثم يزيل العلامة."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قراءة الخصائص من ماكينة نقاط البيع",
+                "en": "Read Properties From POS Register"
+              },
+              "help": {
+                "ar": "يرفع الجهاز ملفاته الحالية إلى خصائص اعمدة المبيعات المقروءه من نقطة البيع وخصائص الاتصال المقروءه من نقطة البيع، فتقرأها دون زيارة المحل."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "حذف المستندات من نقطة البيع بعد مرور (بالأيام)",
+                "en": "Remove Documents From POS After (In Days)"
+              },
+              "help": {
+                "ar": "ُيبقي قاعدة بيانات الجهاز صغيرة: المستندات المرسلة إلى الخادم والأقدم من هذه المدة ُتحذف من الجهاز."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "طرق الدفع والعملات"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة الدفع",
+                "en": "Payment Method"
+              },
+              "help": {
+                "ar": "الطريقة، ولا تتكرر."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ترتيب الظهور في برنامج نقاط البيع",
+                "en": "Appearance order in Point Of Sale"
+              },
+              "help": {
+                "ar": "ترتيبها في نافذة الدفع، ولا يشترك سطران في ترتيب واحد."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة الدفع النقدي",
+                "en": "Cash Payment Method"
+              },
+              "help": {
+                "ar": "الطريقة التي ُتعتبر النقدية — للباقي، والدرج، وتصفير النقدية عند غلق الوردية. لا ُيعَّلم إلا سطر واحد."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة الدفع الافتراضية",
+                "en": "Default Payment Method"
+              },
+              "help": {
+                "ar": "الطريقة التي تبدأ عليها نافذة الدفع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عرض في طرق الدفع الإضافية",
+                "en": "Show In Additional Methods"
+              },
+              "help": {
+                "ar": "تظهر الطريقة ضمن الطرق الإضافية لا بين الأزرار الرئيسية."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s1426d71",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

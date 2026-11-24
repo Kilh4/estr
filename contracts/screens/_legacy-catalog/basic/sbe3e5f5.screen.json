@@ -1,0 +1,805 @@
+{
+  "id": "legacy.basic.sbe3e5f5",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "مظهر الحقول وأدوات الإدخال",
+    "en": ""
+  },
+  "group": "أعدادات الحقول و الشاشات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Display Masks",
+                "en": "Display Masks"
+              },
+              "help": {
+                "ar": "Display Masks"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Display Mask",
+                "en": "Display Mask"
+              },
+              "help": {
+                "ar": "Display Masks"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "GUI 2 Display Mask",
+                "en": "GUI 2 Display Mask"
+              },
+              "help": {
+                "ar": "Display Masks"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Field Styles",
+                "en": "Field Styles"
+              },
+              "help": {
+                "ar": "Field Styles"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "اتجاه الكتابة",
+                "en": "Text Direction"
+              },
+              "help": {
+                "ar": "Field Styles"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تثبيت لغة الإدخال",
+                "en": "Fixed Input Language"
+              },
+              "help": {
+                "ar": "Field Styles"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "تثبيت حالة الحروف",
+                "en": "Fixed Letter Case"
+              },
+              "help": {
+                "ar": "Field Styles"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "اتجاة النص في قائمة المقترحات (البحث )",
+                "en": "Text Direction in Suggestion Menu (Search)"
+              },
+              "help": {
+                "ar": "Field Styles"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "اتجاه النص في العرض بالقائمة",
+                "en": "Text Direction in List Column"
+              },
+              "help": {
+                "ar": "Field Styles"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إخفاء النص (كلمة مرور)",
+                "en": "Show As Password"
+              },
+              "help": {
+                "ar": "Field Styles"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لون الكتابة",
+                "en": "Foreground Color"
+              },
+              "help": {
+                "ar": "Field Styles"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لون الخلفية",
+                "en": "Background Color"
+              },
+              "help": {
+                "ar": "Field Styles"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Disable Suggestion Provider",
+                "en": "Disable Suggestion Provider"
+              },
+              "help": {
+                "ar": "Field Styles"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم التحرك إلى الحقل التالي عند الضغط على انترBig Text",
+                "en": "Do Not Go To Next With Enter)Big Text Only)"
+              },
+              "help": {
+                "ar": "Field Styles"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Rich Text Fields",
+                "en": "Rich Text Fields"
+              },
+              "help": {
+                "ar": "Rich Text Fields"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقول النصية المحوله الي روابط",
+                "en": "Text To Link Fields"
+              },
+              "help": {
+                "ar": "الحقول النصية المحوله الي روابط (Text To Link Fields)"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الرابط",
+                "en": "Link Type"
+              },
+              "help": {
+                "ar": "الحقول النصية المحوله الي روابط (Text To Link Fields)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "ليست حقول ألوان",
+                "en": "Not Color Fields"
+              },
+              "help": {
+                "ar": "ليست حقول ألوان Not Color( )Fields"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Signatures",
+                "en": "Signatures"
+              },
+              "help": {
+                "ar": "Signatures"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صورة الخلفية",
+                "en": "Background Image"
+              },
+              "help": {
+                "ar": "Signatures"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الأبعاد (بالبيكسيل) | العرض",
+                "en": "Pixels Dimension | Width"
+              },
+              "help": {
+                "ar": "Signatures"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الأبعاد (بالبيكسيل) | الأرتفاع",
+                "en": "Pixels Dimension | Height"
+              },
+              "help": {
+                "ar": "Signatures"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "عرض خط التوقيع",
+                "en": "Signature Line Width"
+              },
+              "help": {
+                "ar": "Signatures"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "ePad Ink",
+                "en": "ePad Ink"
+              },
+              "help": {
+                "ar": "Signatures"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Use Scanner In Fields",
+                "en": "Use Scanner In Fields"
+              },
+              "help": {
+                "ar": "Use Scanner In Fields"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استخدم التحميل العادي افتراضًيا",
+                "en": "Use Normal Upload By Default"
+              },
+              "help": {
+                "ar": "Use Scanner In Fields"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "— Field Styles أنماط الحقول"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "— Field Styles أنماط الحقول"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "للنوع",
+                "en": "For Type"
+              },
+              "help": {
+                "ar": "نوع الكيان الذي ينطبق عليه السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قائمة الأنواع",
+                "en": "Entity List"
+              },
+              "help": {
+                "ar": "قائمة مسماة من أنواع الكيانات، فيغطي السطر الواحد عدة أنواع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "On Field"
+              },
+              "help": {
+                "ar": "معّرف الحقل المراد ضبط نمطه."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "اتجاه النص (Text Direction("
+              },
+              "help": {
+                "ar": "يفرض على الحقل نفسه أن ُيقرأ من اليمين لليسار أو من اليسار لليمين RTL /).)LTR"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "اتجاه الاقتراحات (Suggestion Direction("
+              },
+              "help": {
+                "ar": "اتجاه قائمة الاقتراحات التي تظهر تحت الحقل أثناء الكتابة.)RTL / LTR)"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "اتجاه عمود القائمة (List Column Direction("
+              },
+              "help": {
+                "ar": "اتجاه عمود هذا الحقل في شاشات المطالعة والجداول.)RTL / LTR)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لغة الإدخال الثابتة",
+                "en": "Fixed Input Language"
+              },
+              "help": {
+                "ar": "يفرض لغة الإدخال عربية أو إنجليزية مهما كانت لوحة مفاتيح المستخدم."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "حالة الأحرف الثابتة",
+                "en": "Fixed Letter Case"
+              },
+              "help": {
+                "ar": "يترك النص كما ُكتب (الكل)، أو يفرض حروفًا صغيرة أو حروفًا كبيرة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إظهار ككلمة مرور",
+                "en": "Show As Password"
+              },
+              "help": {
+                "ar": "يرسم القيمة نجومًا بدل نص مقروء."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لون النص",
+                "en": "Foreground Colour"
+              },
+              "help": {
+                "ar": "لون النص داخل الحقل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "لون الخلفية",
+                "en": "Background Colour"
+              },
+              "help": {
+                "ar": "لون خلفية الحقل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تعطيل مزّود الاقتراحات",
+                "en": "Disable Suggestion Provider"
+              },
+              "help": {
+                "ar": "يوقف قائمة الاقتراحات أثناء الكتابة لهذا الحقل."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم الانتقال للتالي بمفتاح Enter",
+                "en": "Do Not Go To Next With Enter"
+              },
+              "help": {
+                "ar": "ضغط Enter ُيبقي المؤشر في هذا الحقل بدل القفز إلى الحقل التالي."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "الحقول النصية المحوله الي روابط (Text To Link Fi"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "الحقول النصية المحوله الي روابط (Text To Link Fi"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "للنوع",
+                "en": "For Type"
+              },
+              "help": {
+                "ar": "نوع الكيان الذي ينطبق عليه السطر (العميل مثلًا)."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قائمة الأنواع Entity( )List"
+              },
+              "help": {
+                "ar": "قائمة مسماة من أنواع الكيانات، فيغطي السطر الواحد عدة أنواع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "On Field"
+              },
+              "help": {
+                "ar": "الحقل النصي المراد تحويله إلى رابط."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الرابط Link( (Type"
+              },
+              "help": {
+                "ar": "ماذا يفعل الضغط: رابط (URL( يفتح العنوان، ورقم هاتف )Phone Number) يعرض إجراء اتصال أو واتساب، وبريد إلكتروني )E-mail) يفتح برنامج البريد."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "ليست حقول ألوان (Not Color Fields)"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "ليست حقول ألوان (Not Color Fields)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "للنوع",
+                "en": "For Type"
+              },
+              "help": {
+                "ar": "نوع الكيان الذي ينطبق عليه السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قائمة الأنواع",
+                "en": "Entity List"
+              },
+              "help": {
+                "ar": "قائمة مسماة من أنواع الكيانات، فيغطي السطر الواحد عدة أنواع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "On Field"
+              },
+              "help": {
+                "ar": "الحقل الذي يجب ألا ُيرسم مربع لون."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "— Signatures التوقيعات"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "— Signatures التوقيعات"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "للنوع",
+                "en": "For Type"
+              },
+              "help": {
+                "ar": "نوع الكيان الذي ينطبق عليه السطر (مستند تسليم مثلًا)."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قائمة الأنواع",
+                "en": "Entity List"
+              },
+              "help": {
+                "ar": "قائمة مسماة من أنواع الكيانات، فيغطي السطر الواحد عدة أنواع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "On Field"
+              },
+              "help": {
+                "ar": "حقل المرفق أو الحقل الثنائي الذي يصير حقل توقيع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العرض",
+                "en": "Width"
+              },
+              "help": {
+                "ar": "عرض لوحة التوقيع."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الارتفاع",
+                "en": "Height"
+              },
+              "help": {
+                "ar": "ارتفاع لوحة التوقيع."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "سمك خط التوقيع",
+                "en": "Signature Line Width"
+              },
+              "help": {
+                "ar": "سماكة أثر القلم."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صورة الخلفية",
+                "en": "Background Image"
+              },
+              "help": {
+                "ar": "صورة ُترسم خلف التوقيع — سطر توقيع مسّط ر، أو إطار الشركة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حبر ePad",
+                "en": "ePad Ink"
+              },
+              "help": {
+                "ar": "يلتقط التوقيع من جهاز لوحة توقيع موصول بدل اللوحة التي على الشاشة."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sbe3e5f5",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

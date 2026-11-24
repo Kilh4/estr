@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Minimal in-repo test runner. Temporary: nuget.org (xUnit) was not reachable in session 1.
+    Tracked as TD-001; replace with xUnit + Testcontainers when NuGet is allowed. Tests keep the same names.
+  -->
+</Project>

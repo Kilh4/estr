@@ -1,0 +1,746 @@
+{
+  "id": "legacy.basic.s72296d7",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "التقارير والطباعة",
+    "en": ""
+  },
+  "group": "الإعدادات العامة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "نسق المطالعة",
+                "en": "Viewing Format"
+              },
+              "help": {
+                "ar": "العرض والطباعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Use Ledger Calendar For Year Start And End In Reports",
+                "en": "Use Ledger Calendar For Year Start And End In Reports"
+              },
+              "help": {
+                "ar": "العرض والطباعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بطباعة المسودات",
+                "en": "Allow Printing Drafts"
+              },
+              "help": {
+                "ar": "العرض والطباعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بطباعة المستندات التي تنتظر الموافقة",
+                "en": "Allow Printing Awaiting Approval Records"
+              },
+              "help": {
+                "ar": "العرض والطباعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "فتح الطباعة في نافذة جديدة",
+                "en": "Open Print In Browser Window"
+              },
+              "help": {
+                "ar": "العرض والطباعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الطباعة باستخدام تطبيق الطباعة المباشرة",
+                "en": "Print Using Nama Server"
+              },
+              "help": {
+                "ar": "العرض والطباعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إخفاء كود المستندات في سجل تطبيق الطباعة المباشرة",
+                "en": "Do Not Show Document Code In Nama Server Printing Log"
+              },
+              "help": {
+                "ar": "العرض والطباعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "استعمال الكود كإسم لملف الطباعه",
+                "en": "use Entity Code As File Name"
+              },
+              "help": {
+                "ar": "العرض والطباعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Use Adobe Syntax For PDF Printing",
+                "en": "Use Adobe Syntax For PDF Printing"
+              },
+              "help": {
+                "ar": "العرض والطباعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Use Legacy Printing Code In PDF",
+                "en": "Use Legacy Printing Code In PDF"
+              },
+              "help": {
+                "ar": "العرض والطباعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Reports Footer Note 1",
+                "en": "Reports Footer Note 1"
+              },
+              "help": {
+                "ar": "محتوى التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Reports Footer Note 2",
+                "en": "Reports Footer Note 2"
+              },
+              "help": {
+                "ar": "محتوى التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عرض اسم الشركه بديل عن اللوجو في ال GUI الجديد",
+                "en": "Show Company Name Next To Logo In New GUI"
+              },
+              "help": {
+                "ar": "يعرض اسم الشركة بدلًا من الشعار في الشريط العلوي لواجهة الويب القديمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "استعمال لوجو هذه الشركة عند الدخول بالعام",
+                "en": "Use This Legal Entity Logo For Public"
+              },
+              "help": {
+                "ar": "محتوى التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "استعمال لوجو شركة السند عند طباعة نموذج الشاشة",
+                "en": "Use Document LegalEntity Logo When Print Form"
+              },
+              "help": {
+                "ar": "محتوى التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "البحث عن لوجو الشركة في مدخلات التقرير عند الدخول بالشركة عام",
+                "en": "Search LegalEntity Logo In Report Parameters When Public Leg"
+              },
+              "help": {
+                "ar": "محتوى التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بتغيير التقرير النظامي الي غير نظامي",
+                "en": "Allow Change System Report To Non System"
+              },
+              "help": {
+                "ar": "تعريفات التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تحديث تقرير غير نظامي ولكن له كود تقرير نظامي",
+                "en": "Do Not Update Report Not A System Report But Have Same Code "
+              },
+              "help": {
+                "ar": "تعريفات التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "جلب التقارير المعتمدة فقط عند تحديث تقارير النظام",
+                "en": "Get Reviewed And Approved Reports Only When Update System Re"
+              },
+              "help": {
+                "ar": "تعريفات التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "اظهار الذمم التالية فقط في مدخل نوع الذمة بالتقارير",
+                "en": "Show Only These Subsidiary Types In Reports Subsidiary Type "
+              },
+              "help": {
+                "ar": "أنواع الذمم في مدخلات التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الذمة",
+                "en": "Subsidiary Type"
+              },
+              "help": {
+                "ar": "أنواع الذمم في مدخلات التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تعديل الشركة المختارة",
+                "en": "Override Selected LegalEntity"
+              },
+              "help": {
+                "ar": "مدخلات المحددات في التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تعديل القطاع المختار",
+                "en": "Override Selected Sector"
+              },
+              "help": {
+                "ar": "مدخلات المحددات في التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تعديل الفرع المختار",
+                "en": "Override Selected Branch"
+              },
+              "help": {
+                "ar": "مدخلات المحددات في التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تعديل الادارة المختارة",
+                "en": "Override Selected Department"
+              },
+              "help": {
+                "ar": "مدخلات المحددات في التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تعديل المجموعة التحليلية المختارة",
+                "en": "Override Selected AnalysisSet"
+              },
+              "help": {
+                "ar": "مدخلات المحددات في التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "تسجيل أداء التقارير في قاعدة البيانات",
+                "en": "Log Report Performance To DB"
+              },
+              "help": {
+                "ar": "تسجيل تشغيل التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "تخزين مدخلات التقارير في قاعدة البيانات عند التشغيل",
+                "en": "Log Report Parameters To DB When Running"
+              },
+              "help": {
+                "ar": "تسجيل تشغيل التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Log Report Exports To DB",
+                "en": "Log Report Exports To DB"
+              },
+              "help": {
+                "ar": "تسجيل تشغيل التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Log Forms To Report Log",
+                "en": "Log Forms To Report Log"
+              },
+              "help": {
+                "ar": "تسجيل تشغيل التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "إضافة تشغيل التقارير إلى سجل التعديل",
+                "en": "Add Report Runs To Action History"
+              },
+              "help": {
+                "ar": "تسجيل تشغيل التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "إضافة التصدير إلى سجل التعديل",
+                "en": "Add Export Action To Action History"
+              },
+              "help": {
+                "ar": "تسجيل تشغيل التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Currency Pattern In Reports",
+                "en": "Currency Pattern In Reports"
+              },
+              "help": {
+                "ar": "صيغ عرض القيم في التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Quantity Pattern In Reports",
+                "en": "Quantity Pattern In Reports"
+              },
+              "help": {
+                "ar": "صيغ عرض القيم في التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Rate Pattern In Reports",
+                "en": "Rate Pattern In Reports"
+              },
+              "help": {
+                "ar": "صيغ عرض القيم في التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Percent Pattern In Reports",
+                "en": "Percent Pattern In Reports"
+              },
+              "help": {
+                "ar": "صيغ عرض القيم في التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Date Pattern In Reports",
+                "en": "Date Pattern In Reports"
+              },
+              "help": {
+                "ar": "صيغ عرض القيم في التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Date Time Pattern In Reports",
+                "en": "Date Time Pattern In Reports"
+              },
+              "help": {
+                "ar": "صيغ عرض القيم في التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Time Pattern In Reports",
+                "en": "Time Pattern In Reports"
+              },
+              "help": {
+                "ar": "صيغ عرض القيم في التقارير"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "تخمين نوع الخلية",
+                "en": "Detect Cell Type"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "خلفية بيضاء",
+                "en": "White Background"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع دمج السطور",
+                "en": "Prevent Row Span"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل إطار الخلايا",
+                "en": "Ignore Cell Border"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل خلفية الخلايا",
+                "en": "Ignore Cell Background"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل الرسومات",
+                "en": "Ignore Graphics"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "بدون مسافات بين السطور",
+                "en": "Remove Empty Space Between Rows"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "بدون مسافات بين الأعمدة",
+                "en": "Remove Empty Space Between Columns"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حذف رأس الصفحة",
+                "en": "Remove Page Header"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم حذف رأس أول صفحة",
+                "en": "Do Not Remove First Page Header"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حذف ذيل الصفحة",
+                "en": "Remove Page Footer"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "حذف رأس الأعمدة",
+                "en": "Remove Column Header"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حذف عنوان التقرير",
+                "en": "Remove Report Title"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعمال نسخة المسودة عند التصدير",
+                "en": "Export Draft Version"
+              },
+              "help": {
+                "ar": "التصدير إلى إكسل"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s72296d7",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,51 @@
+{
+  "id": "legacy.inventory.s1edc550",
+  "module": "inventory",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات متابعة الكميات",
+    "en": "Quantity Tracking"
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "متابعة كميات هذا المستند (Tracking This Document"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "تتبع الكميات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "حقول متابعة الكميات"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s1edc550",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,249 @@
+{
+  "id": "legacy.basic.s8a60601",
+  "module": "basic",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "صلاحيات الحقول والصفحات والقوائم",
+    "en": ""
+  },
+  "group": "الصلاحيات والأمان",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الحقول (Field Settings)"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "الحقول (Field Settings)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع / قائمة الأنواع"
+              },
+              "help": {
+                "ar": "الأنواع التي يسري عليها السطر. اتركهما فارغين ليسري على الجميع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "Field"
+              },
+              "help": {
+                "ar": "معرف الحقل المراد التحكم فيه. استخدم  كرمز عام يشمل كل حقول النوع المستهدف."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع التحكم",
+                "en": "Control Type"
+              },
+              "help": {
+                "ar": "— Normal بلا قيود؛ — Disabled الحقل ظاهر لكنه للقراءة فقط؛ — InVisible الحقل يختفي من الشاشة كليًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تطبق عند: جديد / تعديل / مسودة"
+              },
+              "help": {
+                "ar": "ثلاث علامات تحدد متى يسري القيد. فّعل الثلاثة (أو اترك الافتراضي ) ليسري دائمًا؛ أو فّعل تعديل وحدها ليتمكن المستخدم من تعبئة الحقل عند الإنشاء دون تغييره لاحقًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع ادراج سطر / منع حذف سطر / منع نسخ سطر"
+              },
+              "help": {
+                "ar": "عندما يكون \"الحقل\" جدول تفاصيل (مثل بنود الفاتورة)، تمنع هذه الأعمدة إضافة سطور أو حذفها أو نسخها في ذلك الجدول — بمعزل عن قابلية تعديل السطور الموجودة."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "صلاحيات الصفحات (Page Security)"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "صلاحيات الصفحات (Page Security)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع / قائمة الأنواع"
+              },
+              "help": {
+                "ar": "الأنواع التي يسري عليها السطر (أحدهما مطلوب هنا — لا يوجد سطر عام شامل)."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "اسم الصفحة",
+                "en": "Page Name"
+              },
+              "help": {
+                "ar": "معرف الصفحة — أو ببساطة رقم الصفحة كما يراها المستخدم )1، 2،.)...3"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع التحكم",
+                "en": "Control Type"
+              },
+              "help": {
+                "ar": "— Disabled تفتح الصفحة للقراءة فقط؛ — InVisible ُتخفى الصفحة؛ — Normal بلا قيود صراحًة."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "صلاحيات مطالعة القوائم (List View Security)"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "صلاحيات مطالعة القوائم (List View Security)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع / قائمة الأنواع"
+              },
+              "help": {
+                "ar": "الأنواع التي يسري عليها السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معرف العرض",
+                "en": "List View ID"
+              },
+              "help": {
+                "ar": "معرف شاشة العرض."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "سماح - منع",
+                "en": "Allow / Prevent"
+              },
+              "help": {
+                "ar": "هل شاشة العرض المستهدفة مسموحة أم ممنوعة."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s8a60601",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

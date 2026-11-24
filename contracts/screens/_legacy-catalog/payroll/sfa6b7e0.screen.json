@@ -1,0 +1,375 @@
+{
+  "id": "legacy.payroll.sfa6b7e0",
+  "module": "payroll",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "سند إدخال رصيد أجازة إفتتاحية",
+    "en": ""
+  },
+  "group": "الأجازات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "مصير الرصيد المتبقي وتأثيره على الراتب"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "سياسة ترحيل الأجازة",
+                "en": "Vacation Transfer Policy"
+              },
+              "help": {
+                "ar": "ماذا يحدث للأيام غير المستهلكة عند نهاية العام: تجاهل — Ignored( تضيع ببساطة (، تعويض — Repaid( ُتصرف نقدًا، انظر تعويض ونقل الأجازات (، أو ترحيل — Migrated( ُتضاف إلى رصيد العام التالي (."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الترحيل بحد أدني من المستهلك سنويا",
+                "en": "Minimum Consumed Days Per Year"
+              },
+              "help": {
+                "ar": "حد أدنى لعدد الأيام التي يجب استهلاكها فعليًا قبل السماح بترحيل أو تعويض الباقي."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بتعدى رصيد الاجازة",
+                "en": "No Max Limit (Allow Over Balance)"
+              },
+              "help": {
+                "ar": "يسمح لرصيد هذا النوع من الأجازة بأن يصبح سالبًا بلا أي حد، أي يتخطى النظام فحص الرصيد تمامًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بتعدى رصيد الاجازه بمدة (أيام)",
+                "en": "Allowed Days For Balance Exceed"
+              },
+              "help": {
+                "ar": "عدد الأيام التي ُيسمح للرصيد أن يصل إليها بالسالب. ُيعمل به والخيار السابق غير مفّعل، فإذا ُفّعل الخيار السابق فلا يوجد حد أصلًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "بدون مرتب و يخصم من نهاية الخدمة",
+                "en": "Without Salary Deducted From Termination"
+              },
+              "help": {
+                "ar": "تعتبر هذه أجازة بدون مرتب، وأيامها ُتخصم فعلًا من حساب مكافأة نهاية الخدمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "بدون مرتب ولا يخصم من نهاية الخدمة",
+                "en": "Without Salary Not Deducted From Termination"
+              },
+              "help": {
+                "ar": "أجازة بدون مرتب لكنها لا تؤثر على حساب المكافأة."
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "استقطاع نسبة من المفردات",
+                "en": "Deduct Percentage From Salary Components"
+              },
+              "help": {
+                "ar": "بدلًا من خصم اليوم بالكامل أو عدم خصمه إطلاقًا، ُتخصم نسبة فقط من مفردات رواتب معينة — ُتعَّرف في جدول استقطاع نسبة من المفردات Deduction Percentage(.)Lines"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المفردات الواجب تجاهلها مع الاجازه بدون مرتب",
+                "en": "Discard Components"
+              },
+              "help": {
+                "ar": "مفردات الراتب التي يتم تجاهلها ببساطة (لا خصم ولا صرف ) أثناء هذه الأجازة بدون مرتب."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "سند إدخال رصيد أجازة إفتتاحية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "الفترة / التاريخ الفعلي",
+                "en": "Period / Value Date"
+              },
+              "help": {
+                "ar": "فترة الموارد البشرية والتاريخ الذي ُيعتبر هذا الرصيد الافتتاحي قائمًا منه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "التفاصيل — الموظف",
+                "en": "Employee"
+              },
+              "help": {
+                "ar": "الموظف الذي يحدد هذا السطر رصيدًا له."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "التفاصيل — نوع الأجازة",
+                "en": "Vacation Type"
+              },
+              "help": {
+                "ar": "نوع الأجازة الذي يحدد هذا السطر رصيده."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التفاصيل — من تاريخ",
+                "en": "From Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي ُيعتبر الرصيد ساريًا منه (له صلة بسياسات الاستحقاق )."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "التفاصيل — الرصيد الحالي",
+                "en": "Current Balance"
+              },
+              "help": {
+                "ar": "عدد أيام الرصيد الافتتاحي المقّيد للموظف من هذا النوع."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sfa6b7e0",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

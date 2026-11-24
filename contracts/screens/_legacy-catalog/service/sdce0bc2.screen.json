@@ -1,0 +1,474 @@
+{
+  "id": "legacy.service.sdce0bc2",
+  "module": "service",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "ملف المنتج",
+    "en": ""
+  },
+  "group": "إعداد الورشة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الكود، المجموعة، الاسم العربي، الاسم الإنجليزي",
+                "en": "Code, Group, Name1, Name2"
+              },
+              "help": {
+                "ar": "بيانات التعريف. VEH-2031. و name1 هو الاسم العربي و name2 الإنجليزي."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الرقم المسلسل",
+                "en": "Serial Number"
+              },
+              "help": {
+                "ar": "رقم الشاسيه بوصفه مسلسل المركبة."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الرقم المسلسل الثاني",
+                "en": "Second Serial"
+              },
+              "help": {
+                "ar": "معّرف ثاٍن عند الحاجة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الماركة / الموديل",
+                "en": "Item Brand / Item Model"
+              },
+              "help": {
+                "ar": "ناوا / سيف ٦٫١. وهذان الحقلان يقودان أسعار أجرة العمل وفترات الصيانة — انظر الماركات والموديلات."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "سنة الموديل",
+                "en": "Production Year"
+              },
+              "help": {
+                "ar": "٣٢٠٢."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الحالة",
+                "en": "Status"
+              },
+              "help": {
+                "ar": "للقراءة فقط. أين وصلت السيارة في زيارتها — انظر أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "اللون",
+                "en": "Color"
+              },
+              "help": {
+                "ar": "فضي."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مقدم آخر طلب / جهة اتصال مقدم اخر طلب",
+                "en": "Last Requester / Last Requester Contact"
+              },
+              "help": {
+                "ar": "يملؤهما النظام من أحدث طلب خدمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المالك الحالي",
+                "en": "Current Car Owner"
+              },
+              "help": {
+                "ar": "فهد العتيبي. الطرف الذي تتعامل معه الورشة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المالك الأصلي / جهة اتصال العميل",
+                "en": "Initial Car Owner / Customer Contact"
+              },
+              "help": {
+                "ar": "من امتلكها أوًلا، وجهة الاتصال."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "شركة التأمين",
+                "en": "Insurance Company"
+              },
+              "help": {
+                "ar": "وفاء للتأمين — الطرف وراء حصة التأمين في أي شغل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "شركه الضمان",
+                "en": "Warranty company"
+              },
+              "help": {
+                "ar": "برنامج ضمان ناوا — الطرف وراء حصة الضمان."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تفاصيل المنتج"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم الشاسيه",
+                "en": "Chassis No"
+              },
+              "help": {
+                "ar": "رقم الشاسيه مرة أخرى، في كتلة التفاصيل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "ارقام اللوحة / حروف اللوحة",
+                "en": "Car Plate Numbers / Characters"
+              },
+              "help": {
+                "ar": "اللوحة ُتكتب على جزأين."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم لوحة السيارة",
+                "en": "Car Plate Number"
+              },
+              "help": {
+                "ar": "محسوب — الأرقام والحروف موصولة بمسافة. لا تكتب فيه."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم المحرك",
+                "en": "Engine No"
+              },
+              "help": {
+                "ar": ". S16-224471"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "ناقل الحركة",
+                "en": "Gear Box"
+              },
+              "help": {
+                "ar": "عادي، أوتوماتيك، وهكذا."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود المورد",
+                "en": "Supplier Code"
+              },
+              "help": {
+                "ar": "مرجع المورد الخاص بالمركبة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مجموعة المحلقات",
+                "en": "Accessories"
+              },
+              "help": {
+                "ar": "مجموعة الملحقات (Accessories Kit) التي جاءت مع المركبة. ومجموعات الملحقات ملف صغير في مركز خدمة ← الملفات ← مجموعة ملحقات: كود واسم وحتى خمسة مرفقات — صور أو قائمة بمحتويات المجموعة. وُتنسخ المجموعة إلى مستندات الشغل وأذونات الخروج التي ُتفتح للمركبة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قراءة العداد السابقة / تاريخها",
+                "en": "Last Odometer / Date"
+              },
+              "help": {
+                "ar": "٠٠٦٬١٤ في ١ يناير ٦٢٠٢."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قراءة العداد الحالية / تاريخها",
+                "en": "Current Odometer / Date"
+              },
+              "help": {
+                "ar": "٠٠٣٬٥٤ في ٣ مارس ٦٢٠٢."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الفرق بين القراءة الحالية وأخر قراءة",
+                "en": "Difference Between Current and Last OdoMeter"
+              },
+              "help": {
+                "ar": "٠٠٧٬٣ كم."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "متوسط استهلاك الكيلومتر يوميا",
+                "en": "Average KM Daily Consumption"
+              },
+              "help": {
+                "ar": "محسوب — ٠٠٧٬٣ ÷ ١٦ يوًما = ٧٫٠٦ كم/يوم."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حملة الإستدعاء",
+                "en": "Recall Campaign"
+              },
+              "help": {
+                "ar": "حملة الاستدعاء التي ُخدمت المركبة في إطارها. يملؤه أي مستند ورشة معتمد يسّمي حملًة إن كان فارغًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "كيلومتر الضمان",
+                "en": "Insurance Kilometer"
+              },
+              "help": {
+                "ar": "حد الكيلومترات على التغطية."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ بداية التأمين / فترة التأمين / تاريخ انتهاء الضمان",
+                "en": "Insurance Start Date / Period / End Date"
+              },
+              "help": {
+                "ar": "نافذة التغطية."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الماركة / الموديل / سنة الموديل",
+                "en": "Item Brand / Item Model / Production Year"
+              },
+              "help": {
+                "ar": "مكّررة هنا للتيسير — بالقيم نفسها في الكتلة أعلاه."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "عقد خدمة / حالة العقد",
+                "en": "Service Contract / Status"
+              },
+              "help": {
+                "ar": "يملؤهما النظام حين تكون المركبة على عقد."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sdce0bc2",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

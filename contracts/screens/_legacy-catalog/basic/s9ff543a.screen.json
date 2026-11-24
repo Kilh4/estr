@@ -1,0 +1,658 @@
+{
+  "id": "legacy.basic.s9ff543a",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "الترقيم التلقائي للملفات",
+    "en": ""
+  },
+  "group": "أعدادات الحقول و الشاشات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "التكويد الآلي",
+                "en": "Automatic Coding"
+              },
+              "help": {
+                "ar": "اختيار السطر الذي ُينَّفذ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المعايير",
+                "en": "Criteria"
+              },
+              "help": {
+                "ar": "اختيار السطر الذي ُينَّفذ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معيار عدم التفيذ",
+                "en": "Reversed Criteria Definition"
+              },
+              "help": {
+                "ar": "اختيار السطر الذي ُينَّفذ"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تطبيق عند التوافق مع الاستعلام",
+                "en": "Apply When Query"
+              },
+              "help": {
+                "ar": "اختيار السطر الذي ُينَّفذ"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع التطبيق عند التوافق مع الاستعلام",
+                "en": "Do Not Apply When Query"
+              },
+              "help": {
+                "ar": "اختيار السطر الذي ُينَّفذ"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "صيغة حساب الكود",
+                "en": "Code Calculation Formula"
+              },
+              "help": {
+                "ar": "أعمدة الصيغ"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "صيغة حساب الاسم العربي",
+                "en": "Name1 Calculation Formula"
+              },
+              "help": {
+                "ar": "أعمدة الصيغ"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "صيغة حساب الاسم الإنجليزي",
+                "en": "Name2 Calculation Formula"
+              },
+              "help": {
+                "ar": "أعمدة الصيغ"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "صيغه الكود البديل",
+                "en": "Alternate Code Formula"
+              },
+              "help": {
+                "ar": "أعمدة الصيغ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صيغة تكويد اسم 1 للون والمقاس",
+                "en": "Name 1 Encoding Formula For Colour And Size"
+              },
+              "help": {
+                "ar": "أعمدة الصيغ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صيغة تكويد اسم 2 للون والمقاس",
+                "en": "Name 2 Encoding Formula For Colour And Size"
+              },
+              "help": {
+                "ar": "أعمدة الصيغ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صيغة تكويد اسم 1 للاصدارة",
+                "en": "Name 1 Encoding Formula For Revision"
+              },
+              "help": {
+                "ar": "أعمدة الصيغ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صيغة تكويد اسم 2 للاصدارة",
+                "en": "Name 2 Encoding Formula For Revision"
+              },
+              "help": {
+                "ar": "أعمدة الصيغ"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بادئة حساب التسلسل",
+                "en": "Code Sequence Prefix"
+              },
+              "help": {
+                "ar": "أعمدة الصيغ"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "طول لاحقة الكود",
+                "en": "Code Suffix Length"
+              },
+              "help": {
+                "ar": "أعمدة الصيغ"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "أعمدة الصيغ"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "أعمدة الصيغ"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "صيغة حساب الكود",
+                "en": "Code Calculation Formula"
+              },
+              "help": {
+                "ar": "يبني كود السجل — الجزء الثابت الذي يسبق الرقم المتسلسل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Code Validity Query",
+                "en": "Skip code if 1 is returned, and calculate next"
+              },
+              "help": {
+                "ar": "استعلام يفحص الكود الذي ُحسب للتو ويرفضه، فُيجَّرب الرقم التالي."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "صيغة حساب الاسم العربي",
+                "en": "Name1 Calculation Formula"
+              },
+              "help": {
+                "ar": "يبني الاسم العربي."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "صيغة حساب الاسم الإنجليزي",
+                "en": "Name2 Calculation Formula"
+              },
+              "help": {
+                "ar": "يبني الاسم الإنجليزي."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "صيغه الكود البديل",
+                "en": "Alternate Code Formula"
+              },
+              "help": {
+                "ar": "يبني الكود البديل في الملفات التي تحتوي عليه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بادئة حساب التسلسل",
+                "en": "Code Sequence Prefix"
+              },
+              "help": {
+                "ar": "تحدد أي عّداد ُيؤخذ منه الرقم التالي."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "طول لاحقة الكود",
+                "en": "Code Suffix Length"
+              },
+              "help": {
+                "ar": "عدد الخانات التي ُيستكمل بها الرقم المتسلسل."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "أول رقم في لاحقة الكود",
+                "en": "Suffix First Number"
+              },
+              "help": {
+                "ar": "الرقم الذي يبدأ منه العّداد."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تحديث الكود مع التعديل",
+                "en": "Do Not Reset Code With Update"
+              },
+              "help": {
+                "ar": "ُيبقي الكود الحالي بدًلا من إعادة حسابه عند تعديل السجل."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "كود عميل متسلسل مسبوق بكود الفرع"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "كود عميل متسلسل مسبوق بكود الفرع"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "للنوع"
+              },
+              "help": {
+                "ar": "عميل"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "صيغة حساب الكود"
+              },
+              "help": {
+                "ar": "-}branch.code{"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بادئة حساب التسلسل"
+              },
+              "help": {
+                "ar": "(فارغة — الكود المحسوب هو العّداد)"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "طول لاحقة الكود"
+              },
+              "help": {
+                "ar": "5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "نفس الكود مع إضافة السنة"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "نفس الكود مع إضافة السنة"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "صيغة حساب الكود"
+              },
+              "help": {
+                "ar": "-}\"creationDate.$format.\"yyyy{-}branch.code{"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "طول لاحقة الكود"
+              },
+              "help": {
+                "ar": "5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "بناء الاسم مع الكود"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "بناء الاسم مع الكود"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "للنوع"
+              },
+              "help": {
+                "ar": "مخزن"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "صيغة حساب الكود"
+              },
+              "help": {
+                "ar": "-WH-{branch.code}"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "صيغة حساب الاسم العربي"
+              },
+              "help": {
+                "ar": "مخزن }branch.name1{"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "صيغة حساب الاسم الإنجليزي"
+              },
+              "help": {
+                "ar": "Warehouse }branch.name2{"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "طول لاحقة الكود"
+              },
+              "help": {
+                "ar": "3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "كود صنف مبني على تصنيفه"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "كود صنف مبني على تصنيفه"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "صيغة حساب الكود"
+              },
+              "help": {
+                "ar": "-}category1.code{"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "طول لاحقة الكود"
+              },
+              "help": {
+                "ar": "4"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "أول رقم في لاحقة الكود"
+              },
+              "help": {
+                "ar": "1"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "فُينشأ الصنف"
+              },
+              "help": {
+                "ar": "في التصنيف"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s9ff543a",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

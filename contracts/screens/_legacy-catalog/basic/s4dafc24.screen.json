@@ -1,0 +1,855 @@
+{
+  "id": "legacy.basic.s4dafc24",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "التكامل مع الأنظمة الخارجية والروابط العامة",
+    "en": ""
+  },
+  "group": "أعدادات الحقول و الشاشات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Integrator Config",
+                "en": "Integrator Config"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Integrator Id",
+                "en": "Integrator Id"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع المستند المنشأ",
+                "en": "Created Type"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "URL User ID",
+                "en": "URL User ID"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "URL Password",
+                "en": "URL Password"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Finder Query(Retriever(",
+                "en": "Finder Query)Retriever)"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Fields Map",
+                "en": "Fields Map"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Created Type Parameter",
+                "en": "Created Type Parameter"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Save As User",
+                "en": "Save As User"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Run Entity Flow",
+                "en": "Run Entity Flow"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Export Integrator",
+                "en": "Export Integrator"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Create Only (No-Updates(",
+                "en": "Create Only )No-Updates)"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Authenticate From URL User and Pass",
+                "en": "Authenticate From URL User and Pass"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Authenticate From Session",
+                "en": "Authenticate From Session"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Integrator URL",
+                "en": "Integrator URL"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Response Fields (CSV - write mode(",
+                "en": "Response Fields )CSV - write mode)"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Response Template (Tempo(",
+                "en": "Response Template )Tempo)"
+              },
+              "help": {
+                "ar": "Integrator Config"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Import Integrators",
+                "en": "Import Integrators"
+              },
+              "help": {
+                "ar": "Import Integrators"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الاستيراد",
+                "en": "Importing Type"
+              },
+              "help": {
+                "ar": "Import Integrators"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "إضافة",
+                "en": "Add"
+              },
+              "help": {
+                "ar": "Import Integrators"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تحديث",
+                "en": "Update"
+              },
+              "help": {
+                "ar": "Import Integrators"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل مراجع السجلات الغير موجودة",
+                "en": "Ignore not found references"
+              },
+              "help": {
+                "ar": "Import Integrators"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المتابعة عند حدوث خطأ",
+                "en": "Continue On Errors"
+              },
+              "help": {
+                "ar": "Import Integrators"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حذف المسافات الزائدة",
+                "en": "Trim Extra Spaces"
+              },
+              "help": {
+                "ar": "Import Integrators"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحفظ كمسودة",
+                "en": "Save As Draft"
+              },
+              "help": {
+                "ar": "Import Integrators"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "استعمال محددات المستخدم اثناء الاستيراد",
+                "en": "Use User Dimensions While Importing"
+              },
+              "help": {
+                "ar": "Import Integrators"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Invoice Retriever Lines",
+                "en": "Invoice Retriever Lines"
+              },
+              "help": {
+                "ar": "Invoice Retriever Lines"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "طباعة بنموذج الطباعة المعرف بالنظام",
+                "en": "Print Using System Defined Printing Form"
+              },
+              "help": {
+                "ar": "Invoice Retriever Lines"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تعريف التقرير",
+                "en": "Report Definition"
+              },
+              "help": {
+                "ar": "Invoice Retriever Lines"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع",
+                "en": "Entity Type"
+              },
+              "help": {
+                "ar": "Invoice Retriever Lines"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قائمة الأنواع",
+                "en": "Entity Type List"
+              },
+              "help": {
+                "ar": "Invoice Retriever Lines"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الصيغة",
+                "en": "Output Format"
+              },
+              "help": {
+                "ar": "Invoice Retriever Lines"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Save Files In Folder",
+                "en": "Save Files In Folder"
+              },
+              "help": {
+                "ar": "Invoice Retriever Lines"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "URL Prefix",
+                "en": "URL Prefix"
+              },
+              "help": {
+                "ar": "Invoice Retriever Lines"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Do Not Cache",
+                "en": "Do Not Cache"
+              },
+              "help": {
+                "ar": "Invoice Retriever Lines"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "— Integrator Config إعدادات المتكاملات"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Integrator Id"
+              },
+              "help": {
+                "ar": "إلزامي. اسم المنفذ. يظهر داخل العنوان الذي يستدعيه النظام الخارجي، ولذلك يجب أن يكون فريدًا على مستوى النظام كله."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Save As User"
+              },
+              "help": {
+                "ar": "مستخدم نما الذي ُيحفظ السجل باسمه. كل ما يفعله المنفذ يتم بصلاحيات هذا المستخدم."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "URL User ID"
+              },
+              "help": {
+                "ar": "اسم المستخدم الذي يجب أن يرسله المستدعي داخل العنوان."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "URL Password"
+              },
+              "help": {
+                "ar": "كلمة السر التي يجب أن يرسلها المستدعي داخل العنوان."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Authenticate From URL User and Pass"
+              },
+              "help": {
+                "ar": "المستدعي يرسل بيانات دخول نما حقيقية داخل العنوان بدلًا من استعمال العمودين السابقين."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Authenticate From Session"
+              },
+              "help": {
+                "ar": "المستدعي مسّجل دخوله بالفعل إلى نما في نفس المتصفح، وُتستعمل تلك الجلسة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Integrator URL"
+              },
+              "help": {
+                "ar": "يملؤه النظام. هذا هو العنوان الذي تسّلمه للنظام الخارجي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Response Fields",
+                "en": "CSV - write mode"
+              },
+              "help": {
+                "ar": "حقول السجل المحفوظ التي ُتعاد إلى المستدعي، مفصولة بفواصل."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع المستند المنشأ",
+                "en": "Created Type"
+              },
+              "help": {
+                "ar": "نوع السجل الذي ينشئه المنفذ — أمر بيع، عميل، صرف مخزني، وهكذا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Created Type Parameter"
+              },
+              "help": {
+                "ar": "قيمة إضافية ُتمَّرر مع النوع، حين لا يكفي النوع وحده لتحديد ما ُيبنى."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Finder Query",
+                "en": "Retriever"
+              },
+              "help": {
+                "ar": "استعلام يبحث عن سجل قائم يطابق البيانات الواردة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Fields Map"
+              },
+              "help": {
+                "ar": "يصف كيف ُتسقط القيم الواردة على حقول السجل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Response Template",
+                "en": "Tempo"
+              },
+              "help": {
+                "ar": "يصوغ الرد الُمعاد إلى المستدعي، وُيكتب بلغة.Tempo"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "إغلاق نافذة المتصفح بعد الانتهاء Close( )Browser",
+                "en": "Window"
+              },
+              "help": {
+                "ar": "للمنافذ التي ُتفتح في تبويب متصفح: يغلق التبويب عند انتهاء الاستدعاء."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Run Entity Flow"
+              },
+              "help": {
+                "ar": "يسّلم البيانات الواردة إلى مسار كيان بدلًا من ملء الحقول مباشرة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Export Integrator"
+              },
+              "help": {
+                "ar": "يجعل السطر منفذًا ُيصّدر البيانات إلى الخارج بدلًا من استقبالها."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Create Only",
+                "en": "No-Updates"
+              },
+              "help": {
+                "ar": "ُيسمح للمنفذ بإنشاء سجل جديد فقط، وُيمنع من المساس بسجل قائم."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "— Import Integrators متكاملات الاستيراد"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "— Import Integrators متكاملات الاستيراد"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Integrator Id"
+              },
+              "help": {
+                "ar": "إلزامي. اسم المنفذ، فريد على مستوى النظام كله."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "URL User ID / URL Password"
+              },
+              "help": {
+                "ar": "بيانات الدخول التي يرسلها المستدعي داخل العنوان."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Save As User"
+              },
+              "help": {
+                "ar": "مستخدم نما الذي ُتحفظ السجلات المستوردة باسمه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Authenticate From URL User and Pass / Authenticate From Session"
+              },
+              "help": {
+                "ar": "أسلوبا التحقق البديلان، كما سبق."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Integrator URL"
+              },
+              "help": {
+                "ar": "يملؤه النظام — العنوان الذي تسّلمه للنظام الخارجي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Response Fields",
+                "en": "CSV - write mode"
+              },
+              "help": {
+                "ar": "حقول كل سجل محفوظ التي ُتعاد. وإذا ُترك فارغًا ُيعاد الكود والمعّرف الداخلي."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الاستيراد",
+                "en": "Importing Type"
+              },
+              "help": {
+                "ar": "إلزامي JSON. أو إكسل — الصيغة التي سيرسلها المستدعي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "إضافة",
+                "en": "Add"
+              },
+              "help": {
+                "ar": "ُيسمح بإنشاء سجلات جديدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تحديث",
+                "en": "Update"
+              },
+              "help": {
+                "ar": "ُيسمح بتحديث السجلات القائمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل مراجع السجلات الغير موجودة",
+                "en": "Ignore not found references"
+              },
+              "help": {
+                "ar": "المرجع الذي يتعذر إيجاده ُيترك فارغًا بدلًا من إفشال السطر كله."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحفظ كمسودة",
+                "en": "Save As Draft"
+              },
+              "help": {
+                "ar": "ُتحفظ النتيجة كمسودة لمراجعتها بدلًا من اعتمادها."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s4dafc24",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

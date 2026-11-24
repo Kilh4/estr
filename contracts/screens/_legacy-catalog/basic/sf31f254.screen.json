@@ -1,0 +1,264 @@
+{
+  "id": "legacy.basic.sf31f254",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "المجموعات",
+    "en": "Master Groups"
+  },
+  "group": "المستندات والسجلات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "كتلة إعدادات صيغة التكويد للملفات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بادئة حساب التسلسل"
+              },
+              "help": {
+                "ar": "المفتاح الذي ُيَعّد الرقم الجاري بحسبه. واتركه فارًغا فيكون نص الكود المحسوب نفسه هو المفتاح."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "طول لاحقة الكود"
+              },
+              "help": {
+                "ar": "عدد الخانات التي ُيكَّمل إليها العّداد. وحّده الأقصى ٠٢."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "أول رقم في لاحقة الكود"
+              },
+              "help": {
+                "ar": "الرقم الذي تبدأ منه."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تحديث الكود مع التعديل",
+                "en": "Code Validity Query"
+              },
+              "help": {
+                "ar": "يترك كود السجلات التي سبق اعتمادها كما هو بدل إعادة حسابه. استعلام يرفض الرقم المرَّشح، فيجّرب النظام الذي يليه، ثم الذي يليه، حتى يكّف الاستعلام عن الانطباق."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ماذا تحمل المجموعة أيضً ا"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "القالب"
+              },
+              "help": {
+                "ar": "قالب قيم افتراضية ُيطَّبق على سجلات المجموعة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "فلترة الحقول"
+              },
+              "help": {
+                "ar": "فلترة حقول تحدد السجلات التي تعرضها حقول المرجع في سجلات المجموعة، ولا تخفي حقوًلا. والفلترة الآلية مرفوضة هنا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صلاحية المطالعة / التعديل / الاستخدام"
+              },
+              "help": {
+                "ar": "صلاحيات ُتنَس خ على السجلات التي تنضم إلى المجموعة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المحددات"
+              },
+              "help": {
+                "ar": "الشركة والقطاع والفرع والإدارة ومجموعة التحليل، ُتنَس خ على السجلات التي تنضم إلى المجموعة."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "المراجعة مع الحفظ كود مصلحة الضرائب"
+              },
+              "help": {
+                "ar": "تجعل سجلات المجموعة ُتراَجع مع اعتمادها. َّل يغّذي الفوترة الإلكترونية: فحين يكون إعداد المك ف الكود المبَّلغ. مضبوًط ا على أخذ كود نوع الصنف من المجموعة، فهذا هو"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حقول الحفظ الآلي"
+              },
+              "help": {
+                "ar": "تحفظ السجل آلًيا بمجرد تعبئة حقل بعينه، ثم تنقل المؤشر أو تضيف سطًرا في جدول."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sf31f254",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,371 @@
+{
+  "id": "legacy.hr.sbf8ff2e",
+  "module": "hr",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "مادة لائحة إدارية",
+    "en": ""
+  },
+  "group": "لائحة العمل",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "اللائحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي / الاسم الإنجليزي"
+              },
+              "help": {
+                "ar": "Arabic Name / English Name — اسم المخالفة الظاهر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مادة لائحة إدارية"
+              },
+              "help": {
+                "ar": "Violation List — المادة الأم التي ينتمي إليها البند."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المخالفة"
+              },
+              "help": {
+                "ar": "violation — وصف المخالفة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العقوبة"
+              },
+              "help": {
+                "ar": "Penalty — وصف العقوبة."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الغرامة المالية"
+              },
+              "help": {
+                "ar": "Financial Penalty — مبلغ غرامة ثابت (وعملته)."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الخصم من الراتب"
+              },
+              "help": {
+                "ar": "penalty From Salary — خصم من الراتب ُمعَّبر عنه بمدة زمنية (مثل خصم أجر يومين )."
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "من الراتب | %"
+              },
+              "help": {
+                "ar": "From Salary | percentage — عقوبة ُمعَّبر عنها كنسبة من الراتب."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مجموعة مفردات راتب / المفرد المستعمل…"
+              },
+              "help": {
+                "ar": "Component Group / Component …Used — مفرد الراتب الذي تظهر تحته العقوبة في سند الراتب."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "توقيع العقوبة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف"
+              },
+              "help": {
+                "ar": "Employee — الموظف الموَّقعة عليه العقوبة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "فترة الرواتب"
+              },
+              "help": {
+                "ar": "HR Period — فترة الرواتب التي تقع فيها العقوبة (وتحكم أيضًا حساب التكرار)."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على"
+              },
+              "help": {
+                "ar": "From Document — الطلب أو المستند الذي ُوِّلد منه هذا المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند"
+              },
+              "help": {
+                "ar": "Term — توجيه المستند الذي يوّفر حسابات القيد (انظر أدناه)."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مادة لائحة إدارية / بند مخالفة"
+              },
+              "help": {
+                "ar": "Violation List / Violation Item — المادة والبند المخاَلف (سطر لكل منهما)."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الغرامة المالية"
+              },
+              "help": {
+                "ar": "Financial Penalty — العقوبة المحسوبة للسطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالى الغرامة المالية"
+              },
+              "help": {
+                "ar": "Financial Penalty Total — إجمالي مبلغ عقوبة المستند."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "التصاعد المتدرّج حسب التكرار"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد مرات التكرار"
+              },
+              "help": {
+                "ar": "Repetition Count — رقم المرة التي ُتطَّبق منها هذه الدرجة (الأولى، الثانية، الثالثة …)."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "خلال"
+              },
+              "help": {
+                "ar": "During — النافذة التي ُتحسب خلالها مرات التكرار."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العقوبة"
+              },
+              "help": {
+                "ar": "Penalty — وصف عقوبة الدرجة."
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الغرامة المالية / الخصم من الراتب / من الراتب %"
+              },
+              "help": {
+                "ar": "Financial Penalty / penalty From Salary / % From Salary — المبالغ الأشّد لهذه الدرجة."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sbf8ff2e",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

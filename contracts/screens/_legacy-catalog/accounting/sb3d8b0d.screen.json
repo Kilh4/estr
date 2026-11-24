@@ -1,0 +1,136 @@
+{
+  "id": "legacy.accounting.sb3d8b0d",
+  "module": "accounting",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "توجيهات خطابات الضمان والاعتمادات البنكية",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "عنوان مجموعتي التغطية بالإنجليزية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "عنوان مجموعتي التغطية بالإنجليزية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مدين / دائن رسوم ضريبة 1 (سجل)"
+              },
+              "help": {
+                "ar": "يقّيد قيمة الضريبة 1 في المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مدين / دائن رسوم ضريبة 2 (سجل)"
+              },
+              "help": {
+                "ar": "يقّيد قيمة الضريبة 2 في المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سياسة الضريبة الضريبة قابلة للتعديل"
+              },
+              "help": {
+                "ar": "السياسة التي تملأ نسب الضريبة في المستند بحسب شركته وتاريخه. وبلا سياسة ُتصَّفر النسب. إذا ُترك غير مؤَّشر ُأعيد ضبط النسب من سياسة الضريبة في كل حفظ. وإذا ُأِّشر احُتفظ بالنسب التي أدخلها المستخدم."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sb3d8b0d",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

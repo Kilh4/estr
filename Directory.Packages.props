@@ -1,0 +1,9 @@
+<Project>
+  <!-- Central package versions. Every package added here needs a line in the PR saying why and its licence (constitution, constraints). -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Empty on purpose: nuget.org is not reachable from the build environment of session 1 (TD-001). -->
+  </ItemGroup>
+</Project>

@@ -1,0 +1,105 @@
+{
+  "id": "legacy.accounting.s78961e6",
+  "module": "accounting",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "توجيهات القروض والودائع والتسهيلات الائتمانية",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "سند احتساب فوائد القرض (LoanInterestsCalculation"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "مدين"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "دائن"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "التسهيلات الائتمانية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "مدين"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "دائن"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الودائع"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الإعدادات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "مدين"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "دائن"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s78961e6",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

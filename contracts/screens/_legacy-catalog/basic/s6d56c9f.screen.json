@@ -1,0 +1,342 @@
+{
+  "id": "legacy.basic.s6d56c9f",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "أرشيف",
+    "en": "Archive"
+  },
+  "group": "إدارة المستندات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الأرشيفات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود والاسم العربي والاسم الإنجليزي",
+                "en": "Code / Name1 / Name2"
+              },
+              "help": {
+                "ar": "هوية الملف الأساسي المعتادة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف المسئول",
+                "en": "Responsible Employee"
+              },
+              "help": {
+                "ar": "المسئول عن هذا الأرشيف. ُيسَّجل للعلم فقط ولا يمنح صلاحية ولا يقّيدها."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الموقع الفرعي (جدول)",
+                "en": "Sub Location"
+              },
+              "help": {
+                "ar": "الموقع العام — غرفة أو ممر أو دولاب."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الموقع التفصيلي (جدول)",
+                "en": "Detailed Location"
+              },
+              "help": {
+                "ar": "الموقع الدقيق — رّف أو درج أو صندوق."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "الوصف (جدول)",
+                "en": "Description"
+              },
+              "help": {
+                "ar": "ملاحظة حرة عن هذا الموقع."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المجلدات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة الأعلي",
+                "en": "Parent"
+              },
+              "help": {
+                "ar": "المجلد الذي يعلو هذا المجلد. ولا تعرض قائمة الاختيار إلا المجلدات التي لا تقبل عناصر."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "يقبل عناصر",
+                "en": "Accepts Elements"
+              },
+              "help": {
+                "ar": "الخيار الذي يحدد وظيفة المجلد. انظر أدناه، فأثره أكبر مما يبدو."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حافظة",
+                "en": "Aclaseir Folder"
+              },
+              "help": {
+                "ar": "يجعل المجلد حافظة بدل أن يكون مجلًدا عادًيا. ويمكن حفظ المستند في حافظة بالإضافة إلى مجلده العادي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الأهميه",
+                "en": "Importance"
+              },
+              "help": {
+                "ar": "أولوية رقمية يمكن الفلترة والترتيب بها."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الموضوع الأفتراضي",
+                "en": "Default Topic"
+              },
+              "help": {
+                "ar": "ُينسخ إلى أي مستند ُيحفظ هنا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الموقع الأفتراضي",
+                "en": "Default Location"
+              },
+              "help": {
+                "ar": "ُينسخ إلى أي مستند ُيحفظ هنا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الموقع الفرعي الأفتراضي",
+                "en": "Default Sub Location"
+              },
+              "help": {
+                "ar": "ُينسخ إلى أي مستند ُيحفظ هنا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الموقع التفصيلي الأفتراضي",
+                "en": "Default Detailed Location"
+              },
+              "help": {
+                "ar": "ُينسخ إلى أي مستند ُيحفظ هنا."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المواضيع"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مجلد",
+                "en": "DMS Folder"
+              },
+              "help": {
+                "ar": "يقصر الموضوع على مجلد بعينه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موقع تخزيني",
+              "label": {
+                "ar": "الموقع المخزني",
+                "en": "Location"
+              },
+              "help": {
+                "ar": "يقصر الموضوع على أرشيف بعينه."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s6d56c9f",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

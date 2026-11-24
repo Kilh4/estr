@@ -1,0 +1,299 @@
+{
+  "id": "legacy.admin.sbb929f7",
+  "module": "admin",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "قائمة تصدير / استيراد ملفات",
+    "en": "Export / Import List"
+  },
+  "group": "الاستيراد والتصدير",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الأولى"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الصفحة الأولى"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تنسيق الملف الُمصدر",
+                "en": "Export Formatted Json"
+              },
+              "help": {
+                "ar": "يكتب ملف JSON منّس ًقا مقروًءا بدل سطر واحد طويل. ولا يهّم إلا مع.JSON"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تصدير الحقول المرجعية التي لم تذكر مع التصدير",
+                "en": "Export Inner Reference"
+              },
+              "help": {
+                "ar": "ُيصِّدر أيًضا السجلات الرئيسية التي تشير إليها سجلاتك وإن لم تخترها. صِّدر دفعة فواتير وهذا الخيار مفّعل فيأتي معها العملاء والأصناف التي تشير إليها — وهو ما تريده تحديًدا حين تنقل بيانات إلى تطبيق آخر لا تكون موجودة عنده بعد. وجدول الملفات المصدرة أسفل ذلك هو موضع تحديد ما الذي تصّدره. وكل سطر فيه كتلة سجلات:"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "للنوع",
+                "en": "For Type"
+              },
+              "help": {
+                "ar": "نوع الكيان الذي يصّدره هذا السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "قائمة الأنواع",
+                "en": "Entity List"
+              },
+              "help": {
+                "ar": "قائمة أنواع، حين ُيراد لسطر واحد أن يغطي عدة أنواع."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "المعايير",
+                "en": "Criteria"
+              },
+              "help": {
+                "ar": "تعريف معايير محفوظ يضّيق نطاق السجلات. ولا يعرض المنتقي إلا المعايير المبنية للنوع الذي اخترته."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السجل",
+                "en": "Record"
+              },
+              "help": {
+                "ar": "سجل بعينه، حين تريد تصدير سجل واحد بالتحديد."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الثالثة"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "تصميم الأعمدة"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "On Field"
+              },
+              "help": {
+                "ar": "الحقل المراد قراءته. وقد يشير إلى داخل جدول تفاصيل — راجع الملاحظة عن تعدد السطور أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع تصدير الحقل",
+                "en": "Field Export Type"
+              },
+              "help": {
+                "ar": "كيفية عرضه: قيمة الحقل (القيمة الخام(، أو الكود أو الاسم العربي أو الاسم الإنجليزي )لمرجع، فُيعرض كود الهدف أو اسمه العربي أو الإنجليزي (، أو Expression )ُيحسب — انظر أدناه)، أو إجمالي السطور."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العنوان",
+                "en": "Title"
+              },
+              "help": {
+                "ar": "عنوان العمود. اتركه فارًغا فُيستعمل مسّمى الحقل نفسه على الشاشة باللغة الحالية."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Expression",
+                "en": "Expression"
+              },
+              "help": {
+                "ar": "الصيغة الحسابية، وُتستعمل حين يكون نوع تصدير الحقل هو .Expression"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "معادلة إكسل لإجمالى السطور",
+                "en": "Lines Total Excel Function"
+              },
+              "help": {
+                "ar": "يضع لهذا العمود معادلة Excel حقيقية في سطر عريض أسفل البيانات: المجموع أو المتوسط أو أكبر قيمة أو أقل قيمة أو عدم التطبيق."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sbb929f7",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

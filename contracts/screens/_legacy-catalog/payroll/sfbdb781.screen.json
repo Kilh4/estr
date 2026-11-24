@@ -1,0 +1,388 @@
+{
+  "id": "legacy.payroll.sfbdb781",
+  "module": "payroll",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "سند تعديل رصيد أجازة",
+    "en": ""
+  },
+  "group": "الأجازات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "سند صرف بدل أجازة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف",
+                "en": "Employee"
+              },
+              "help": {
+                "ar": "من ُيصرف له التعويض."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الأجازة",
+                "en": "Vacation Type"
+              },
+              "help": {
+                "ar": "الرصيد الذي ُيصرف بدلًا عنه؛ يجب أن يكون لنوع الأجازة تصنيف اجازة Vacation( )Class محدد."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مدة الأجازة",
+                "en": "Vacation Period"
+              },
+              "help": {
+                "ar": "عدد أيام الرصيد التي يغطيها هذا التعويض — يجب أن تكون أكبر من صفر."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة البدل",
+                "en": "Compensation Value"
+              },
+              "help": {
+                "ar": "القيمة المالية ليوم واحد من هذا التعويض. يمكن إدخالها مباشرة، أو — إذا كان التوجيه يحتوي على معادلة حساب البدل — (Compensation Calc Formula) ُتحسب تلقائيًا من بيانات راتب الموظف الفعلية لتلك الفترة، بنفس محرك الحساب المستخدم لتسعير مفردات الراتب."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي البدل (المبلغ / العملة )",
+                "en": "Total Compensation"
+              },
+              "help": {
+                "ar": "قيمة البدل × مدة األجازة — المبلغ الفعلي الذي سُيصرف."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الرصيد السابق قبل بدء الإجازة / الرصيد المتبقي بعد الاجازة",
+                "en": "Previous Balance Before Starting Vacation / Reminder Balance"
+              },
+              "help": {
+                "ar": "رصيد نوع الأجازة نفسه، قبل وبعد استهلاك هذا التعويض لعدد أيام مدة األجازة منه."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "سند تعديل رصيد أجازة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الرصيد المضاف",
+                "en": "Added Balance"
+              },
+              "help": {
+                "ar": "تعديل افتراضي على مستوى الرأس (موجب لإضافة أيام، سالب لخصمها) ُيطَّبق على كل سطر لا ُيحدد قيمته الخاصة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ بدء العمل (موحد)",
+                "en": "Work Start Date (Unified)"
+              },
+              "help": {
+                "ar": "يظهر فقط عندما ُتحسب الأجازات اعتمادًا على تاريخ بدء عمل كل موظف — يضبط تاريخ بدء عمل واحد لكل الأسطر دفعة واحدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "نطاق الموظفين"
+              },
+              "help": {
+                "ar": "فلتر من /إلى (الفرع، الإدارة، القطاع، الوظيفة، وغيرها) لسحب عدد كبير من الموظفين إلى الجدول دفعة واحدة بدلًا من إضافتهم واحدًا تلو الآخر. جدول الأجازات (سطر واحد لكل موظف + نوع أجازة):"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "English"
+              },
+              "help": {
+                "ar": "المعنى"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الموظف / نوع الأجازة",
+                "en": "Employee / Vacation Type"
+              },
+              "help": {
+                "ar": "صاحب الرصيد، ونوع الأجازة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ بدء العمل",
+                "en": "Work Start Date"
+              },
+              "help": {
+                "ar": "تاريخ بدء العمل الخاص بالسطر (فقط في نظام تاريخ بدء العمل الفردي )."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الرصيد الحالي / المستهلك الحالى / المتبقي الحالى",
+                "en": "Current Balance / Current Consumed / Current Remainder"
+              },
+              "help": {
+                "ar": "أرقام الرصيد قبل هذا السند، ُتقرأ مباشرة من سجل رصيد أجازات الموظف الحي."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الرصيد المعدل / المتبقي المعدل",
+                "en": "New Balance / New Remainder"
+              },
+              "help": {
+                "ar": "الرصيد الحالي + الرصيد المضاف، والمتبقي المقابل له."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sfbdb781",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

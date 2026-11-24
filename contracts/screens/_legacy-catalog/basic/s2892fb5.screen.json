@@ -1,0 +1,264 @@
+{
+  "id": "legacy.basic.s2892fb5",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "استيراد السجلات",
+    "en": ""
+  },
+  "group": "استيراد السجلات وتصديرها",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "خيارات الاستيراد"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "الملف",
+                "en": "File"
+              },
+              "help": {
+                "ar": "— — الملف المراد استيراده."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "المرفقات",
+                "en": "Attachments"
+              },
+              "help": {
+                "ar": "— — الملف المضغوط المرافق الذي يحوي الملفات المرفقة، إن كانت ورقتك تشير إلى شيء منها."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إضافة",
+                "en": "Add"
+              },
+              "help": {
+                "ar": "مفّعل — يسمح للسطور التي لا تطابق أي سجل قائم بإنشاء سجل جديد. ألِغه لتشغيلة تحديث فقط — فحينها يفشل السطر الخاص بسجل غير موجود بدل أن ُينشئه بصمت."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تحديث",
+                "en": "Update"
+              },
+              "help": {
+                "ar": "مفّعل — يسمح للسطور التي تطابق سجًلا قائًما بالكتابة فوقه. ألِغه لتشغيلة إضافة فقط، حتى لا يفسد رفٌع عرضي مكرر بياناٍت قائمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل مراجع السجلات الغير موجودة",
+                "en": "Ignore not found references"
+              },
+              "help": {
+                "ar": "غير مفّعل — حين لا ُيفّعل يفشل السطر الذي لا ُيعثر على كود عميله أو صنفه. وحين ُيفّعل ُيترك المرجع فارًغا وُيحفظ السجل رغم ذلك — اقرأ التحذير أدناه قبل استعماله."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "المتابعة عند حدوث خطأ",
+                "en": "Continue On Errors"
+              },
+              "help": {
+                "ar": "مفّعل — حين ُيفّعل ُتجَّرب كل السطور وُيبَّلغ عن الفاشل منها في النهاية. وحين لا ُيفّعل يتوقف الاستيراد عند أول سطر فاشل."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "حذف المسافات الزائدة",
+                "en": "Trim Extra Spaces"
+              },
+              "help": {
+                "ar": "مفّعل — يحذف المسافات من أول كل خلية وآخرها قبل استعمالها. وهذا ما يمنع فشل كود ُكتب CUST01 في مطابقة. CUST01"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "الحفظ كمسودة",
+                "en": "Save As Draft"
+              },
+              "help": {
+                "ar": "غير مفّعل — ُتحفظ السجلات المستوردة كمسودات لا كسجلات معتمدة، فتراجعها قبل أن يسري أثرها."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "استعمال محددات المستخدم اثناء الاستيراد",
+                "en": "Use User Dimensions While Importing"
+              },
+              "help": {
+                "ar": "غير مفّعل — يبحث عن الأكواد ويحفظ السجلات تحت شركتك وفرعك وقطاعك وإدارتك بدل محددات السجل. مفيد حين يوجد الكود نفسه في عدة شركات."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إضافة إلى السطور الحالية",
+                "en": "Add To Current Lines"
+              },
+              "help": {
+                "ar": "غير مفّعل — حين لا ُيفّعل تحّل سطور التفاصيل في الملف محل سطور السجل الحالية. وحين ُيفّعل ُتضاف إليها."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s2892fb5",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}
