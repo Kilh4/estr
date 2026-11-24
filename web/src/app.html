@@ -1,0 +1,73 @@
+<header class="topbar">
+  <div class="bar">
+    <span class="brand">إستر</span>
+    <span class="product">الاعتمادات</span>
+    @if (user(); as current) {
+      <div class="account"><span>{{ current.displayName }}</span><button class="quiet" [disabled]="busy()" (click)="logout()">خروج</button></div>
+    }
+  </div>
+</header>
+<main [attr.aria-busy]="busy()">
+  @if (error()) { <p role="alert" class="alert">{{ error() }}</p> }
+  @if (notice()) { <p role="status" class="success">{{ notice() }}</p> }
+  @if (!user()) {
+    <section class="login">
+      <h1>تسجيل الدخول</h1>
+      <p class="sub">ادخل بحساب المنشأة للوصول إلى الطلبات التي تنتظر قرارك.</p>
+      <form (submit)="login($event, username, password)">
+        <label>اسم المستخدم<input #username required name="username" dir="auto" autocomplete="username"></label>
+        <label>كلمة المرور<input #password type="password" required name="password" autocomplete="current-password"></label>
+        <button type="submit" class="primary" [disabled]="busy()">دخول</button>
+      </form>
+    </section>
+  } @else {
+    <div class="workspace">
+      <section class="inbox">
+        <div class="heading"><h1>بانتظار قرارك</h1><button class="quiet" [disabled]="busy()" (click)="reloadInbox()">تحديث</button></div>
+        @if (requests(); as items) {
+          @if (items.length === 0) {
+            <p class="empty">لا توجد طلبات تنتظر قرارك.</p>
+          } @else {
+            <ul class="requests">
+              @for (item of items; track item.id) {
+                <li><button class="request" [disabled]="busy()" [attr.aria-current]="detail()?.request?.id === item.id ? 'true' : null" (click)="open(item.id)">
+                  <span class="ref">{{ item.documentRef }}</span><span>{{ item.documentTypeName }}</span>
+                  <small>{{ item.pendingStepName }} · {{ date(item.requestedAt) }}</small>
+                </button></li>
+              }
+            </ul>
+          }
+        }
+      </section>
+      @if (detail(); as record) {
+        <article>
+          <span class="status">{{ record.request.statusName }}</span>
+          <h2>{{ record.request.documentRef }}</h2>
+          <p>{{ record.request.documentTypeName }} · {{ date(record.request.requestedAt) }}</p>
+          <dl><dt>المبلغ المطلوب</dt><dd><bdi>{{ record.request.amount }}</bdi> ر.س.</dd>
+            @if (record.approvedAmount !== null) { <dt>المبلغ المعتمد</dt><dd><bdi>{{ record.approvedAmount }}</bdi> ر.س.</dd> }
+          </dl>
+          <h3>مسار الاعتماد</h3>
+          <ol class="steps">
+            @for (step of record.steps; track step.no) {
+              <li><strong>{{ step.name }}</strong> · {{ step.roleName }}<span>{{ step.statusName }}</span>
+                @if (step.comment) { <p>{{ step.comment }}</p> }</li>
+            }
+          </ol>
+          @if (record.notes.length) {
+            <h3>الاستيضاحات والردود</h3>
+            @for (note of record.notes; track note.seq) { <p><strong>{{ note.kindName }}</strong> · {{ note.text }}</p> }
+          }
+          @if (record.youCanDecide) {
+            @if (definition(); as screen) {
+              <estr-screen [screen]="screen" [disabled]="busy()" (submitted)="submit($event)"/>
+            }
+          }
+        </article>
+      } @else if (requests()?.length) {
+        <p class="placeholder">اختر طلبًا لعرض تفاصيله واتخاذ القرار.</p>
+      }
+    </div>
+  }
+  @if (busy()) { <p class="loading" role="status">جارٍ الاتصال بالخادم…</p> }
+</main>

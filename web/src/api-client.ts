@@ -1,0 +1,94 @@
+import type { ScreenDefinition, Values } from './screen-engine/field-rules';
+
+export const sessionKey = 'estr.web.session';
+interface BrowserSession { id: string; csrf: string }
+export interface User { displayName: string; sessionId: string }
+export interface Summary {
+  id: string; documentRef: string; documentTypeName: string; statusName: string;
+  amount: string; requestedAt: string; pendingStep: number | null; pendingStepName: string | null;
+}
+export interface Detail {
+  request: Summary; youCanDecide: boolean; approvedAmount: string | null;
+  steps: { no: number; name: string; roleName: string; statusName: string; comment: string }[];
+  notes: { seq: number; kindName: string; text: string }[];
+}
+
+export class ApiError extends Error {
+  readonly status: number;
+  readonly code: string;
+  constructor(status: number, code: string, message: string) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+export class WorkflowClient {
+  private session: BrowserSession | null = null;
+  private pending: { fingerprint: string; key: string } | null = null;
+
+  async restore(): Promise<User | null> {
+    const saved = localStorage.getItem(sessionKey);
+    if (!saved) return null;
+    const candidate: unknown = JSON.parse(saved);
+    if (!candidate || typeof candidate !== 'object' || !('id' in candidate) || typeof candidate.id !== 'string' ||
+        !('csrf' in candidate) || typeof candidate.csrf !== 'string') {
+      return null;
+    }
+    const me = await this.request<User>('/v1/identity/me');
+    if (candidate.id !== me.sessionId) throw new Error('تغيّرت جلسة الدخول. افتح تبويب الجلسة الحالية أو أنهِ الجلسة منه.');
+    this.session = { id: candidate.id, csrf: candidate.csrf };
+    return me;
+  }
+
+  async login(username: string, password: string): Promise<User> {
+    const response = await this.request<{sessionId: string; csrfToken: string; user: {displayName: string}}>(
+      '/v1/identity/sessions', 'POST', { username, password, client: 'browser' });
+    this.session = { id: response.sessionId, csrf: response.csrfToken };
+    localStorage.setItem(sessionKey, JSON.stringify(this.session));
+    return { displayName: response.user.displayName, sessionId: response.sessionId };
+  }
+
+  async logout(): Promise<void> {
+    await this.request('/v1/identity/sessions/current', 'DELETE');
+    this.forget();
+  }
+
+  forget() {
+    this.pending = null;
+    this.session = null;
+    localStorage.removeItem(sessionKey);
+  }
+
+  inbox() { return this.request<{requests: Summary[]}>('/v1/workflow/inbox'); }
+  detail(id: string) { return this.request<Detail>('/v1/workflow/requests/' + encodeURIComponent(id)); }
+  screen() { return this.request<ScreenDefinition>('/v1/screens/workflow.decision'); }
+
+  async decide(id: string, step: number, values: Values): Promise<Detail> {
+    const path = '/v1/workflow/requests/' + encodeURIComponent(id) + '/decisions';
+    const body = { ...values, step };
+    const fingerprint = JSON.stringify([path, body]);
+    if (!this.pending || this.pending.fingerprint !== fingerprint) {
+      this.pending = { fingerprint, key: crypto.randomUUID() };
+    }
+    const result = await this.request<Detail>(path, 'POST', body, this.pending.key);
+    this.pending = null;
+    return result;
+  }
+
+  private async request<T>(path: string, method = 'GET', body?: unknown, key?: string): Promise<T> {
+    const headers: Record<string, string> = { Accept: 'application/json' };
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    if (method !== 'GET' && this.session) headers['X-CSRF-Token'] = this.session.csrf;
+    if (key) headers['Idempotency-Key'] = key;
+    const response = await fetch(path, {
+      method, headers, credentials: 'same-origin', cache: 'no-store',
+      body: body === undefined ? undefined : JSON.stringify(body)
+    });
+    if (!response.ok) {
+      const problem = await response.json().catch(() => ({}));
+      throw new ApiError(response.status, problem.code ?? '', problem.detail ?? 'تعذّر إتمام الطلب. حدّث الصندوق وأعد المحاولة.');
+    }
+    return response.status === 204 ? undefined as T : response.json() as Promise<T>;
+  }
+}

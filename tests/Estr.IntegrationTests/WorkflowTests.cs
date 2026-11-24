@@ -52,6 +52,26 @@ public sealed class WorkflowTests(DatabaseFixture fx)
 
     private static Guid ApprovalId(ApiAnswer a) => a.Body.GetProperty("approval").GetProperty("request").GetProperty("id").GetGuid();
 
+    [Fact]
+    public async Task Both_renderers_receive_one_versioned_decision_contract_with_the_deciders_permission()
+    {
+        const string screen = "v1/screens/workflow.decision";
+        var w = await WorldAsync();
+        using var guest = fx.Client(Host(w.Tenant));
+        Assert.Equal(HttpStatusCode.Unauthorized, (await SendAsync(guest, HttpMethod.Get, screen)).Status);
+        using var requester = await UserAsync(w, "sender", ("requester", w.Project));
+        Assert.Equal(HttpStatusCode.Forbidden, (await SendAsync(requester, HttpMethod.Get, screen)).Status);
+        using var approver = await UserAsync(w, "approver", ("approver", w.Project));
+        var result = await SendAsync(approver, HttpMethod.Get, screen);
+        Assert.Equal(HttpStatusCode.OK, result.Status);
+        var definition = result.Body;
+        Assert.Equal("workflow.decision", definition.GetProperty("id").GetString());
+        Assert.Equal("workflow.tasks.decide", definition.GetProperty("permissions").GetProperty("screen").GetString());
+        var fields = definition.GetProperty("header")[0].GetProperty("fields");
+        Assert.Equal(["decision", "comment", "approvedAmount"], fields.EnumerateArray().Select(f => f.GetProperty("name").GetString()).ToList());
+        Assert.Equal(["approve", "approve_partial", "return", "reject"], fields[0].GetProperty("options").EnumerateArray().Select(o => o.GetProperty("value").GetString()).ToList());
+    }
+
     private static string Status(JsonElement detail) => detail.GetProperty("request").GetProperty("status").GetString()!;
 
     private static List<string?> StepStates(JsonElement detail) => detail.GetProperty("steps").EnumerateArray().Select(s => s.GetProperty("status").GetString()).ToList();

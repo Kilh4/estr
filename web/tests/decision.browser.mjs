@@ -1,0 +1,72 @@
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+const screen = JSON.parse(readFileSync(new URL('../../contracts/screens/workflow.decision.screen.json', import.meta.url)));
+const request = {
+  id: 'd0f3db15-417d-418c-92a5-a7b76ce27fe0', documentRef: 'REQ-001', documentTypeName: 'طلب اعتماد',
+  amount: '100.00', requestedAt: '2026-01-01T10:00:00Z', statusName: 'بانتظار الاعتماد', pendingStep: 2, pendingStepName: 'مراجعة مدير المشروع'
+};
+const detail = { request, youCanDecide: true, approvedAmount: null, steps: [], notes: [] };
+
+test('approver opens the inbox, changes decision, retries the same command and signs out', async ({ page }) => {
+  const calls = [];
+  let submitted = false;
+  let logoutToken;
+  await page.route('**/v1/**', async route => {
+    const path = new URL(route.request().url()).pathname;
+    let response;
+    if (path === '/v1/identity/sessions') {
+      expect(route.request().postDataJSON().client).toBe('browser');
+      response = { csrfToken: 'test-csrf', sessionId: 'test-session', user: { displayName: 'مراجع الاختبار' } };
+    } else if (path === '/v1/identity/me') {
+      response = { sessionId: 'test-session', displayName: 'مراجع الاختبار' };
+    } else if (path === '/v1/identity/sessions/current') {
+      logoutToken = route.request().headers()['x-csrf-token'];
+      return route.fulfill({ status: 204 });
+    } else if (path === '/v1/workflow/inbox') {
+      response = { requests: submitted ? [] : [request] };
+    } else if (path === '/v1/screens/workflow.decision') {
+      response = screen;
+    } else if (path.endsWith('/decisions')) {
+      calls.push({ body: route.request().postDataJSON(), headers: route.request().headers() });
+      if (calls.length === 1) return route.abort();
+      submitted = true;
+      response = { ...detail, youCanDecide: false, approvedAmount: '25.00', request: { ...request, statusName: 'معتمد جزئيًا' } };
+    } else if (path === '/v1/workflow/requests/' + request.id) {
+      response = detail;
+    } else {
+      throw new Error('Unexpected API route: ' + path);
+    }
+    await route.fulfill({ json: response });
+  });
+  await page.goto('/');
+  await page.getByLabel('اسم المستخدم').fill('reviewer');
+  await page.getByLabel('كلمة المرور').fill('fixture-only');
+  await page.getByRole('button', { name: 'دخول', exact: true }).click();
+  await expect(page.getByText('مراجع الاختبار')).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', { name: /REQ-001/ }).click();
+  const choice = page.getByRole('combobox');
+  const amount = page.getByRole('textbox', { name: /المبلغ المعتمد/ });
+  const comment = page.getByRole('textbox', { name: /ملاحظة القرار/ });
+  await expect(amount).toHaveCount(0);
+  await choice.selectOption('approve_partial');
+  await amount.fill('25.00');
+  await expect(comment).toHaveAttribute('required', '');
+  await choice.selectOption('return');
+  await expect(amount).toHaveCount(0);
+  await choice.selectOption('approve_partial');
+  await comment.fill('اعتماد جزء من الطلب');
+  await page.getByRole('button', { name: 'إرسال القرار' }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await page.getByRole('button', { name: 'إرسال القرار' }).click();
+  await expect(page.getByText('سُجّل قرارك.')).toBeVisible();
+  expect(calls).toHaveLength(2);
+  expect(calls[0].headers['idempotency-key']).toBeTruthy();
+  expect(calls[1].headers['idempotency-key']).toBe(calls[0].headers['idempotency-key']);
+  expect(calls[1].headers['x-csrf-token']).toBe('test-csrf');
+  expect(calls[1].body).toEqual({ decision: 'approve_partial', comment: 'اعتماد جزء من الطلب', approvedAmount: '25.00', step: 2 });
+  await page.getByRole('button', { name: 'خروج' }).click();
+  await expect(page.getByRole('heading', { name: 'تسجيل الدخول' })).toBeVisible();
+  expect(logoutToken).toBe('test-csrf');
+});

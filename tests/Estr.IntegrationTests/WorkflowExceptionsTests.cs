@@ -52,6 +52,38 @@ public sealed class WorkflowExceptionsTests(DatabaseFixture fx)
     private static Guid ApprovalId(ApiAnswer a) => a.Body.GetProperty("approval").GetProperty("request").GetProperty("id").GetGuid();
 
     [Fact]
+    public async Task A_returned_request_with_a_revoked_approver_reopens_with_an_owned_exception()
+    {
+        var w = await WorldAsync();
+        var stepName = new string('م', 80);
+        var subject = new string('ع', 120);
+        await DefineAsync(w, [Step(stepName, "0")]);
+        using var requester = await UserAsync(w, "sender", ("requester", w.Project));
+        using var manager = await UserAsync(w, "manager");
+        var grant = await SendAsync(w.Admin, HttpMethod.Post, "v1/access/assignments", new { username = "manager", roleCode = "approver", unitId = w.Project });
+        var sent = await SendAsync(requester, HttpMethod.Post, "v1/workflow/general-requests", new { unitId = w.Project, subject, amount = "10" });
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(manager, HttpMethod.Post, $"v1/workflow/requests/{ApprovalId(sent)}/decisions",
+            new { decision = "return", comment = "أرفق أمر الشراء", step = 1 })).Status);
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(w.Admin, HttpMethod.Post, $"v1/access/assignments/{grant.Id}/revoke")).Status);
+        var answered = await SendAsync(requester, HttpMethod.Post, $"v1/workflow/general-requests/{sent.Id}/responses", new { text = "أرفقت أمر الشراء." });
+        Assert.Equal(HttpStatusCode.OK, answered.Status);
+        var item = Assert.Single(await ExceptionsAsync(w.Admin));
+        Assert.Equal(ApprovalId(sent), item.GetProperty("subjectId").GetGuid());
+        Assert.Contains(stepName, item.GetProperty("title").GetString(), StringComparison.Ordinal);
+        Assert.Contains(subject, item.GetProperty("detail").GetString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task The_preview_is_scoped_to_places_where_the_user_can_submit()
+    {
+        var w = await WorldAsync();
+        using var requester = await UserAsync(w, "sender", ("requester", w.Project));
+        var outside = await SendAsync(requester, HttpMethod.Get, $"v1/workflow/preview?documentType={General}&unitId={w.Root}&amount=1");
+        Assert.Equal(HttpStatusCode.NotFound, outside.Status);
+        Assert.False(outside.Body.TryGetProperty("steps", out _));
+    }
+
+    [Fact]
     public async Task A_step_nobody_else_holds_becomes_an_item_for_the_route_owner_not_a_silent_wait()
     {
         var w = await WorldAsync();

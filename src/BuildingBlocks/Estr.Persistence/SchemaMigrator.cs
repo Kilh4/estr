@@ -6,7 +6,10 @@ using Npgsql;
 
 namespace Estr.Persistence;
 
-public sealed record MigrationScript(string Scope, int Version, string Name, string Sql, string Checksum);
+public sealed record MigrationScript(string Scope, int Version, string Name, string Sql, string Checksum)
+{
+    internal MigrationScript? Upgrade { get; init; }
+}
 
 public sealed record VerifyFinding(string Area, string Subject, string Problem);
 
@@ -40,7 +43,8 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
             }
 
             var sql = Normalise(Read(resource));
-            list.Add(new MigrationScript(scope, version, file, sql, Checksum(sql)));
+            var original = new MigrationScript(scope, version, file, sql, Checksum(sql));
+            list.Add(WithUpgrade(original));
         }
 
         list.Sort((a, b) => a.Version.CompareTo(b.Version));
@@ -317,9 +321,9 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
             {
                 findings.Add(new VerifyFinding("migration", $"{schema}:{version:D4}", $"applied migration '{name}' has no script"));
             }
-            else if (!string.Equals(script.Checksum, checksum, StringComparison.Ordinal))
+            else if (!MatchesApplied(script, name, checksum))
             {
-                findings.Add(new VerifyFinding("migration", $"{schema}:{script.Name}", "applied migration was edited after it ran (constitution 7)"));
+                findings.Add(new VerifyFinding("migration", $"{schema}:{name}", "applied migration was edited after it ran (constitution 7)"));
             }
         }
 
@@ -363,19 +367,20 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
             throw new InvalidOperationException($"{schema}: the database has migration {unknown[0].Name} that this build does not know. Use a newer build.");
         }
 
-        foreach (var script in scripts)
+        foreach (var original in scripts)
         {
-            var done = applied.FirstOrDefault(a => a.Version == script.Version);
+            var done = applied.FirstOrDefault(a => a.Version == original.Version);
             if (done.Checksum is not null)
             {
-                if (!string.Equals(done.Checksum, script.Checksum, StringComparison.Ordinal))
+                if (!MatchesApplied(original, done.Name, done.Checksum))
                 {
-                    throw new InvalidOperationException($"{schema}: applied migration {script.Name} was edited after it ran. Write a new migration instead (constitution 7).");
+                    throw new InvalidOperationException($"{schema}: applied migration {done.Name} was edited after it ran. Write a new migration instead (constitution 7).");
                 }
 
                 continue;
             }
 
+            var script = original.Upgrade ?? original;
             await ExecAsync(connection, tx, $"SET LOCAL search_path TO {q}", cancellationToken);
             if (scope == "tenant")
             {
@@ -393,6 +398,35 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
 
             log.WriteLine($"{schema}: applied {script.Name}");
         }
+    }
+
+    // The released 0010 backfill cannot update decided rows. Keep its identity verifiable on installed
+    // tenants and record the actual file and checksum used on tenants that haven't reached 0010 yet.
+    private static MigrationScript WithUpgrade(MigrationScript original)
+    {
+        if (original.Scope != "tenant" || original.Version != 10)
+        {
+            return original;
+        }
+
+        const string repair = "0010_workflow_return_partial_upgrade.sql";
+        var sql = Normalise(Read("migration-repairs/tenant/" + repair));
+        var upgrade = original with { Name = repair, Sql = sql, Checksum = Checksum(sql) };
+        // Pin the reviewed pair even on databases that have only ever seen one of the two scripts.
+        if (original.Name != "0010_workflow_return_partial.sql"
+            || original.Checksum != "b305802675613294354e8929cfc03e94fcebe6f203f0bb19a23f54350092dae8"
+            || upgrade.Checksum != "121535a01e49ac4faf297b6dcb75fee24f15a0824dc44f32e30ff7c369969f38")
+        {
+            throw new InvalidOperationException("The published tenant migration 0010 or its paired upgrade has changed. Write a new migration.");
+        }
+
+        return original with { Upgrade = upgrade };
+    }
+
+    private static bool MatchesApplied(MigrationScript original, string name, string checksum)
+    {
+        return (original.Name == name && original.Checksum == checksum)
+            || (original.Upgrade is { } upgrade && upgrade.Name == name && upgrade.Checksum == checksum);
     }
 
     private static async Task RunGrantsAsync(NpgsqlConnection connection, NpgsqlTransaction tx, string scope, string schema, string applicationRole, CancellationToken cancellationToken)

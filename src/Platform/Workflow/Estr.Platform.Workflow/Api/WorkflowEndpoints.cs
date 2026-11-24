@@ -18,6 +18,9 @@ public static class WorkflowEndpoints
     {
         var read = routes.MapGroup("/v1/workflow").RequireEstrUser();
 
+        routes.MapGet("/v1/screens/workflow.decision", () => Results.Json(DecisionScreen.Definition))
+            .RequireEstrPermission(WorkflowPermissions.TasksDecide);
+
         read.MapGet("/routes", async (HttpContext http, WorkflowQueries queries, CancellationToken cancellationToken) =>
         {
             var (types, list) = await queries.RoutesAsync(http.CommandContext(), cancellationToken);
@@ -40,7 +43,8 @@ public static class WorkflowEndpoints
             Results.Ok(new { exceptions = await queries.ExceptionsAsync(http.CommandContext(), all ?? false, cancellationToken) }));
 
         read.MapGet("/preview", async (HttpContext http, string documentType, Guid unitId, string? amount, WorkflowQueries queries, CancellationToken cancellationToken) =>
-            Results.Ok(await queries.PreviewAsync(http.CommandContext(), documentType, unitId, amount, cancellationToken)));
+            Results.Ok(await queries.PreviewAsync(http.CommandContext(), documentType, unitId, amount, cancellationToken)))
+            .RequireEstrPermission(WorkflowPermissions.RequestsCreate);
 
         read.MapGet("/general-requests/{id:guid}", async (HttpContext http, Guid id, WorkflowQueries queries, CancellationToken cancellationToken) =>
             Results.Ok(await queries.GeneralRequestAsync(http.CommandContext(), id, cancellationToken)));

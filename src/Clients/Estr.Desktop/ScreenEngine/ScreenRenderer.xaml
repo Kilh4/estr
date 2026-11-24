@@ -1,0 +1,109 @@
+<UserControl x:Class="Estr.Desktop.ScreenEngine.ScreenRenderer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <DataTemplate x:Key="TextEditor">
+      <TextBox Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Padding="8,6"
+               AutomationProperties.Name="{Binding Definition.Label.Ar}" AutomationProperties.AutomationId="{Binding Definition.Name}">
+        <TextBox.Style>
+          <Style TargetType="TextBox">
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding Definition.Type}" Value="textarea">
+                <Setter Property="AcceptsReturn" Value="True" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="MinHeight" Value="48" />
+              </DataTrigger>
+              <DataTrigger Binding="{Binding Definition.Type}" Value="money">
+                <Setter Property="FlowDirection" Value="LeftToRight" />
+                <Setter Property="FontFamily" Value="Consolas" />
+              </DataTrigger>
+              <DataTrigger Binding="{Binding State}" Value="display">
+                <Setter Property="IsReadOnly" Value="True" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </TextBox.Style>
+      </TextBox>
+    </DataTemplate>
+    <DataTemplate x:Key="SelectEditor">
+      <ComboBox ItemsSource="{Binding Definition.Options}" DisplayMemberPath="Label.Ar" SelectedValuePath="Value"
+                SelectedValue="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Padding="8,6"
+                AutomationProperties.Name="{Binding Definition.Label.Ar}" AutomationProperties.AutomationId="{Binding Definition.Name}">
+        <ComboBox.Style>
+          <Style TargetType="ComboBox">
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding State}" Value="display"><Setter Property="IsEnabled" Value="False" /></DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </ComboBox.Style>
+      </ComboBox>
+    </DataTemplate>
+    <DataTemplate x:Key="Field">
+      <StackPanel Margin="0,8,0,0">
+        <StackPanel.Style>
+          <Style TargetType="StackPanel">
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding State}" Value="hidden"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </StackPanel.Style>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+          <TextBlock Text="{Binding Definition.Label.Ar}">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock">
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding State}" Value="highlight">
+                    <Setter Property="Foreground" Value="{StaticResource Estr.Cobalt}" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+          <TextBlock Text="(مطلوب)" Margin="6,0,0,0" Foreground="{StaticResource Estr.Muted}">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding State}" Value="required"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+        </StackPanel>
+        <ContentControl Content="{Binding}" HorizontalContentAlignment="Stretch" Focusable="False">
+          <ContentControl.Style>
+            <Style TargetType="ContentControl">
+              <Setter Property="ContentTemplate" Value="{StaticResource TextEditor}" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Definition.Type}" Value="select"><Setter Property="ContentTemplate" Value="{StaticResource SelectEditor}" /></DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </ContentControl.Style>
+        </ContentControl>
+        <TextBlock Text="{Binding Error}" Foreground="{StaticResource Estr.Danger}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite">
+          <TextBlock.Style>
+            <Style TargetType="TextBlock">
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Error}" Value=""><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </TextBlock.Style>
+        </TextBlock>
+      </StackPanel>
+    </DataTemplate>
+  </UserControl.Resources>
+  <StackPanel>
+    <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Estr.Ink}" />
+    <ItemsControl ItemsSource="{Binding Sections}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <StackPanel>
+            <TextBlock Text="{Binding Title}" Margin="0,6,0,0" Foreground="{StaticResource Estr.Muted}" />
+            <ItemsControl ItemsSource="{Binding Fields}" ItemTemplate="{StaticResource Field}" />
+          </StackPanel>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

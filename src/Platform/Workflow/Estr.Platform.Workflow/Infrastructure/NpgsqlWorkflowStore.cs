@@ -352,7 +352,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         return list;
     }
 
-    public async Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, int limit, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, Guid actor, RequestRow? after, int limit, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
         await using var cmd = s.Command(
@@ -361,10 +361,18 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
             FROM approval_requests q
             JOIN approval_request_steps s ON s.tenant_id = q.tenant_id AND s.request_id = q.id AND s.status = 'pending'
             WHERE q.tenant_id = @t AND q.status = 'pending'
-            ORDER BY q.requested_at
+              AND q.requested_by <> @actor
+              AND NOT EXISTS (SELECT 1 FROM approval_request_steps previous WHERE previous.tenant_id = q.tenant_id
+                              AND previous.request_id = q.id AND previous.status = 'approved' AND previous.acted_by = @actor)
+              AND (@first OR (q.requested_at, q.id) > (@after_time, @after_id))
+            ORDER BY q.requested_at, q.id
             LIMIT @limit
             """);
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("actor", actor);
+        cmd.Parameters.AddWithValue("first", after is null);
+        cmd.Parameters.AddWithValue("after_time", after?.RequestedAt ?? DateTime.UnixEpoch);
+        cmd.Parameters.AddWithValue("after_id", after?.Id ?? Guid.Empty);
         cmd.Parameters.AddWithValue("limit", limit);
         await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
         var list = new List<(RequestRow, PlannedStep)>();
@@ -498,10 +506,10 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         return await ExceptionsAsync(cmd, cancellationToken);
     }
 
-    public async Task<ExceptionRow?> ExceptionForUpdateAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken)
+    public async Task<ExceptionRow?> ExceptionAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
-        await using var cmd = s.Command($"SELECT {ExceptionColumns} FROM exception_items WHERE tenant_id = @t AND id = @id FOR UPDATE");
+        await using var cmd = s.Command($"SELECT {ExceptionColumns} FROM exception_items WHERE tenant_id = @t AND id = @id");
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("id", id);
         var rows = await ExceptionsAsync(cmd, cancellationToken);

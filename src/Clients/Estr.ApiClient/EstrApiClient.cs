@@ -43,10 +43,13 @@ public sealed record ApprovalSummary(
     Guid Id, string DocumentType, string DocumentTypeName, Guid DocumentId, string DocumentRef, Guid UnitId, string Amount, string Status,
     string StatusName, DateTime RequestedAt, int? PendingStep, string? PendingStepName);
 
-public sealed record ApprovalStepInfo(int No, string Name, string RoleCode, string RoleName, string Range, string Status, string StatusName, string? ActedBy, DateTime? ActedAt, string Comment);
+public sealed record ApprovalStepInfo(int No, string Name, string RoleCode, string RoleName, string Range, string Status, string StatusName, string? ActedBy, DateTime? ActedAt, string Comment, string? ApprovedAmount = null);
+
+public sealed record ApprovalNote(int Seq, int StepNo, string Kind, string KindName, string Actor, DateTime At, string Text);
 
 /// <summary>A request with its frozen steps; <c>CanDecideNow</c> names who may decide the pending step.</summary>
-public sealed record ApprovalDetail(ApprovalSummary Request, string RequestedBy, int RouteVersion, IReadOnlyList<ApprovalStepInfo> Steps, IReadOnlyList<string> CanDecideNow, bool YouCanDecide);
+public sealed record ApprovalDetail(ApprovalSummary Request, string RequestedBy, int RouteVersion, IReadOnlyList<ApprovalStepInfo> Steps, IReadOnlyList<string> CanDecideNow, bool YouCanDecide,
+    string? ApprovedAmount = null, IReadOnlyList<ApprovalNote>? Notes = null, bool YouMustRespond = false);
 
 public sealed record PreviewStepInfo(int No, string Name, string RoleName, string Range, bool Applies, IReadOnlyList<string> Approvers);
 
@@ -197,6 +200,17 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
 
     public Task<ApprovalDetail> GetApprovalAsync(Guid id, CancellationToken cancellationToken) =>
         GetAsync<ApprovalDetail>("v1/workflow/requests/" + id, cancellationToken);
+
+    public Task<ScreenDefinition> GetScreenAsync(string id, CancellationToken cancellationToken) =>
+        GetAsync<ScreenDefinition>("v1/screens/" + Uri.EscapeDataString(id), cancellationToken);
+
+    /// <summary>Only editable fields from the visible form reach the command. The step is the one the user saw.</summary>
+    public Task<ApprovalDetail> SubmitDecisionAsync(Guid id, IReadOnlyDictionary<string, string> fields, int step, string idempotencyKey, CancellationToken cancellationToken)
+    {
+        var body = fields.ToDictionary(pair => pair.Key, pair => (object)pair.Value, StringComparer.Ordinal);
+        body.Add("step", step);
+        return PostAsync<ApprovalDetail>("v1/workflow/requests/" + id + "/decisions", body, idempotencyKey, cancellationToken);
+    }
 
     /// <summary>"approve" or "reject"; <paramref name="step"/> is the step the user saw, so a request that moved is not decided blind.</summary>
     public Task<ApprovalDetail> DecideAsync(Guid id, string decision, string comment, int step, string idempotencyKey, CancellationToken cancellationToken, string? approvedAmount = null) =>

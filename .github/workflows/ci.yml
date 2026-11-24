@@ -23,4 +23,5 @@ jobs:
       - name: golden files match the reference calculator
         run: |
           pip install pyyaml jsonschema
+          python tools/screens/verify.py
           python tools/reference-calcs/verify_cases.py

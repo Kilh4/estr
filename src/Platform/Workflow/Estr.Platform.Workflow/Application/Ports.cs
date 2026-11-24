@@ -71,7 +71,7 @@ public interface IWorkflowStore
     Task<IReadOnlyList<NoteRow>> NotesAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken);
 
     /// <summary>Open requests the caller can see (RLS), with their pending step, oldest first.</summary>
-    Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, int limit, CancellationToken cancellationToken);
+    Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, Guid actor, RequestRow? after, int limit, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<RequestRow>> RequestsByAsync(IUnitOfWork unit, Guid requestedBy, int limit, CancellationToken cancellationToken);
 
@@ -94,7 +94,7 @@ public interface IWorkflowStore
 
     Task<IReadOnlyList<ExceptionRow>> OpenExceptionsForAsync(IUnitOfWork unit, Guid subjectId, CancellationToken cancellationToken);
 
-    Task<ExceptionRow?> ExceptionForUpdateAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken);
+    Task<ExceptionRow?> ExceptionAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken);
 
     Task ResolveExceptionAsync(IUnitOfWork unit, Guid id, DateTime at, string by, string resolution, CancellationToken cancellationToken);
 

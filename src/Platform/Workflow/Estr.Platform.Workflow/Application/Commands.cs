@@ -103,6 +103,10 @@ public sealed class RouteCommands(IUnitOfWorkFactory units, IWorkflowStore store
 
             var now = Now();
             var version = new RouteVersionRow(route.Id, last.Version + 1, ApprovalRules.EffectiveFrom(command.EffectiveFrom, now, last.EffectiveFrom), note, now, context.Actor, steps);
+            if (note.Length == 0)
+            {
+                throw new DomainException("workflow.revision_reason_required", "اكتب سبب تعديل مسار الاعتماد قبل حفظ النسخة.");
+            }
             await store.InsertVersionAsync(unit, version, cancellationToken);
             var view = await views.RouteAsync(unit, route.Id, cancellationToken);
             await unit.AuditAsync(new AuditEntry(operation, "approval_route", route.Id.ToString(), new { version = version.Version, changes, note }), cancellationToken);
@@ -277,10 +281,13 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
             throw new DomainException("workflow.response_required", "اكتب ردك على سبب الإرجاع، حتى 1000 حرف.");
         }
 
-        var pending = (await store.PlanAsync(unit, request.Id, cancellationToken)).Single(p => p.Status == StepStatus.Pending);
+        var plan = await store.PlanAsync(unit, request.Id, cancellationToken);
+        var pending = plan.Single(p => p.Status == StepStatus.Pending);
         var now = Clock.Now(clock);
         await store.AddNoteAsync(unit, request.Id, pending.Step.No, "response", actor, now, answer, cancellationToken);
         await store.SetOpenStatusAsync(unit, request.Id, "pending", cancellationToken);
+        var route = await store.RouteAsync(unit, request.RouteId, cancellationToken);
+        await EnsureApproverAsync(unit, request, plan, pending, route?.OwnerUserId, now, cancellationToken);
         await unit.AuditAsync(new AuditEntry("workflow.request.respond", "approval_request", request.Id.ToString(), new { step = pending.Step.No, answer }), cancellationToken);
         await unit.EnqueueAsync(new ApprovalRespondedV1(request.Id, pending.Step.No), $"workflow.request.respond:{request.Id}:{now.Ticks}", cancellationToken);
     }
@@ -299,8 +306,8 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
 
         var role = await roles.RoleAsync(unit, pending.Step.RoleCode, cancellationToken);
         var item = new ExceptionRow(Guid.NewGuid(), ApprovalRules.NoApproverKind, "approval_request", request.Id, pending.Step.No,
-            $"لا أحد يستطيع قرار «{pending.Step.Name}» في «{request.DocumentRef}»",
-            $"الخطوة تحتاج دور «{role?.Name ?? pending.Step.RoleCode}» على وحدة الطلب أو فوقها، ولا يحمله اليوم غير صاحب الطلب أو من اعتمد خطوة قبلها. أسنِد الدور لشخص آخر ثم أغلق البند، أو اسحب الطلب.",
+            $"لا يوجد معتمد لخطوة «{pending.Step.Name}»",
+            $"الطلب «{request.DocumentRef}» يحتاج دور «{role?.Name ?? pending.Step.RoleCode}» على وحدة الطلب أو فوقها. أسنِد الدور لشخص مؤهل ثم أغلق البند، أو اسحب الطلب.",
             owner, now.Add(ApprovalRules.ExceptionDue), "open", now, null, null, null);
         await store.InsertExceptionAsync(unit, item, cancellationToken);
         await unit.AuditAsync(new AuditEntry("workflow.exception.raise", "exception_item", item.Id.ToString(), new { item.Kind, request = request.Id, step = pending.Step.No, owner }), cancellationToken);
@@ -416,7 +423,12 @@ public sealed class ExceptionCommands(IUnitOfWorkFactory units, IWorkflowStore s
         return IdempotentCommand.RunAsync(units, context, idempotencyKey, operation, RequestFingerprint.Of(new { id, command }), async unit =>
         {
             await access.DemandCompanyAsync(unit, context, WorkflowPermissions.RoutesManage, cancellationToken);
-            var item = await store.ExceptionForUpdateAsync(unit, id, cancellationToken)
+            var item = await store.ExceptionAsync(unit, id, cancellationToken)
+                ?? throw new NotFoundException("workflow.exception_unknown", "البند غير موجود.");
+            // Decisions, withdrawals and manual resolution all serialize on the request before updating its items.
+            var request = await store.RequestForUpdateAsync(unit, item.SubjectId, cancellationToken)
+                ?? throw new NotFoundException("workflow.request_unknown", "طلب هذا البند غير ظاهر لك؛ تحتاج الاطلاع على طلبات وحدته.");
+            item = await store.ExceptionAsync(unit, id, cancellationToken)
                 ?? throw new NotFoundException("workflow.exception_unknown", "البند غير موجود.");
             if (item.Status != "open")
             {
@@ -430,8 +442,6 @@ public sealed class ExceptionCommands(IUnitOfWorkFactory units, IWorkflowStore s
             }
 
             var now = Clock.Now(clock);
-            var request = await store.RequestForUpdateAsync(unit, item.SubjectId, cancellationToken)
-                ?? throw new NotFoundException("workflow.request_unknown", "طلب هذا البند غير ظاهر لك؛ تحتاج الاطلاع على طلبات وحدته.");
             var plan = await store.PlanAsync(unit, request.Id, cancellationToken);
             switch (command.Action)
             {

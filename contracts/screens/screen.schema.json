@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Estr screen contract v1",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*\\.[a-z][a-z0-9_-]*$"
+    },
+    "version": {
+      "const": 1
+    },
+    "module": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "const": "document"
+    },
+    "title": {
+      "$ref": "#/$defs/label"
+    },
+    "entity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "screen": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "screen"
+      ],
+      "additionalProperties": false
+    },
+    "header": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9]*$"
+          },
+          "title": {
+            "$ref": "#/$defs/label"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/field"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "section",
+          "title",
+          "fields"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "fieldRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "when": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "pattern": "^[a-z][A-Za-z0-9]*$"
+              },
+              "oneOf": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "field",
+              "oneOf"
+            ],
+            "additionalProperties": false
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9]*$"
+          },
+          "state": {
+            "$ref": "#/$defs/state"
+          }
+        },
+        "required": [
+          "when",
+          "target",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "submit"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "module",
+    "kind",
+    "title",
+    "entity",
+    "permissions",
+    "header",
+    "fieldRules",
+    "actions"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "label": {
+      "type": "object",
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "ar"
+      ],
+      "additionalProperties": false
+    },
+    "state": {
+      "enum": [
+        "input",
+        "required",
+        "display",
+        "hidden",
+        "highlight"
+      ]
+    },
+    "field": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$"
+        },
+        "type": {
+          "enum": [
+            "select",
+            "textarea",
+            "money",
+            "text"
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "moneyClass": {
+          "enum": [
+            "prices",
+            "billing",
+            "costs",
+            "wages",
+            "cash",
+            "ledger"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "$ref": "#/$defs/label"
+              }
+            },
+            "required": [
+              "value",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "label",
+        "state"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "money"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "moneyClass"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "select"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

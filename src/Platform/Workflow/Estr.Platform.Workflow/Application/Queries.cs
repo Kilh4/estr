@@ -91,7 +91,7 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
 
     public async Task<ExceptionView> ExceptionAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken)
     {
-        var row = await store.ExceptionForUpdateAsync(unit, id, cancellationToken)
+        var row = await store.ExceptionAsync(unit, id, cancellationToken)
             ?? throw new NotFoundException("workflow.exception_unknown", "البند غير موجود.");
         return await ExceptionViewAsync(unit, row, cancellationToken);
     }
@@ -131,22 +131,25 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
 
         var roleNames = new Dictionary<string, string>(StringComparer.Ordinal);
         var steps = new List<PreviewStepView>();
+        var soleApprovers = new HashSet<Guid>();
         foreach (var step in route.Steps)
         {
             var applies = step.AppliesTo(amount);
             var approvers = new List<string>();
             if (applies)
             {
-                foreach (var id in (await roles.HoldersAsync(unit, step.RoleCode, unitId, cancellationToken)).Where(h => h != sender))
+                var candidates = await ActiveHoldersAsync(unit, step.RoleCode, unitId, cancellationToken);
+                var eligible = candidates.Where(h => h.Id != sender).ToList();
+                foreach (var user in eligible)
                 {
-                    approvers.Add(await NameAsync(unit, id, cancellationToken));
+                    approvers.Add(user.DisplayName);
                 }
 
                 if (approvers.Count == 0)
                 {
                     problems.Add(new("workflow.step_without_approver", $"لا أحد غيرك يحمل دور «{await RoleNameAsync(unit, step.RoleCode, roleNames, cancellationToken)}» لخطوة «{step.Name}»، فسيقف الطلب عندها ويذهب بندًا لمالك المسار."));
                 }
-                else if (approvers.Count == 1 && steps.Any(p => p.Applies && p.Approvers.Count == 1 && p.Approvers[0] == approvers[0]))
+                else if (eligible.Count == 1 && !soleApprovers.Add(eligible[0].Id))
                 {
                     problems.Add(new("workflow.same_person_twice", $"«{approvers[0]}» وحده يحمل دور خطوتين، ولا يعتمد شخص خطوتين، فستقف الثانية."));
                 }
@@ -171,8 +174,22 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
     public async Task<IReadOnlyList<Guid>> EligibleAsync(IUnitOfWork unit, RequestRow request, IReadOnlyList<PlannedStep> plan, PlannedStep pending, CancellationToken cancellationToken)
     {
         var excluded = plan.Where(p => p.Status == StepStatus.Approved && p.ActedBy is not null).Select(p => p.ActedBy!.Value).Append(request.RequestedBy).ToHashSet();
-        var holders = await roles.HoldersAsync(unit, pending.Step.RoleCode, request.UnitId, cancellationToken);
-        return holders.Where(h => !excluded.Contains(h)).ToList();
+        var holders = await ActiveHoldersAsync(unit, pending.Step.RoleCode, request.UnitId, cancellationToken);
+        return holders.Where(h => !excluded.Contains(h.Id)).Select(h => h.Id).ToList();
+    }
+
+    private async Task<List<UserRef>> ActiveHoldersAsync(IUnitOfWork unit, string role, Guid place, CancellationToken cancellationToken)
+    {
+        var active = new List<UserRef>();
+        foreach (var id in await roles.HoldersAsync(unit, role, place, cancellationToken))
+        {
+            if (await users.FindByIdAsync(unit, id, cancellationToken) is { IsActive: true } user)
+            {
+                active.Add(user);
+            }
+        }
+
+        return active;
     }
 
     private async Task<string> NameAsync(IUnitOfWork unit, Guid userId, CancellationToken cancellationToken) =>
@@ -192,7 +209,7 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
 public sealed record DocumentTypeView(string Code, string Name);
 
 /// <summary>Reads. Routes are configuration every signed-in user may read; requests follow RLS (requester, deciders, viewers).</summary>
-public sealed class WorkflowQueries(IUnitOfWorkFactory units, IWorkflowStore store, WorkflowViews views, IAccessGuard access)
+public sealed class WorkflowQueries(IUnitOfWorkFactory units, IWorkflowStore store, WorkflowViews views, IAccessGuard access, IRoleDirectory roles)
 {
     public async Task<(IReadOnlyList<DocumentTypeView> Types, IReadOnlyList<RouteSummaryView> Routes)> RoutesAsync(ICommandContext context, CancellationToken cancellationToken)
     {
@@ -225,13 +242,37 @@ public sealed class WorkflowQueries(IUnitOfWorkFactory units, IWorkflowStore sto
             return list;
         }
 
-        foreach (var (request, pending) in await store.OpenRequestsAsync(unit, 200, cancellationToken))
+        const int limit = 200;
+        RequestRow? after = null;
+        var coverage = new Dictionary<(Guid Unit, string Role), bool>();
+        while (list.Count < limit)
         {
-            var plan = await store.PlanAsync(unit, request.Id, cancellationToken);
-            if ((await views.EligibleAsync(unit, request, plan, pending, cancellationToken)).Contains(user))
+            var page = await store.OpenRequestsAsync(unit, user, after, limit, cancellationToken);
+            foreach (var (request, pending) in page)
             {
-                list.Add(await views.RequestSummaryAsync(unit, request, pending, cancellationToken));
+                var key = (request.UnitId, pending.Step.RoleCode);
+                if (!coverage.TryGetValue(key, out var holdsRole))
+                {
+                    holdsRole = await roles.HoldsRoleAsync(unit, user, key.RoleCode, key.UnitId, cancellationToken);
+                    coverage.Add(key, holdsRole);
+                }
+
+                if (holdsRole)
+                {
+                    list.Add(await views.RequestSummaryAsync(unit, request, pending, cancellationToken));
+                    if (list.Count == limit)
+                    {
+                        return list;
+                    }
+                }
             }
+
+            if (page.Count < limit)
+            {
+                break;
+            }
+
+            after = page[^1].Request;
         }
 
         return list;
@@ -295,6 +336,14 @@ public sealed class WorkflowQueries(IUnitOfWorkFactory units, IWorkflowStore sto
     {
         await using var unit = await units.BeginAsync(context, cancellationToken);
         var me = Actors.UserId(context.Actor) ?? Guid.Empty;
+        try
+        {
+            await access.DemandAsync(unit, context, Contracts.WorkflowPermissions.RequestsCreate, unitId, cancellationToken);
+        }
+        catch (AccessDeniedException)
+        {
+            throw new NotFoundException("workflow.unit_unknown", "الوحدة غير موجودة في نطاق تقديم طلباتك.");
+        }
         return await views.PreviewAsync(unit, me, documentType, unitId, amount, cancellationToken);
     }
 }

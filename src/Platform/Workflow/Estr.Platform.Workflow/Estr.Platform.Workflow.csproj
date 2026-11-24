@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The approval engine: routes, versions, steps by role and amount, separation of duties (slice 13, docs/business-rules/workflow.md). -->
   <ItemGroup>
+    <EmbeddedResource Include="$(RepoRoot)contracts/screens/workflow.decision.screen.json" LogicalName="workflow.decision.screen.json" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Npgsql" />
     <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />

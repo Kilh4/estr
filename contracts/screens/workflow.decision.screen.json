@@ -1,0 +1,30 @@
+{
+  "id": "workflow.decision",
+  "version": 1,
+  "module": "workflow",
+  "kind": "document",
+  "entity": "Decide",
+  "title": { "ar": "قرار الاعتماد" },
+  "permissions": { "screen": "workflow.tasks.decide" },
+  "header": [
+    {
+      "section": "decision",
+      "title": { "ar": "تفاصيل القرار" },
+      "fields": [
+        { "name": "decision", "type": "select", "label": { "ar": "القرار" }, "state": "required", "options": [
+          { "value": "approve", "label": { "ar": "اعتماد" } },
+          { "value": "approve_partial", "label": { "ar": "اعتماد جزئي" } },
+          { "value": "return", "label": { "ar": "إرجاع للاستيضاح" } },
+          { "value": "reject", "label": { "ar": "رفض" } }
+        ] },
+        { "name": "comment", "type": "textarea", "label": { "ar": "ملاحظة القرار" }, "state": "input" },
+        { "name": "approvedAmount", "type": "money", "moneyClass": "billing", "label": { "ar": "المبلغ المعتمد بالريال" }, "state": "hidden" }
+      ]
+    }
+  ],
+  "fieldRules": [
+    { "when": { "field": "decision", "oneOf": ["approve_partial", "return", "reject"] }, "target": "comment", "state": "required" },
+    { "when": { "field": "decision", "oneOf": ["approve_partial"] }, "target": "approvedAmount", "state": "required" }
+  ],
+  "actions": ["submit"]
+}
