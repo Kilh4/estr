@@ -23,3 +23,7 @@ __pycache__/
 
 # the transfer bundle made for the GitHub merge
 *.bundle
+
+# copied from assets/brand by tools/design-tokens/build.mjs --web-assets
+web/public/fonts/
+web/public/brand/

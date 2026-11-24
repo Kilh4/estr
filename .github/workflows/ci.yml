@@ -1,26 +1,98 @@
-# Not yet run: no remote repository exists (docs/rebuild/tech-debt-register.md TD-007).
+# ESTR CI: build and test on Linux and Windows (owner rule, AGENTS.md). Every job prints its commands' real output;
+# STATE.md records a result only with the run that produced it.
 name: ci
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
 jobs:
-  build-and-test:
-    runs-on: windows-latest   # the WPF program builds on Windows only
+  linux:
+    name: linux (build, unit, fitness, integration on PostgreSQL 18)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      ESTR_TEST_PG: Host=localhost;Port=5432;Username=postgres
+      ESTR_TEST_PG_PASSWORD: ci-only-not-a-secret
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with: { global-json-file: global.json }
-      - name: PostgreSQL
+      - name: Build (warnings are errors; the WPF project compiles with Windows targeting)
+        run: dotnet build Estr.sln -warnaserror -p:EnableWindowsTargeting=true
+      - name: Unit tests
+        run: dotnet test --no-build --project tests/Estr.UnitTests
+      - name: Fitness functions
+        run: dotnet test --no-build --project tests/Estr.ArchitectureTests
+      - name: Integration tests (real PostgreSQL)
+        run: dotnet test --no-build --project tests/Estr.IntegrationTests
+      - name: Golden cases (expected to fail until their slices are built)
+        run: dotnet test --no-build --project tests/Estr.GoldenTests
+        continue-on-error: true
+
+  windows:
+    name: windows (build incl. WPF, unit, fitness, integration)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - name: PostgreSQL 18 (native Windows service)
         shell: pwsh
         run: |
           $pw = [guid]::NewGuid().ToString('N')
           "ESTR_TEST_PG_PASSWORD=$pw" >> $env:GITHUB_ENV
+          "ESTR_TEST_PG=Host=localhost;Port=5432;Username=postgres" >> $env:GITHUB_ENV
           choco install postgresql18 --params "/Password:$pw" -y --no-progress
-      - run: dotnet build Estr.sln -warnaserror
-      - run: dotnet test --project tests/Estr.ArchitectureTests
-      - run: dotnet test --project tests/Estr.IntegrationTests
-      - name: golden cases (expected to fail until their slices are built)
-        run: dotnet test --project tests/Estr.GoldenTests
-        continue-on-error: true
-      - name: golden files match the reference calculator
+      - name: Build (warnings are errors)
+        run: dotnet build Estr.sln -warnaserror
+      - name: Unit tests
+        run: dotnet test --no-build --project tests/Estr.UnitTests
+      - name: Fitness functions
+        run: dotnet test --no-build --project tests/Estr.ArchitectureTests
+      - name: Integration tests (real PostgreSQL)
+        run: dotnet test --no-build --project tests/Estr.IntegrationTests
+
+  web:
+    name: web (Angular lint, tests, build)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  contracts:
+    name: contracts (design tokens, screens, reference calculator)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Design tokens are generated and current
+        run: node tools/design-tokens/build.mjs --check
+      - name: Screen definitions and golden files match the reference calculator
         run: |
           pip install pyyaml jsonschema
           python tools/screens/verify.py
