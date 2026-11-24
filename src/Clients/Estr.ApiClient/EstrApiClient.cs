@@ -41,11 +41,11 @@ public sealed record ChoiceListDetail(ChoiceListInfo List, DateOnly Day, IReadOn
 /// <summary>An approval request as lists show it (slice 13). Amount is SAR text.</summary>
 public sealed record ApprovalSummary(
     Guid Id, string DocumentType, string DocumentTypeName, Guid DocumentId, string DocumentRef, Guid UnitId, string Amount, string Status,
-    string StatusName, DateTime RequestedAt, int? PendingStep, string? PendingStepName);
+    string StatusName, DateTimeOffset RequestedAt, int? PendingStep, string? PendingStepName);
 
-public sealed record ApprovalStepInfo(int No, string Name, string RoleCode, string RoleName, string Range, string Status, string StatusName, string? ActedBy, DateTime? ActedAt, string Comment, string? ApprovedAmount = null);
+public sealed record ApprovalStepInfo(int No, string Name, string RoleCode, string RoleName, string Range, string Status, string StatusName, string? ActedBy, DateTimeOffset? ActedAt, string Comment, string? ApprovedAmount = null);
 
-public sealed record ApprovalNote(int Seq, int StepNo, string Kind, string KindName, string Actor, DateTime At, string Text);
+public sealed record ApprovalNote(int Seq, int StepNo, string Kind, string KindName, string Actor, DateTimeOffset At, string Text);
 
 /// <summary>A request with its frozen steps; <c>CanDecideNow</c> names who may decide the pending step.</summary>
 public sealed record ApprovalDetail(ApprovalSummary Request, string RequestedBy, int RouteVersion, IReadOnlyList<ApprovalStepInfo> Steps, IReadOnlyList<string> CanDecideNow, bool YouCanDecide,
@@ -58,9 +58,9 @@ public sealed record PreviewProblemInfo(string Code, string Message);
 /// <summary>What sending would do (slice 14): the route, the steps that apply with their approvers, and the problems.</summary>
 public sealed record PreviewInfo(bool CanSend, string? RouteName, int? Version, IReadOnlyList<PreviewStepInfo> Steps, IReadOnlyList<PreviewProblemInfo> Problems);
 
-public sealed record ExceptionInfo(Guid Id, string Kind, string Title, string Detail, string? Owner, DateTime DueAt, bool Overdue, string Status, string SubjectType, Guid SubjectId, int? StepNo, DateTime RaisedAt, string? Resolution);
+public sealed record ExceptionInfo(Guid Id, string Kind, string Title, string Detail, string? Owner, DateTimeOffset DueAt, bool Overdue, string Status, string SubjectType, Guid SubjectId, int? StepNo, DateTimeOffset RaisedAt, string? Resolution);
 
-public sealed record GeneralRequestInfo(Guid Id, Guid UnitId, string Subject, string Details, string Amount, DateTime CreatedAt, ApprovalDetail Approval);
+public sealed record GeneralRequestInfo(Guid Id, Guid UnitId, string Subject, string Details, string Amount, DateTimeOffset CreatedAt, ApprovalDetail Approval);
 
 /// <summary>An error the server answered with: stable code and an Arabic message that says what to do.</summary>
 public sealed class EstrApiException(int status, string code, string message) : Exception(message)

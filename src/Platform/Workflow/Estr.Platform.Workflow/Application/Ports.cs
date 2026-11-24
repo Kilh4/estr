@@ -1,28 +1,37 @@
 using Estr.Application;
+using Estr.Kernel;
 using Estr.Platform.Workflow.Domain;
 
 namespace Estr.Platform.Workflow.Application;
 
-public sealed record RouteRow(Guid Id, string DocumentType, Guid ScopeUnitId, string Name, DateTime CreatedAt, string CreatedBy, Guid? OwnerUserId, string ScopeUnitName = "");
+public sealed record RouteRow(Guid Id, string DocumentType, Guid ScopeUnitId, string Name, DateTimeOffset CreatedAt, string CreatedBy, Guid? OwnerUserId, string ScopeUnitName = "");
 
 /// <summary>An item of the exceptions list (constitution 17): work that cannot finish on its own, with an owner and a due time.</summary>
 public sealed record ExceptionRow(
-    Guid Id, string Kind, string SubjectType, Guid SubjectId, int? StepNo, string Title, string Detail, Guid? OwnerUserId, DateTime DueAt,
-    string Status, DateTime RaisedAt, DateTime? ResolvedAt, string? ResolvedBy, string? Resolution);
+    Guid Id, string Kind, string SubjectType, Guid SubjectId, int? StepNo, string Title, string Detail, Guid? OwnerUserId, DateTimeOffset DueAt,
+    string Status, DateTimeOffset RaisedAt, DateTimeOffset? ResolvedAt, string? ResolvedBy, string? Resolution);
 
-public sealed record RouteVersionRow(Guid RouteId, int Version, DateTime EffectiveFrom, string Note, DateTime CreatedAt, string CreatedBy, IReadOnlyList<RouteStep> Steps);
+public sealed record RouteVersionRow(Guid RouteId, int Version, DateTimeOffset EffectiveFrom, string Note, DateTimeOffset CreatedAt, string CreatedBy, IReadOnlyList<RouteStep> Steps);
 
 /// <summary>The route and version that apply to a request: the nearest route up the tree, its latest version in force.</summary>
 public sealed record AppliedRoute(Guid RouteId, string Name, int Version, IReadOnlyList<RouteStep> Steps, Guid? OwnerUserId);
 
 public sealed record RequestRow(
-    Guid Id, string DocumentType, Guid DocumentId, string DocumentRef, Guid UnitId, decimal Amount, Guid RequestedBy,
-    DateTime RequestedAt, Guid RouteId, int RouteVersion, string Status, DateTime? DecidedAt, decimal? ApprovedAmount = null);
+    Guid Id, string DocumentType, Guid DocumentId, string DocumentRef, Guid UnitId, Money Amount, Guid RequestedBy,
+    DateTimeOffset RequestedAt, Guid RouteId, int RouteVersion, string Status, DateTimeOffset? DecidedAt, Money? ApprovedAmount)
+{
+    // No optional Money parameter (ESTR0001): a request that is not decided yet has no approved amount.
+    public RequestRow(Guid id, string documentType, Guid documentId, string documentRef, Guid unitId, Money amount, Guid requestedBy,
+        DateTimeOffset requestedAt, Guid routeId, int routeVersion, string status, DateTimeOffset? decidedAt)
+        : this(id, documentType, documentId, documentRef, unitId, amount, requestedBy, requestedAt, routeId, routeVersion, status, decidedAt, null)
+    {
+    }
+}
 
 /// <summary>A return or a response in a request's conversation.</summary>
-public sealed record NoteRow(int Seq, int StepNo, string Kind, Guid Actor, DateTime At, string Text);
+public sealed record NoteRow(int Seq, int StepNo, string Kind, Guid Actor, DateTimeOffset At, string Text);
 
-public sealed record GeneralRequestRow(Guid Id, Guid UnitId, string Subject, string Details, decimal Amount, Guid CreatedBy, DateTime CreatedAt);
+public sealed record GeneralRequestRow(Guid Id, Guid UnitId, string Subject, string Details, Money Amount, Guid CreatedBy, DateTimeOffset CreatedAt);
 
 public interface IWorkflowStore
 {
@@ -46,7 +55,7 @@ public interface IWorkflowStore
 
     Task InsertVersionAsync(IUnitOfWork unit, RouteVersionRow version, CancellationToken cancellationToken);
 
-    Task<AppliedRoute?> ApplicableRouteAsync(IUnitOfWork unit, string documentType, Guid unitId, DateTime now, CancellationToken cancellationToken);
+    Task<AppliedRoute?> ApplicableRouteAsync(IUnitOfWork unit, string documentType, Guid unitId, DateTimeOffset now, CancellationToken cancellationToken);
 
     Task<bool> HasOpenRequestAsync(IUnitOfWork unit, string documentType, Guid documentId, CancellationToken cancellationToken);
 
@@ -59,14 +68,20 @@ public interface IWorkflowStore
 
     Task<IReadOnlyList<PlannedStep>> PlanAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken);
 
-    Task UpdateStepAsync(IUnitOfWork unit, Guid requestId, int stepNo, StepStatus status, Guid? actedBy, DateTime? actedAt, string comment, CancellationToken cancellationToken, decimal? approvedAmount = null);
+    Task UpdateStepAsync(IUnitOfWork unit, Guid requestId, int stepNo, StepStatus status, Guid? actedBy, DateTimeOffset? actedAt, string comment, Money? approvedAmount, CancellationToken cancellationToken);
 
-    Task CloseRequestAsync(IUnitOfWork unit, Guid requestId, string status, DateTime decidedAt, CancellationToken cancellationToken, decimal? approvedAmount = null);
+    Task UpdateStepAsync(IUnitOfWork unit, Guid requestId, int stepNo, StepStatus status, Guid? actedBy, DateTimeOffset? actedAt, string comment, CancellationToken cancellationToken) =>
+        UpdateStepAsync(unit, requestId, stepNo, status, actedBy, actedAt, comment, null, cancellationToken);
+
+    Task CloseRequestAsync(IUnitOfWork unit, Guid requestId, string status, DateTimeOffset decidedAt, Money? approvedAmount, CancellationToken cancellationToken);
+
+    Task CloseRequestAsync(IUnitOfWork unit, Guid requestId, string status, DateTimeOffset decidedAt, CancellationToken cancellationToken) =>
+        CloseRequestAsync(unit, requestId, status, decidedAt, null, cancellationToken);
 
     /// <summary>Moves an open request between pending and returned.</summary>
     Task SetOpenStatusAsync(IUnitOfWork unit, Guid requestId, string status, CancellationToken cancellationToken);
 
-    Task AddNoteAsync(IUnitOfWork unit, Guid requestId, int stepNo, string kind, Guid actor, DateTime at, string text, CancellationToken cancellationToken);
+    Task AddNoteAsync(IUnitOfWork unit, Guid requestId, int stepNo, string kind, Guid actor, DateTimeOffset at, string text, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<NoteRow>> NotesAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken);
 
@@ -96,7 +111,7 @@ public interface IWorkflowStore
 
     Task<ExceptionRow?> ExceptionAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken);
 
-    Task ResolveExceptionAsync(IUnitOfWork unit, Guid id, DateTime at, string by, string resolution, CancellationToken cancellationToken);
+    Task ResolveExceptionAsync(IUnitOfWork unit, Guid id, DateTimeOffset at, string by, string resolution, CancellationToken cancellationToken);
 
     /// <summary>Whether the unit exists and is open (Organization's published read model, TD-036).</summary>
     Task<bool> ActiveUnitAsync(IUnitOfWork unit, Guid unitId, CancellationToken cancellationToken);

@@ -54,3 +54,9 @@ SELECT 'request ' || a.request_id || ' step ' || b.step_no, 'approved more than 
 FROM approval_request_steps a
 JOIN approval_request_steps b ON b.tenant_id = a.tenant_id AND b.request_id = a.request_id AND b.step_no > a.step_no
 WHERE a.status = 'approved' AND b.status = 'approved' AND b.approved_amount > a.approved_amount
+
+UNION ALL
+-- BR-MNY01 (docs/business-rules/money.md): one currency per request; its steps carry the currency of the request.
+SELECT 'request ' || r.id || ' step ' || s.step_no, 'step in ' || s.currency || ' but the request is in ' || r.currency
+FROM approval_requests r JOIN approval_request_steps s ON s.tenant_id = r.tenant_id AND s.request_id = r.id
+WHERE s.currency <> r.currency

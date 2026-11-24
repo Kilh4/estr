@@ -101,7 +101,7 @@ public sealed class WorkflowExceptionsTests(DatabaseFixture fx)
         Assert.Equal(("workflow.no_approver", id), (item.GetProperty("kind").GetString(), item.GetProperty("subjectId").GetGuid()));
         Assert.Contains("مدير المشروع", item.GetProperty("title").GetString(), StringComparison.Ordinal);
         Assert.Contains("معتمِد", item.GetProperty("detail").GetString(), StringComparison.Ordinal);
-        Assert.InRange(item.GetProperty("dueAt").GetDateTime(), TimeProvider.System.GetUtcNow().UtcDateTime.AddDays(1.9), TimeProvider.System.GetUtcNow().UtcDateTime.AddDays(2.1));
+        Assert.InRange(item.GetProperty("dueAt").GetDateTimeOffset(), TimeProvider.System.GetUtcNow().AddDays(1.9), TimeProvider.System.GetUtcNow().AddDays(2.1));
         Assert.Empty(await ExceptionsAsync(requester));
 
         // Closing it while nothing changed is refused: the item is not cleared by saying so.

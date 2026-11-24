@@ -1,4 +1,5 @@
 using Estr.Application;
+using Estr.Kernel;
 using Estr.Persistence;
 using Estr.Platform.Workflow.Application;
 using Estr.Platform.Workflow.Domain;
@@ -13,9 +14,9 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
     private const string RouteColumns = "r.id, r.document_type, r.scope_unit_id, r.name, r.created_at, r.created_by, r.owner_user_id, (SELECT o.name FROM org_units o WHERE o.tenant_id = r.tenant_id AND o.id = r.scope_unit_id)";
 
     private const string RequestColumns =
-        "q.id, q.document_type, q.document_id, q.document_ref, q.unit_id, q.amount, q.requested_by, q.requested_at, q.route_id, q.route_version, q.status, q.decided_at, q.approved_amount";
+        "q.id, q.document_type, q.document_id, q.document_ref, q.unit_id, q.amount, q.currency, q.requested_by, q.requested_at, q.route_id, q.route_version, q.status, q.decided_at, q.approved_amount";
 
-    private const string StepColumns = "s.step_no, s.name, s.role_code, s.min_amount, s.max_amount, s.status, s.acted_by, s.acted_at, s.comment, s.approved_amount";
+    private const string StepColumns = "s.step_no, s.name, s.role_code, s.min_amount, s.max_amount, s.currency, s.status, s.acted_by, s.acted_at, s.comment, s.approved_amount";
 
     public async Task<string?> DocumentTypeNameAsync(IUnitOfWork unit, string code, CancellationToken cancellationToken)
     {
@@ -86,7 +87,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
     public async Task<IReadOnlyList<RouteVersionRow>> VersionsAsync(IUnitOfWork unit, Guid routeId, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
-        var versions = new List<(int Version, DateTime From, string Note, DateTime At, string By)>();
+        var versions = new List<(int Version, DateTimeOffset From, string Note, DateTimeOffset At, string By)>();
         await using (var cmd = s.Command("SELECT version, effective_from, note, created_at, created_by FROM approval_route_versions WHERE tenant_id = @t AND route_id = @r ORDER BY version"))
         {
             cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
@@ -94,12 +95,12 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
             await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
             while (await r.ReadAsync(cancellationToken))
             {
-                versions.Add((r.GetInt32(0), r.GetDateTime(1), r.GetString(2), r.GetDateTime(3), r.GetString(4)));
+                versions.Add((r.GetInt32(0), Utc(r, 1), r.GetString(2), Utc(r, 3), r.GetString(4)));
             }
         }
 
         var steps = new Dictionary<int, List<RouteStep>>();
-        await using (var cmd = s.Command("SELECT version, step_no, name, role_code, min_amount, max_amount FROM approval_route_steps WHERE tenant_id = @t AND route_id = @r ORDER BY version, step_no"))
+        await using (var cmd = s.Command("SELECT version, step_no, name, role_code, min_amount, max_amount, currency FROM approval_route_steps WHERE tenant_id = @t AND route_id = @r ORDER BY version, step_no"))
         {
             cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
             cmd.Parameters.AddWithValue("r", routeId);
@@ -112,7 +113,8 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
                     steps[v] = list = [];
                 }
 
-                list.Add(new RouteStep(r.GetInt32(1), r.GetString(2), r.GetString(3), r.GetDecimal(4), r.IsDBNull(5) ? null : r.GetDecimal(5)));
+                var currency = Currency.Of(r.GetString(6));
+                list.Add(new RouteStep(r.GetInt32(1), r.GetString(2), r.GetString(3), ReadMoney(r, 4, currency), ReadNullableMoney(r, 5, currency)));
             }
         }
 
@@ -129,7 +131,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         cmd.Parameters.AddWithValue("d", route.DocumentType);
         cmd.Parameters.AddWithValue("u", route.ScopeUnitId);
         cmd.Parameters.AddWithValue("n", route.Name);
-        cmd.Parameters.AddWithValue("at", route.CreatedAt);
+        cmd.Parameters.AddWithValue("at", Z(route.CreatedAt));
         cmd.Parameters.AddWithValue("by", route.CreatedBy);
         cmd.Parameters.Add(new NpgsqlParameter("owner", NpgsqlDbType.Uuid) { Value = route.OwnerUserId is { } o ? o : DBNull.Value });
         await cmd.ExecuteNonQueryAsync(cancellationToken);
@@ -144,9 +146,9 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
             cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
             cmd.Parameters.AddWithValue("r", version.RouteId);
             cmd.Parameters.AddWithValue("v", version.Version);
-            cmd.Parameters.AddWithValue("from", version.EffectiveFrom);
+            cmd.Parameters.AddWithValue("from", Z(version.EffectiveFrom));
             cmd.Parameters.AddWithValue("note", version.Note);
-            cmd.Parameters.AddWithValue("at", version.CreatedAt);
+            cmd.Parameters.AddWithValue("at", Z(version.CreatedAt));
             cmd.Parameters.AddWithValue("by", version.CreatedBy);
             await cmd.ExecuteNonQueryAsync(cancellationToken);
         }
@@ -154,20 +156,21 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         foreach (var step in version.Steps)
         {
             await using var cmd = s.Command(
-                "INSERT INTO approval_route_steps (tenant_id, route_id, version, step_no, name, role_code, min_amount, max_amount) VALUES (@t, @r, @v, @no, @n, @role, @min, @max)");
+                "INSERT INTO approval_route_steps (tenant_id, route_id, version, step_no, name, role_code, min_amount, max_amount, currency) VALUES (@t, @r, @v, @no, @n, @role, @min, @max, @cur)");
             cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
             cmd.Parameters.AddWithValue("r", version.RouteId);
             cmd.Parameters.AddWithValue("v", version.Version);
             cmd.Parameters.AddWithValue("no", step.No);
             cmd.Parameters.AddWithValue("n", step.Name);
             cmd.Parameters.AddWithValue("role", step.RoleCode);
-            cmd.Parameters.AddWithValue("min", step.MinAmount);
-            cmd.Parameters.Add(Money("max", step.MaxAmount));
+            cmd.Parameters.Add(AmountParameter("min", step.MinAmount));
+            cmd.Parameters.Add(AmountParameter("max", step.MaxAmount));
+            cmd.Parameters.AddWithValue("cur", step.MinAmount.Currency.Code);
             await cmd.ExecuteNonQueryAsync(cancellationToken);
         }
     }
 
-    public async Task<AppliedRoute?> ApplicableRouteAsync(IUnitOfWork unit, string documentType, Guid unitId, DateTime now, CancellationToken cancellationToken)
+    public async Task<AppliedRoute?> ApplicableRouteAsync(IUnitOfWork unit, string documentType, Guid unitId, DateTimeOffset now, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
         Guid routeId;
@@ -191,7 +194,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
             cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
             cmd.Parameters.AddWithValue("d", documentType);
             cmd.Parameters.AddWithValue("unit", unitId);
-            cmd.Parameters.AddWithValue("now", now);
+            cmd.Parameters.AddWithValue("now", Z(now));
             await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
             if (!await r.ReadAsync(cancellationToken))
             {
@@ -221,8 +224,8 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         var s = Scope(unit);
         await using (var cmd = s.Command(
             """
-            INSERT INTO approval_requests (tenant_id, id, document_type, document_id, document_ref, unit_id, amount, requested_by, requested_at, route_id, route_version, status)
-            VALUES (@t, @id, @d, @doc, @ref, @unit, @amount, @by, @at, @route, @version, 'pending')
+            INSERT INTO approval_requests (tenant_id, id, document_type, document_id, document_ref, unit_id, amount, currency, requested_by, requested_at, route_id, route_version, status)
+            VALUES (@t, @id, @d, @doc, @ref, @unit, @amount, @cur, @by, @at, @route, @version, 'pending')
             """))
         {
             cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
@@ -231,9 +234,10 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
             cmd.Parameters.AddWithValue("doc", request.DocumentId);
             cmd.Parameters.AddWithValue("ref", request.DocumentRef);
             cmd.Parameters.AddWithValue("unit", request.UnitId);
-            cmd.Parameters.AddWithValue("amount", request.Amount);
+            cmd.Parameters.Add(AmountParameter("amount", request.Amount));
+            cmd.Parameters.AddWithValue("cur", request.Amount.Currency.Code);
             cmd.Parameters.AddWithValue("by", request.RequestedBy);
-            cmd.Parameters.AddWithValue("at", request.RequestedAt);
+            cmd.Parameters.AddWithValue("at", Z(request.RequestedAt));
             cmd.Parameters.AddWithValue("route", request.RouteId);
             cmd.Parameters.AddWithValue("version", request.RouteVersion);
             await cmd.ExecuteNonQueryAsync(cancellationToken);
@@ -243,16 +247,17 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         {
             await using var cmd = s.Command(
                 """
-                INSERT INTO approval_request_steps (tenant_id, request_id, step_no, name, role_code, min_amount, max_amount, status)
-                VALUES (@t, @r, @no, @n, @role, @min, @max, @status)
+                INSERT INTO approval_request_steps (tenant_id, request_id, step_no, name, role_code, min_amount, max_amount, currency, status)
+                VALUES (@t, @r, @no, @n, @role, @min, @max, @cur, @status)
                 """);
             cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
             cmd.Parameters.AddWithValue("r", request.Id);
             cmd.Parameters.AddWithValue("no", p.Step.No);
             cmd.Parameters.AddWithValue("n", p.Step.Name);
             cmd.Parameters.AddWithValue("role", p.Step.RoleCode);
-            cmd.Parameters.AddWithValue("min", p.Step.MinAmount);
-            cmd.Parameters.Add(Money("max", p.Step.MaxAmount));
+            cmd.Parameters.Add(AmountParameter("min", p.Step.MinAmount));
+            cmd.Parameters.Add(AmountParameter("max", p.Step.MaxAmount));
+            cmd.Parameters.AddWithValue("cur", p.Step.MinAmount.Currency.Code);
             cmd.Parameters.AddWithValue("status", ApprovalRules.StatusCode(p.Status));
             await cmd.ExecuteNonQueryAsync(cancellationToken);
         }
@@ -280,32 +285,34 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         return list;
     }
 
-    public async Task UpdateStepAsync(IUnitOfWork unit, Guid requestId, int stepNo, StepStatus status, Guid? actedBy, DateTime? actedAt, string comment, CancellationToken cancellationToken, decimal? approvedAmount = null)
+    public async Task UpdateStepAsync(IUnitOfWork unit, Guid requestId, int stepNo, StepStatus status, Guid? actedBy, DateTimeOffset? actedAt, string comment, Money? approvedAmount, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
         await using var cmd = s.Command(
-            "UPDATE approval_request_steps SET status = @status, acted_by = @by, acted_at = @at, comment = @comment, approved_amount = @approved WHERE tenant_id = @t AND request_id = @r AND step_no = @no");
-        cmd.Parameters.Add(Money("approved", approvedAmount));
+            "UPDATE approval_request_steps SET status = @status, acted_by = @by, acted_at = @at, comment = @comment, approved_amount = @approved WHERE tenant_id = @t AND request_id = @r AND step_no = @no AND (@cur::text IS NULL OR currency = @cur::text)");
+        cmd.Parameters.Add(new NpgsqlParameter("cur", NpgsqlDbType.Text) { Value = approvedAmount is null ? DBNull.Value : approvedAmount.Currency.Code });
+        cmd.Parameters.Add(AmountParameter("approved", approvedAmount));
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("r", requestId);
         cmd.Parameters.AddWithValue("no", stepNo);
         cmd.Parameters.AddWithValue("status", ApprovalRules.StatusCode(status));
         cmd.Parameters.Add(new NpgsqlParameter("by", NpgsqlDbType.Uuid) { Value = actedBy is { } b ? b : DBNull.Value });
-        cmd.Parameters.Add(new NpgsqlParameter("at", NpgsqlDbType.TimestampTz) { Value = actedAt is { } a ? a : DBNull.Value });
+        cmd.Parameters.Add(new NpgsqlParameter("at", NpgsqlDbType.TimestampTz) { Value = actedAt is { } a ? Z(a) : DBNull.Value });
         cmd.Parameters.AddWithValue("comment", comment);
-        await cmd.ExecuteNonQueryAsync(cancellationToken);
+        EnsureWritten(await cmd.ExecuteNonQueryAsync(cancellationToken), approvedAmount);
     }
 
-    public async Task CloseRequestAsync(IUnitOfWork unit, Guid requestId, string status, DateTime decidedAt, CancellationToken cancellationToken, decimal? approvedAmount = null)
+    public async Task CloseRequestAsync(IUnitOfWork unit, Guid requestId, string status, DateTimeOffset decidedAt, Money? approvedAmount, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
-        await using var cmd = s.Command("UPDATE approval_requests SET status = @status, decided_at = @at, approved_amount = @approved WHERE tenant_id = @t AND id = @id");
-        cmd.Parameters.Add(Money("approved", approvedAmount));
+        await using var cmd = s.Command("UPDATE approval_requests SET status = @status, decided_at = @at, approved_amount = @approved WHERE tenant_id = @t AND id = @id AND (@cur::text IS NULL OR currency = @cur::text)");
+        cmd.Parameters.Add(new NpgsqlParameter("cur", NpgsqlDbType.Text) { Value = approvedAmount is null ? DBNull.Value : approvedAmount.Currency.Code });
+        cmd.Parameters.Add(AmountParameter("approved", approvedAmount));
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("id", requestId);
         cmd.Parameters.AddWithValue("status", status);
-        cmd.Parameters.AddWithValue("at", decidedAt);
-        await cmd.ExecuteNonQueryAsync(cancellationToken);
+        cmd.Parameters.AddWithValue("at", Z(decidedAt));
+        EnsureWritten(await cmd.ExecuteNonQueryAsync(cancellationToken), approvedAmount);
     }
 
     public async Task SetOpenStatusAsync(IUnitOfWork unit, Guid requestId, string status, CancellationToken cancellationToken)
@@ -318,7 +325,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
-    public async Task AddNoteAsync(IUnitOfWork unit, Guid requestId, int stepNo, string kind, Guid actor, DateTime at, string text, CancellationToken cancellationToken)
+    public async Task AddNoteAsync(IUnitOfWork unit, Guid requestId, int stepNo, string kind, Guid actor, DateTimeOffset at, string text, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
         await using var cmd = s.Command(
@@ -331,7 +338,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         cmd.Parameters.AddWithValue("no", stepNo);
         cmd.Parameters.AddWithValue("k", kind);
         cmd.Parameters.AddWithValue("a", actor);
-        cmd.Parameters.AddWithValue("at", at);
+        cmd.Parameters.AddWithValue("at", Z(at));
         cmd.Parameters.AddWithValue("text", text);
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
@@ -346,7 +353,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         var list = new List<NoteRow>();
         while (await r.ReadAsync(cancellationToken))
         {
-            list.Add(new NoteRow(r.GetInt32(0), r.GetInt32(1), r.GetString(2), r.GetGuid(3), r.GetDateTime(4), r.GetString(5)));
+            list.Add(new NoteRow(r.GetInt32(0), r.GetInt32(1), r.GetString(2), r.GetGuid(3), Utc(r, 4), r.GetString(5)));
         }
 
         return list;
@@ -371,14 +378,14 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("actor", actor);
         cmd.Parameters.AddWithValue("first", after is null);
-        cmd.Parameters.AddWithValue("after_time", after?.RequestedAt ?? DateTime.UnixEpoch);
+        cmd.Parameters.AddWithValue("after_time", Z(after?.RequestedAt ?? DateTimeOffset.UnixEpoch));
         cmd.Parameters.AddWithValue("after_id", after?.Id ?? Guid.Empty);
         cmd.Parameters.AddWithValue("limit", limit);
         await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
         var list = new List<(RequestRow, PlannedStep)>();
         while (await r.ReadAsync(cancellationToken))
         {
-            list.Add((ReadRequest(r), ReadStep(r, 13)));
+            list.Add((ReadRequest(r), ReadStep(r, 14)));
         }
 
         return list;
@@ -405,27 +412,28 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
     {
         var s = Scope(unit);
         await using var cmd = s.Command(
-            "INSERT INTO general_requests (tenant_id, id, unit_id, subject, details, amount, created_by, created_at) VALUES (@t, @id, @unit, @subject, @details, @amount, @by, @at)");
+            "INSERT INTO general_requests (tenant_id, id, unit_id, subject, details, amount, currency, created_by, created_at) VALUES (@t, @id, @unit, @subject, @details, @amount, @cur, @by, @at)");
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("id", request.Id);
         cmd.Parameters.AddWithValue("unit", request.UnitId);
         cmd.Parameters.AddWithValue("subject", request.Subject);
         cmd.Parameters.AddWithValue("details", request.Details);
-        cmd.Parameters.AddWithValue("amount", request.Amount);
+        cmd.Parameters.Add(AmountParameter("amount", request.Amount));
+        cmd.Parameters.AddWithValue("cur", request.Amount.Currency.Code);
         cmd.Parameters.AddWithValue("by", request.CreatedBy);
-        cmd.Parameters.AddWithValue("at", request.CreatedAt);
+        cmd.Parameters.AddWithValue("at", Z(request.CreatedAt));
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
     public async Task<GeneralRequestRow?> GeneralRequestAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
-        await using var cmd = s.Command("SELECT id, unit_id, subject, details, amount, created_by, created_at FROM general_requests WHERE tenant_id = @t AND id = @id");
+        await using var cmd = s.Command("SELECT id, unit_id, subject, details, amount, currency, created_by, created_at FROM general_requests WHERE tenant_id = @t AND id = @id");
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("id", id);
         await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
         return await r.ReadAsync(cancellationToken)
-            ? new GeneralRequestRow(r.GetGuid(0), r.GetGuid(1), r.GetString(2), r.GetString(3), r.GetDecimal(4), r.GetGuid(5), r.GetDateTime(6))
+            ? new GeneralRequestRow(r.GetGuid(0), r.GetGuid(1), r.GetString(2), r.GetString(3), ReadMoney(r, 4, Currency.Of(r.GetString(5))), r.GetGuid(6), Utc(r, 7))
             : null;
     }
 
@@ -483,8 +491,8 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         cmd.Parameters.AddWithValue("title", item.Title);
         cmd.Parameters.AddWithValue("detail", item.Detail);
         cmd.Parameters.Add(new NpgsqlParameter("owner", NpgsqlDbType.Uuid) { Value = item.OwnerUserId is { } o ? o : DBNull.Value });
-        cmd.Parameters.AddWithValue("due", item.DueAt);
-        cmd.Parameters.AddWithValue("at", item.RaisedAt);
+        cmd.Parameters.AddWithValue("due", Z(item.DueAt));
+        cmd.Parameters.AddWithValue("at", Z(item.RaisedAt));
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
@@ -516,13 +524,13 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         return rows.Count > 0 ? rows[0] : null;
     }
 
-    public async Task ResolveExceptionAsync(IUnitOfWork unit, Guid id, DateTime at, string by, string resolution, CancellationToken cancellationToken)
+    public async Task ResolveExceptionAsync(IUnitOfWork unit, Guid id, DateTimeOffset at, string by, string resolution, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
         await using var cmd = s.Command("UPDATE exception_items SET status = 'resolved', resolved_at = @at, resolved_by = @by, resolution = @r WHERE tenant_id = @t AND id = @id AND status = 'open'");
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("id", id);
-        cmd.Parameters.AddWithValue("at", at);
+        cmd.Parameters.AddWithValue("at", Z(at));
         cmd.Parameters.AddWithValue("by", by);
         cmd.Parameters.AddWithValue("r", resolution);
         await cmd.ExecuteNonQueryAsync(cancellationToken);
@@ -535,7 +543,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         while (await r.ReadAsync(cancellationToken))
         {
             list.Add(new ExceptionRow(r.GetGuid(0), r.GetString(1), r.GetString(2), r.GetGuid(3), r.IsDBNull(4) ? null : r.GetInt32(4), r.GetString(5), r.GetString(6),
-                r.IsDBNull(7) ? null : r.GetGuid(7), r.GetDateTime(8), r.GetString(9), r.GetDateTime(10), r.IsDBNull(11) ? null : r.GetDateTime(11),
+                r.IsDBNull(7) ? null : r.GetGuid(7), Utc(r, 8), r.GetString(9), Utc(r, 10), r.IsDBNull(11) ? null : Utc(r, 11),
                 r.IsDBNull(12) ? null : r.GetString(12), r.IsDBNull(13) ? null : r.GetString(13)));
         }
 
@@ -568,21 +576,45 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
     }
 
     private static RouteRow ReadRoute(NpgsqlDataReader r) =>
-        new(r.GetGuid(0), r.GetString(1), r.GetGuid(2), r.GetString(3), r.GetDateTime(4), r.GetString(5), r.IsDBNull(6) ? null : r.GetGuid(6), r.IsDBNull(7) ? string.Empty : r.GetString(7));
+        new(r.GetGuid(0), r.GetString(1), r.GetGuid(2), r.GetString(3), Utc(r, 4), r.GetString(5), r.IsDBNull(6) ? null : r.GetGuid(6), r.IsDBNull(7) ? string.Empty : r.GetString(7));
 
     private static RequestRow ReadRequest(NpgsqlDataReader r) => new(
-        r.GetGuid(0), r.GetString(1), r.GetGuid(2), r.GetString(3), r.GetGuid(4), r.GetDecimal(5), r.GetGuid(6), r.GetDateTime(7),
-        r.GetGuid(8), r.GetInt32(9), r.GetString(10), r.IsDBNull(11) ? null : r.GetDateTime(11), r.IsDBNull(12) ? null : r.GetDecimal(12));
+        r.GetGuid(0), r.GetString(1), r.GetGuid(2), r.GetString(3), r.GetGuid(4), ReadMoney(r, 5, Currency.Of(r.GetString(6))), r.GetGuid(7), Utc(r, 8),
+        r.GetGuid(9), r.GetInt32(10), r.GetString(11), r.IsDBNull(12) ? null : Utc(r, 12), ReadNullableMoney(r, 13, Currency.Of(r.GetString(6))));
 
-    private static PlannedStep ReadStep(NpgsqlDataReader r, int o) => new(
-        new RouteStep(r.GetInt32(o), r.GetString(o + 1), r.GetString(o + 2), r.GetDecimal(o + 3), r.IsDBNull(o + 4) ? null : r.GetDecimal(o + 4)),
-        ApprovalRules.ParseStatus(r.GetString(o + 5)),
-        r.IsDBNull(o + 6) ? null : r.GetGuid(o + 6),
-        r.IsDBNull(o + 7) ? null : r.GetDateTime(o + 7),
-        r.GetString(o + 8),
-        r.IsDBNull(o + 9) ? null : r.GetDecimal(o + 9));
+    private static PlannedStep ReadStep(NpgsqlDataReader r, int o)
+    {
+        var currency = Currency.Of(r.GetString(o + 5));
+        return new(
+            new RouteStep(r.GetInt32(o), r.GetString(o + 1), r.GetString(o + 2), ReadMoney(r, o + 3, currency), ReadNullableMoney(r, o + 4, currency)),
+            ApprovalRules.ParseStatus(r.GetString(o + 6)),
+            r.IsDBNull(o + 7) ? null : r.GetGuid(o + 7),
+            r.IsDBNull(o + 8) ? null : Utc(r, o + 8),
+            r.GetString(o + 9),
+            ReadNullableMoney(r, o + 10, currency));
+    }
 
-    private static NpgsqlParameter Money(string name, decimal? value) => new(name, NpgsqlDbType.Numeric) { Value = value is { } v ? v : DBNull.Value };
+    private static Money ReadMoney(NpgsqlDataReader r, int ordinal, Currency currency) => Money.Of(r.GetDecimal(ordinal), currency);
+
+    private static Money? ReadNullableMoney(NpgsqlDataReader r, int ordinal, Currency currency) => r.IsDBNull(ordinal) ? null : ReadMoney(r, ordinal, currency);
+
+    /// <summary>The amount as the column holds it (numeric(19,4)): Money already has at most four decimals, so nothing is rounded here.</summary>
+    private static NpgsqlParameter AmountParameter(string name, Money? value) => new(name, NpgsqlDbType.Numeric) { Value = value is null ? DBNull.Value : value.Amount };
+
+    /// <summary>An approved amount is written only into a row of its own currency; a row of another currency is refused, not overwritten.</summary>
+    private static void EnsureWritten(int rows, Money? approvedAmount)
+    {
+        if (approvedAmount is not null && rows != 1)
+        {
+            throw new DomainException("money.currency_mismatch", $"المبلغ المعتمد بعملة {approvedAmount.Currency.Code} والطلب بعملة أخرى. لا يُحفظ مبلغ بعملة غير عملة الطلب.");
+        }
+    }
+
+    /// <summary>Npgsql writes a timestamptz only from an offset-0 value, and every instant is stored as UTC: normalise at the edge, whatever offset the caller sent.</summary>
+    private static DateTimeOffset Z(DateTimeOffset value) => value.ToUniversalTime();
+
+    /// <summary>timestamptz comes back as an offset-0 DateTimeOffset, the same instant that was written.</summary>
+    private static DateTimeOffset Utc(NpgsqlDataReader r, int ordinal) => r.GetFieldValue<DateTimeOffset>(ordinal);
 
     private static INpgsqlTransactionScope Scope(IUnitOfWork unit) => (INpgsqlTransactionScope)unit;
 }

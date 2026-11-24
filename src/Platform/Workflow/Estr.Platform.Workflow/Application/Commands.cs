@@ -131,7 +131,7 @@ public sealed class RouteCommands(IUnitOfWorkFactory units, IWorkflowStore store
         return steps;
     }
 
-    private DateTime Now() => Clock.Now(clock);
+    private DateTimeOffset Now() => Clock.Now(clock);
 }
 
 /// <summary>
@@ -223,14 +223,14 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
                 await store.AddNoteAsync(unit, request.Id, pending.Step.No, "return", actor, now, comment, cancellationToken);
                 await store.SetOpenStatusAsync(unit, request.Id, "returned", cancellationToken);
                 await unit.AuditAsync(new AuditEntry(operation, "approval_request", request.Id.ToString(), new { step = pending.Step.No, decision, comment }), cancellationToken);
-                await unit.EnqueueAsync(new ApprovalReturnedV1(request.Id, pending.Step.No, request.RequestedBy), $"{operation}:{request.Id}:{pending.Step.No}:return:{now.Ticks}", cancellationToken);
+                await unit.EnqueueAsync(new ApprovalReturnedV1(request.Id, pending.Step.No, request.RequestedBy), $"{operation}:{request.Id}:{pending.Step.No}:return:{now.UtcTicks}", cancellationToken);
                 return new StoredResponse(200, JsonSerializer.Serialize(await views.RequestAsync(unit, context, request.Id, cancellationToken), Json));
             }
 
             var soFar = ApprovalRules.ApprovedSoFar(plan, request.Amount);
             var approved = decision == "approve_partial" ? ApprovalRules.PartialAmount(command.ApprovedAmount, soFar) : soFar;
-            await store.UpdateStepAsync(unit, request.Id, pending.Step.No, approve ? StepStatus.Approved : StepStatus.Rejected, actor, now, comment, cancellationToken,
-                approve ? approved : null);
+            await store.UpdateStepAsync(unit, request.Id, pending.Step.No, approve ? StepStatus.Approved : StepStatus.Rejected, actor, now, comment,
+                approve ? approved : null, cancellationToken);
             string? outcome = null;
             foreach (var item in (await store.OpenExceptionsForAsync(unit, request.Id, cancellationToken)).Where(e => e.StepNo == pending.Step.No))
             {
@@ -248,7 +248,7 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
             else
             {
                 outcome = approve ? ApprovalRules.ApprovedOutcome(approved, request.Amount) : "rejected";
-                await EndAsync(unit, request, plan, pending.Step.No, outcome, now, cancellationToken, approve ? approved : null);
+                await EndAsync(unit, request, plan, pending.Step.No, outcome, now, approve ? approved : null, cancellationToken);
             }
 
             await unit.AuditAsync(new AuditEntry(operation, "approval_request", request.Id.ToString(),
@@ -289,14 +289,14 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
         var route = await store.RouteAsync(unit, request.RouteId, cancellationToken);
         await EnsureApproverAsync(unit, request, plan, pending, route?.OwnerUserId, now, cancellationToken);
         await unit.AuditAsync(new AuditEntry("workflow.request.respond", "approval_request", request.Id.ToString(), new { step = pending.Step.No, answer }), cancellationToken);
-        await unit.EnqueueAsync(new ApprovalRespondedV1(request.Id, pending.Step.No), $"workflow.request.respond:{request.Id}:{now.Ticks}", cancellationToken);
+        await unit.EnqueueAsync(new ApprovalRespondedV1(request.Id, pending.Step.No), $"workflow.request.respond:{request.Id}:{now.UtcTicks}", cancellationToken);
     }
 
     /// <summary>
     /// BR-WF11 (constitution 17): a step nobody may decide does not wait in silence. It becomes an exception item for the
     /// route's owner, due in two days, that names the role and what to do.
     /// </summary>
-    internal async Task EnsureApproverAsync(IUnitOfWork unit, RequestRow request, IReadOnlyList<PlannedStep> plan, PlannedStep pending, Guid? owner, DateTime now, CancellationToken cancellationToken)
+    internal async Task EnsureApproverAsync(IUnitOfWork unit, RequestRow request, IReadOnlyList<PlannedStep> plan, PlannedStep pending, Guid? owner, DateTimeOffset now, CancellationToken cancellationToken)
     {
         if ((await views.EligibleAsync(unit, request, plan, pending, cancellationToken)).Count > 0
             || await store.HasOpenExceptionAsync(unit, ApprovalRules.NoApproverKind, request.Id, pending.Step.No, cancellationToken))
@@ -315,14 +315,17 @@ public sealed class ApprovalEngine(IUnitOfWorkFactory units, IWorkflowStore stor
     }
 
     /// <summary>The request ends: the steps not reached say so, and the owning module hears the outcome.</summary>
-    internal async Task EndAsync(IUnitOfWork unit, RequestRow request, IReadOnlyList<PlannedStep> plan, int? decidedStep, string outcome, DateTime now, CancellationToken cancellationToken, decimal? approvedAmount = null)
+    internal Task EndAsync(IUnitOfWork unit, RequestRow request, IReadOnlyList<PlannedStep> plan, int? decidedStep, string outcome, DateTimeOffset now, CancellationToken cancellationToken) =>
+        EndAsync(unit, request, plan, decidedStep, outcome, now, null, cancellationToken);
+
+    internal async Task EndAsync(IUnitOfWork unit, RequestRow request, IReadOnlyList<PlannedStep> plan, int? decidedStep, string outcome, DateTimeOffset now, Money? approvedAmount, CancellationToken cancellationToken)
     {
         foreach (var open in plan.Where(p => p.Step.No != decidedStep && p.Status is StepStatus.Waiting or StepStatus.Pending))
         {
             await store.UpdateStepAsync(unit, request.Id, open.Step.No, StepStatus.NotReached, null, null, string.Empty, cancellationToken);
         }
 
-        await store.CloseRequestAsync(unit, request.Id, outcome, now, cancellationToken, approvedAmount);
+        await store.CloseRequestAsync(unit, request.Id, outcome, now, approvedAmount, cancellationToken);
         foreach (var item in await store.OpenExceptionsForAsync(unit, request.Id, cancellationToken))
         {
             await store.ResolveExceptionAsync(unit, item.Id, now, "system:workflow", $"انتهى الطلب: {WorkflowNames.RequestStatus(outcome)}.", cancellationToken);
@@ -475,9 +478,9 @@ public sealed class ExceptionCommands(IUnitOfWorkFactory units, IWorkflowStore s
 internal static class Clock
 {
     /// <summary>UTC now at PostgreSQL's microsecond precision, so what is written reads back equal.</summary>
-    public static DateTime Now(TimeProvider clock)
+    public static DateTimeOffset Now(TimeProvider clock)
     {
-        var now = clock.GetUtcNow().UtcDateTime;
-        return new DateTime(now.Ticks - (now.Ticks % 10), DateTimeKind.Utc);
+        var now = clock.GetUtcNow();
+        return new DateTimeOffset(now.UtcTicks - (now.UtcTicks % 10), TimeSpan.Zero);
     }
 }

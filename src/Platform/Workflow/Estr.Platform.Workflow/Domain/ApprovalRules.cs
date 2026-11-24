@@ -1,13 +1,13 @@
-using System.Globalization;
 using System.Text.RegularExpressions;
 using Estr.Kernel;
 
 namespace Estr.Platform.Workflow.Domain;
 
 /// <summary>A step of a route version: who decides (a role over the request's unit) and for which amounts.</summary>
-public sealed record RouteStep(int No, string Name, string RoleCode, decimal MinAmount, decimal? MaxAmount)
+public sealed record RouteStep(int No, string Name, string RoleCode, Money MinAmount, Money? MaxAmount)
 {
-    public bool AppliesTo(decimal amount) => amount >= MinAmount && (MaxAmount is null || amount <= MaxAmount.Value);
+    /// <summary>Both limits included. Comparing across currencies is refused (money.currency_mismatch), never answered.</summary>
+    public bool AppliesTo(Money amount) => amount >= MinAmount && (MaxAmount is null || amount <= MaxAmount);
 }
 
 public enum StepStatus
@@ -22,7 +22,14 @@ public enum StepStatus
 
 /// <summary>A step of a request, frozen from the route version when it was sent.</summary>
 /// <summary>A step of a request, frozen from the route version when it was sent. <c>ApprovedAmount</c>: what an approval let through.</summary>
-public sealed record PlannedStep(RouteStep Step, StepStatus Status, Guid? ActedBy, DateTime? ActedAt, string Comment, decimal? ApprovedAmount = null);
+public sealed record PlannedStep(RouteStep Step, StepStatus Status, Guid? ActedBy, DateTimeOffset? ActedAt, string Comment, Money? ApprovedAmount)
+{
+    // No optional Money parameter: a default argument is a default(Money) (ESTR0001), so the short form is its own constructor.
+    public PlannedStep(RouteStep step, StepStatus status, Guid? actedBy, DateTimeOffset? actedAt, string comment)
+        : this(step, status, actedBy, actedAt, comment, null)
+    {
+    }
+}
 
 /// <summary>A step as the definer sends it; amounts are SAR text.</summary>
 public sealed record StepInput(string? Name, string? RoleCode, string? MinAmount, string? MaxAmount);
@@ -61,7 +68,7 @@ public static partial class ApprovalRules
     };
 
     /// <summary>SAR text, at most two decimals, never negative: "1500", "1500.5", "1500.50" (constitution 2: no floating point).</summary>
-    public static decimal Amount(string? text, string what)
+    public static Money Amount(string? text, string what)
     {
         var value = (text ?? string.Empty).Trim();
         if (!AmountPattern().IsMatch(value))
@@ -69,10 +76,10 @@ public static partial class ApprovalRules
             throw new DomainException("workflow.amount_invalid", $"{what} مبلغ بالريال، أرقام إنجليزية، وحتى خانتين بعد الفاصلة (مثل 1500.00).");
         }
 
-        return decimal.Parse(value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture);
+        return Money.Parse(value, Currency.Sar);
     }
 
-    public static string AmountText(decimal amount) => Money.Of(amount, Currency.Sar).Rounded().ToAmountText();
+    public static string AmountText(Money amount) => amount.ToAmountText();
 
     /// <summary>BR-WF02: one to ten steps, each with a name, a role, and an amount range.</summary>
     public static IReadOnlyList<RouteStep> Steps(IReadOnlyList<StepInput>? input)
@@ -99,9 +106,9 @@ public static partial class ApprovalRules
                 throw new DomainException("workflow.step_role", $"اختر الدور الذي يعتمد الخطوة «{name}».");
             }
 
-            var min = string.IsNullOrWhiteSpace(s.MinAmount) ? 0m : Amount(s.MinAmount, $"الحد الأدنى للخطوة «{name}»");
-            decimal? max = string.IsNullOrWhiteSpace(s.MaxAmount) ? null : Amount(s.MaxAmount, $"الحد الأعلى للخطوة «{name}»");
-            if (max < min)
+            var min = string.IsNullOrWhiteSpace(s.MinAmount) ? Money.Zero(Currency.Sar) : Amount(s.MinAmount, $"الحد الأدنى للخطوة «{name}»");
+            Money? max = string.IsNullOrWhiteSpace(s.MaxAmount) ? null : Amount(s.MaxAmount, $"الحد الأعلى للخطوة «{name}»");
+            if (max is not null && max < min)
             {
                 throw new DomainException("workflow.step_range", $"في الخطوة «{name}» الحد الأعلى أقل من الأدنى.");
             }
@@ -116,7 +123,7 @@ public static partial class ApprovalRules
     /// BR-WF03: the plan of a request. Steps outside the amount are skipped; the first that applies is pending, the rest wait.
     /// No step applying is refused, never approved silently (ADR-approval-auto-and-postpone is still open).
     /// </summary>
-    public static IReadOnlyList<PlannedStep> Plan(IReadOnlyList<RouteStep> steps, decimal amount, string routeName)
+    public static IReadOnlyList<PlannedStep> Plan(IReadOnlyList<RouteStep> steps, Money amount, string routeName)
     {
         ArgumentNullException.ThrowIfNull(steps);
         var first = true;
@@ -156,7 +163,7 @@ public static partial class ApprovalRules
     }
 
     /// <summary>What stands approved so far: the last approving step's amount, or the whole amount before any approval.</summary>
-    public static decimal ApprovedSoFar(IEnumerable<PlannedStep> plan, decimal requested)
+    public static Money ApprovedSoFar(IEnumerable<PlannedStep> plan, Money requested)
     {
         ArgumentNullException.ThrowIfNull(plan);
         return plan.Where(p => p.Status == StepStatus.Approved && p.ApprovedAmount is not null).OrderBy(p => p.Step.No).LastOrDefault()?.ApprovedAmount ?? requested;
@@ -165,10 +172,10 @@ public static partial class ApprovalRules
     /// <summary>
     /// BR-WF16: a partial approval lets through less than what stands so far, more than nothing; a later step can only lower it.
     /// </summary>
-    public static decimal PartialAmount(string? text, decimal soFar)
+    public static Money PartialAmount(string? text, Money soFar)
     {
         var amount = Amount(text, "المبلغ المعتمد جزئيًا");
-        if (amount <= 0m || amount >= soFar)
+        if (amount.IsZero || amount.IsNegative || amount >= soFar)
         {
             throw new DomainException("workflow.partial_amount", $"الاعتماد الجزئي بمبلغ أكبر من صفر وأقل من {AmountText(soFar)} ريال. للمبلغ كله اختر «اعتماد».");
         }
@@ -177,7 +184,7 @@ public static partial class ApprovalRules
     }
 
     /// <summary>The end of a fully approved request: approved when nothing was cut, partially approved otherwise.</summary>
-    public static string ApprovedOutcome(decimal approved, decimal requested) => approved == requested ? "approved" : "partially_approved";
+    public static string ApprovedOutcome(Money approved, Money requested) => approved == requested ? "approved" : "partially_approved";
 
     /// <summary>The next step after an approval, or null when the request is fully approved.</summary>
     public static PlannedStep? Next(IReadOnlyList<PlannedStep> plan, int afterNo) =>
@@ -200,9 +207,10 @@ public static partial class ApprovalRules
     }
 
     /// <summary>A new version starts now or later, after the version before it (target-architecture §17.1.8).</summary>
-    public static DateTime EffectiveFrom(DateTimeOffset? requested, DateTime now, DateTime? previous)
+    public static DateTimeOffset EffectiveFrom(DateTimeOffset? requested, DateTimeOffset now, DateTimeOffset? previous)
     {
-        var from = requested?.UtcDateTime ?? now;
+        // Any offset the client sent is the same instant; it is kept as UTC.
+        var from = requested?.ToUniversalTime() ?? now;
         if (from < now.AddMinutes(-1))
         {
             throw new DomainException("workflow.effective_in_past", "لا تبدأ نسخة مسار في وقت مضى، فالطلبات المرسلة سابقًا تبقى على نسختها. اختر الآن أو وقتًا قادمًا.");

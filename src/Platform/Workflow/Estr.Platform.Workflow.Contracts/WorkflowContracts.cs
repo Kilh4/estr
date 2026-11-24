@@ -77,7 +77,7 @@ public sealed record ApprovalRespondedV1(Guid RequestId, int Step) : IIntegratio
 }
 
 /// <summary>An item joined the exceptions list (constitution 17). Schema version 1.</summary>
-public sealed record ExceptionRaisedV1(Guid ExceptionId, string Kind, Guid SubjectId, Guid? OwnerUserId, DateTime DueAt) : IIntegrationEvent
+public sealed record ExceptionRaisedV1(Guid ExceptionId, string Kind, Guid SubjectId, Guid? OwnerUserId, DateTimeOffset DueAt) : IIntegrationEvent
 {
     public string EventType => "workflow.exception.raised";
 

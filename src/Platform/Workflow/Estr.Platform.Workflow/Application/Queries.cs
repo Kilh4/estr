@@ -13,7 +13,7 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
         var route = await store.RouteAsync(unit, routeId, cancellationToken)
             ?? throw new NotFoundException("workflow.route_unknown", "المسار غير موجود.");
         var versions = await store.VersionsAsync(unit, route.Id, cancellationToken);
-        var now = clock.GetUtcNow().UtcDateTime;
+        var now = clock.GetUtcNow();
         var inForce = versions.LastOrDefault(v => v.EffectiveFrom <= now)?.Version;
         var roleNames = new Dictionary<string, string>(StringComparer.Ordinal);
         var list = new List<RouteVersionView>();
@@ -98,7 +98,7 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
 
     public async Task<ExceptionView> ExceptionViewAsync(IUnitOfWork unit, ExceptionRow e, CancellationToken cancellationToken) =>
         new(e.Id, e.Kind, e.Title, e.Detail, e.OwnerUserId is { } o ? await NameAsync(unit, o, cancellationToken) : null, e.DueAt,
-            e.Status == "open" && e.DueAt < clock.GetUtcNow().UtcDateTime, e.Status, e.SubjectType, e.SubjectId, e.StepNo, e.RaisedAt, e.Resolution);
+            e.Status == "open" && e.DueAt < clock.GetUtcNow(), e.Status, e.SubjectType, e.SubjectId, e.StepNo, e.RaisedAt, e.Resolution);
 
     /// <summary>
     /// BR-WF13: what sending would do for this sender, document type, unit and amount, without writing anything: the route,
@@ -113,7 +113,7 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
             return new PreviewView(false, null, null, [], [new("workflow.document_type_unknown", $"«{documentType}» ليس من أنواع المستندات التي تُرسل للاعتماد.")]);
         }
 
-        decimal amount;
+        Estr.Kernel.Money amount;
         try
         {
             amount = ApprovalRules.Amount(amountText, "المبلغ");
@@ -123,7 +123,7 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
             return new PreviewView(false, null, null, [], [new(e.Code, e.Message)]);
         }
 
-        var route = await store.ApplicableRouteAsync(unit, documentType, unitId, clock.GetUtcNow().UtcDateTime, cancellationToken);
+        var route = await store.ApplicableRouteAsync(unit, documentType, unitId, clock.GetUtcNow(), cancellationToken);
         if (route is null)
         {
             return new PreviewView(false, null, null, [], [new("workflow.no_route", $"لا مسار اعتماد لـ«{typeName}» في هذه الوحدة ولا فيما فوقها.")]);

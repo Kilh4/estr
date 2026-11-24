@@ -6,17 +6,19 @@ namespace Estr.UnitTests;
 /// <summary>Slice 13: the approval rules without a database (docs/business-rules/workflow.md).</summary>
 public sealed class ApprovalRulesTests
 {
-    private static readonly RouteStep Manager = new(1, "مدير المشروع", "approver", 0m, null);
+    private static readonly RouteStep Manager = new(1, "مدير المشروع", "approver", Sar(0m), null);
 
-    private static readonly RouteStep Director = new(2, "المدير المالي", "approver", 50_000m, null);
+    private static readonly RouteStep Director = new(2, "المدير المالي", "approver", Sar(50_000m), null);
 
-    private static readonly RouteStep Small = new(3, "اعتماد صغير", "approver", 0m, 999.99m);
+    private static readonly RouteStep Small = new(3, "اعتماد صغير", "approver", Sar(0m), Sar(999.99m));
+
+    private static Money Sar(decimal amount) => Money.Of(amount, Currency.Sar);
 
     [Fact]
     public void Amounts_are_riyal_text_with_at_most_two_decimals()
     {
-        Assert.Equal(1500.5m, ApprovalRules.Amount(" 1500.5 ", "المبلغ"));
-        Assert.Equal("1500.50", ApprovalRules.AmountText(1500.5m));
+        Assert.Equal(Sar(1500.5m), ApprovalRules.Amount(" 1500.5 ", "المبلغ"));
+        Assert.Equal("1500.50", ApprovalRules.AmountText(Sar(1500.5m)));
         foreach (var bad in new[] { "-1", "1,500", "1500.555", "١٥٠٠", "1e3", "", null })
         {
             Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.Amount(bad, "المبلغ")).Code);
@@ -26,27 +28,54 @@ public sealed class ApprovalRulesTests
     [Fact]
     public void Fifteen_integer_digits_is_the_largest_amount_and_sixteen_is_refused_not_stored()
     {
-        Assert.Equal(999_999_999_999_999.99m, ApprovalRules.Amount("999999999999999.99", "المبلغ"));
-        Assert.Equal("999999999999999.99", ApprovalRules.AmountText(999_999_999_999_999.99m));
+        Assert.Equal(Sar(999_999_999_999_999.99m), ApprovalRules.Amount("999999999999999.99", "المبلغ"));
+        Assert.Equal("999999999999999.99", ApprovalRules.AmountText(Sar(999_999_999_999_999.99m)));
         Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.Amount("1000000000000000", "المبلغ")).Code);
         Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.Amount("9999999999999999.99", "المبلغ")).Code);
-        Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.PartialAmount("1000000000000000", 8_000m)).Code);
+        Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.PartialAmount("1000000000000000", Sar(8_000m))).Code);
     }
 
     [Fact]
     public void A_step_limit_of_sixteen_digits_is_refused_and_fifteen_is_accepted()
     {
         var ok = ApprovalRules.Steps([new StepInput("س", "approver", "0", "999999999999999.99")]);
-        Assert.Equal(999_999_999_999_999.99m, ok[0].MaxAmount);
+        Assert.Equal(Sar(999_999_999_999_999.99m), ok[0].MaxAmount);
         Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.Steps([new StepInput("س", "approver", "0", "1000000000000000")])).Code);
         Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.Steps([new StepInput("س", "approver", "1000000000000000", null)])).Code);
+    }
+
+    [Fact]
+    public void A_step_limit_is_inclusive_on_both_sides_down_to_one_halala_and_a_fixed_amount_range_applies_to_that_amount_only()
+    {
+        Assert.True(Small.AppliesTo(Sar(0m)));
+        Assert.True(Small.AppliesTo(Sar(999.99m)));
+        Assert.False(Small.AppliesTo(Sar(1_000m)));
+        Assert.False(Small.AppliesTo(Sar(999.9901m)));
+        var exact = new RouteStep(1, "ثابت", "approver", Sar(500m), Sar(500.00m));
+        Assert.False(exact.AppliesTo(Sar(499.99m)));
+        Assert.True(exact.AppliesTo(Sar(500m)));
+        Assert.False(exact.AppliesTo(Sar(500.01m)));
+        Assert.True(Manager.AppliesTo(Sar(999_999_999_999_999.9999m)));
+        Assert.True(Manager.AppliesTo(Money.Zero(Currency.Sar)));
+    }
+
+    [Fact]
+    public void The_wire_takes_two_decimals_so_a_third_to_a_fifth_decimal_is_refused_before_Money_sees_it()
+    {
+        foreach (var bad in new[] { "1.234", "1.2345", "1.23456", "0.00001" })
+        {
+            Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.Amount(bad, "المبلغ")).Code);
+        }
+
+        Assert.Equal("money.precision", Assert.Throws<DomainException>(() => Money.Parse("1.23456", Currency.Sar)).Code);
+        Assert.Equal("money.not_rounded", Assert.Throws<DomainException>(() => ApprovalRules.AmountText(Money.Of(1.2345m, Currency.Sar))).Code);
     }
 
     [Fact]
     public void A_route_has_one_to_ten_named_steps_with_a_role_and_a_sane_range()
     {
         var steps = ApprovalRules.Steps([new StepInput(" مدير ", "approver", null, null), new StepInput("مالي", "approver", "50000", "")]);
-        Assert.Equal([new RouteStep(1, "مدير", "approver", 0m, null), new RouteStep(2, "مالي", "approver", 50_000m, null)], steps);
+        Assert.Equal([new RouteStep(1, "مدير", "approver", Sar(0m), null), new RouteStep(2, "مالي", "approver", Sar(50_000m), null)], steps);
         Assert.Equal("workflow.steps_count", Assert.Throws<DomainException>(() => ApprovalRules.Steps([])).Code);
         Assert.Equal("workflow.steps_count", Assert.Throws<DomainException>(() => ApprovalRules.Steps(Enumerable.Repeat(new StepInput("س", "approver", null, null), 11).ToList())).Code);
         Assert.Equal("workflow.step_name", Assert.Throws<DomainException>(() => ApprovalRules.Steps([new StepInput(" ", "approver", null, null)])).Code);
@@ -57,11 +86,11 @@ public sealed class ApprovalRulesTests
     [Fact]
     public void The_plan_skips_steps_outside_the_amount_and_waits_on_the_first_that_applies()
     {
-        var small = ApprovalRules.Plan([Manager, Director], 49_999.99m, "م");
+        var small = ApprovalRules.Plan([Manager, Director], Sar(49_999.99m), "م");
         Assert.Equal([StepStatus.Pending, StepStatus.Skipped], small.Select(p => p.Status));
-        var large = ApprovalRules.Plan([Manager, Director], 50_000m, "م");
+        var large = ApprovalRules.Plan([Manager, Director], Sar(50_000m), "م");
         Assert.Equal([StepStatus.Pending, StepStatus.Waiting], large.Select(p => p.Status));
-        var onlyBig = ApprovalRules.Plan([Small with { No = 1 }, Director], 60_000m, "م");
+        var onlyBig = ApprovalRules.Plan([Small with { No = 1 }, Director], Sar(60_000m), "م");
         Assert.Equal([StepStatus.Skipped, StepStatus.Pending], onlyBig.Select(p => p.Status));
         Assert.Equal(2, ApprovalRules.Next(large, 1)!.Step.No);
         Assert.Null(ApprovalRules.Next(small, 1));
@@ -70,7 +99,7 @@ public sealed class ApprovalRulesTests
     [Fact]
     public void An_amount_no_step_covers_is_refused_never_approved_silently()
     {
-        var gap = Assert.Throws<DomainException>(() => ApprovalRules.Plan([Small, Director with { No = 4 }], 10_000m, "مسار المشتريات"));
+        var gap = Assert.Throws<DomainException>(() => ApprovalRules.Plan([Small, Director with { No = 4 }], Sar(10_000m), "مسار المشتريات"));
         Assert.Equal("workflow.no_applicable_step", gap.Code);
         Assert.Contains("10000.00", gap.Message, StringComparison.Ordinal);
         Assert.Contains("مسار المشتريات", gap.Message, StringComparison.Ordinal);
@@ -102,17 +131,31 @@ public sealed class ApprovalRulesTests
     [Fact]
     public void A_new_version_starts_now_or_later_and_after_the_one_before()
     {
-        var now = new DateTime(2026, 11, 18, 8, 0, 0, DateTimeKind.Utc);
+        var now = new DateTimeOffset(2026, 11, 18, 8, 0, 0, TimeSpan.Zero);
         Assert.Equal(now, ApprovalRules.EffectiveFrom(null, now, null));
-        Assert.Equal(now.AddDays(2), ApprovalRules.EffectiveFrom(new DateTimeOffset(now.AddDays(2)), now, null));
-        Assert.Equal("workflow.effective_in_past", Assert.Throws<DomainException>(() => ApprovalRules.EffectiveFrom(new DateTimeOffset(now.AddHours(-1)), now, null)).Code);
-        Assert.Equal("workflow.effective_order", Assert.Throws<DomainException>(() => ApprovalRules.EffectiveFrom(new DateTimeOffset(now.AddDays(1)), now, now.AddDays(3))).Code);
+        Assert.Equal(now.AddDays(2), ApprovalRules.EffectiveFrom(now.AddDays(2), now, null));
+        Assert.Equal("workflow.effective_in_past", Assert.Throws<DomainException>(() => ApprovalRules.EffectiveFrom(now.AddHours(-1), now, null)).Code);
+        Assert.Equal("workflow.effective_order", Assert.Throws<DomainException>(() => ApprovalRules.EffectiveFrom(now.AddDays(1), now, now.AddDays(3))).Code);
+    }
+
+    [Fact]
+    public void An_effective_time_sent_with_an_offset_is_the_same_instant_kept_as_utc()
+    {
+        var now = new DateTimeOffset(2026, 11, 18, 8, 0, 0, TimeSpan.Zero);
+        var sent = new DateTimeOffset(2026, 11, 20, 11, 30, 0, TimeSpan.FromHours(3));
+        var from = ApprovalRules.EffectiveFrom(sent, now, null);
+        Assert.Equal(sent, from);
+        Assert.Equal(TimeSpan.Zero, from.Offset);
+        Assert.Equal(new DateTimeOffset(2026, 11, 20, 8, 30, 0, TimeSpan.Zero), from);
+        // The minute of grace before now is judged on instants, not on the offset the client happened to use.
+        Assert.Equal("workflow.effective_in_past", Assert.Throws<DomainException>(() => ApprovalRules.EffectiveFrom(new DateTimeOffset(2026, 11, 18, 10, 58, 0, TimeSpan.FromHours(3)), now, null)).Code);
+        Assert.Equal(now, ApprovalRules.EffectiveFrom(new DateTimeOffset(2026, 11, 18, 10, 59, 30, TimeSpan.FromHours(3)), now, null));
     }
 
     [Fact]
     public void A_revision_reads_as_a_list_of_changes()
     {
-        var after = new[] { Manager with { Name = "مدير الموقع" }, Director with { MinAmount = 25_000m }, Small with { RoleCode = "auditor" } };
+        var after = new[] { Manager with { Name = "مدير الموقع" }, Director with { MinAmount = Sar(25_000m) }, Small with { RoleCode = "auditor" } };
         var changes = ApprovalRules.Diff([Manager, Director], after);
         Assert.Equal(
             [
@@ -130,18 +173,18 @@ public sealed class ApprovalRulesTests
     {
         var plan = new[]
         {
-            new PlannedStep(Manager, StepStatus.Approved, Guid.NewGuid(), DateTime.UnixEpoch, "خُفّض", 8_000m),
+            new PlannedStep(Manager, StepStatus.Approved, Guid.NewGuid(), DateTime.UnixEpoch, "خُفّض", Sar(8_000m)),
             new PlannedStep(Director, StepStatus.Pending, null, null, string.Empty),
         };
-        Assert.Equal(8_000m, ApprovalRules.ApprovedSoFar(plan, 10_000m));
-        Assert.Equal(10_000m, ApprovalRules.ApprovedSoFar([new PlannedStep(Manager, StepStatus.Pending, null, null, string.Empty)], 10_000m));
-        Assert.Equal(7_500m, ApprovalRules.PartialAmount("7500", 8_000m));
+        Assert.Equal(Sar(8_000m), ApprovalRules.ApprovedSoFar(plan, Sar(10_000m)));
+        Assert.Equal(Sar(10_000m), ApprovalRules.ApprovedSoFar([new PlannedStep(Manager, StepStatus.Pending, null, null, string.Empty)], Sar(10_000m)));
+        Assert.Equal(Sar(7_500m), ApprovalRules.PartialAmount("7500", Sar(8_000m)));
         foreach (var bad in new[] { "8000", "9000", "0", "0.00" })
         {
-            Assert.Equal("workflow.partial_amount", Assert.Throws<DomainException>(() => ApprovalRules.PartialAmount(bad, 8_000m)).Code);
+            Assert.Equal("workflow.partial_amount", Assert.Throws<DomainException>(() => ApprovalRules.PartialAmount(bad, Sar(8_000m))).Code);
         }
 
-        Assert.Equal("approved", ApprovalRules.ApprovedOutcome(10_000m, 10_000m));
-        Assert.Equal("partially_approved", ApprovalRules.ApprovedOutcome(8_000m, 10_000m));
+        Assert.Equal("approved", ApprovalRules.ApprovedOutcome(Sar(10_000m), Sar(10_000m)));
+        Assert.Equal("partially_approved", ApprovalRules.ApprovedOutcome(Sar(8_000m), Sar(10_000m)));
     }
 }
