@@ -114,6 +114,12 @@
     - حالة رفض في الحالة الذهبية لـBR-WF17.
     - Playwright لم يُشغَّل.
   - **تطبيق 0011 و0012 على `estr_dev`:** موصى به بعد إيقاف الخادم وأخذ نسخة احتياطية بـ`pg_dump`، ثم `.\eng\dev.ps1 db-setup` من PowerShell عادي.
+- الخطوة 7: `git push origin merge/local-into-github` ← `13ba235..b3f2bb6`. فُتح طلب الدمج https://github.com/Kilh4/estr/pull/2 ولم يُدمج. ثُبّت `gh` 2.105.0 بموافقة المالك (`winget install GitHub.cli` ← `Successfully installed`).
+  - CI على GitHub، التشغيل `45504733660` للالتزام `b3f2bb6`: الوظائف الأربع `success`.
+    - **linux:** البناء `0 Warning(s) 0 Error(s)` · الوحدة `total: 155 failed: 0` · اللياقة `total: 60 failed: 0` · `PostgreSQL mode: container; server_version 18.7` · التكامل `total: 123 failed: 0` · الذهبية `total: 11 failed: 10` (لم يُبنَ).
+    - **windows:** البناء `0 Warning(s) 0 Error(s)` · الوحدة 155 · اللياقة 60 · `PostgreSQL mode: external; server_version 18.7` · التكامل `total: 123 failed: 0`.
+    - **web:** `Application bundle generation complete`.
+    - **contracts:** `generated files are current` · `match: 9, mismatch: 0`.
 - Docker: `winget install Docker.DockerDesktop` (4.100.1) ← `Successfully installed`؛ `wsl --install --no-distribution` بصلاحية المسؤول ← `exit 0`. بعده `wsl --status` قال إن المحاكاة الافتراضية غير مفعّلة؛ المالك يعيد تشغيل الجهاز. لم يُجرَّب Docker بعد.
 - دليل للخطوة 3: ملف المفتاح الذي يشير إليه المتغير ومجلده ومجلد التثبيت كلها غير موجودة (`Test-Path` = False)، والملاحظة الواحدة في التنبيه غالبًا هي نفسها. لم يُثبت بعد.
 
