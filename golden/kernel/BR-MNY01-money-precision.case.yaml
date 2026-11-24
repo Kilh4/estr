@@ -1,0 +1,56 @@
+# محسوبة بـ estr_ref.py (money_refusal, q2). المرجع القديم من تشغيل calc.js للقراءة فقط. بانتظار توقيع المحاسب.
+id: BR-MNY01
+title: المبلغ حتى 4 خانات عشرية؛ الخانة الخامسة تُرفض ولا تُقرَّب
+status: new_behaviour
+source:
+  rule: docs/business-rules/money.md#BR-MNY01
+  test: legacy/calc.js
+  legacy_version: 5.0.0
+actors:
+  accountant: { job: accountant, place: "company:C-1" }
+given:
+  - currency: { code: SAR, minor_units: 2 }
+when:
+  - as: accountant
+    do: kernel.money.of
+    with: { amount: "13.3750", currency: SAR }
+    save_as: m1
+  - as: accountant
+    do: kernel.money.of
+    with: { amount: "1500.00", currency: SAR }
+    save_as: m2
+  - as: accountant
+    do: kernel.money.of
+    with: { amount: "-2.3449", currency: SAR }
+    save_as: m3
+then:
+  - as: accountant
+    query: kernel.money.get
+    with: { money: $m1 }
+    expect: { amount: "13.3750", wire_text_after_rounding: "13.38" }
+  - as: accountant
+    query: kernel.money.get
+    with: { money: $m2 }
+    expect: { amount: "1500.00", wire_text_after_rounding: "1500.00" }
+  - as: accountant
+    query: kernel.money.get
+    with: { money: $m3 }
+    expect: { amount: "-2.3449", wire_text_after_rounding: "-2.34" }
+refusals:
+  - as: accountant
+    do: kernel.money.of
+    with: { amount: "1.00005", currency: SAR }
+    expect_error: { status: 422, code: money.precision }
+  - as: accountant
+    do: kernel.money.of
+    with: { amount: "10.00005", currency: SAR }
+    expect_error: { status: 422, code: money.precision }
+  - as: accountant
+    do: kernel.money.of
+    with: { amount: "1000000000000000.0000", currency: SAR }
+    expect_error: { status: 422, code: money.range }
+difference:
+  legacy_actual: {"13.3750": "13.38", "1500.00": "1500.00", "-2.3449": "-2.34", "1.00005": "1.00", "10.00005": "10.00"}
+  expected_new: {"13.3750": "13.3750", "1500.00": "1500.00", "-2.3449": "-2.3449", "1.00005": "refused (money.precision)", "10.00005": "refused (money.precision)", "1000000000000000.0000": "refused (money.range)"}
+  reason: إستر 5.0 يقرّب الخانة الزائدة بصمت إلى خانتين (calc.js dec). الجديد يحفظ حتى 4 خانات ويرفض الخامسة برمز ثابت؛ لا تقريب إلا باستدعاء صريح
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

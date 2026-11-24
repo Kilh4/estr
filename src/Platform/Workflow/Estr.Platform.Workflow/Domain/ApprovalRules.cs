@@ -72,7 +72,7 @@ public static partial class ApprovalRules
         return decimal.Parse(value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture);
     }
 
-    public static string AmountText(decimal amount) => Money.Of(amount, Currency.Sar).ToAmountText();
+    public static string AmountText(decimal amount) => Money.Of(amount, Currency.Sar).Rounded().ToAmountText();
 
     /// <summary>BR-WF02: one to ten steps, each with a name, a role, and an amount range.</summary>
     public static IReadOnlyList<RouteStep> Steps(IReadOnlyList<StepInput>? input)
@@ -259,6 +259,6 @@ public static partial class ApprovalRules
     public static string Range(RouteStep s) =>
         s.MaxAmount is { } max ? $"من {AmountText(s.MinAmount)} إلى {AmountText(max)} ريال" : $"من {AmountText(s.MinAmount)} ريال فأكثر";
 
-    [GeneratedRegex(@"^[0-9]{1,16}(\.[0-9]{1,2})?$", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"^[0-9]{1,15}(\.[0-9]{1,2})?$", RegexOptions.CultureInvariant)]
     private static partial Regex AmountPattern();
 }

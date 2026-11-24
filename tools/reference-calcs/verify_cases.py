@@ -107,6 +107,62 @@ def check_hourly_rate(case: dict) -> list[str]:
     return _diff(computed, _expect(case))
 
 
+def _saved(case: dict) -> dict:
+    """save_as name -> the `with` of the step that created it."""
+    return {step["save_as"]: step["with"] for step in case["when"] if "save_as" in step}
+
+
+def _check_refusals(case: dict, refusal_of) -> list[str]:
+    errors = []
+    for r in case.get("refusals", []):
+        w = r["with"]
+        value = w.get("amount") or w.get("quantity") or w.get("unit_price")
+        code = refusal_of(w)
+        if code != r["expect_error"]["code"]:
+            errors.append(f"refusal {value}: computed {code}, case {r['expect_error']['code']}")
+    return errors
+
+
+def check_money(case: dict) -> list[str]:
+    saved, errors = _saved(case), []
+    for c in case["then"]:
+        amount = saved[c["with"]["money"].lstrip("$")]["amount"]
+        errors += _diff({"amount": amount, "wire_text_after_rounding": str(ref.q2(D(amount)))}, c["expect"])
+        if ref.money_refusal(amount) is not None:
+            errors.append(f"{amount}: given as accepted but the reference refuses it")
+    return errors + _check_refusals(case, lambda w: ref.money_refusal(w["amount"]))
+
+
+def check_quantity(case: dict) -> list[str]:
+    saved, errors = _saved(case), []
+    for c in case["then"]:
+        q = saved[c["with"]["quantity"].lstrip("$")]["quantity"]
+        errors += _diff({"quantity": q}, c["expect"])
+        if ref.quantity_refusal(q) is not None:
+            errors.append(f"{q}: given as accepted but the reference refuses it")
+    return errors + _check_refusals(case, lambda w: ref.quantity_refusal(w["quantity"]))
+
+
+def check_unit_price(case: dict) -> list[str]:
+    saved, errors = _saved(case), []
+    for c in case["then"]:
+        w = saved[c["with"]["line"].lstrip("$")]
+        if ref.unit_price_refusal(w["unit_price"]) is not None:
+            errors.append(f"{w['unit_price']}: given as accepted but the reference refuses it")
+        errors += _diff({"line_total": str(ref.line_total(D(w["quantity"]), D(w["unit_price"])))}, c["expect"])
+    return errors + _check_refusals(case, lambda w: ref.unit_price_refusal(w["unit_price"]))
+
+
+def check_line_total(case: dict) -> list[str]:
+    saved, errors = _saved(case), []
+    for c in case["then"]:
+        lines = saved[c["with"]["document"].lstrip("$")]["lines"]
+        totals = [ref.line_total(D(x["quantity"]), D(x["unit_price"])) for x in lines]
+        computed = {"line_totals": [str(t) for t in totals], "header_total": str(ref.header_total(totals))}
+        errors += _diff(computed, c["expect"])
+    return errors
+
+
 def _diff(computed: dict, expected: dict) -> list[str]:
     errors = [f"{k}: computed {computed.get(k)}, case {v}" for k, v in expected.items() if computed.get(k) != v]
     errors += [f"{k}: computed but missing from case" for k in computed if k not in expected]
@@ -118,6 +174,10 @@ CHECKS = {
     "BR-EVM01": check_evm,
     "BR-CRT01": check_certificate,
     "BR-EQR01": check_hourly_rate,
+    "BR-MNY01": check_money,
+    "BR-MNY02": check_quantity,
+    "BR-MNY03": check_unit_price,
+    "BR-MNY04": check_line_total,
 }
 
 

@@ -1,0 +1,42 @@
+# محسوبة بـ estr_ref.py (line_total, header_total). قيم السطور مسجَّلة من calc.js. بانتظار توقيع المحاسب.
+id: BR-MNY04
+title: إجمالي السطر مقرَّب نصفًا إلى الأعلى لكل سطر، وإجمالي المستند مجموع الأسطر المقرَّبة
+status: new_behaviour
+source:
+  rule: docs/business-rules/money.md#BR-MNY04
+  test: legacy/calc.js
+  legacy_version: 5.0.0
+  recorded_at: "2026-11-17"
+actors:
+  accountant: { job: accountant, place: "company:C-1" }
+when:
+  - as: accountant
+    do: kernel.document.price_lines
+    with: { currency: SAR, lines: [{ quantity: "1", unit_price: "2.345" }, { quantity: "-1", unit_price: "2.345" }, { quantity: "1", unit_price: "-2.345" }, { quantity: "3", unit_price: "0.835" }, { quantity: "-3", unit_price: "0.835" }, { quantity: "1", unit_price: "2.355" }, { quantity: "-1", unit_price: "2.355" }] }
+    save_as: doc1
+  - as: accountant
+    do: kernel.document.price_lines
+    with: { currency: SAR, lines: [{ quantity: "3", unit_price: "0.835" }, { quantity: "3", unit_price: "0.835" }] }
+    save_as: doc2
+  - as: accountant
+    do: kernel.document.price_lines
+    with: { currency: SAR, lines: [{ quantity: "1", unit_price: "1.004" }, { quantity: "1", unit_price: "1.004" }] }
+    save_as: doc3
+then:
+  - as: accountant
+    query: kernel.document.get
+    with: { document: $doc1 }
+    expect: { line_totals: ["2.35", "-2.35", "-2.35", "2.51", "-2.51", "2.36", "-2.36"], header_total: "-2.35" }
+  - as: accountant
+    query: kernel.document.get
+    with: { document: $doc2 }
+    expect: { line_totals: ["2.51", "2.51"], header_total: "5.02" }
+  - as: accountant
+    query: kernel.document.get
+    with: { document: $doc3 }
+    expect: { line_totals: ["1.00", "1.00"], header_total: "2.00" }
+difference:
+  legacy_actual: {"1 x 2.345": "2.35", "-1 x 2.345": "-2.35", "1 x -2.345": "-2.35", "3 x 0.835": "2.51", "-3 x 0.835": "-2.51", "1 x 2.355": "2.36", "-1 x 2.355": "-2.36", "1 x 1.004": "1.00"}
+  expected_new: {"doc1": {"header_total": "-2.35", "header_if_the_unrounded_sum_were_rounded": "-2.35"}, "doc2": {"header_total": "5.02", "header_if_the_unrounded_sum_were_rounded": "5.01"}, "doc3": {"header_total": "2.00", "header_if_the_unrounded_sum_were_rounded": "2.01"}}
+  reason: النتائج مطابقة لإستر 5.0 (قيم مسجَّلة من calc.js في 2026-11-17). الحالة new_behaviour لأن النواة الجديدة ترفض المعاملات الزائدة الدقة (BR-MNY02/03) قبل الحساب بدل تقريبها بصمت
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

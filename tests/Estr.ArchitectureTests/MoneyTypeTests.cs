@@ -1,4 +1,5 @@
 using System.Reflection;
+using Estr.Kernel;
 
 namespace Estr.ArchitectureTests;
 
@@ -35,4 +36,24 @@ public sealed class MoneyTypeTests
 
     private static bool IsFloat(Type t) =>
         Forbidden.Contains(t) || (t.IsArray && IsFloat(t.GetElementType()!)) || (t.IsGenericType && t.GetGenericArguments().Any(IsFloat));
+
+    [Fact]
+    public void Money_is_a_sealed_class_so_default_is_null_not_zero()
+    {
+        Assert.True(typeof(Money).IsClass);
+        Assert.True(typeof(Money).IsSealed);
+    }
+
+    [Theory]
+    [InlineData(typeof(Money))]
+    [InlineData(typeof(Quantity))]
+    [InlineData(typeof(Currency))]
+    public void No_implicit_or_explicit_conversions_on_kernel_value_types(Type type)
+    {
+        var conversions = type.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static)
+            .Where(m => m.Name is "op_Implicit" or "op_Explicit")
+            .Select(m => m.ToString())
+            .ToList();
+        Assert.Empty(conversions);
+    }
 }

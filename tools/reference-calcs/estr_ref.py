@@ -89,6 +89,38 @@ def hourly_rate(P, S, life_hours, annual_hours, iit_rate, fuel_lph, fuel_price, 
     return dict(depreciation=q2(dep), iit=q2(iit), ownership=q2(own), fuel=q2(fuel), lube=q2(lube),
                 operating=q2(op), total=q2(own + op))
 
+# ---------- Money kernel (BR-MNY01..04): refuse, never round, an over-precise operand ----------
+MONEY_SCALE, QUANTITY_SCALE, UNIT_PRICE_SCALE = 4, 6, 6
+MONEY_MAX, QUANTITY_MAX, UNIT_PRICE_MAX = D("999999999999999.9999"), D("999999999999.999999"), D("999999999999.999999")
+
+def fits_scale(x: D, scale: int) -> bool:
+    """Exact test, no rounding: x has no more than `scale` decimals (trailing zeros do not count)."""
+    return x % (D(1).scaleb(-scale)) == 0
+
+def money_refusal(text: str):
+    """None when the amount is a legal Money, else the stable refusal code."""
+    x = D(text)
+    if not fits_scale(x, MONEY_SCALE): return "money.precision"
+    return "money.range" if abs(x) > MONEY_MAX else None
+
+def quantity_refusal(text: str):
+    x = D(text)
+    if not fits_scale(x, QUANTITY_SCALE): return "quantity.precision"
+    return "quantity.range" if abs(x) > QUANTITY_MAX else None
+
+def unit_price_refusal(text: str):
+    x = D(text)
+    if not fits_scale(x, UNIT_PRICE_SCALE): return "unit_price.precision"
+    return "unit_price.range" if abs(x) > UNIT_PRICE_MAX else None
+
+def line_total(quantity: D, unit_price: D) -> D:
+    """quantity x unit price, half up (away from zero on ties) to the halala, per line."""
+    return q2(quantity * unit_price)
+
+def header_total(lines: list[D]) -> D:
+    """The header is the sum of the rounded lines, never the rounding of the unrounded sum."""
+    return sum(lines, D("0.00"))
+
 # ---------- ZATCA first-invoice PIH candidates ----------
 def pih_candidates():
     h = hashlib.sha256(b"0")

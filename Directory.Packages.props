@@ -9,6 +9,9 @@
     <PackageVersion Include="Npgsql" Version="10.0.3" />
     <!-- Analyzer that fails the build on banned APIs: .Result, .Wait(), GetAwaiter().GetResult() (target-architecture §15). MIT. -->
     <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+    <!-- Roslyn API for eng/Estr.Analyzers (ESTR0001: no default(Money), AGENTS.md) and its snippet tests. Build/test time only, never shipped. MIT.
+         4.14.0 is not newer than the compiler in SDK 10.0.404 (Roslyn 5.9), which an analyzer must not exceed. Owner-approved 2026-11-24. -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
     <!-- Inclusive C14N for the ZATCA invoice hash (ADR-zatca-egs-units). Microsoft, MIT. Same servicing line as the runtime. -->
     <PackageVersion Include="System.Security.Cryptography.Xml" Version="10.0.15" />
     <!-- Golden cases are YAML (golden/schema/case.schema.json). MIT. -->

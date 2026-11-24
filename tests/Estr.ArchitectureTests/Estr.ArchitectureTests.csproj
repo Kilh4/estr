@@ -11,6 +11,10 @@
     <PackageReference Include="xunit.v3" />
     <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
     <PackageReference Include="NetArchTest.Rules" />
+    <!-- Snippet tests of ESTR0001 compile code with the analyzer (CompilationWithAnalyzers). -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <!-- Also referenced as an assembly, so the tests can instantiate the analyzer; it still analyses this project as an analyzer. -->
+    <ProjectReference Update="..\..\eng\Estr.Analyzers\Estr.Analyzers.csproj" ReferenceOutputAssembly="true" />
     <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Testing\Estr.Testing.csproj" />
     <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
     <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Application\Estr.Application.csproj" />

@@ -67,6 +67,13 @@
   - Docker مطفأ فعلًا (`DockerCli.exe -Shutdown`) ← `total: 106 failed: 106`، و`grep -c "Start Docker Desktop"` = 106، فلا رجوع صامت. أُعيد تشغيل Docker ← `Hello from Docker!`.
   - المراجعة الأولى طلبت تعديلين: الرسالة لم تظهر لأن `Build()` كان خارج `try`، وسطر الوضع لم يظهر في CI. أُصلحا وأُعيد فحصهما، والحكم: موافقة.
   - **لم يُختبر:** CI على GitHub بهذا التغيير.
+- الخطوة 5، قرارات المالك (2026-11-24): محلل حقيقي لـ`default(Money)` بحزمة البناء؛ `ToAmountText` صارمة؛ ترحيل جديد الآن لأعمدة الاعتمادات إلى `numeric(19,4)` مع عمود للعملة؛ الحالات الذهبية BR-MNY01..04 يوقّعها المحاسب. الخطة: `step5-architect`.
+- الخطوة 5a+5b (الكاتب `step5ab-kernel`، والمراجع `step5ab-reviewer`):
+  - **الحزمة:** `Microsoft.CodeAnalysis.CSharp 4.14.0` وقت البناء والاختبار فقط، ولا تُشحن مع البرنامج. **سبب الإضافة:** محلل `eng/Estr.Analyzers` (ESTR0001: لا `default(Money)`). النسخة 4.14.0 ليست أحدث من مترجم SDK 10.0.404 (Roslyn 5.9.0-1.26529)، وهذا شرط للمحلل. جاءت معها تلقائيًا `Microsoft.CodeAnalysis.Analyzers 3.11.0` من العائلة نفسها.
+  - **إثبات أن المحلل يعمل:** سطر مخالف ← `error ESTR0001: default of type Money produces null…` و`Build FAILED`؛ حُذف السطر فعاد البناء ← `0 Warning(s) 0 Error(s)`. أعاد المراجع الإثبات بنفسه.
+  - **المراجعة:** طلب المراجع تعديلات، أهمها F1: الاعتمادات كانت تقبل 16 خانة صحيحة و`Money` يقبل 15، فتتعطل قائمة المسارات. صار الحد 15 مع اختبارات للحدين. وF3: `Money.Parse` يرفض النص ذا الخانات الزائدة قبل التحويل. بعد الإصلاح أعاد المراجع الفحص، والحكم: **موافقة**.
+  - **النتائج بعد الإصلاح:** `dotnet build Estr.sln -warnaserror` ← `0 Warning(s) 0 Error(s)` · الوحدة `total: 147 failed: 0` · اللياقة `total: 60 failed: 0` · التكامل `total: 106 failed: 0` (حاوية) · الذهبية `total: 10 failed: 9 succeeded: 1` · `verify_cases.py` ← `match: 8, mismatch: 0, needs_example: 1, no_reference: 1`.
+  - **الحالات الذهبية BR-MNY01..04:** قيمها من `estr_ref.py`، و`approved_by` بانتظار توقيع المحاسب. تفشل في `GoldenTests` بـ«لم يُبنَ بعد» لأنه لا مشغّل للنواة، فلا يفحصها الآن إلا `verify_cases.py`.
 - Docker: `winget install Docker.DockerDesktop` (4.100.1) ← `Successfully installed`؛ `wsl --install --no-distribution` بصلاحية المسؤول ← `exit 0`. بعده `wsl --status` قال إن المحاكاة الافتراضية غير مفعّلة؛ المالك يعيد تشغيل الجهاز. لم يُجرَّب Docker بعد.
 - دليل للخطوة 3: ملف المفتاح الذي يشير إليه المتغير ومجلده ومجلد التثبيت كلها غير موجودة (`Test-Path` = False)، والملاحظة الواحدة في التنبيه غالبًا هي نفسها. لم يُثبت بعد.
 

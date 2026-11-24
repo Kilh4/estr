@@ -3,13 +3,13 @@ using Estr.Testing;
 
 namespace Estr.ArchitectureTests;
 
-/// <summary>The production assemblies under test, loaded from the test output folder. Tests and test support are excluded.</summary>
+/// <summary>The production assemblies under test, loaded from the test output folder. Tests, test support and the build-time analyzers are excluded.</summary>
 internal static class EstrAssemblies
 {
     private static readonly Lazy<IReadOnlyList<Assembly>> Loaded = new(() =>
         Directory.EnumerateFiles(AppContext.BaseDirectory, "Estr.*.dll")
             .Select(Path.GetFileNameWithoutExtension)
-            .Where(n => n is not null && !n.EndsWith("Tests", StringComparison.Ordinal) && !string.Equals(n, "Estr.Testing", StringComparison.Ordinal))
+            .Where(n => n is not null && !n.EndsWith("Tests", StringComparison.Ordinal) && !string.Equals(n, "Estr.Testing", StringComparison.Ordinal) && !string.Equals(n, "Estr.Analyzers", StringComparison.Ordinal))
             .Select(n => Assembly.Load(n!))
             .Concat([typeof(Program).Assembly])
             .DistinctBy(a => a.GetName().Name)

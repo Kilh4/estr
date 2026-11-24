@@ -1,15 +1,19 @@
 <Project>
-  <!-- Build-time rules (target-architecture §15). Every project gets the banned-API analyzer. -->
+  <!-- Build-time rules (target-architecture §15). Every project gets the banned-API analyzer and the ESTR analyzers (ESTR0001: no default(Money)). -->
   <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
     <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
     <!-- Items are evaluated after all properties, so IsTestProject set in the project file is visible here. -->
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" Condition="'$(IsTestProject)' != 'true'" />
     <!-- Test projects: same list minus TaskAwaiter.GetResult, which xUnit's generated entry point calls. -->
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.Tests.txt" Condition="'$(IsTestProject)' == 'true'" />
+    <!-- The analyzer project itself is the only one without it (it cannot analyse itself with its own, unbuilt output). -->
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Estr.Analyzers\Estr.Analyzers.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true"
+                      Condition="'$(MSBuildProjectName)' != 'Estr.Analyzers'" />
   </ItemGroup>
   <PropertyGroup>
     <!-- RS0030: use of a banned API is an error. CA2007 (ConfigureAwait) is enforced only in libraries shared with WPF, see Estr.ApiClient.csproj. -->
-    <WarningsAsErrors>$(WarningsAsErrors);RS0030</WarningsAsErrors>
+    <WarningsAsErrors>$(WarningsAsErrors);RS0030;ESTR0001</WarningsAsErrors>
     <!-- CA1848/CA1873 (LoggerMessage delegates) and CA1515 (make types internal) are noise for a modular monolith that exposes modules to its hosts. -->
     <NoWarn>$(NoWarn);CA1848;CA1873;CA1515;CA1716</NoWarn>
   </PropertyGroup>

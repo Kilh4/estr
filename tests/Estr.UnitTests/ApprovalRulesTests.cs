@@ -24,6 +24,25 @@ public sealed class ApprovalRulesTests
     }
 
     [Fact]
+    public void Fifteen_integer_digits_is_the_largest_amount_and_sixteen_is_refused_not_stored()
+    {
+        Assert.Equal(999_999_999_999_999.99m, ApprovalRules.Amount("999999999999999.99", "المبلغ"));
+        Assert.Equal("999999999999999.99", ApprovalRules.AmountText(999_999_999_999_999.99m));
+        Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.Amount("1000000000000000", "المبلغ")).Code);
+        Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.Amount("9999999999999999.99", "المبلغ")).Code);
+        Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.PartialAmount("1000000000000000", 8_000m)).Code);
+    }
+
+    [Fact]
+    public void A_step_limit_of_sixteen_digits_is_refused_and_fifteen_is_accepted()
+    {
+        var ok = ApprovalRules.Steps([new StepInput("س", "approver", "0", "999999999999999.99")]);
+        Assert.Equal(999_999_999_999_999.99m, ok[0].MaxAmount);
+        Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.Steps([new StepInput("س", "approver", "0", "1000000000000000")])).Code);
+        Assert.Equal("workflow.amount_invalid", Assert.Throws<DomainException>(() => ApprovalRules.Steps([new StepInput("س", "approver", "1000000000000000", null)])).Code);
+    }
+
+    [Fact]
     public void A_route_has_one_to_ten_named_steps_with_a_role_and_a_sane_range()
     {
         var steps = ApprovalRules.Steps([new StepInput(" مدير ", "approver", null, null), new StepInput("مالي", "approver", "50000", "")]);

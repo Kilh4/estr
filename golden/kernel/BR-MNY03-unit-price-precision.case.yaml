@@ -1,0 +1,30 @@
+# محسوبة بـ estr_ref.py (unit_price_refusal, line_total). بانتظار توقيع المحاسب.
+id: BR-MNY03
+title: سعر الوحدة حتى 6 خانات عشرية؛ السابعة تُرفض
+status: new_behaviour
+source:
+  rule: docs/business-rules/money.md#BR-MNY03
+  test: legacy/calc.js
+  legacy_version: 5.0.0
+actors:
+  accountant: { job: accountant, place: "company:C-1" }
+when:
+  - as: accountant
+    do: kernel.line.price
+    with: { quantity: "1000.000000", unit_price: "0.123456", currency: SAR }
+    save_as: line
+then:
+  - as: accountant
+    query: kernel.line.get
+    with: { line: $line }
+    expect: { line_total: "123.46" }
+refusals:
+  - as: accountant
+    do: kernel.line.price
+    with: { quantity: "1000.000000", unit_price: "0.1234567", currency: SAR }
+    expect_error: { status: 422, code: unit_price.precision }
+difference:
+  legacy_actual: {"1000.000000 x 0.123456": "123.46", "1000.000000 x 0.1234567": "123.46"}
+  expected_new: {"1000.000000 x 0.123456": "123.46", "1000.000000 x 0.1234567": "refused (unit_price.precision)"}
+  reason: إستر 5.0 يقرّب السابعة من السعر بصمت (dec(price, 6)) فيعطي إجماليًا من سعر لم يُدخَل. الجديد يرفض
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
