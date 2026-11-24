@@ -15,7 +15,21 @@
 - لم يُؤخذ منها (مكرر أو أضعف هنا): وحدة Ping، والـharness اليدوي بدل xUnit، وملفات اختبارات المعمارية.
 - مؤجَّل لالتزام منفصل: نواة المال من نسخة GitHub (حد 4 خانات، `Quantity`، حد سعر الوحدة 6 خانات) — انظر TD في سجل الدين.
 - تعديلات Codex غير المحفوظة حُفظت في الالتزام `dd3b128` كما هي، ولم تُراجَع بعد مراجعةً مستقلة.
-- **لم يُشغَّل** البناء ولا الاختبارات في هذه الخطوة: البيئة السحابية التي دمجت لا تصل إلى NuGet. أول نتيجة حقيقية بعد الدمج هي تشغيل CI على GitHub، وتُسجَّل هنا بأمرها ونتيجتها.
+- البيئة السحابية التي دمجت لا تصل إلى NuGet، فلم يُبنَ .NET فيها. أول نتيجة بعد الدمج من CI على GitHub، التشغيل #8 للالتزام `6eda18d` على الفرع `merge/local-into-github` (https://github.com/Kilh4/estr/actions/runs/45448520217):
+
+| المهمة | الأمر | النتيجة الفعلية |
+| --- | --- | --- |
+| linux (ubuntu-24.04، postgres:18) | `dotnet build Estr.sln -warnaserror -p:EnableWindowsTargeting=true` | `Build succeeded. 0 Warning(s) 0 Error(s)` |
+| linux | `dotnet test --no-build --project tests/Estr.UnitTests` | `total: 103 failed: 0 succeeded: 103` |
+| linux | `dotnet test --no-build --project tests/Estr.ArchitectureTests` | `total: 34 failed: 0 succeeded: 34` (32 سابقة + FF-18 الجديدة) |
+| linux | `dotnet test --no-build --project tests/Estr.IntegrationTests` | `total: 105 failed: 0 succeeded: 105` |
+| linux | `dotnet test --no-build --project tests/Estr.GoldenTests` | `total: 6 failed: 5 succeeded: 1` (متوقع: الشرائح لم تُبنَ) |
+| windows (windows-latest، PostgreSQL 18 عبر choco) | `dotnet build Estr.sln -warnaserror` (يشمل WPF والخطوط المضمّنة وTokens.xaml) | `0 Warning(s) 0 Error(s)` |
+| windows | الوحدة / اللياقة / التكامل | `103/103` · `34/34` · `105/105` |
+| web | `npm ci` ثم `npm run lint` ثم `npm test` ثم `npm run build` | الفحص نظيف · `pass 3 fail 0` · `main 131.93 kB, styles 11.56 kB` |
+| contracts | `node tools/design-tokens/build.mjs --check` · `python tools/screens/verify.py` · `python tools/reference-calcs/verify_cases.py` | `generated files are current` · `OK workflow.decision` · `match 4, mismatch 0, needs_example 1` |
+
+  **لم يُختبر:** تشغيل برنامج ويندوز بعد تغيير الخطوط والألوان (البناء نجح، والنافذة لم تُفتح)، والدخان من برنامج ويندوز للشرائح 11 إلى 15.
 - ملاحظة مفتوحة: عند تشغيل الخادم على جهاز المالك صباح 2026-11-24 كتب `AuditIntegrityWorker`: `Audit integrity FAILED for tenant shabeel: 1 finding(s)`. لم يُحقَّق فيها بعد.
 
 ## مكان العمل
