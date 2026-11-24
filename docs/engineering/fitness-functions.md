@@ -21,6 +21,7 @@
 | FF-15 | خادم الفرع لا يحمل وحدة الهيئة ولا مفاتيح التوقيع | ذرية، بناء | صفر | 7 | `BranchServerCompositionTests.cs` |
 | FF-16 | ثنائيات موصل الأجهزة مبنية PIE وNX، ولا `unsafe` إلا في FFI المسجل | ذرية، بناء | صفر | 7 | `device-agent/ci/hardening-check` |
 | FF-17 | لا WebView2 ولا متصفح مضمّن في `Estr.Desktop` (قرار المالك) | ذرية، بناء | صفر | 0 | `DesktopNativeOnlyTests.cs` |
+| FF-18 | لا لون خارج رموز التصميم في واجهتي Angular وWPF، والملفات المولَّدة من `design/tokens.json` حديثة (`docs/design/identity.md`) | ذرية، بناء | صفر | 0 | `IdentityTokensTests.cs` + `node tools/design-tokens/build.mjs --check` |
 | FF-18 | كل شاشة قياسية في محرك WPF ومحرك Angular، أو مسجلة في `desktop-custom-screens.md` | شاملة، بناء | صفر | 1 | `ScreenParityTests.cs` |
 
 تعديل حد في هذا الجدول يحتاج ADR.

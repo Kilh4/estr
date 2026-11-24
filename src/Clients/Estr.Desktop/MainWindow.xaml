@@ -3,8 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:engine="clr-namespace:Estr.Desktop.ScreenEngine"
         Title="إستر — فحص الاتصال" Width="760" Height="720"
-        FlowDirection="RightToLeft" FontFamily="Segoe UI" FontSize="14"
-        Background="{StaticResource Estr.Surface}" WindowStartupLocation="CenterScreen">
+        FlowDirection="RightToLeft" FontFamily="{StaticResource Estr.Font.Ui}" FontSize="{StaticResource Estr.Size.Body}"
+        Background="{StaticResource Estr.Bg}" WindowStartupLocation="CenterScreen">
   <Grid Margin="32">
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
@@ -14,7 +14,7 @@
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
-    <TextBlock Text="فحص الاتصال بالخادم" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource Estr.Ink}" />
+    <TextBlock Text="فحص الاتصال بالخادم" FontFamily="{StaticResource Estr.Font.Display}" FontSize="{StaticResource Estr.Size.Headline}" FontWeight="Bold" Foreground="{StaticResource Estr.Ink}" />
     <TextBlock Grid.Row="1" Margin="0,6,0,20" TextWrapping="Wrap" Foreground="{StaticResource Estr.Muted}"
                Text="سجّل الدخول، ثم أرسل إشارة تمر بالخادم وقاعدة البيانات وسجل التدقيق وصندوق الصادر." />
 

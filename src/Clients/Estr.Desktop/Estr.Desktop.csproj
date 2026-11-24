@@ -12,4 +12,8 @@
     <InternalsVisibleTo Include="Estr.Desktop.UiTests" />
     <ProjectReference Include="..\Estr.ApiClient\Estr.ApiClient.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The ESTR typefaces (OFL), embedded so the program never depends on fonts installed on the machine (docs/design/identity.md). -->
+    <Resource Include="..\..\..\assets\brand\fonts\desktop\*.ttf" LinkBase="Fonts" />
+  </ItemGroup>
 </Project>

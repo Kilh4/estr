@@ -15,7 +15,7 @@
               </DataTrigger>
               <DataTrigger Binding="{Binding Definition.Type}" Value="money">
                 <Setter Property="FlowDirection" Value="LeftToRight" />
-                <Setter Property="FontFamily" Value="Consolas" />
+                <Setter Property="FontFamily" Value="{StaticResource Estr.Font.Mono}" />
               </DataTrigger>
               <DataTrigger Binding="{Binding State}" Value="display">
                 <Setter Property="IsReadOnly" Value="True" />

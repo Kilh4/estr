@@ -1,6 +1,6 @@
 <header class="topbar">
   <div class="bar">
-    <span class="brand">إستر</span>
+    <span class="brand"><img src="/brand/estr-wordmark-ar-cobalt.svg" alt="إستر"><i></i><b>ERP</b></span>
     <span class="product">الاعتمادات</span>
     @if (user(); as current) {
       <div class="account"><span>{{ current.displayName }}</span><button class="quiet" [disabled]="busy()" (click)="logout()">خروج</button></div>

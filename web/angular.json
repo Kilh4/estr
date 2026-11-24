@@ -21,9 +21,20 @@
                 "glob": "**/*",
                 "input": "public",
                 "output": "/"
+              },
+              {
+                "glob": "*.woff2",
+                "input": "../assets/brand/fonts/web",
+                "output": "fonts"
+              },
+              {
+                "glob": "*.svg",
+                "input": "../assets/brand/logo",
+                "output": "brand"
               }
             ],
             "styles": [
+              "src/tokens.css",
               "src/styles.css"
             ]
           },
