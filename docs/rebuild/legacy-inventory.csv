@@ -1,0 +1,409 @@
+﻿legacy_file,bytes,sha256_12,mapped,new_files_that_cite_it
+.claude/agents/systems-architecture.md,2050,728ca14b13a8,no,
+.claude/agents/systems-backend.md,2119,269bef8d88e8,no,
+.claude/agents/systems-construction.md,2120,2363173d9faf,no,
+.claude/agents/systems-data.md,1976,a5321a295fd8,no,
+.claude/agents/systems-finance.md,2197,58bd67895211,no,
+.claude/agents/systems-frontend.md,1995,28b8ffadb628,no,
+.claude/agents/systems-integration.md,2183,1c5eb58976b1,no,
+.claude/agents/systems-lead.md,2306,ca5d77a736d5,no,
+.claude/agents/systems-platform.md,2025,7a661c9e7811,no,
+.claude/agents/systems-product.md,2123,be4e850b3607,no,
+.claude/agents/systems-quality.md,1964,2bb8464c2572,no,
+.claude/agents/systems-security.md,2109,afc45a7682ed,no,
+.claude/skills/speckit-analyze/SKILL.md,11748,389be2933d64,no,
+.claude/skills/speckit-checklist/SKILL.md,22365,87a4b4001355,no,
+.claude/skills/speckit-clarify/SKILL.md,19416,48bb0ff806c8,no,
+.claude/skills/speckit-constitution/SKILL.md,10227,a8996e4d334c,no,
+.claude/skills/speckit-converge/SKILL.md,13168,365ec0487525,no,
+.claude/skills/speckit-implement/SKILL.md,12794,3ceaa2ee66b6,no,
+.claude/skills/speckit-plan/SKILL.md,7946,b40615a40a2d,no,
+.claude/skills/speckit-specify/SKILL.md,18724,64f666eece45,no,
+.claude/skills/speckit-tasks/SKILL.md,11289,a5863f07fede,no,
+.claude/skills/systems-builder/SKILL.md,8642,6ed03f0dc6a3,no,
+.claude/skills/systems-builder/references/architecture.md,12022,18024afc5555,no,
+.claude/skills/systems-builder/references/backend-api.md,12647,3d7d90ca0abc,no,
+.claude/skills/systems-builder/references/blueprints.md,10606,4b5eb3a14377,no,
+.claude/skills/systems-builder/references/construction-finance.md,13814,7712707a3067,no,
+.claude/skills/systems-builder/references/construction-sources.md,20855,23e9534bd387,no,
+.claude/skills/systems-builder/references/contracts.md,11780,e30901249e19,no,
+.claude/skills/systems-builder/references/data-platform.md,15466,1c97700243ab,no,
+.claude/skills/systems-builder/references/data-sources.md,27520,26a2406910d4,no,
+.claude/skills/systems-builder/references/defensive-security.md,15528,88cdbf188077,no,
+.claude/skills/systems-builder/references/enterprise-erp.md,19035,47562182b3a9,no,
+.claude/skills/systems-builder/references/enterprise-sources.md,38264,3d2a7005ca80,no,
+.claude/skills/systems-builder/references/frontend.md,13982,b05cf353e5b5,no,
+.claude/skills/systems-builder/references/integrations.md,15452,ac98a3fd541a,no,
+.claude/skills/systems-builder/references/platform-operations.md,16452,95b0bd86237e,no,
+.claude/skills/systems-builder/references/platform-sources.md,23970,2da23130e828,no,
+.claude/skills/systems-builder/references/product-delivery.md,13461,4b9144226bfd,no,
+.claude/skills/systems-builder/references/product-sources.md,24405,44a6958e4c18,no,
+.claude/skills/systems-builder/references/project-controls.md,14183,801758fcc2ab,no,
+.claude/skills/systems-builder/references/software-sources.md,24719,039c6e0b4f4a,no,
+.claude/skills/systems-builder/references/source-index.md,16050,53c4ba1f275e,no,
+.claude/skills/systems-builder/references/team.md,7958,25e01df94d1e,no,
+.claude/skills/systems-builder/references/verification.md,4764,6e6d301fe54d,no,
+.dockerignore,42,2d56783ad7ec,no,
+.gitignore,116,37d16756f147,no,
+.specify/LICENSE-spec-kit,1060,2510b446bc1f,no,
+.specify/feature.json,55,123a6174d6ad,no,
+.specify/memory/constitution.md,5167,2fdea254ec13,yes,docs/constitution.md
+.specify/scripts/bash/check-prerequisites.sh,8551,38f5e2c8150e,no,
+.specify/scripts/bash/common.sh,39506,53cb1c23e349,no,
+.specify/scripts/bash/create-new-feature.sh,19532,1e422acb000a,no,
+.specify/scripts/bash/resolve-template.sh,1547,829e227096ab,no,
+.specify/scripts/bash/setup-plan.sh,2838,d378ec66ba20,no,
+.specify/scripts/bash/setup-tasks.sh,3609,0f7d7e996ed4,no,
+.specify/scripts/powershell/check-prerequisites.ps1,7350,6763a899f957,no,
+.specify/scripts/powershell/common.ps1,35675,98b9b283aa29,no,
+.specify/scripts/powershell/create-new-feature.ps1,14922,a5257a8e7f0d,no,
+.specify/scripts/powershell/resolve-template.ps1,889,e49c565a0990,no,
+.specify/scripts/powershell/setup-plan.ps1,3062,5939ef98418e,no,
+.specify/scripts/powershell/setup-tasks.ps1,4083,d01c8d9b4d42,no,
+.specify/templates/checklist-template.md,2088,c65b7f10aa9a,no,
+.specify/templates/constitution-template.md,2346,ce7549540fa4,no,
+.specify/templates/plan-template.md,3770,dfba43da2b2a,no,
+.specify/templates/spec-template.md,4556,3945437fc35c,no,
+.specify/templates/tasks-template.md,9182,1e448e915346,no,
+CLAUDE.md,1541,41d1d28b3489,yes,AGENTS.md ; CLAUDE.md
+Dockerfile,680,8f4041a257fd,no,
+README.md,42548,bd8a9be66c29,no,
+admin4-ui.js,96418,209f51ea842a,yes,web/libs/feature-admin/src/access-tree.page.ts ; web/libs/feature-approvals/src/inbox.page.ts ; web/libs/feature-contracting/src/retention.page.ts ; web/libs/feature-finance/src/month-close.page.ts ; web/libs/feature-finance/src/statements.page.ts ; web/libs/feature-projects/src/costs.page.ts ; web/libs/feature-treasury/src/bank-reconciliation.page.ts ; web/libs/feature-treasury/src/cash-forecast.page.ts
+app.css,70531,fb142352ee35,yes,src/Clients/Estr.Desktop/Themes/Estr.Dark.xaml ; src/Clients/Estr.Desktop/Themes/Estr.Light.xaml ; web/libs/shell/src/shell.component.scss
+app.js,153279,d21976016760,yes,src/Clients/Estr.Desktop/Auth/LoginWindow.xaml ; src/Clients/Estr.Desktop/Centres/ApprovalInboxView.xaml ; src/Clients/Estr.Desktop/Resources/Strings.ar.resx ; src/Clients/Estr.Desktop/ScreenEngine/FieldTemplates.xaml ; src/Clients/Estr.Desktop/ScreenEngine/GridEditor.xaml ; src/Clients/Estr.Desktop/ScreenEngine/RecordViewModel.cs ; src/Clients/Estr.Desktop/ScreenEngine/ScreenRenderer.cs ; src/Clients/Estr.Desktop/Shell/MainWindow.xaml ; src/Clients/Estr.Desktop/Shell/NavigationService.cs ; web/
+app4.css,16598,5241b5be36ee,yes,web/libs/ui/src/tokens.scss
+assets/apple-touch-icon.png,5214,1693bc65875e,no,
+assets/brand-logo.png,33059,31cce998eb8d,no,
+assets/brand-mark.png,29832,3db09593a85d,no,
+assets/estr/estr-app-icon-512.png,16935,4b315af24c8c,no,
+assets/estr/estr-app-icon.svg,9579,5cb99f516f01,no,
+assets/estr/estr-logo-bilingual-cobalt.png,34500,0b83ba125ed0,no,
+assets/estr/estr-logo-bilingual-cobalt.svg,21020,049afc290d3d,no,
+assets/estr/estr-logo-bilingual-white.png,29159,00c9e32dc48e,no,
+assets/estr/estr-logo-bilingual-white.svg,21020,9c097b4d796d,no,
+assets/estr/estr-logo-stacked-cobalt.svg,20736,4f74719e7a99,no,
+assets/estr/estr-logo-stacked-white.svg,20736,5034566c3816,no,
+assets/estr/estr-monogram-cobalt.svg,9039,5155659ae286,no,
+assets/estr/estr-monogram-white.svg,9039,15e96b2cb45f,no,
+assets/estr/estr-wordmark-abyss.svg,8702,3102294af2ab,no,
+assets/estr/estr-wordmark-ar-cobalt.svg,11638,65bc90af84f3,no,
+assets/estr/estr-wordmark-ar-white.svg,11638,4f8dd3dde3ed,no,
+assets/estr/estr-wordmark-cobalt.svg,8702,7a4cd29d5a39,no,
+assets/estr/estr-wordmark-white.svg,8702,6b166f44f263,no,
+assets/favicon.png,1534,469a8e9b8130,no,
+assets/fonts/OFL-ibm-plex-mono.txt,5299,23b0a9d0c6d3,no,
+assets/fonts/OFL-ibm-plex-sans-arabic.txt,4348,35285f65e77d,no,
+assets/fonts/OFL-kufam.txt,4488,b51c350e2628,no,
+assets/fonts/OFL-unbounded.txt,4390,48a780bc8577,no,
+assets/fonts/ibm-plex-mono-latin-400-normal.woff2,14708,08949f728dc5,no,
+assets/fonts/ibm-plex-mono-latin-500-normal.woff2,14888,01d285447409,no,
+assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2,43200,0c1dfc1a6f53,no,
+assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2,45804,d927fcbabc29,no,
+assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2,46344,c0eed9cd0505,no,
+assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2,18808,49108321e5c9,no,
+assets/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2,19716,5986fe50ffc2,no,
+assets/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2,20096,64cd98b8c972,no,
+assets/fonts/kufam-arabic-600-normal.woff2,36208,94a44e344103,no,
+assets/fonts/kufam-arabic-700-normal.woff2,36464,32338050edfd,no,
+assets/fonts/kufam-arabic-800-normal.woff2,36648,5f237a3596ea,no,
+assets/fonts/unbounded-latin-500-normal.woff2,20740,be65bb9b1a34,no,
+assets/fonts/unbounded-latin-600-normal.woff2,20952,616878858361,no,
+assets/fonts/unbounded-latin-700-normal.woff2,21092,477fa2300251,no,
+assets/icon-192.png,11012,113ebaa832fa,no,
+assets/icon-512.png,29832,3db09593a85d,no,
+assets/icon-maskable-512.png,21477,5d989c1b0b3e,no,
+boot.js,1004,9d0210bbe233,yes,web/apps/erp/src/main.ts
+brand.css,15801,5fb67ee63d75,yes,src/Clients/Estr.Desktop/Themes/Estr.Light.xaml ; web/libs/ui/src/tokens.scss
+brand.js,3180,c29709a148e1,no,
+calc.js,5177,91ed9b95c98a,yes,src/BuildingBlocks/Estr.Kernel/Money.cs ; src/BuildingBlocks/Estr.Kernel/Percentage.cs ; src/BuildingBlocks/Estr.Kernel/Quantity.cs ; src/BuildingBlocks/Estr.Kernel/RoundingPolicy.cs ; src/Modules/Procurement/Domain/PurchaseOrderLine.cs ; web/libs/screen-engine/src/totals-preview.ts
+contracting-ui.js,47381,0e9cdac8b3a7,yes,web/libs/feature-contracting/src/certificate.page.ts
+control-ui.js,40166,2fb55cfe2143,yes,src/Clients/Estr.Desktop/Centres/ProjectCentreView.xaml ; web/libs/feature-finance/src/open-items.page.ts ; web/libs/feature-procurement/src/tracker.page.ts ; web/libs/feature-projects/src/project-centre.page.ts
+data.js,2465801,5d222f9e9454,yes,contracts/screens/<module>/<screen>.screen.json ; docs/glossary.md ; src/Clients/Estr.Desktop/Resources/Strings.en.resx ; src/Modules/Contracting/Domain/ProgressCertificate.cs ; src/Modules/Contracting/Domain/Project.cs ; src/Modules/Contracting/Domain/ProjectContract.cs ; src/Modules/Contracting/Domain/SubcontractCertificate.cs ; src/Modules/Inventory/Application/IssueStockHandler.cs ; src/Modules/Inventory/Domain/StockCount.cs ; src/Modules/MasterData/Domain/Item.cs ; src/Modules/MasterData/Do
+deploy/.env.example,682,bceb68bef88d,no,
+deploy/Caddyfile,91,c9beee0c7253,yes,deploy/caddy/Caddyfile
+desktop/Bunyan.cmd,152,97a7abc9fb91,no,
+desktop/Install.cmd,115,159a37590dca,no,
+desktop/install.ps1,2018,a1d1c310f59f,yes,deploy/windows/Installer.wxs
+desktop/launcher.cjs,12761,0bae65806e32,yes,src/Clients/Estr.Desktop/App.xaml ; src/Clients/Estr.Desktop/App.xaml.cs
+desktop/setup.html,6468,011184a2c147,no,
+docker-compose.yml,1097,2293cf874de6,yes,deploy/docker/docker-compose.yml
+docs-ui.js,29050,8736745f4de1,yes,web/libs/feature-ai/src/scan-review.page.ts
+docs/API.md,10295,647cae0950b6,yes,contracts/openapi/estr.v1.yaml
+docs/DEVELOPER.md,18357,2ab1d90502ee,yes,src/BuildingBlocks/Estr.Web/NotFoundOutsidePlaceFilter.cs
+docs/adr/ADR-001-postgresql-and-tenancy.md,2786,fd336e9ccd5b,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-002-synchronous-postgres-driver.md,2453,ea660ab84a0c,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-003-licensing-and-editions.md,2851,e8cf6e7e83e1,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-004-access-by-job-and-place.md,2649,96b08449f95d,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-005-project-cost-control-and-custody.md,1961,c2e406201338,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-006-windows-offline-and-protection.md,2210,95c2328b1718,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-007-forecast-wip-and-contract-administration.md,3581,65c06027ab6a,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-008-approval-chains-ageing-in-kind-custody.md,4467,007bbe9288b4,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-009-accounting-core-retention-close-cash.md,4339,bdeb69a00949,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-010-bank-reconciliation-and-depreciation.md,3639,3b916b4dc996,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-011-site-operations.md,4551,9c36e1a3279e,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-012-nama-parity-and-money-by-specialty.md,2055,fb0298e73aa2,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-013-security-hardening-and-selling.md,3253,0a0df7d91b3b,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/adr/ADR-014-identity-ops-audit-and-sales-material.md,3689,29b48caa0aa4,yes,docs/adr/ADR-015-rebuild-stack.md
+docs/business-rules.md,60951,135314f3d754,yes,docs/business-rules/<domain>.md ; src/BuildingBlocks/Estr.Kernel/BusinessRuleAttribute.cs
+docs/checkpoint-review.md,5912,6ff377f90bee,no,
+docs/cloud.md,3539,f10aab9c32e9,yes,docs/runbooks/<topic>.md
+docs/coverage-map.md,48899,de9f2d830f62,no,
+docs/data-dictionary.md,22789,31a4de9d5471,no,
+docs/erd.mmd,949,f9ef2a7079df,no,
+docs/erd.svg,39203,09e6719371e7,no,
+docs/n8n.md,4632,611331c1fd75,no,
+docs/n8n/bunyan-approval-notify.json,1801,bd558d62eb7e,no,
+docs/nama-coverage.md,20913,00287257c1e6,no,
+docs/oracle-study.md,33512,d658bdee55be,no,
+docs/progress.md,12591,fa572a91f459,no,
+docs/remaining.md,5099,3a929a9f2fc7,no,
+docs/results/performance.json,1829,94bbbc1d63da,no,
+docs/samples/#U0623#U0631#U0635#U062f#U0629-#U0627#U0644#U0645#U062e#U0632#U0648#U0646.pdf,159832,8973af2ef537,no,
+docs/samples/#U0623#U0631#U0635#U062f#U0629-#U0627#U0644#U0645#U062e#U0632#U0648#U0646.xlsx,4743,ea2523c5f69b,no,
+docs/samples/#U0623#U0645#U0631-#U0634#U0631#U0627#U0621-#U0645#U0633#U0648#U062f#U0629.pdf,180196,02b1374df58f,no,
+docs/samples/#U0623#U0645#U0631-#U0634#U0631#U0627#U0621-#U0645#U0639#U062a#U0645#U062f.docx,53283,8540b3a3d415,no,
+docs/samples/#U0623#U0645#U0631-#U0634#U0631#U0627#U0621-#U0645#U0639#U062a#U0645#U062f.pdf,298117,6aaed3287fc0,no,
+docs/samples/#U0623#U0645#U0631-#U0634#U0631#U0627#U0621-#U0645#U0639#U062a#U0645#U062f.xlsx,7136,b2506b8639bc,no,
+docs/samples/#U0628#U0637#U0627#U0642#U0629-#U0645#U0648#U0631#U062f.pdf,143993,d2cef426b29d,no,
+docs/samples/#U062a#U0642#U0631#U064a#U0631-#U062a#U0643#U0627#U0644#U064a#U0641-#U0627#U0644#U0645#U0634#U0631#U0648#U0639.docx,50754,0a3e974e45d9,no,
+docs/samples/#U062a#U0642#U0631#U064a#U0631-#U062a#U0643#U0627#U0644#U064a#U0641-#U0627#U0644#U0645#U0634#U0631#U0648#U0639.pdf,164547,e1818e149bdd,no,
+docs/samples/#U062a#U0642#U0631#U064a#U0631-#U062a#U0643#U0627#U0644#U064a#U0641-#U0627#U0644#U0645#U0634#U0631#U0648#U0639.xlsx,4874,e32aad4aa419,no,
+docs/samples/#U0633#U0646#U062f-#U0635#U0631#U0641.docx,50907,173a809b0960,no,
+docs/samples/#U0633#U0646#U062f-#U0635#U0631#U0641.pdf,170512,59570db83bf8,no,
+docs/samples/#U0642#U0627#U0644#U0628-#U0627#U0633#U062a#U064a#U0631#U0627#U062f-#U0627#U0644#U0623#U0635#U0646#U0627#U0641.xlsx,4905,3f4136a793cd,no,
+docs/samples/#U0643#U0634#U0641-#U0627#U0644#U0623#U0635#U0646#U0627#U0641.pdf,151794,16d50e79d095,no,
+docs/samples/#U0643#U0634#U0641-#U0627#U0644#U0623#U0635#U0646#U0627#U0641.xlsx,4631,a03289023990,no,
+docs/samples/#U0645#U0633#U062a#U062e#U0644#U0635-#U0645#U0634#U0631#U0648#U0639.docx,51141,e5e0aaeae246,no,
+docs/samples/#U0645#U0633#U062a#U062e#U0644#U0635-#U0645#U0634#U0631#U0648#U0639.pdf,178314,ca092acba3bd,no,
+docs/samples/#U0645#U0633#U062a#U062e#U0644#U0635-#U0645#U0634#U0631#U0648#U0639.xlsx,5037,e64786f7d41b,no,
+docs/samples/#U0645#U0633#U062a#U0646#U062f-#U0627#U0633#U062a#U0644#U0627#U0645.pdf,301579,4a624af9f09c,no,
+docs/samples/purchase-order-english.pdf,324027,875701f811df,no,
+docs/security-review.md,11701,37ba9acd8aa9,no,
+docs/superpowers/plans/2026-11-10-backend.md,1878,803ede8f0ad9,no,
+docs/superpowers/specs/2026-11-10-backend-design.md,1274,f15cf3ab431f,no,
+docs/test-results.md,25218,dc887911a10d,no,
+e2e/mobile.e2e.cjs,12901,455e3b6d48e0,yes,tests/e2e/purchase-cycle.spec.ts
+extras.js,73895,898e3447f14f,no,
+finance7-ui.js,39412,2555267e6a09,yes,web/libs/feature-finance/src/posting-centre.page.ts
+index.html,2172,6972b5876228,yes,src/Clients/Estr.Desktop/Shell/MainWindow.xaml ; web/libs/shell/src/shell.component.html
+manifest.webmanifest,661,d35b4faee668,no,
+mobile/.gitignore,52,1212e1c6d753,yes,mobile/capacitor.config.ts
+mobile/README.md,8932,c041ba7af2f8,yes,mobile/capacitor.config.ts
+mobile/capacitor.config.json,520,d36387571fdc,yes,mobile/capacitor.config.ts
+mobile/package.json,1249,5f700d73de15,yes,mobile/capacitor.config.ts
+mobile/scripts/patch-native.cjs,1662,5a89803b6eb5,yes,mobile/capacitor.config.ts
+mobile/scripts/sync-shared.cjs,891,560950a2b132,yes,mobile/capacitor.config.ts
+mobile/www/app.css,11436,4340ea210c6f,yes,mobile/capacitor.config.ts
+mobile/www/app.js,57560,a6b759b02c7e,yes,mobile/capacitor.config.ts
+mobile/www/index.html,941,b93d71ee3759,yes,mobile/capacitor.config.ts
+mobile/www/manifest.webmanifest,661,d5a0479e26f2,yes,mobile/capacitor.config.ts
+mobile/www/native.js,5471,0cca67d5e8ad,yes,mobile/capacitor.config.ts ; mobile/src/native/camera.ts ; mobile/src/native/push.ts
+mobile/www/store.js,3235,d48bb9047117,yes,mobile/capacitor.config.ts ; mobile/src/native/secure-storage.ts
+mobile/www/sw.js,1663,c031bb475003,yes,mobile/capacitor.config.ts
+model.js,9278,c1fdee62a747,yes,contracts/screens/screen.schema.json ; src/Modules/Finance.GeneralLedger/Domain/Dimensions.cs ; src/Platform/Screens/Domain/ScreenDefinition.cs ; tools/catalog-converter/convert.ts ; web/libs/screen-engine/src/screen-renderer.component.ts
+motion.js,7807,f58560e4bb77,yes,web/libs/ui/src/motion.ts
+package.json,742,409382b7ff20,yes,global.json
+picker.js,20750,a743c5774c3c,yes,src/Clients/Estr.Desktop/ScreenEngine/PickerControl.xaml ; web/libs/screen-engine/src/picker/picker.component.ts
+platform-ui.js,25280,a7f50e45ed2c,no,
+scripts/audit.cjs,1901,2fb84552cce3,no,
+scripts/build-guides.cjs,18583,2b48a6a6f239,no,
+scripts/build-profile.cjs,44874,c6832ee8a8e7,no,
+scripts/build-windows.cjs,4700,afd96c5b97ad,yes,deploy/windows/build.ps1
+scripts/db-verify.cjs,1541,0e10be76014e,yes,src/Hosts/Estr.Migrator/Program.cs
+scripts/demo-assets/shabeel-logo.png,43856,9d2320ec2353,no,
+scripts/demo-assets/shabeel-mark.png,8458,5c9132141abd,no,
+scripts/gen-docs.cjs,16970,320888e1e6e3,no,
+scripts/migrate-dry-run.cjs,2326,b603cbbe7364,yes,tools/data-migration/import_legacy.cs
+scripts/perf.cjs,5963,c6a0741c2425,yes,tests/load/purchase-cycle.k6.js
+scripts/pg-suite.cjs,636,7a18a6e360d8,yes,src/BuildingBlocks/Estr.Testing/PostgresFixture.cs
+scripts/restore.cjs,2305,c6f71d5b2baa,yes,ops/backup/backup.ps1
+scripts/shabeel-demo.cjs,70625,793723d7f7f4,no,
+scripts/vendor.cjs,4321,88df5e877f26,yes,src/Hosts/Estr.Hub/Application/LicenseIssuer.cs
+security-ui.js,31899,59a5790d0395,yes,web/libs/feature-admin/src/security-centre.page.ts
+server/access.cjs,39407,735b763f938e,yes,src/Platform/Access/Application/PlaceQueryFilter.cs ; src/Platform/Access/Domain/JobTemplate.cs ; src/Platform/Access/Domain/MoneyClass.cs ; src/Platform/Access/Domain/Place.cs
+server/accounts.cjs,14323,44c8ad47e303,yes,src/Modules/Finance.GeneralLedger/Application/BalanceSheetQuery.cs ; src/Modules/Finance.GeneralLedger/Application/IncomeStatementQuery.cs ; src/Modules/Finance.GeneralLedger/Application/VatSummaryQuery.cs ; src/Modules/Finance.GeneralLedger/Application/YearCloseHandler.cs ; src/Modules/Finance.GeneralLedger/Domain/Account.cs
+server/ai.cjs,22898,beb5480b2b49,yes,src/Hosts/Estr.AiWorker/Program.cs ; src/Integrations/Estr.Integrations.Anthropic/AnthropicClient.cs ; src/Modules/Ai/Application/AssistantService.cs ; src/Modules/Ai/Application/DocumentExtractor.cs ; src/Modules/Ai/Application/ExtractionSchemaBuilder.cs ; src/Modules/Ai/Application/ModelGateway.cs ; src/Modules/Ai/Application/PromptGuard.cs ; src/Modules/Ai/Application/ReferenceLinker.cs ; src/Modules/Ai/Infrastructure/KeyVault.cs
+server/app.cjs,60939,c52666464017,yes,src/BuildingBlocks/Estr.Application/Behaviors/IdempotencyBehavior.cs ; src/BuildingBlocks/Estr.Web/SecurityHeaders.cs ; src/Hosts/Estr.Api/ModuleCatalog.cs ; src/Hosts/Estr.Api/Program.cs ; src/Modules/MasterData/Domain/UnitOfMeasure.cs ; src/Platform/Files/Application/FileIntakePolicy.cs ; src/Platform/Notifications/Application/LiveEventsHub.cs ; tools/legacy-oracle/run.cjs
+server/approvals.cjs,25380,6322602bad2c,yes,src/Platform/Access/Domain/SodRule.cs ; src/Platform/Workflow/Application/DecideHandler.cs ; src/Platform/Workflow/Domain/ApprovalRoute.cs ; src/Platform/Workflow/Domain/Delegation.cs
+server/audit.cjs,18456,9afeb1f5bc79,no,
+server/auth.cjs,11489,f4d211a1a215,yes,src/Platform/Identity/Domain/User.cs ; src/Platform/Identity/Infrastructure/PasswordHasher.cs
+server/automation.cjs,18721,c7c2923b9d4d,yes,contracts/events/<event>.schema.json ; src/BuildingBlocks/Estr.Messaging/OutboxDispatcher.cs ; src/BuildingBlocks/Estr.Messaging/RetryPolicy.cs ; src/Platform/Automation/Application/PrivateAddressGuard.cs ; src/Platform/Automation/Application/WebhookDeliveryHandler.cs ; src/Platform/Automation/Domain/Webhook.cs ; src/Platform/Identity/Application/ApiTokenService.cs
+server/banking.cjs,22713,ea9f1a85b9fa,yes,src/Integrations/Estr.Integrations.Banks/BankStatementParsers.cs ; src/Modules/Finance.Treasury/Application/ReconciliationMatcher.cs ; src/Modules/Finance.Treasury/Application/StatementImportHandler.cs ; src/Modules/Finance.Treasury/Domain/BankAccount.cs ; src/Modules/Finance.Treasury/Domain/BankReconciliation.cs
+server/bankops.cjs,57388,3a158b56fc5a,yes,src/Modules/Equipment/Domain/FinancingSchedule.cs ; src/Modules/Finance.Treasury/Domain/CommercialPaper.cs ; src/Modules/Finance.Treasury/Domain/DocumentaryCredit.cs ; src/Modules/Finance.Treasury/Domain/LetterOfGuarantee.cs ; src/Modules/Finance.Treasury/Domain/Loan.cs
+server/blueprints.cjs,10398,b0ca2ac3687e,yes,src/Integrations/Estr.Integrations.Abstractions/IConnector.cs ; src/Platform/Tenancy/Application/TenantProvisioner.cs
+server/books.cjs,13714,863750135e57,yes,src/Platform/Numbering/Domain/DocumentBook.cs
+server/cashflow.cjs,14187,c7f7dd58f82f,yes,src/Modules/Finance.Treasury/Application/CashForecastQuery.cs
+server/close.cjs,16287,ea9261b625d0,yes,database/checks/subledger_reconciliation.sql ; src/Modules/Finance.Close/Application/RunCloseChecksHandler.cs ; src/Modules/Finance.Close/Domain/MonthClose.cs ; src/Modules/Finance.GeneralLedger/Domain/FiscalPeriod.cs
+server/common.cjs,2866,cfcd3ae11eb9,yes,src/BuildingBlocks/Estr.Application/Behaviors/TransactionBehavior.cs ; src/BuildingBlocks/Estr.Kernel/Result.cs ; src/BuildingBlocks/Estr.Web/EndpointConventions.cs ; src/BuildingBlocks/Estr.Web/ProblemDetailsMapper.cs
+server/contracting.cjs,107095,f3a1e59d05be,yes,src/Modules/Contracting/Application/CertificateStatementQuery.cs ; src/Modules/Contracting/Domain/AnalysisCard.cs ; src/Modules/Contracting/Domain/DayWork.cs ; src/Modules/Contracting/Domain/Deduction.cs ; src/Modules/Contracting/Domain/InspectionRequest.cs ; src/Modules/Contracting/Domain/ItemRecipe.cs ; src/Modules/Tendering/Domain/PriceBuildUp.cs
+server/contracts.cjs,19790,f72e0853d34f,yes,src/Modules/Contracting/Domain/ContractChange.cs ; src/Modules/Contracting/Domain/ContractNotice.cs ; src/Modules/Contracting/Domain/DeadlineCalculator.cs ; src/Modules/DocumentControl/Domain/Correspondence.cs
+server/control.cjs,18944,0babfe2209a8,yes,src/Modules/Procurement/Application/PurchasingTrackerQuery.cs ; src/Modules/ProjectControl/Application/ProjectCentreQuery.cs
+server/costs.cjs,51086,486c9b0183e0,yes,src/Modules/ProjectControl/Application/DecideCustodyExpenseHandler.cs ; src/Modules/ProjectControl/Application/ForecastQuery.cs ; src/Modules/ProjectControl/Application/WipReportQuery.cs ; src/Modules/ProjectControl/Domain/CashCustody.cs ; src/Modules/ProjectControl/Domain/Commitment.cs ; src/Modules/ProjectControl/Domain/CostCode.cs ; src/Modules/ProjectControl/Domain/ProjectBudget.cs
+server/db/backup.cjs,5092,bf9feee512f6,yes,ops/backup/backup.ps1
+server/db/index.cjs,2333,cae31fbf53bf,yes,src/BuildingBlocks/Estr.Persistence/ModuleDbContext.cs
+server/db/pg-dialect.cjs,5805,84b76daa5443,no,
+server/db/pg-sync.cjs,3922,ee69fb8f3d71,no,
+server/db/pg-wire.cjs,14146,794079e67b61,no,
+server/db/pg-worker.cjs,8229,f14a09b8b378,no,
+server/depreciation.cjs,13065,ee5941dc0b19,yes,src/Modules/Finance.Assets/Application/AssetRegisterQuery.cs ; src/Modules/Finance.Assets/Application/DepreciationRunHandler.cs ; src/Modules/Finance.Assets/Domain/FixedAsset.cs
+server/docs/dataset.cjs,16143,988c990907bb,no,
+server/docs/docx.cjs,18954,56833c24ed1e,yes,src/Modules/Documents/Infrastructure/DocxRenderer.cs
+server/docs/format.cjs,5349,2fe32927a032,no,
+server/docs/html.cjs,10904,e76e906a43ea,no,
+server/docs/index.cjs,34654,d322c7a1a22b,yes,src/Modules/Documents/Domain/DocumentTemplate.cs ; src/Modules/MasterData/Application/ExcelImportHandler.cs
+server/docs/pdf.cjs,4130,538feb289ac9,yes,src/Modules/Documents/Infrastructure/PdfRenderer.cs
+server/docs/xlsx.cjs,20270,6c271e0428cb,yes,src/Modules/Documents/Infrastructure/XlsxRenderer.cs
+server/docs/zip.cjs,3891,25cb692084f3,no,
+server/editions.cjs,6390,1d97a81e36f2,yes,src/Platform/Tenancy/Domain/Edition.cs
+server/equipment.cjs,14590,b0d2144f487e,yes,src/Modules/Fleet/Domain/VehicleCustody.cs ; src/Modules/Inventory/Domain/InKindCustody.cs
+server/fi.cjs,34980,b07902dff1cf,yes,src/Modules/Finance.OpenItems/Application/ClearingHandler.cs ; src/Modules/Finance.OpenItems/Application/DunningRunHandler.cs ; src/Modules/Finance.OpenItems/Application/PaymentProposalHandler.cs ; src/Modules/Finance.OpenItems/Domain/OpenItem.cs ; src/Modules/Finance.OpenItems/Domain/PaymentTerms.cs ; src/Modules/Finance.OpenItems/Domain/ToleranceGroup.cs
+server/fiscal.cjs,7295,025c94abbe05,yes,src/Modules/Finance.GeneralLedger/Domain/FiscalPeriod.cs ; src/Modules/Finance.GeneralLedger/Domain/FiscalYear.cs
+server/fleet.cjs,49739,dc6adc15bef2,yes,src/Modules/Equipment/Application/EquipmentProfitQuery.cs ; src/Modules/Equipment/Domain/EquipmentOwnership.cs ; src/Modules/Maintenance/Domain/WorkOrder.cs ; src/Modules/SiteOperations/Application/EquipmentPaybackQuery.cs ; src/Modules/SiteOperations/Domain/EquipmentUnit.cs ; src/Modules/SiteOperations/Domain/MaintenancePlan.cs ; src/Modules/SiteOperations/Domain/RentalContract.cs
+server/flow.cjs,32216,c633ff765066,yes,src/Modules/Contracting/Domain/BoqItem.cs ; src/Modules/Procurement/Domain/FulfilmentLedger.cs ; src/Modules/Procurement/Domain/PurchaseOrder.cs ; src/Modules/Procurement/Domain/SupplierInvoice.cs ; src/Modules/Sales/Domain/SalesOrder.cs
+server/gl.cjs,47980,b88f711d9d95,yes,src/Modules/Finance.GeneralLedger/Application/PostJournalHandler.cs ; src/Modules/Finance.GeneralLedger/Application/ReverseJournalHandler.cs ; src/Modules/Finance.GeneralLedger/Domain/AccountBlock.cs ; src/Modules/Finance.GeneralLedger/Domain/Budget.cs ; src/Modules/Finance.GeneralLedger/Domain/SystemAccountGuard.cs
+server/hub-ops.cjs,37612,302bd1be4ab1,yes,src/Hosts/Estr.Hub/Application/CustomerHealthQuery.cs
+server/hub-sales.cjs,38829,e8b3a9609a0f,yes,src/Hosts/Estr.Hub/Application/SignupHandler.cs
+server/hub-start.cjs,2151,06fd95636e84,no,
+server/hub.cjs,52032,f3499f433b2b,yes,database/tenant_schema_template.sql ; src/BuildingBlocks/Estr.Persistence/TenantSchemaInterceptor.cs ; src/Hosts/Estr.Hub/Domain/Subscription.cs ; src/Platform/Tenancy/Application/TenantProvisioner.cs ; src/Platform/Tenancy/Application/TenantResolver.cs ; src/Platform/Tenancy/Domain/Tenant.cs
+server/insights.cjs,28007,0101b4785e83,yes,src/Modules/Insights/Application/InsightEngine.cs ; src/Modules/Insights/Domain/InsightRule.cs
+server/integrity.cjs,3002,581c26114c38,yes,src/Clients/Estr.Desktop/Update/Updater.cs
+server/knowledge.cjs,19737,9d100eea2411,yes,src/Modules/Insights/Domain/ReferenceLibrary.cs
+server/ledger.cjs,31315,28a1df9410b1,yes,src/BuildingBlocks/Estr.Persistence/NumericConventions.cs ; src/Modules/Finance.GeneralLedger/Application/PostJournalHandler.cs ; src/Modules/Finance.GeneralLedger/Application/TrialBalanceQuery.cs ; src/Modules/Finance.GeneralLedger/Infrastructure/Migrations/0001_GeneralLedger.cs ; src/Modules/Finance.OpenItems/Application/AgeingQuery.cs ; src/Modules/Inventory/Application/TransferStockHandler.cs ; src/Modules/Inventory/Domain/StockMove.cs
+server/license-keys.cjs,435,38cd05d87dfb,yes,src/Platform/Tenancy/Application/LicenseVerifier.cs
+server/license.cjs,15207,3b4db89ff928,yes,src/Platform/Tenancy/Application/LicenseVerifier.cs ; src/Platform/Tenancy/Domain/License.cs
+server/links.cjs,35749,00445a40cfae,yes,src/BuildingBlocks/Estr.Kernel/ArabicText.cs ; src/Modules/Ai/Application/ReferenceLinker.cs ; src/Platform/Screens/Application/PickerQuery.cs
+server/matching.cjs,7497,b2d0ac937f53,yes,src/Modules/Procurement/Application/PriceMatchPolicy.cs
+server/migrations.cjs,9903,9cafe60fba46,yes,database/checks/verify_totals.sql ; src/BuildingBlocks/Estr.Persistence/MigrationRunner.cs ; src/Hosts/Estr.Migrator/Program.cs
+server/mobile.cjs,4959,31f446607605,yes,src/Platform/Identity/Application/DeviceTokenService.cs ; src/Platform/Notifications/Application/NotificationFeed.cs ; src/Platform/Notifications/Infrastructure/PushSender.cs
+server/money.cjs,2958,07814e741d87,yes,src/BuildingBlocks/Estr.Web/MoneyShieldFilter.cs
+server/org.cjs,12537,2a1192c826b5,yes,src/Platform/Organization/Domain/Branch.cs ; src/Platform/Organization/Domain/Company.cs ; src/Platform/Organization/Domain/Party.cs
+server/parties.cjs,15670,3ef6308a4c8e,yes,src/Modules/Finance.OpenItems/Application/PartyReconciliationHandler.cs
+server/permissions.cjs,11375,f59a3d045f64,no,
+server/pos.cjs,17695,cd9eeeb87efe,yes,src/Modules/Sales/Domain/PosSale.cs ; src/Modules/Sales/Domain/PosShift.cs
+server/reference-data.cjs,43465,d71a66a4be79,yes,database/reference/<pack>.csv
+server/retention.cjs,28848,d966e4c8a302,yes,src/Modules/Contracting/Application/ReleaseRetentionHandler.cs ; src/Modules/Contracting/Application/ValueCertificateHandler.cs ; src/Modules/Contracting/Domain/RetentionTerms.cs
+server/runtime.cjs,4543,ca86b291c688,yes,ops/otel-collector.yaml ; src/Hosts/Estr.Worker/Program.cs ; src/Hosts/Estr.Worker/Scheduler.cs
+server/security.cjs,37338,eaf67174404b,yes,src/BuildingBlocks/Estr.Web/RateLimitPolicies.cs ; src/Platform/Audit/Domain/SecurityEvent.cs ; src/Platform/Identity/Application/TotpService.cs ; src/Platform/Identity/Domain/AccountLockout.cs ; src/Platform/Identity/Domain/PasswordPolicy.cs ; src/Platform/Identity/Domain/Session.cs
+server/seed.cjs,20700,25c43241077f,yes,src/Modules/MasterData/Application/ReferencePackApplier.cs
+server/site-common.cjs,8812,63e87d3356cf,no,
+server/start.cjs,6628,27e0db928ce0,yes,src/Hosts/Estr.Api/appsettings.json
+server/store.cjs,58792,19408152f64b,yes,src/BuildingBlocks/Estr.Application/Behaviors/AuditBehavior.cs ; src/BuildingBlocks/Estr.Application/Behaviors/ValidationBehavior.cs ; src/BuildingBlocks/Estr.Kernel/IClock.cs ; src/Platform/Files/Infrastructure/ObjectStore.cs ; src/Platform/Screens/Application/ScreenRegistry.cs ; src/Platform/Workflow/Domain/DocumentState.cs
+server/templates.cjs,14002,85cbf387faf7,yes,src/Platform/Screens/Domain/DefaultTemplate.cs
+server/theme.cjs,10355,859dfc19553f,yes,src/Modules/Documents/Application/BrandThemeService.cs
+server/treasury.cjs,27033,612c1924cb5e,yes,src/Modules/Finance.Treasury/Domain/OwnerDrawing.cs ; src/Modules/People/Application/PayrollPlanQuery.cs
+server/vouchers.cjs,3859,3923f60ffe75,yes,src/Modules/Finance.GeneralLedger/Application/NeedsMappingPolicy.cs ; src/Modules/Finance.GeneralLedger/Domain/JournalEntry.cs
+server/workforce.cjs,49550,1124542551fb,yes,src/Modules/Equipment/Domain/DailyOperationSheet.cs ; src/Modules/People/Domain/AttendanceSheet.cs ; src/Modules/People/Domain/WorkerClassification.cs ; src/Modules/SiteOperations/Application/ApproveTimesheetHandler.cs ; src/Modules/SiteOperations/Domain/EmploymentTerms.cs ; src/Modules/SiteOperations/Domain/ReworkCase.cs ; src/Modules/SiteOperations/Domain/Signature.cs ; src/Modules/SiteOperations/Domain/Timesheet.cs
+signup/index.html,9138,2160e46ea64a,yes,web/apps/site/src/main.ts
+signup/signup.js,2509,5f9b48389013,yes,web/apps/site/src/main.ts
+site-ui.js,67326,787080ea6ca6,yes,web/libs/feature-site/src/fleet.page.ts ; web/libs/feature-site/src/timesheet.page.ts
+site/catalog.js,36566,d50bef6e84d0,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-Modules.pdf,3084029,4ee322b5d80c,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-Profile.pdf,2441813,af5a7b7be49f,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-automotive.pdf,109545,d2284ee0f749,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-contracting.pdf,115386,691448b5444f,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-education.pdf,108818,a9bf73c94031,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-enterprise.pdf,118159,a5948228147b,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-healthcare.pdf,110023,33dd884984f9,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-logistics.pdf,113736,4a3f12b57149,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-manufacturing.pdf,109045,840615655dfe,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-pharmacy.pdf,109115,7dc6299c27ff,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-realestate.pdf,111160,5b6697d34291,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-restaurants.pdf,114761,20796850bc84,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-retail.pdf,111593,6990e337f892,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-services.pdf,111495,f9b135a72d8f,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-trading.pdf,106338,edf4d5bfce5c,yes,web/apps/site/src/main.ts
+site/files/ESTR-ERP-travel.pdf,108715,85f14996402f,yes,web/apps/site/src/main.ts
+site/files/index.json,1752,20579f644c81,yes,web/apps/site/src/main.ts
+site/index.html,23301,cd5d88185fad,yes,web/apps/site/src/main.ts
+site/shots/access.jpg,215627,de207e6ef68b,yes,web/apps/site/src/main.ts
+site/shots/ageing.jpg,148937,ca8e8b3b459a,yes,web/apps/site/src/main.ts
+site/shots/bankops.jpg,150674,397b1e1c7f83,yes,web/apps/site/src/main.ts
+site/shots/cashflow.jpg,204632,e271e7a73ee4,yes,web/apps/site/src/main.ts
+site/shots/contracting.jpg,224186,3e07f25e5c40,yes,web/apps/site/src/main.ts
+site/shots/costs.jpg,213245,e84aeeedc374,yes,web/apps/site/src/main.ts
+site/shots/docs.jpg,156948,6e2a305899b2,yes,web/apps/site/src/main.ts
+site/shots/fleet.jpg,233367,3ee681facf99,yes,web/apps/site/src/main.ts
+site/shots/home.jpg,149392,e1380a6662de,yes,web/apps/site/src/main.ts
+site/shots/inbox.jpg,95153,95bc6e47b6d6,yes,web/apps/site/src/main.ts
+site/shots/insights.jpg,224316,a8d0113f2617,yes,web/apps/site/src/main.ts
+site/shots/integrity.jpg,165016,ea7cb9bddc0c,yes,web/apps/site/src/main.ts
+site/shots/ledger.jpg,127201,6b7a18b8f152,yes,web/apps/site/src/main.ts
+site/shots/login.jpg,109110,8dd5fd24c5e9,yes,web/apps/site/src/main.ts
+site/shots/mobile.jpg,81916,5307f4c01972,yes,web/apps/site/src/main.ts
+site/shots/pcentre.jpg,222305,743a382e66e9,yes,web/apps/site/src/main.ts
+site/shots/po.jpg,149063,7a185c8e64e6,yes,web/apps/site/src/main.ts
+site/shots/ptrack.jpg,174518,d5ae3d2e7bcd,yes,web/apps/site/src/main.ts
+site/shots/retention.jpg,196523,a50b61d6fa0d,yes,web/apps/site/src/main.ts
+site/shots/security.jpg,151349,4e003fe1455b,yes,web/apps/site/src/main.ts
+site/shots/statements.jpg,173790,d6ab6ab72871,yes,web/apps/site/src/main.ts
+site/shots/timesheets.jpg,267371,fbd58773fbc7,yes,web/apps/site/src/main.ts
+site/shots/vendor-onboard.jpg,224820,a84f0518fd11,yes,web/apps/site/src/main.ts
+site/shots/vendor-ops.jpg,159407,a5cbf2b88b8e,yes,web/apps/site/src/main.ts
+site/site.css,41301,76a522c734d4,yes,web/apps/site/src/main.ts
+site/site.js,44334,a8f00481a6a5,yes,web/apps/site/src/main.ts
+specs/001-project-finance-controls/contracts/api.md,2736,d24c6a0e35e5,no,
+specs/001-project-finance-controls/data-model.md,2491,437028eb8fa8,no,
+specs/001-project-finance-controls/plan.md,5526,a94a05ac9e6f,no,
+specs/001-project-finance-controls/spec.md,15506,3f1094622fdc,no,
+specs/001-project-finance-controls/tasks.md,3750,d17f24402791,no,
+specs/002-bank-reconciliation-depreciation/contracts/api.md,1209,43364aff925a,no,
+specs/002-bank-reconciliation-depreciation/plan.md,1384,500d9218bbeb,no,
+specs/002-bank-reconciliation-depreciation/spec.md,6976,9addf184b0ff,no,
+specs/002-bank-reconciliation-depreciation/tasks.md,542,162311e921d9,no,
+specs/003-site-operations/plan.md,3833,11fbd4fdfda1,no,
+specs/003-site-operations/spec.md,9769,f5dbdaa338ba,no,
+specs/003-site-operations/tasks.md,1642,45863cdc46af,no,
+specs/004-nama-parity/spec.md,2706,d55bcd2d52e9,no,
+specs/005-security-and-selling/spec.md,3531,c38919ee6bed,no,
+specs/006-identity-ops-and-sales-material/spec.md,2910,362e1c01d6c5,no,
+start.cmd,114,878af508167c,no,
+start.ps1,1535,a34bf76e2ae5,no,
+test/access4.test.cjs,7562,529cda0479ed,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/accounts5.test.cjs,7231,de6a199c9ed3,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/ageing5.test.cjs,3719,56ffd9283d06,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/ai3.test.cjs,6028,b4cabe802597,yes,golden/<domain>/<BR-id>.case.yaml ; src/Modules/Ai/Evals/<case>.eval.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/app.test.cjs,15497,179efad1fcb5,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/approvals5.test.cjs,13415,bf1a08895e20,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/audit14.test.cjs,2714,780f82c2858f,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/bank5.test.cjs,8503,f3575d09f11a,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/bankops8.test.cjs,16075,c1debd759146,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/books.test.cjs,8170,e7a3ac8b5a77,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/brand12.test.cjs,7672,7f4e97c4b978,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/cashflow5.test.cjs,5524,7ee7ab6b754b,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/close5.test.cjs,8425,26a82fab05f7,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/contracting7.test.cjs,36114,9b2e8b067599,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/control5.test.cjs,15199,879de0bdec65,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/control6.test.cjs,9032,e72d46b99daa,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/costs4.test.cjs,7457,8a26ac41891c,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/depreciation5.test.cjs,5767,099f3b74e70c,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/desktop4.test.cjs,4258,c239e73cca07,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.Desktop.UiTests/PurchaseOrderTests.cs ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/docs3.test.cjs,19619,f75234f43109,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/equipment5.test.cjs,6956,a9b214986afb,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/fi6.test.cjs,11859,8aa4ccd44aa0,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/fleet6.test.cjs,13701,9ce6f2d8281e,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/flow3.test.cjs,20653,af0598af669e,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/gl9.test.cjs,14011,6a6ae82d01b7,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/helpers.cjs,5271,e9dee2e4d608,yes,src/BuildingBlocks/Estr.Testing/GoldenCaseRunner.cs ; src/BuildingBlocks/Estr.Testing/TestHost.cs ; tools/golden-extractor/extract.cjs
+test/hub4.test.cjs,8965,554b5f19e1c1,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs ; tests/Estr.TenantIsolationTests/IsolationTests.cs
+test/insights6.test.cjs,9890,78d94c4fc578,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/license4.test.cjs,7801,f09707cfa5b7,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/links3.test.cjs,15472,8d51e92a770a,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.ConcurrencyTests/DoubleSubmitTests.cs ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/live.test.cjs,10255,ca5e517d05d6,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/matching5.test.cjs,6523,2d3a356cb65f,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/migration3.test.cjs,7530,06fcce4a9347,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/money7.test.cjs,7965,94853221e875,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/ops13.test.cjs,9277,b120bf7b78d2,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/parties9.test.cjs,5825,5107f4d3fa7b,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/platform2.test.cjs,29099,d723156681a6,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/pos.test.cjs,15505,f98722a83a94,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/retention5.test.cjs,13651,bbfa26cc3f02,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/sales11.test.cjs,16745,070947a4f5e9,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/security10.test.cjs,13478,fc5238b407cc,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/security3.test.cjs,6964,89f50882659a,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/seed4.test.cjs,1933,ecead3100247,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/site6.test.cjs,13702,1536f31c2170,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/templates.test.cjs,7685,d0cf5d8397da,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+test/treasury6.test.cjs,16182,90892d5c40c1,yes,golden/<domain>/<BR-id>.case.yaml ; tests/Estr.GoldenTests/GoldenSuite.cs
+vendor/index.html,3723,1ccedb1db2e9,no,
+vendor/vendor.css,16804,60f8d82d53b5,no,
+vendor/vendor.js,75509,6c9b14893995,yes,web/apps/vendor/src/main.ts

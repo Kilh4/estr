@@ -28,6 +28,19 @@ Read `docs/constitution.md` and `docs/rebuild/STATE.md` before any change. Metho
 - C#: Nullable on, warnings as errors; `CancellationToken` on every async API; no `.Result`/`.Wait()`/`async void`; no implicit conversions to or from `Money`; no .NET `event` across modules.
 - One codebase for all projects: differences are dated policies, never forks.
 
+## Owner rule for every session (2026-11-24, verbatim)
+
+قاعدة إضافية من المالك لكل الجلسات: لا اختصار ولا نسخة مبسطة من البنية التحتية. ابنِ كل شيء بجودة إنتاجية كاملة كما في المعمارية المستهدفة:
+- PostgreSQL حقيقي مع Testcontainers في كل اختبارات التكامل، لا قواعد في الذاكرة ولا بدائل وهمية.
+- كل المحللات وقواعد البناء مفعّلة (BannedApiAnalyzers، منع default(Money)، warnings as errors).
+- برنامج WPF أصلي كامل يُبنى ويُشغَّل على هذا الجهاز، وواجهة Angular كاملة، وتطبيق Capacitor يُبنى لأندرويد فعليًا.
+- النشر بـ Docker Compose كامل (API وWorker وMigrator وPostgreSQL)، وCI على GitHub يبني ويختبر على لينكس وويندوز.
+- ثبّت ما تحتاجه من أدوات بعد أن تخبرني بما ستثبته ولماذا.
+- إذا كانت أداة أو خطوة ستأخذ وقتًا أطول فخذ الوقت، ولا تستبدلها ببديل أخف.
+- القرارات البشرية والـADR المفتوحة ما زالت توقفك وتسألني، والصدق في النتائج كما هو: لا «نجح» بلا أمر ونتيجته.
+
+Visual identity: every screen follows `docs/design/identity.md` and the tokens in `design/tokens.json`. No colour, font or radius outside the tokens.
+
 ## Commands
 
 ```

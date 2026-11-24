@@ -1,0 +1,979 @@
+﻿legacy_id,module,kind,name_ar,name_en,tier,reason,fields,named_fields,refs_without_source,guessed_types
+s5eb4241,inventory,master,"صنف","Item",A,"used by legacy logic (server/equipment.cjs, server/links.cjs, server/seed.cjs)",18,0,10,3
+s6eeb93d,inventory,master,"فئة صنف","Item Class",A,"used by legacy logic (server/reference-data.cjs, server/seed.cjs)",10,0,6,0
+s677ab90,inventory,master,"ماركة صنف","Item Brand",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+s07b63cb,inventory,master,"قسم صنف","Item Section",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+s9d9d9d4,inventory,master,"إصدار صنف","Item Revision",A,"used by legacy logic (server/links.cjs)",12,0,6,0
+s77f781e,inventory,master,"مخزن","Warehouse",A,"used by legacy logic (server/links.cjs)",16,0,9,0
+s760f064,inventory,master,"موقع تخزيني","Locator",A,"used by legacy logic (server/links.cjs)",11,0,7,0
+sf53469b,inventory,master,"وحدة قياس","UOM",A,"used by legacy logic (server/app.cjs, server/links.cjs, server/reference-data.cjs…)",19,0,11,3
+sc18d9c7,inventory,master,"مجموعة وحدات","UOM Group",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+se9d572a,inventory,document,"طلب توريد مخزني","Stock Receipt Request",A,"document/transaction in an in-scope business module",37,0,23,5
+sba6daa6,inventory,document,"سند توريد مخزني","Stock Receipt",A,"document/transaction in an in-scope business module",37,0,23,5
+s0f0d5d6,inventory,document,"طلب صرف مخزني","Stock Issue Request",A,"document/transaction in an in-scope business module",37,0,23,5
+s61580d0,inventory,document,"سند صرف مخزني","Stock Issue",A,"document/transaction in an in-scope business module",38,0,24,5
+s799af82,inventory,document,"مستند التقطيع","Cutting Document",A,"document/transaction in an in-scope business module",37,0,23,5
+s5210fe4,inventory,document,"طلب تحويل مخزني","Stock Transfer Request",A,"document/transaction in an in-scope business module",37,0,23,5
+s9810604,inventory,document,"سند تحويل مخزني","Stock Transfer",A,"document/transaction in an in-scope business module",37,0,23,5
+s88f7008,inventory,document,"طلب تحويل مخزني مجمع","Aggregated Stock Transfer Request",A,"document/transaction in an in-scope business module",37,0,23,5
+s07f7019,inventory,document,"مستند بدء الجرد","Stock Taking Start",A,"document/transaction in an in-scope business module",37,0,23,5
+s55daab8,inventory,document,"مستند تفاصيل الجرد","Stock Taking Details",A,"document/transaction in an in-scope business module",37,0,23,5
+sb7f4eae,inventory,document,"مستند إنهاء الجرد","Stock Taking End",A,"document/transaction in an in-scope business module",37,0,23,5
+sa63243a,inventory,document,"سند إعادة تقييم المخزون","Inventory Revaluation",A,"document/transaction in an in-scope business module",37,0,23,5
+s2561c8e,inventory,document,"مستند التحميل","Loading Document",A,"document/transaction in an in-scope business module",23,0,11,0
+s832a072,inventory,document,"مستند التسليم","Delivery Document",A,"document/transaction in an in-scope business module",28,0,12,0
+sa4b490f,inventory,document,"طلب تجميع","Assembly Request",A,"document/transaction in an in-scope business module",24,0,11,3
+s30ea80e,inventory,document,"سند تجميع","Assembly Document",A,"document/transaction in an in-scope business module",37,0,23,5
+se910569,inventory,document,"سند الفك","Disassembly Document",A,"document/transaction in an in-scope business module",37,0,23,5
+s23fc01d,inventory,document,"سند معالجة","Processing Document",A,"document/transaction in an in-scope business module",37,0,23,5
+sde83b82,inventory,master,"ماكينة تجميع","Assembly Machine",B,"simple master without legacy logic",14,0,6,0
+s5b5198f,inventory,master,"طريقة تعبئة","Packaging Method",B,"simple master without legacy logic",10,0,6,0
+s8723153,inventory,master,"قائمة الفحص","Quality Check List",B,"simple master without legacy logic",10,0,6,0
+s88051df,inventory,document,"مستند ضبط الجودة","Quality Control Document",A,"document/transaction in an in-scope business module",15,0,11,0
+s5701792,inventory,document,"طلب توكيد الجودة","Quality Assurance Request",A,"document/transaction in an in-scope business module",15,0,11,0
+s83edb43,inventory,document,"سند تحضير - الميزان","Weight Scale Preparation",A,"document/transaction in an in-scope business module",28,0,11,1
+s62d1a6c,inventory,master,"ملف الاعتماد","Letter Of Credit",B,"simple master without legacy logic",10,0,6,0
+s759167c,inventory,document,"طلب فتح اعتماد","LC Open Request",A,"document/transaction in an in-scope business module",15,0,11,0
+sc90e8ee,inventory,document,"مستند فتح اعتماد","LC Opening",A,"document/transaction in an in-scope business module",15,0,11,0
+s0ecfd3b,inventory,document,"مستند مصروفات الاعتماد","LC Expense",A,"document/transaction in an in-scope business module",15,0,11,0
+sf369001,inventory,document,"مستند تكاليف الاعتماد","LC Costing",A,"document/transaction in an in-scope business module",15,0,11,0
+sa47d139,inventory,report,"تقارير سلسلة التوريد والمبيعات","Supply Chain Reports",B,"report: definition only",4,0,0,0
+s504bafb,inventory,settings,"إعدادات سلاسل الإمداد","Supply Chain Configuration",B,"module settings: definition only",18,0,7,0
+sa828327,inventory,settings,"توجيه مستندات سلسلة الإمداد","Supply Chain Document Terms",B,"module settings: definition only",4,0,0,0
+s3ab3b38,purchasing,master,"فئة موردين","Supplier Class",A,"used by legacy logic (server/links.cjs, server/reference-data.cjs, server/seed.cjs)",10,0,6,0
+sf532c35,purchasing,document,"طلب صنف","Item Request",A,"document/transaction in an in-scope business module",67,0,30,23
+sb07f706,purchasing,document,"طلب شراء","Purchase Request",A,"document/transaction in an in-scope business module",68,0,31,23
+se44e00b,purchasing,document,"طلب شراء مجمع","Aggregated Purchase Request",A,"document/transaction in an in-scope business module",67,0,30,23
+s9767e66,purchasing,document,"طلب عرض أسعار","Purchase Quotation Request",A,"document/transaction in an in-scope business module",67,0,30,23
+s6b615f7,purchasing,document,"أمر شراء","Purchase Order",A,"document/transaction in an in-scope business module",68,0,31,23
+s5a36c63,purchasing,document,"مستند استلام","Receiving Document",A,"document/transaction in an in-scope business module",68,0,31,23
+s5868202,purchasing,document,"فاتورة مشتريات","Purchase Invoice",A,"document/transaction in an in-scope business module",68,0,31,23
+s5c16f40,purchasing,document,"مردود مشتريات","Purchase Return",A,"document/transaction in an in-scope business module",68,0,31,23
+saf54389,purchasing,document,"مستند التنبؤ بالمشتريات","Purchase Forecast",A,"document/transaction in an in-scope business module",18,0,11,0
+s6a5eae4,purchasing,settings,"إعدادات توقعات المشتريات","Purchase Forecast Config",B,"module settings: definition only",3,0,0,0
+s6595bf1,sales,master,"عميل","Customer",A,"used by legacy logic (server/bankops.cjs, server/contracting.cjs, server/control.cjs…)",20,0,7,0
+s9798b7b,sales,master,"فئة عملاء","Customer Class",A,"used by legacy logic (server/reference-data.cjs, server/seed.cjs)",10,0,6,0
+sc60d054,sales,master,"مندوب مبيعات","Salesman",A,"used by legacy logic (server/access.cjs, server/links.cjs)",13,0,6,3
+sea21822,sales,master,"محدد سعر مبيعات","Sales Price Classifier",B,"simple master without legacy logic",15,0,7,1
+s1a8a8f0,sales,master,"قائمة أسعار المبيعات","Sales Price List",B,"simple master without legacy logic",42,0,12,12
+s05863d5,sales,master,"عرض","Offer",A,"used by legacy logic (server/permissions.cjs)",10,0,6,0
+s0c545b5,sales,master,"قواعد تطبيق العروض","Offer Apply Rules",B,"simple master without legacy logic",12,0,7,0
+sb210e18,sales,master,"كوبون الخصم","Discount Coupon",B,"simple master without legacy logic",10,0,6,0
+s83fedde,sales,master,"دفتر الكوبونات","Coupon Book",B,"simple master without legacy logic",12,0,7,0
+s94bd6e1,sales,document,"عرض سعر","Sales Quotation",A,"document/transaction in an in-scope business module",69,0,30,21
+sb2242ef,sales,document,"أمر بيع","Sales Order",A,"document/transaction in an in-scope business module",69,0,30,21
+s9369fe1,sales,document,"فاتورة مبيعات","Sales Invoice",A,"document/transaction in an in-scope business module",69,0,30,21
+s941c1c1,sales,document,"مردود مبيعات","Sales Return",A,"document/transaction in an in-scope business module",69,0,30,21
+s14cd1ae,sales,document,"طلب استبدال","Replacement Request",A,"document/transaction in an in-scope business module",69,0,30,21
+sf14d997,sales,document,"أمر بيع الكوبونات","Coupon Sales Order",A,"document/transaction in an in-scope business module",69,0,30,21
+sd232c91,sales,document,"مستند نواقص طلبات","Order Shortage Document",A,"document/transaction in an in-scope business module",18,0,13,0
+s4816b9f,sales,document,"سند حجز","Reservation Document",A,"document/transaction in an in-scope business module",41,0,13,5
+sd0a953b,sales,settings,"إعدادات نقاط المكافأة","Reward Points Config",B,"module settings: definition only",2,0,0,0
+s23276ec,sales,document,"سند إفتتاحي نقاط ولاء","Opening Loyalty Points",A,"document/transaction in an in-scope business module",36,0,14,0
+s3e4ef66,sales,document,"سند منح نقاط ولاء فتري","Periodic Loyalty Points Grant",A,"document/transaction in an in-scope business module",15,0,11,0
+s1f2b9b2,sales,master,"جدول الدفعات","Payment Schedule",B,"simple master without legacy logic",22,0,6,2
+s6be04cd,sales,master,"الشروط والأحكام القياسية","Standard Terms and Conditions",B,"simple master without legacy logic",30,0,6,2
+sc8c7dc3,sales,settings,"إعدادات مصلحة الضرائب","Tax Authority Configuration",B,"module settings: definition only",16,0,4,3
+s874053a,sales,document,"مستند إرسال المستندات إلى مصلحة الضرائب","Tax Authority Sending Document",A,"document/transaction in an in-scope business module",15,0,11,0
+s5a6f42d,sales,settings,"إعدادات الدفع الإلكتروني","Online Payment Configuration",B,"module settings: definition only",51,0,6,2
+s66892c3,accounting,document,"سند قبض","Receipt Voucher",A,"document/transaction in an in-scope business module",30,0,19,4
+s9b65ff5,accounting,document,"سند صرف","Payment Voucher",A,"document/transaction in an in-scope business module",30,0,19,4
+s214ac4a,accounting,document,"طلب صرف","Payment Request",A,"document/transaction in an in-scope business module",30,0,19,4
+safdc352,accounting,document,"أمر صرف","Payment Order",A,"document/transaction in an in-scope business module",30,0,19,4
+s6f832bf,accounting,document,"إشعار دائن","Credit Note",A,"document/transaction in an in-scope business module",30,0,19,4
+sa27a12c,accounting,document,"تسوية أعمار الديون","Aging Allocation",A,"document/transaction in an in-scope business module",23,0,13,1
+s6130620,accounting,document,"تسوية مع ذمة","Subsidiary Reconciliation",A,"document/transaction in an in-scope business module",15,0,11,0
+s09c17cb,accounting,master,"موازنة مالية","Financial Budget",B,"simple master without legacy logic",13,0,6,0
+s3b73969,accounting,report,"كشف حساب","Account Statement",A,"used by legacy logic (server/docs/index.cjs)",3,0,3,0
+s0b90d30,accounting,report,"ميزان المراجعة","Trial Balance",A,"used by legacy logic (server/close.cjs, server/docs/index.cjs)",2,0,1,0
+sea843f3,accounting,report,"القوائم المالية","Financial Statements",B,"report: definition only",4,0,1,0
+sb1e1b2d,accounting,report,"القوائم المالية الموحدة","Consolidated Financial Statements",B,"report: definition only",9,0,2,0
+s6846bd7,accounting,settings,"إعدادات الحسابات","Accounting Configuration",B,"module settings: definition only",49,0,5,6
+s88098a6,accounting,settings,"التحكم في إقفال الفترات المحاسبية","Fiscal Period Control",B,"module settings: definition only",10,0,3,0
+se5e571f,banks,master,"قرض بنكي","Bank Loan",B,"simple master without legacy logic",10,0,6,0
+sfa1254b,banks,document,"طلب إضافة قرض","Loan Request",A,"document/transaction in an in-scope business module",15,0,11,0
+s3df5ffa,banks,document,"سند احتساب فوائد القرض","Loan Interest Document",A,"document/transaction in an in-scope business module",15,0,11,0
+s3ee236c,banks,document,"مستند إصدار تسهيل ائتماني","Credit Facility Issue",A,"document/transaction in an in-scope business module",15,0,11,0
+sf840958,banks,document,"مستند سداد تسهيل ائتمانى","Credit Facility Payment",A,"document/transaction in an in-scope business module",15,0,11,0
+s068727c,banks,document,"مستند انهاء تسهيل ائتمانى","Credit Facility End",A,"document/transaction in an in-scope business module",15,0,11,0
+sd1babff,banks,document,"طلب خطاب ضمان","Letter of Guarantee Request",A,"document/transaction in an in-scope business module",15,0,11,0
+s42878e7,banks,document,"مستند افتتاحي خطاب ضمان","Opening Letter of Guarantee",A,"document/transaction in an in-scope business module",15,0,11,0
+s48404a9,banks,document,"طلب اعتماد بنكى","Bank LC Request",A,"document/transaction in an in-scope business module",18,0,11,1
+s6080ba3,banks,document,"طلب استلام أوراق تجارية","Commercial Papers Receive Request",A,"document/transaction in an in-scope business module",19,0,13,0
+s6afb23d,banks,document,"تحويل ورقة تجارية","Commercial Paper Transfer",A,"document/transaction in an in-scope business module",17,0,12,0
+s2afbdfb,basic,master,"عملة","Currency",B,"simple master without legacy logic",12,0,7,1
+s76df341,basic,master,"طريقة دفع","Payment Method",B,"simple master without legacy logic",28,0,6,4
+sb8f4af3,basic,master,"جهاز دفع","Payment Terminal",B,"simple master without legacy logic",10,0,6,0
+s78f8cbc,basic,master,"منطقة","Region",B,"simple master without legacy logic",21,0,7,1
+sb3ff76d,basic,master,"كلمة مفتاحية","Keyword",B,"simple master without legacy logic",15,0,7,2
+s3267658,basic,document,"إيصال","Receipt",A,"document in platform module basic; needs review",15,0,11,0
+sadd2965,basic,master,"دفتر مستندات","Document Book",B,"simple master without legacy logic",16,0,6,1
+s84e599a,basic,settings,"الإعدادات العامة","Global Configuration",B,"module settings: definition only",19,0,3,6
+s066c340,basic,master,"محدد مركب","Composite Dimension",B,"simple master without legacy logic",10,0,6,0
+s9877f45,basic,master,"قطاع","Sector",B,"simple master without legacy logic",10,0,6,0
+sf7629ce,basic,master,"إدارة","Department",B,"simple master without legacy logic",10,0,6,0
+s6d56c9f,basic,master,"أرشيف","Archive",B,"simple master without legacy logic",25,0,14,0
+s53fd300,basic,document,"مستند أرشيفي","Archive Document",A,"document in platform module basic; needs review",28,0,12,0
+s365c5b4,basic,document,"إخراج مستند","Document Check-out",A,"document in platform module basic; needs review",21,0,12,0
+se807673,admin,master,"تعريف موافقة","Approval Definition",B,"simple master without legacy logic",36,0,7,0
+s1f4d90c,admin,master,"المسئوليات والتفويض","Responsibilities and Delegation",B,"simple master without legacy logic",10,0,6,0
+s4d7abc8,admin,master,"تعريف تنبيه","Notification Definition",B,"simple master without legacy logic",17,0,10,0
+sa928ab3,admin,settings,"إعدادات الرسائل القصيرة و WhatsApp","SMS and WhatsApp Configuration",B,"module settings: definition only",9,0,1,0
+sd547886,admin,master,"مسار كيان","Entity Flow",B,"simple master without legacy logic",14,0,6,0
+s627a9ee,admin,master,"مهمة مجدولة","Task Schedule",B,"simple master without legacy logic",20,0,6,0
+s4075572,admin,master,"الإجراءات بعد الإدخال","GUI Post Actions",B,"simple master without legacy logic",28,0,6,0
+s49c8bcb,admin,master,"تعريف معايير","Criteria Definition",B,"simple master without legacy logic",14,0,6,0
+sbb929f7,admin,master,"قائمة تصدير / استيراد ملفات","Export / Import List",B,"simple master without legacy logic",21,0,7,1
+sb3b7b99,admin,transaction,"استيراد متقدم للسجلات","Advanced Import",A,"document in platform module admin; needs review",29,0,2,0
+s378da89,admin,master,"تعريف الاختصارات ومفضلة المستخدم","Shortcuts and Favorites",B,"simple master without legacy logic",12,0,6,0
+sd5c9c84,admin,settings,"الثيمات","Themes",B,"module settings: definition only",5,0,2,0
+s882df27,admin,master,"الجدول الهجري","Hijri Table",B,"simple master without legacy logic",13,0,6,0
+s178ca16,admin,master,"ملفات OAuth","OAuth Files",B,"simple master without legacy logic",17,0,7,0
+s5d956ca,admin,transaction,"دليل الأدوات المساعدة","Utilities Catalog",A,"document in platform module admin; needs review",6,0,1,0
+s873ceab,pos,document,"فتح وردية","POS Shift Opening",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+s7bc0c55,pos,document,"غلق وردية","POS Shift Closing",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+secf9fa1,pos,transaction,"الطاولات والحجوزات","Tables and Reservations",C,"module pos is outside contracting scope (decision 9)",6,0,1,0
+sede44d9,gov,settings,"إعدادات خدمة التزام","Eltezam Configuration",B,"module settings: definition only",21,0,5,1
+sa15f1ce,gov,master,"جدول أكواد التزام","Eltezam Codes Table",B,"simple master without legacy logic",19,0,6,1
+s9596476,gov,document,"مستند إرسال التزام","Eltezam Sending Document",A,"document/transaction in an in-scope business module",34,0,13,1
+sfd633f5,gov,settings,"إعداد ربط الوطنية","Alwatania Distributors Config",B,"module settings: definition only",8,0,2,1
+s148a2e3,gov,document,"سجلات الإرسال إلى الوطنية","Alwatania Sending Logs",A,"document/transaction in an in-scope business module",25,0,11,0
+sc16b6ec,ai,master,"تعريف أداة ذكاء اصطناعي","AI Tool Definition",B,"simple master without legacy logic",21,0,6,0
+sc070160,ai,settings,"إعدادات الذكاء الاصطناعي","AI Configuration",B,"module settings: definition only",10,0,0,0
+s7451275,ecommerce,settings,"إعدادات تكامل سلة","Salla Integration",C,"module ecommerce is outside contracting scope (decision 9)",5,0,2,0
+saca1834,ecommerce,settings,"إعدادات تكامل زد","Zid Integration",C,"module ecommerce is outside contracting scope (decision 9)",2,0,1,0
+s080a520,ecommerce,settings,"إعدادات تكامل شوبيفاي","Shopify Integration",C,"module ecommerce is outside contracting scope (decision 9)",2,0,2,0
+s1aac9ef,ecommerce,settings,"إعدادات تكامل ووكومرس","WooCommerce Integration",C,"module ecommerce is outside contracting scope (decision 9)",5,0,2,0
+s3ccd089,ecommerce,settings,"إعدادات تكامل BigCommerce","BigCommerce Integration",C,"module ecommerce is outside contracting scope (decision 9)",5,0,2,0
+se4cda62,ecommerce,settings,"إعدادات تكامل سلاسه","Salasa Integration",C,"module ecommerce is outside contracting scope (decision 9)",7,0,3,0
+s7ee48db,ecommerce,settings,"مزامنة المخزون مع OTO","OTO Stock Sync",C,"module ecommerce is outside contracting scope (decision 9)",5,0,2,0
+s103966f,ecommerce,settings,"إعدادات تكامل أثير","Atheer Integration",C,"module ecommerce is outside contracting scope (decision 9)",3,0,0,0
+sd084e8c,ecommerce,settings,"إعدادات تكامل Omniful","Omniful Integration",C,"module ecommerce is outside contracting scope (decision 9)",23,0,0,0
+sf499371,ecommerce,settings,"إشعارات طلبات أمازون","Amazon Order Notifications",C,"module ecommerce is outside contracting scope (decision 9)",5,0,0,0
+sb6efa59,accounting,master,"حساب","Account",A,"used by legacy logic (server/accounts.cjs, server/audit.cjs, server/banking.cjs…)",24,0,10,1
+s0b34f16,admin,master,"ملف الصلاحيات","Security Profile",B,"simple master without legacy logic",47,0,7,2
+se9bc7e8,assets,master,"أصل ثابت","Fixed Asset",A,"used by legacy logic (server/depreciation.cjs, server/equipment.cjs, server/fleet.cjs…)",61,0,16,19
+s9b444c7,assets,master,"نوع أصل ثابت","Fixed Asset Type",A,"used by legacy logic (server/reference-data.cjs)",13,0,8,1
+s5417f58,hospital,master,"مريض","Patient",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s084dafa,hospital,document,"استمارة دخول مريض","Patient Admission",C,"module hospital is outside contracting scope (decision 9)",15,0,11,0
+scb13214,education,master,"طالب","Student",C,"module education is outside contracting scope (decision 9)",21,0,8,0
+s7460a8e,education,master,"ولي أمر","Guardian",C,"module education is outside contracting scope (decision 9)",10,0,6,0
+s054a657,hr,master,"موظف","Employee",A,"used by legacy logic (server/equipment.cjs, server/fleet.cjs, server/links.cjs…)",10,0,6,0
+sa949cef,admin,settings,"إعدادات النظام","",B,"module settings: definition only",10,0,0,2
+s147d096,admin,master,"مستخدم","User",B,"simple master without legacy logic",10,0,6,0
+s7f03e5a,admin,master,"قائمة إعدادات","",B,"simple master without legacy logic",10,0,6,0
+s824c37b,admin,master,"تعديل ملف","",B,"simple master without legacy logic",14,0,7,0
+s8a37a35,admin,master,"عداد مستخدمين","",B,"simple master without legacy logic",10,0,6,0
+s5272951,admin,master,"نوع الصلاحيات","",B,"simple master without legacy logic",10,0,6,0
+s9813255,admin,document,"تحديث الأخطاء الحرجة","Refresh Critical Errors",A,"document in platform module admin; needs review",15,0,11,0
+sa5e3cb5,admin,master,"تنزيل سجلات التطبيق","Download All Application Logs",B,"simple master without legacy logic",10,0,6,0
+sf8e9267,admin,master,"سلة المحذوفات","",B,"simple master without legacy logic",10,0,6,0
+s6bf17e8,basic,master,"مهمة عمل","",B,"simple master without legacy logic",10,0,6,0
+s44b508e,admin,master,"قالب قيم افتراضية","",B,"simple master without legacy logic",15,0,6,0
+sce3539b,basic,document,"مستند إلغاء مستند","",A,"document in platform module basic; needs review",18,0,11,0
+s1e3131a,admin,master,"كل السجلات","",B,"simple master without legacy logic",15,0,6,0
+s3ecec61,basic,master,"نموذج 1","",B,"simple master without legacy logic",10,0,6,0
+scb6b1c4,basic,document,"تغيير ترجمة","",A,"document in platform module basic; needs review",15,0,11,0
+sed316f3,admin,master,"تعديل شاشة","",B,"simple master without legacy logic",10,0,6,0
+s992b2ab,basic,settings,"أعدادات الحقول و الشاشات","",B,"module settings: definition only",5,0,2,0
+s0c7301b,basic,master,"فرع","",B,"simple master without legacy logic",10,0,6,0
+s954fcb0,purchasing,master,"مورد","",A,"used by legacy logic (server/bankops.cjs, server/contracting.cjs, server/control.cjs…)",28,0,11,4
+s72fc7eb,basic,master,"جهة إتصال","",B,"simple master without legacy logic",10,0,6,0
+sdb0d5b0,basic,master,"جهة ذات صلة","",B,"simple master without legacy logic",15,0,7,2
+s6ec3245,basic,document,"تحديث بيانات عميل","",A,"document in platform module basic; needs review",19,0,12,0
+s2dbbe8b,sales,master,"تصنيف سجل","",A,"used by legacy logic (server/links.cjs)",10,0,6,0
+s83b0556,basic,master,"سعر صرف","",B,"simple master without legacy logic",16,0,8,1
+s1b233c3,basic,master,"جانب محاسبي","",B,"simple master without legacy logic",18,0,8,1
+sb976414,basic,master,"دفتر إيصالات","",B,"simple master without legacy logic",10,0,6,0
+sac8182e,basic,document,"مستند مراجعة","",A,"document in platform module basic; needs review",27,0,12,0
+sdfebbc0,admin,settings,"إعدادات المراجعة التفصيلية","",B,"module settings: definition only",8,0,1,0
+se8ee89c,basic,document,"تحديث حالة السنة المالية","",A,"document in platform module basic; needs review",21,0,13,0
+sf13eae9,basic,master,"السنة المالية","Fiscal Year",B,"simple master without legacy logic",16,0,8,0
+seb54eb1,basic,document,"تغيير التواريخ","",A,"document in platform module basic; needs review",20,0,12,0
+sbd6a94d,admin,master,"تعديل قائمة","",B,"simple master without legacy logic",12,0,6,0
+s4f4cf3a,admin,master,"قصر المستخدم على سنة مالية","",B,"simple master without legacy logic",18,0,6,0
+sd5e9a4a,admin,master,"قائمة أنواع","",B,"simple master without legacy logic",10,0,6,0
+seccad55,basic,master,"بصمات المستخدم","",B,"simple master without legacy logic",17,0,8,0
+s0af063c,basic,master,"طابور المهام","",B,"simple master without legacy logic",10,0,6,0
+s06d1d30,basic,master,"ملف مستندات دورية","",B,"simple master without legacy logic",17,0,7,0
+s5c75d89,admin,master,"أداة إنشاء التقارير","",B,"simple master without legacy logic",19,0,6,0
+s439f2b4,admin,master,"أداة إنشاء نماذج الطباعة","",B,"simple master without legacy logic",19,0,9,0
+s7f5e4de,admin,master,"قوائم تقارير مخصصة","",B,"simple master without legacy logic",15,0,6,0
+s952a74c,basic,master,"قيم متعددة لمدخل تقرير","",B,"simple master without legacy logic",12,0,6,0
+s0c0a1c6,admin,master,"كيان افتراضي","",B,"simple master without legacy logic",10,0,6,0
+sebba837,admin,master,"أداة إنشاء تقرير","",B,"simple master without legacy logic",10,0,6,0
+s051a6ac,admin,master,"مجموعة لوحات","",B,"simple master without legacy logic",14,0,6,0
+sdf3956d,admin,master,"لوحة","",B,"simple master without legacy logic",102,0,7,0
+s17e82fb,admin,master,"إعلانات عامة","",B,"simple master without legacy logic",10,0,6,0
+sd49f98d,admin,master,"فلترة الحقول","",B,"simple master without legacy logic",13,0,6,0
+s4d5b005,admin,master,"طلبات الأعمال","",B,"simple master without legacy logic",10,0,6,0
+s62b2899,admin,master,"المهام المعلقة","",B,"simple master without legacy logic",12,0,7,0
+sb8d55a7,pos,settings,"صلاحيات نقاط البيع","",C,"module pos is outside contracting scope (decision 9)",5,0,2,0
+s4be63d3,purchasing,master,"نموذج جدولة الدفعات","",B,"simple master without legacy logic",10,0,6,0
+s3c4db6c,basic,settings,"إعدادات الدفع الإلكتروني","Online Payment Configuration",B,"module settings: definition only",5,0,2,0
+s08fa430,basic,document,"مستند إنشاء روابط الدفع","Payment Links Creation Document",A,"document in platform module basic; needs review",32,0,15,1
+sda00770,basic,master,"حساب","",B,"simple master without legacy logic",10,0,6,0
+sa7fd1d9,accounting,master,"دفتر حسابات","Ledger",B,"simple master without legacy logic",14,0,8,0
+s6e6a989,accounting,master,"نوع شجرة الحسابات","Account ChartType",B,"simple master without legacy logic",10,0,6,0
+s132dc49,basic,master,"تقويم","Calendar",B,"simple master without legacy logic",10,0,6,0
+s3d772db,basic,master,"شركة","Legal Entity",B,"simple master without legacy logic",10,0,6,0
+s7437a66,accounting,master,"شجرة الحسابات","Accounts Chart",B,"simple master without legacy logic",10,0,6,0
+se26ee4a,accounting,master,"تصنيف الحساب","Account Category",A,"used by legacy logic (server/reference-data.cjs)",24,0,10,1
+sf7d1e70,accounting,master,"تصنيف الحساب الضريبي","Account Tax Category",B,"simple master without legacy logic",23,0,9,1
+sae93601,accounting,master,"استثناءات الحركة على الحسابات النظامية","Prevent Transactions On Accounts Or Subsidiaries",B,"simple master without legacy logic",19,0,10,0
+sef40757,accounting,master,"حقيبة حسابات","Accounts Bag",B,"simple master without legacy logic",16,0,9,0
+sd32bb29,accounting,master,"خزينة","Safe Deposit",A,"used by legacy logic (server/links.cjs, server/reference-data.cjs)",16,0,10,0
+scb22b11,accounting,master,"شريك","Partner",B,"simple master without legacy logic",14,0,7,2
+s8f9c19f,accounting,document,"سند قيد","Journal Entry",A,"document/transaction in an in-scope business module",28,0,18,5
+s620d284,accounting,document,"سند قيد فرق العملة","Currency Diff Journal",A,"document/transaction in an in-scope business module",28,0,18,5
+s315d9fb,accounting,document,"قيد بين الشركات","Inter Company",A,"document/transaction in an in-scope business module",28,0,18,5
+s5fbbaa5,accounting,document,"قيد ختامي","Closing Entry",A,"document/transaction in an in-scope business module",28,0,18,5
+s1b0c3d2,accounting,document,"سند مراجعة الحسابات","Ledger Revise Document",A,"document/transaction in an in-scope business module",15,0,11,0
+scb51c75,banks,document,"تسوية أعمار الديون","",A,"document/transaction in an in-scope business module",15,0,11,0
+s24b0544,accounting,document,"سند فتح وردية","Open Shift",A,"document/transaction in an in-scope business module",17,0,12,0
+s76204ca,accounting,document,"سند غلق وردية","Close Shift",A,"document/transaction in an in-scope business module",18,0,11,1
+sf215793,accounting,document,"طلب شراء متنوعات","Misc Purchase Request",A,"document/transaction in an in-scope business module",15,0,11,0
+s81aae06,accounting,document,"أمر شراء متنوعات","Misc purchase Order",A,"document/transaction in an in-scope business module",15,0,11,0
+s22f21eb,accounting,document,"فاتورة متنوعات","Miscellaneous Invoice",A,"document/transaction in an in-scope business module",15,0,11,0
+s2935f88,accounting,master,"بند مشتريات متنوعة","Purchase Element",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+sd408ea6,accounting,document,"فاتورة تشغيل المعدات","Machine Rent Invoice",A,"document/transaction in an in-scope business module",15,0,11,0
+s9ed33c5,accounting,master,"عنصر تقييم جهة","Party Evaluation Element",B,"simple master without legacy logic",14,0,7,2
+s960c4a7,accounting,master,"مجموعة عناصر تقييم الجهات","Party Evaluation Elements Group",B,"simple master without legacy logic",10,0,6,0
+sa6b8d28,accounting,master,"تقييم جهة","Party Evaluation",B,"simple master without legacy logic",14,0,7,2
+s197a0ce,accounting,master,"أسهم الشركاء","",B,"simple master without legacy logic",14,0,6,3
+sf5864e1,accounting,document,"مستند توزيع أرباح","",A,"document/transaction in an in-scope business module",23,0,11,2
+sb2fe645,banks,master,"بنك","Bank",A,"used by legacy logic (server/reference-data.cjs, server/seed.cjs)",12,0,7,0
+s890d3bb,banks,master,"حساب بنكي","Bank Account",A,"used by legacy logic (server/links.cjs)",15,0,8,0
+se50c2eb,banks,document,"تحويل بنكي","Bank Transfer",A,"document/transaction in an in-scope business module",17,0,11,0
+s0081ce8,banks,document,"تسوية بنكية","Bank Reconciliation",A,"document/transaction in an in-scope business module",15,0,11,0
+sf20e45a,banks,master,"ورقة تجارية","Commercial Paper",B,"simple master without legacy logic",12,0,7,0
+sb001482,banks,master,"دفتر أوراق تجارية","Commercial Paper Book",B,"simple master without legacy logic",12,0,6,0
+s7cd6867,banks,document,"افتتاحي أوراق تجارية","Openning Commercial Paper",A,"document/transaction in an in-scope business module",19,0,13,0
+s1d89016,banks,master,"حافظة بنكية","Bank Portfolio",B,"simple master without legacy logic",10,0,6,0
+s8511c8b,banks,document,"إشعار بنكي","Bank Notice",A,"document/transaction in an in-scope business module",15,0,11,0
+s1fad1a4,banks,document,"سند إصدار قرض","",A,"document/transaction in an in-scope business module",18,0,11,3
+s44367ca,banks,document,"سند إصدار أرباح","",A,"document/transaction in an in-scope business module",15,0,11,0
+s5b0c67a,banks,master,"وديعة ثابتة","Fixed Deposit",B,"simple master without legacy logic",10,0,6,0
+s93d2267,banks,document,"سند إصدار وديعة","Fixed Deposit Issue",A,"document/transaction in an in-scope business module",15,0,11,0
+s2ac1056,banks,document,"سند إصدار أرباح وديعة","Interest Payment Document",A,"document/transaction in an in-scope business module",15,0,11,0
+s41394e4,banks,master,"تسهيل ائتماني","Credit Facility",B,"simple master without legacy logic",10,0,6,0
+s3f5c027,banks,document,"خطاب ضمان","",A,"document/transaction in an in-scope business module",15,0,11,0
+s5224787,banks,document,"إصدار خطاب ضمان","",A,"document/transaction in an in-scope business module",15,0,11,0
+s1b2e4f1,banks,document,"اعتماد بنكى","",A,"document/transaction in an in-scope business module",18,0,11,1
+s7277a4b,banks,master,"نوع الاعتماد البنكى","",A,"used by legacy logic (server/reference-data.cjs)",13,0,6,1
+s374dad6,banks,document,"فتح اعتماد بنكى","",A,"document/transaction in an in-scope business module",18,0,11,1
+s319d6f0,accounting,master,"محفظة استثمارية","Investment Portfolio",B,"simple master without legacy logic",10,0,6,0
+s844c836,accounting,master,"مستثمر","Investor",B,"simple master without legacy logic",10,0,6,0
+s0cd6708,accounting,master,"مشروع استثماري","Investment Project",B,"simple master without legacy logic",10,0,6,0
+s7cc94b1,banks,master,"شركة استثمار","Investment Company",B,"simple master without legacy logic",10,0,6,0
+se3a3918,banks,master,"سهم","Share",B,"simple master without legacy logic",10,0,6,0
+sd65ec1f,banks,master,"وديعة نقدية","Cash Deposit",B,"simple master without legacy logic",10,0,6,0
+s9d72dbd,banks,master,"صندوق استثمار","Investment Fund",B,"simple master without legacy logic",10,0,6,0
+saef7056,banks,master,"نوع الصندوق","Fund Type",B,"simple master without legacy logic",10,0,6,0
+sad53f34,banks,master,"نوع السهم","Share Type",B,"simple master without legacy logic",10,0,6,0
+s0cf3c7a,banks,master,"نوع الحصة","Stake Type",B,"simple master without legacy logic",10,0,6,0
+s6f6634b,banks,master,"فرصة استثمارية","Investment Opportunity",B,"simple master without legacy logic",10,0,6,0
+sb2f2d9b,accounting,document,"فتح استثمار","Investment Start",A,"document/transaction in an in-scope business module",15,0,11,0
+s4f24fb9,accounting,document,"زيادة رأس مال الاستثمار","Investment update",A,"document/transaction in an in-scope business module",15,0,11,0
+s75fb44b,accounting,document,"توزيع أرباح الاستثمار","Investment Profit Distribution",A,"document/transaction in an in-scope business module",15,0,11,0
+s87f00ec,accounting,document,"إنهاء استثمار","Investment End",A,"document/transaction in an in-scope business module",15,0,11,0
+sd09b3f9,banks,document,"سند استثمار","Investment Document",A,"document/transaction in an in-scope business module",21,0,11,4
+s320d426,banks,document,"مستند شراء سند استثمار","Investment Doc Purchase Document",A,"document/transaction in an in-scope business module",15,0,11,0
+s2628e17,banks,master,"وثيقة صندوق استثمار","Investment Document Fund",B,"simple master without legacy logic",10,0,6,0
+s9bd4e74,banks,document,"إذن خزانة","Treasury Bill",A,"document/transaction in an in-scope business module",15,0,11,0
+sde99475,banks,document,"مستند شراء إذن خزانة","Treasury Bill Purchase Document",A,"document/transaction in an in-scope business module",15,0,11,0
+sdc1fbdf,accounting,master,"عقد مصروف مقدم","Prepaid Expense Contract",B,"simple master without legacy logic",14,0,8,1
+s387a8c5,accounting,master,"إلتزام مالى","Financial Commitment",B,"simple master without legacy logic",10,0,6,0
+s72bfd9c,accounting,document,"مستند دفع إلتزام مالى","Financial Commitment Payment",A,"document/transaction in an in-scope business module",15,0,11,0
+sc7ae0ca,accounting,master,"مجموعة حسابات القوائم المالية","FS Account Group",B,"simple master without legacy logic",10,0,6,0
+sf396f3e,accounting,master,"معادلة قائمة مالية","FS Equation",B,"simple master without legacy logic",10,0,6,0
+s38fc18a,accounting,master,"ملف إعدادات القوائم المالية","FS Settings File",B,"simple master without legacy logic",10,0,6,0
+s464870c,accounting,master,"ملف إصدار قائمة مالية","Issuing Financial Statement File",B,"simple master without legacy logic",10,0,6,0
+s971c77c,accounting,document,"إصدار قائمة مالية","Issuing Financial Statement",A,"document/transaction in an in-scope business module",15,0,11,0
+sa8e638e,basic,master,"مجموعة تحليلية","Analysis Set",B,"simple master without legacy logic",10,0,6,0
+sf0b083f,accounting,document,"توزيع حساب","Account Distribution",A,"document/transaction in an in-scope business module",15,0,11,0
+se23d95d,accounting,document,"سند تغيير سعر الصرف","Exchange Rate Update",A,"document/transaction in an in-scope business module",15,0,11,0
+sb53d6db,basic,settings,"توجيه مستند","",B,"module settings: definition only",5,0,2,0
+s7b83d83,inventory,document,"طلب فتح صنف","",A,"document/transaction in an in-scope business module",15,0,11,0
+s52239da,inventory,master,"أصناف متعددة","",B,"simple master without legacy logic",10,0,6,0
+s15f77bf,inventory,settings,"إعدادات صنف","",B,"module settings: definition only",5,0,2,0
+s0c160ea,inventory,document,"تحديث بيانات صنف","",A,"document/transaction in an in-scope business module",15,0,11,0
+sf7720ef,inventory,master,"ربط صنف بعميل","",B,"simple master without legacy logic",10,0,6,0
+s3e200c4,inventory,master,"تحديد تخزين أصناف","",B,"simple master without legacy logic",10,0,6,0
+s0f3f02a,inventory,master,"تشكيلة ألوان ومقاسات","",B,"simple master without legacy logic",10,0,6,0
+sf47faeb,inventory,document,"تحويل وحدات","",A,"document/transaction in an in-scope business module",15,0,11,0
+s0ffe31c,inventory,master,"صيغة حسابية","",B,"simple master without legacy logic",10,0,6,0
+sce50fd8,inventory,master,"أبعاد قياسية","",B,"simple master without legacy logic",14,0,6,0
+s612c261,inventory,master,"منع إستخدام الشحنة","",B,"simple master without legacy logic",10,0,6,0
+sca5146a,purchasing,master,"قائمة أسعار المشتريات","",B,"simple master without legacy logic",17,0,10,0
+s71706f9,purchasing,master,"خصومات مورد","",B,"simple master without legacy logic",10,0,6,0
+s42a108c,sales,document,"مستند تحديث المواسم","",A,"document/transaction in an in-scope business module",15,0,11,0
+sb5eda58,inventory,document,"سند حجز","",A,"document/transaction in an in-scope business module",37,0,23,5
+s43bce8a,inventory,master,"طريقة تجميع أصناف","Assembly BOM",B,"simple master without legacy logic",18,0,10,2
+s4e4c3a6,inventory,master,"مكون","Components",B,"simple master without legacy logic",10,0,6,0
+s63232cf,inventory,master,"طريقة تجميع جزئية","Partial Assembly BOM",B,"simple master without legacy logic",18,0,10,2
+se0fc8f6,inventory,master,"خامات التجميع البديلة","Assembly Alternative Material",B,"simple master without legacy logic",12,0,7,0
+sd17b6f6,inventory,document,"سند تجميع متعدد","Multi Assembly Docuemnt",A,"document/transaction in an in-scope business module",37,0,23,5
+s5bb9acc,inventory,document,"سند تعبئة متعدد","Aggregated Packaging Document",A,"document/transaction in an in-scope business module",37,0,23,5
+sb07aff5,inventory,document,"مخالصة","",A,"document/transaction in an in-scope business module",20,0,11,4
+s09e3988,basic,master,"ميناء شحن","",B,"simple master without legacy logic",10,0,6,0
+s9359adc,freight,document,"بوليصة شحن","",C,"module freight is outside contracting scope (decision 9)",19,0,11,1
+sb63e083,freight,master,"تعديل قائمة أسعار مشتريات خدمة","",C,"module freight is outside contracting scope (decision 9)",12,0,7,0
+sb066123,freight,document,"مستند استلام أمر تشغيل","",C,"module freight is outside contracting scope (decision 9)",26,0,15,2
+s9d1255f,freight,settings,"إعدادات نظام إدارة الشحن","",C,"module freight is outside contracting scope (decision 9)",13,0,0,1
+sf0073fe,hospital,master,"صيدلية","",C,"module hospital is outside contracting scope (decision 9)",12,0,7,0
+s7e7f2a8,hospital,document,"فاتورة صيدلية","",C,"module hospital is outside contracting scope (decision 9)",15,0,11,0
+s7c5e41b,hospital,document,"مردودات صيدليات","",C,"module hospital is outside contracting scope (decision 9)",15,0,11,0
+s52a3b44,hospital,document,"فاتورة مستلزمات طبية","",C,"module hospital is outside contracting scope (decision 9)",15,0,11,0
+s19c737a,hospital,document,"فاتورة خدمات ومستلزمات طبية","",C,"module hospital is outside contracting scope (decision 9)",15,0,11,0
+sd2dec80,hospital,document,"فاتورة بنك الدم","",C,"module hospital is outside contracting scope (decision 9)",15,0,11,0
+s5b7a516,hospital,document,"مردودات بنوك الدم","",C,"module hospital is outside contracting scope (decision 9)",15,0,11,0
+s97f1b11,manufacturing,master,"مكونات منتج","BOM",C,"module manufacturing is outside contracting scope (decision 9)",18,0,7,4
+se27d3c5,manufacturing,master,"عملية تشغيل","Routing",C,"module manufacturing is outside contracting scope (decision 9)",28,0,8,5
+s9cff54e,manufacturing,master,"صالة إنتاج","",C,"module manufacturing is outside contracting scope (decision 9)",10,0,6,0
+s054e704,manufacturing,master,"عملية قياسية","",C,"module manufacturing is outside contracting scope (decision 9)",10,0,6,0
+s0b10bb7,manufacturing,document,"طلب أمر إنتاج","",C,"module manufacturing is outside contracting scope (decision 9)",19,0,11,2
+sc9ec2fd,manufacturing,document,"أمر إنتاج","",C,"module manufacturing is outside contracting scope (decision 9)",15,0,11,0
+s418cbed,manufacturing,document,"سند أوامر الإنتاج المجمعة","",C,"module manufacturing is outside contracting scope (decision 9)",21,0,11,0
+sc17f2da,manufacturing,document,"تنفيذ إنتاج","",C,"module manufacturing is outside contracting scope (decision 9)",17,0,11,1
+sdaf50ca,manufacturing,master,"إرتجاع مواد خام","",C,"module manufacturing is outside contracting scope (decision 9)",12,0,7,0
+s7031386,manufacturing,document,"تغيير خامة","",C,"module manufacturing is outside contracting scope (decision 9)",18,0,11,0
+s78a0c55,manufacturing,document,"سند موارد","",C,"module manufacturing is outside contracting scope (decision 9)",27,0,12,10
+s9fa0e28,manufacturing,document,"إستلام تالف","",C,"module manufacturing is outside contracting scope (decision 9)",19,0,11,1
+s6506952,manufacturing,master,"سعر قياسي للتصنيع","",C,"module manufacturing is outside contracting scope (decision 9)",13,0,7,1
+se3451c1,manufacturing,document,"سند تخطيط","",C,"module manufacturing is outside contracting scope (decision 9)",66,0,11,0
+s38d6b52,manufacturing,document,"توريد قالب تصنيع","",C,"module manufacturing is outside contracting scope (decision 9)",15,0,11,0
+s708b9ab,manufacturing,master,"استهلاك قالب تصنيع","",C,"module manufacturing is outside contracting scope (decision 9)",10,0,6,0
+s12384fa,manufacturing,master,"مواصفات الكرتونة","CRTN Specification",C,"module manufacturing is outside contracting scope (decision 9)",10,0,6,0
+s5db142a,manufacturing,master,"نمط الكرتونة","",C,"module manufacturing is outside contracting scope (decision 9)",10,0,6,0
+sba16b49,manufacturing,master,"طلبية كرتون","",C,"module manufacturing is outside contracting scope (decision 9)",10,0,6,0
+s9f04eac,manufacturing,master,"تخطيط خامات الكرتون","",C,"module manufacturing is outside contracting scope (decision 9)",14,0,6,3
+sfa17f7b,manufacturing,settings,"إعدادات تخطيط الكرتون","",C,"module manufacturing is outside contracting scope (decision 9)",6,0,0,3
+scd0220c,manufacturing,document,"صرف خامات كرتون","",C,"module manufacturing is outside contracting scope (decision 9)",22,0,12,0
+s100121f,hr,master,"سيارة","",A,"used by legacy logic (server/equipment.cjs, server/fleet.cjs, server/links.cjs)",30,0,11,5
+s49dacad,hr,master,"عطل سيارة","",B,"simple master without legacy logic",10,0,6,0
+se69c5cc,hr,master,"خط سير","",B,"simple master without legacy logic",17,0,8,1
+sc54818b,payroll,master,"سنة رواتب","",B,"simple master without legacy logic",13,0,6,0
+s1846625,payroll,master,"فترة رواتب","",B,"simple master without legacy logic",10,0,6,0
+s06e40a7,payroll,master,"صرفية","",B,"simple master without legacy logic",12,0,6,0
+s9de3ea5,payroll,master,"تقويم الرواتب","",B,"simple master without legacy logic",13,0,6,1
+sfa50548,payroll,master,"عطلة رسمية","",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+s063b13b,payroll,master,"خطة الدوام","",B,"simple master without legacy logic",10,0,6,0
+s06e5f12,payroll,master,"معلومات شئون الموظف","",B,"simple master without legacy logic",15,0,6,2
+s6a7b63e,payroll,master,"نوع المفرد","",B,"simple master without legacy logic",28,0,9,3
+s19f8a6b,payroll,master,"مفرد","",B,"simple master without legacy logic",28,0,9,3
+s69f825a,payroll,master,"مجموعة مفردات","",B,"simple master without legacy logic",12,0,6,0
+s3a4bf08,payroll,master,"معادلة حساب المفرد","",B,"simple master without legacy logic",15,0,8,0
+se307e81,payroll,master,"هيكل","",B,"simple master without legacy logic",14,0,6,0
+sbfc9910,payroll,master,"سجل الرواتب","Salary Sheet",B,"simple master without legacy logic",19,0,8,0
+s22ddf6a,payroll,document,"سند الراتب","Salary Document",A,"document/transaction in an in-scope business module",18,0,11,0
+s0bcf637,payroll,master,"مجال اصدار الرواتب","",B,"simple master without legacy logic",10,0,6,0
+s835d5e8,payroll,document,"مستند الزياده السنوية","Annual Increases Document",A,"document/transaction in an in-scope business module",25,0,11,6
+s1c0dc81,payroll,master,"قاعدة حجب مرتب","Salary Block Rule",B,"simple master without legacy logic",21,0,9,0
+sc8c4401,payroll,document,"حجب","",A,"document/transaction in an in-scope business module",22,0,12,0
+s7a0b4d4,payroll,document,"إلغاء حجب","Salary UnBlock",A,"document/transaction in an in-scope business module",15,0,11,0
+sfd482b6,payroll,document,"سند الراحات الأسبوعية","",A,"document/transaction in an in-scope business module",23,0,11,0
+sf4f7127,payroll,settings,"إعدادات ماكينة الحضور","",B,"module settings: definition only",20,0,4,0
+s304d899,payroll,document,"إذن إنصراف","",A,"document/transaction in an in-scope business module",28,0,15,3
+s64a2a0f,payroll,settings,"إعدادات إذن الانصراف","",B,"module settings: definition only",9,0,4,3
+sb9060d0,payroll,master,"نوع سبب","",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+s546ad1f,payroll,document,"سند مأمورية","",A,"document/transaction in an in-scope business module",28,0,13,2
+se94fd74,payroll,document,"إذن انصراف مجمع","",A,"document/transaction in an in-scope business module",24,0,15,3
+sbb072cf,payroll,document,"سند مأموريه مجمع","",A,"document/transaction in an in-scope business module",15,0,11,0
+s1c39acd,payroll,document,"طلب إذن انصراف","",A,"document/transaction in an in-scope business module",24,0,15,3
+s3cb8635,payroll,master,"نوع الأجازة","",A,"used by legacy logic (server/reference-data.cjs, server/seed.cjs)",40,0,9,10
+sfa6b7e0,payroll,document,"سند إدخال رصيد أجازة إفتتاحية","",A,"document/transaction in an in-scope business module",28,0,12,5
+s8015385,payroll,document,"طلب أجازة / سند أجازة","",A,"document/transaction in an in-scope business module",27,0,12,3
+se1a1926,payroll,document,"سند أجازة مجمع لأكثر من موظف","",A,"document/transaction in an in-scope business module",15,0,11,0
+sc2db71a,payroll,document,"سند أجازه مجمع","",A,"document/transaction in an in-scope business module",15,0,11,0
+s968dbf0,payroll,document,"سند صرف بدل أجازة","",A,"document/transaction in an in-scope business module",21,0,12,4
+s3353126,payroll,document,"سند ترحيل أجازات","",A,"document/transaction in an in-scope business module",21,0,12,3
+sfbdb781,payroll,document,"سند تعديل رصيد أجازة","",A,"document/transaction in an in-scope business module",29,0,13,7
+s2c37a12,payroll,master,"بدل أرصده راحات أسبوعية و عطلات رسمية","",B,"simple master without legacy logic",17,0,7,2
+saf31d2f,payroll,document,"صرف بدل أجازة مجمع","",A,"document/transaction in an in-scope business module",21,0,12,4
+s2f5352a,payroll,document,"تغير حالة موظف","",A,"document/transaction in an in-scope business module",15,0,11,0
+s3101be2,payroll,master,"نوع السلفة","",A,"used by legacy logic (server/reference-data.cjs, server/seed.cjs)",19,0,7,5
+s5ba7c71,payroll,document,"طلب سلفة / سند سلفة","",A,"document/transaction in an in-scope business module",26,0,12,5
+s691a20a,payroll,document,"سند سداد سلفة","",A,"document/transaction in an in-scope business module",18,0,12,2
+s69a7014,payroll,document,"سند أعفاء سلفة","",A,"document/transaction in an in-scope business module",19,0,11,2
+s10552cf,payroll,document,"سند إعاده جدوله اقساط سلفه","",A,"document/transaction in an in-scope business module",19,0,11,0
+sc0c5c18,payroll,master,"نوع مكافأة / جزاء","",A,"used by legacy logic (server/reference-data.cjs)",30,0,10,7
+s829ca8c,payroll,document,"سند مكافأة /جزاء","",A,"document/transaction in an in-scope business module",35,0,15,7
+sc0bedf5,payroll,document,"إيقاف عن العمل","Suspension Document",A,"document/transaction in an in-scope business module",20,0,12,1
+sb0f0b69,payroll,master,"عرض وظيفي مجمع","",B,"simple master without legacy logic",15,0,8,1
+s4f082be,hr,document,"طلب مباشرة عمل","",A,"document/transaction in an in-scope business module",21,0,12,1
+s77d0141,payroll,document,"تحديث بيانات الموظف","",A,"document/transaction in an in-scope business module",31,0,16,0
+s75fa883,payroll,document,"سند تحديث بيانات موظف","",A,"document/transaction in an in-scope business module",24,0,14,0
+s52a20a5,hr,document,"تحديث مكان العمل","",A,"document/transaction in an in-scope business module",19,0,12,0
+sb6e3039,payroll,document,"سند إفتتاحي مخصصات موظف","",A,"document/transaction in an in-scope business module",29,0,13,6
+sd32a626,payroll,document,"سند إعادة احتساب مخصصات موظف","",A,"document/transaction in an in-scope business module",17,0,13,0
+s71c6006,payroll,document,"سند إنهاء الخدمة","",A,"document/transaction in an in-scope business module",28,0,13,3
+s901afe4,payroll,document,"مستند تصفية مستحقات","",A,"document/transaction in an in-scope business module",25,0,12,1
+s5100826,hr,master,"نوع معاملة","",A,"used by legacy logic (server/reference-data.cjs)",28,0,12,4
+s00c4da4,hr,document,"خطاب تعريف","",A,"document/transaction in an in-scope business module",21,0,13,1
+sdef31d3,hr,document,"خطاب تعريف موظف","",A,"document/transaction in an in-scope business module",21,0,13,1
+s612b2a5,hr,document,"طلب سداد مدفوعات","",A,"document/transaction in an in-scope business module",22,0,13,1
+sa5b2805,hr,document,"طلب تجديد إقامة","",A,"document/transaction in an in-scope business module",32,0,12,3
+s96236b8,hr,document,"تسجيل قدوم موظف","",A,"document/transaction in an in-scope business module",39,0,16,9
+s4c953ea,hr,document,"طلب نقل كفالة موظف","",A,"document/transaction in an in-scope business module",27,0,12,3
+sa136565,hr,document,"طلب نقل كفالة","",A,"document/transaction in an in-scope business module",27,0,12,3
+s7d2ba5b,hr,document,"سند نقل كفالة مجمع","Aggregated Sponsorship Transfer Document",A,"document/transaction in an in-scope business module",27,0,12,3
+sbf8ff2e,hr,master,"مادة لائحة إدارية","",B,"simple master without legacy logic",29,0,10,8
+s6902d65,hr,master,"لائحة المخالفات","Violation List",B,"simple master without legacy logic",10,0,6,0
+s7b7c20d,hr,master,"بند مخالفة","Violation Item",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+s29d2fdd,hr,document,"طلب جزاء","Penalty Request",A,"document/transaction in an in-scope business module",15,0,11,0
+s22ece90,hr,document,"سند جزاء","Penalty Document",A,"document/transaction in an in-scope business module",15,0,11,0
+s1cc4895,hr,document,"سند إضافة موظف","",A,"document/transaction in an in-scope business module",25,0,14,3
+scb63632,pos,master,"ماكينة","",C,"module pos is outside contracting scope (decision 9)",15,0,8,0
+s1426d71,pos,settings,"إعدادات نقاط البيع","",C,"module pos is outside contracting scope (decision 9)",31,0,6,6
+s898d41f,pos,master,"صالة نقاط البيع","",C,"module pos is outside contracting scope (decision 9)",10,0,6,0
+s01bba80,pos,settings,"إعدادات الخدمة السياحية في نقاط البيع","",C,"module pos is outside contracting scope (decision 9)",91,0,22,11
+s889c4f9,pos,settings,"إعدادات الحد الأدنى للطلب في نقاط البيع","",C,"module pos is outside contracting scope (decision 9)",5,0,2,0
+sc27415d,pos,master,"سبب الإرجاع","",C,"module pos is outside contracting scope (decision 9)",10,0,6,0
+s3b29e4c,pos,master,"سبب الهالك","",C,"module pos is outside contracting scope (decision 9)",10,0,6,0
+s27d932d,pos,master,"مواصفات باركود أصناف نقاط البيع","",C,"module pos is outside contracting scope (decision 9)",15,0,6,2
+s2ff5189,pos,settings,"إعدادات الحفظ في نقاط البيع","",C,"module pos is outside contracting scope (decision 9)",5,0,2,0
+s6a0067e,pos,settings,"إعدادات أولوية نقل البيانات للماكينة","",C,"module pos is outside contracting scope (decision 9)",4,0,0,0
+s8fa91d6,realestate,master,"مشروع استثمار عقاري","",C,"module realestate is outside contracting scope (decision 9)",14,0,7,0
+s26fb8fb,realestate,master,"مربع","",C,"module realestate is outside contracting scope (decision 9)",10,0,6,0
+s5154788,realestate,master,"بلوك","",C,"module realestate is outside contracting scope (decision 9)",10,0,6,0
+s96349c1,realestate,master,"قطعة أرض","",C,"module realestate is outside contracting scope (decision 9)",12,0,6,1
+s8c2eb97,realestate,master,"مبنى استثمار عقاري","",C,"module realestate is outside contracting scope (decision 9)",14,0,7,0
+s3003e20,realestate,master,"طابق استثمار عقاري","",C,"module realestate is outside contracting scope (decision 9)",14,0,7,0
+s9c7dcc5,realestate,master,"وحدة استثمار عقاري","",C,"module realestate is outside contracting scope (decision 9)",14,0,7,0
+scc13c8d,realestate,master,"وحدة مجمعة","",C,"module realestate is outside contracting scope (decision 9)",10,0,6,0
+s26d6eec,realestate,master,"نموذج وحدة","",C,"module realestate is outside contracting scope (decision 9)",10,0,6,0
+sdb4ed65,realestate,master,"مالك - مشتري","",C,"module realestate is outside contracting scope (decision 9)",10,0,6,0
+sa681579,realestate,master,"بنود تعاقد قياسيه","",C,"module realestate is outside contracting scope (decision 9)",10,0,6,0
+sf6c57d5,realestate,document,"سند تحويل ملكية","",C,"module realestate is outside contracting scope (decision 9)",20,0,12,1
+s38ef8e5,realestate,document,"حجز مؤقت","",C,"module realestate is outside contracting scope (decision 9)",17,0,11,0
+s0405edf,realestate,master,"قائمة أسعار استثمار عقاري","",C,"module realestate is outside contracting scope (decision 9)",10,0,6,0
+s246d6ad,realestate,document,"مستند حجز استثمار عقاري","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+sd484c30,realestate,document,"عقد بيع","",C,"module realestate is outside contracting scope (decision 9)",20,0,14,0
+s5c58dcf,realestate,document,"تسليم وحدة","",C,"module realestate is outside contracting scope (decision 9)",17,0,11,2
+s6945b83,realestate,document,"محضر استلام","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+sae9e330,realestate,document,"تكلفة ما بعد التسليم","",C,"module realestate is outside contracting scope (decision 9)",17,0,11,2
+sa1ea27f,realestate,document,"سند تنازل عن ملكية","",C,"module realestate is outside contracting scope (decision 9)",18,0,13,0
+s91847e0,realestate,document,"عقد إيجار","",C,"module realestate is outside contracting scope (decision 9)",25,0,12,7
+sb359598,realestate,document,"انهاء عقد ايجار","",C,"module realestate is outside contracting scope (decision 9)",23,0,11,1
+s5ec9de2,realestate,document,"سند تحصيل","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+sb3ba6c8,realestate,document,"طلب تحصيل","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+s29c8970,realestate,document,"سند تحصيل مجمع","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+s894f1b7,realestate,document,"طلب صرف للبنك","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+s8464f19,realestate,document,"طلب صرف للمالك","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+sb3b8e58,realestate,document,"سند إعفاء إيجار","",C,"module realestate is outside contracting scope (decision 9)",17,0,11,1
+s56a2bae,realestate,document,"سند سداد عائد","",C,"module realestate is outside contracting scope (decision 9)",17,0,11,1
+s894fded,realestate,document,"سند غرامة","",C,"module realestate is outside contracting scope (decision 9)",23,0,11,0
+sb6e36ce,realestate,master,"صندوق الصيانة العقاري","",C,"module realestate is outside contracting scope (decision 9)",10,0,6,0
+s59feb04,realestate,document,"أرباح صندوق","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+s796ef7e,realestate,document,"إثبات استحقاق الصيانة","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+s56372d8,realestate,document,"مصروف صيانة","",C,"module realestate is outside contracting scope (decision 9)",23,0,12,5
+s3f39453,realestate,master,"صندوق استثمار عقاري","",C,"module realestate is outside contracting scope (decision 9)",10,0,6,0
+s7e13691,realestate,document,"سند إضافة تمويل إلى صندوق الاستثمار","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+s3766e7d,realestate,document,"سند خروج مستثمرين","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+seba36c8,realestate,document,"سند تعلية عقار","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+s67ace66,realestate,document,"سند إعادة تقييم عقارات","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+s34db797,realestate,document,"عقد استثمار زراعي","",C,"module realestate is outside contracting scope (decision 9)",21,0,13,2
+sb27fc87,realestate,document,"مستند استحقاق","",C,"module realestate is outside contracting scope (decision 9)",15,0,11,0
+s3921f7d,contracting,master,"مشروع مقاولات","",A,"used by legacy logic (server/access.cjs, server/costs.cjs, server/equipment.cjs…)",26,0,12,1
+s89f6156,contracting,master,"بند قياسي","",A,"used by legacy logic (server/links.cjs)",22,0,11,5
+sf2b941d,contracting,master,"بند تكلفة مقاولات","",A,"used by legacy logic (server/contracting.cjs, server/contracts.cjs, server/costs.cjs…)",10,0,6,0
+sb1df433,contracting,document,"كراسة الشروط","",A,"document/transaction in an in-scope business module",17,0,11,2
+s7cf0f41,contracting,document,"كارت التحليل","",A,"document/transaction in an in-scope business module",23,0,14,3
+sbb65854,contracting,master,"شرط قياسي","",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+sdad2798,contracting,master,"مجموعة الشروط القياسية","",B,"simple master without legacy logic",17,0,6,0
+sb366124,contracting,master,"قائمة أسعار المقاولات","",B,"simple master without legacy logic",18,0,11,0
+s58ccacb,contracting,master,"مرحلة مقاولة","",A,"used by legacy logic (server/links.cjs, server/reference-data.cjs)",10,0,6,0
+s14ec4ec,contracting,master,"مجموعة مراحل","",A,"used by legacy logic (server/links.cjs)",11,0,7,0
+sc342efd,contracting,master,"منطقة عمل مقاولات","",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+s9ea7d12,contracting,master,"نموذج عقد مقاولات","",B,"simple master without legacy logic",13,0,6,0
+s694f0f8,contracting,master,"مقاول باطن","",A,"used by legacy logic (server/bankops.cjs, server/contracting.cjs, server/control.cjs…)",23,0,10,0
+s3ca157e,contracting,master,"إستشاري","",A,"used by legacy logic (server/links.cjs, server/org.cjs)",19,0,8,1
+s3b99568,contracting,document,"طلب تعديل بيانات المقاول","",A,"document/transaction in an in-scope business module",20,0,14,0
+s1c51c5b,contracting,master,"وحدة قياس مقاولات","",A,"used by legacy logic (server/reference-data.cjs)",28,0,12,5
+sff34170,contracting,master,"مهمة مقاولات","",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+s9b1de44,contracting,master,"تصنيف بند مقاولة","",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+s301859d,contracting,master,"سبب غرامة مقاولات","",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+sc4cafef,contracting,master,"بند مستخلص ضريبي","",B,"simple master without legacy logic",15,0,7,1
+s97808b3,contracting,document,"أمر شغل مقاولات","",A,"document/transaction in an in-scope business module",15,0,11,0
+s3012968,contracting,document,"مقايسة مقاولات","",A,"document/transaction in an in-scope business module",17,0,12,0
+s85792a5,contracting,master,"عقد مشروع","",A,"used by legacy logic (server/contracting.cjs, server/contracts.cjs, server/flow.cjs…)",29,0,13,6
+s0334920,contracting,document,"تعديل عقد مشروع","",A,"document/transaction in an in-scope business module",15,0,11,0
+s8b176c2,contracting,document,"حصر كميات مشروع","",A,"document/transaction in an in-scope business module",28,0,13,8
+s5a72019,contracting,document,"مستخلص مشروع","",A,"document/transaction in an in-scope business module",39,0,15,19
+sa5c95db,contracting,document,"دفعة مشروع مقدمة","",A,"document/transaction in an in-scope business module",23,0,11,4
+s15fa74e,contracting,document,"سند غرامة عقد مشروع","",A,"document/transaction in an in-scope business module",22,0,13,1
+s5f6426f,sales,master,"نموذج طلب","",B,"simple master without legacy logic",10,0,6,0
+sdb53019,contracting,document,"طلب رفع مقاسات","",A,"document/transaction in an in-scope business module",15,0,11,0
+sa4836ef,contracting,document,"اعتماد العميل للصنف","",A,"document/transaction in an in-scope business module",15,0,11,0
+se767262,contracting,document,"خطاب تسليم مشروع","",A,"document/transaction in an in-scope business module",15,0,11,0
+sa1c231d,contracting,master,"عقد مقاول باطن","",A,"used by legacy logic (server/contracting.cjs, server/costs.cjs, server/flow.cjs…)",24,0,12,4
+s33f12aa,contracting,document,"تعديل عقد مقاول باطن","",A,"document/transaction in an in-scope business module",21,0,12,0
+se9a00b2,contracting,document,"حصر كميات مقاول باطن","",A,"document/transaction in an in-scope business module",19,0,11,4
+s9dd28a6,contracting,document,"مستخلص مقاول باطن","",A,"document/transaction in an in-scope business module",46,0,19,11
+s45c93f8,contracting,document,"سند غرامة عقد مقاول باطن","",A,"document/transaction in an in-scope business module",22,0,12,2
+s446f86d,contracting,master,"موازنة مقاولات تقديرية","",B,"simple master without legacy logic",23,0,11,0
+se1b8eae,contracting,master,"موازنة مقاولات تنفيذية","",B,"simple master without legacy logic",15,0,6,3
+s5247692,contracting,document,"طلب شراء خامات من الموازنة التنفيذية","",A,"document/transaction in an in-scope business module",21,0,14,0
+s5446c02,projects,master,"مرحلة","",A,"used by legacy logic (server/reference-data.cjs)",12,0,7,0
+s28d97b7,projects,master,"مشروع إداري","",A,"used by legacy logic (server/access.cjs, server/costs.cjs, server/equipment.cjs…)",18,0,7,3
+s3bdc787,projects,master,"قالب مشروع","",B,"simple master without legacy logic",18,0,8,0
+sac6519a,projects,master,"مرحلة مشروع","",A,"used by legacy logic (server/links.cjs)",15,0,7,2
+sb36e7ff,projects,document,"تمديد مرحلة مشروع","",A,"document/transaction in an in-scope business module",18,0,12,1
+s3b4f9d3,projects,master,"الاجراء","",B,"simple master without legacy logic",19,1,10,0
+sf1ae786,projects,master,"مهمة مشروع","",B,"simple master without legacy logic",33,1,10,5
+sa42473d,projects,document,"تنفيذ مهام","",A,"document/transaction in an in-scope business module",40,0,17,4
+sfa854dc,projects,document,"طلب تنفيذ مهام","",A,"document/transaction in an in-scope business module",15,0,11,0
+s022939d,projects,document,"موافقة على تنفيذ مهمة","",A,"document/transaction in an in-scope business module",23,0,12,1
+s7ea04b0,projects,document,"فاتورة المشروع","",A,"document/transaction in an in-scope business module",20,0,15,0
+sd1b0eb5,assets,master,"نوع أصل","",A,"used by legacy logic (server/reference-data.cjs, server/seed.cjs)",10,0,6,0
+s9247fbd,assets,master,"تصنيف أصل ثابت 5..1","",B,"simple master without legacy logic",14,0,8,0
+sbda8a48,assets,master,"نوع مكون أصل","",A,"used by legacy logic (server/reference-data.cjs)",16,0,6,0
+sa2b52bb,assets,master,"سند إنشاء أصول","",B,"simple master without legacy logic",19,0,10,2
+s487c498,assets,document,"طلب شراء أصل","",A,"document/transaction in an in-scope business module",26,0,15,3
+s3284883,assets,document,"سند شراء أصل ثابت","",A,"document/transaction in an in-scope business module",37,0,20,6
+sd8861d3,assets,document,"سند استلام أصل مبدئي","",A,"document/transaction in an in-scope business module",19,0,14,0
+s078d0c6,assets,document,"مستند أستلام أصل","",A,"document/transaction in an in-scope business module",19,0,14,0
+s9604f85,assets,document,"أفتتاح أصل ثابت","",A,"document/transaction in an in-scope business module",35,0,15,11
+s2d357c8,assets,document,"تعديل أفتتاح أصل ثابت","",A,"document/transaction in an in-scope business module",15,0,11,0
+sef03c13,assets,document,"سند استلام وتسليم عهد","",A,"document/transaction in an in-scope business module",23,0,13,1
+s34f7daa,assets,document,"سند إهلاك","",A,"document/transaction in an in-scope business module",15,0,11,0
+sd9c4a34,assets,document,"سند إهلاك مجمع","",A,"document/transaction in an in-scope business module",15,0,11,0
+s5a4b728,assets,document,"مستند منع اهلاك اصول","",A,"document/transaction in an in-scope business module",15,0,11,0
+s2d699a9,assets,document,"سند الإضافة و الإستبعاد","",A,"document/transaction in an in-scope business module",15,0,11,0
+sd7b5483,assets,master,"خصائص أصل ثابت","",B,"simple master without legacy logic",10,0,6,0
+sfcd03da,assets,document,"سند نقل الأصل","",A,"document/transaction in an in-scope business module",22,0,17,0
+s9a58045,assets,document,"طلب نقل أصل","",A,"document/transaction in an in-scope business module",15,0,11,0
+sb0dcda9,assets,document,"سند خروج أصول","",A,"document/transaction in an in-scope business module",20,0,14,1
+sb042a57,assets,document,"مستند جرد أصول","",A,"document/transaction in an in-scope business module",15,0,11,0
+s8ea517f,assets,document,"تخلص من الأصل","",A,"document/transaction in an in-scope business module",17,0,12,1
+s11ee4cc,assets,document,"سند تخلص جزئي من أصل","",A,"document/transaction in an in-scope business module",20,0,12,4
+s18101dc,assets,document,"سند تخلص مجمع","",A,"document/transaction in an in-scope business module",19,0,13,2
+s53fe569,assets,master,"نوع العهدة","Custody Type",A,"used by legacy logic (server/reference-data.cjs)",11,0,6,1
+s03ac51c,assets,master,"عهدة","Custody",B,"simple master without legacy logic",28,0,10,4
+s8b78b57,assets,document,"شراء عهدة","Custody purchase document",A,"document/transaction in an in-scope business module",21,0,11,4
+s557a07f,assets,document,"تخلص من العهدة","Custody Disposal",A,"document/transaction in an in-scope business module",22,0,12,1
+sc76eec7,assets,master,"نوع الصيانة","",A,"used by legacy logic (server/reference-data.cjs)",14,0,6,0
+sce02333,assets,master,"نقاط اختبار صيانة","",B,"simple master without legacy logic",13,0,6,0
+s10f60e1,assets,master,"بنود الصيانة","",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+s152f25b,assets,master,"خطه الصيانة","",B,"simple master without legacy logic",18,0,7,0
+s0ca0160,assets,document,"طلب سجل صيانة","",A,"document/transaction in an in-scope business module",31,0,13,1
+sf35555a,assets,master,"سجل صيانة","",B,"simple master without legacy logic",10,0,6,0
+sf1492aa,service,document,"طلب خدمة","",C,"module service is outside contracting scope (decision 9)",21,0,11,0
+s96cdca2,service,master,"تعديل مقايسة","",C,"module service is outside contracting scope (decision 9)",10,0,6,0
+s1cc557b,service,document,"أمر شغل","",C,"module service is outside contracting scope (decision 9)",26,0,13,4
+sb3137fd,service,document,"إغلاق أمر شغل","",C,"module service is outside contracting scope (decision 9)",17,0,11,0
+sfa3908b,service,master,"سجل قراءة العداد","",C,"module service is outside contracting scope (decision 9)",27,0,9,0
+s9cb2b6c,service,document,"افتتاحي مهمات منتج","",C,"module service is outside contracting scope (decision 9)",15,0,11,0
+se3868bf,service,document,"تنفيذ أمر الشغل","",C,"module service is outside contracting scope (decision 9)",15,0,11,0
+saf941cc,service,document,"حضور / انصراف","",C,"module service is outside contracting scope (decision 9)",19,0,12,0
+sc2677c8,service,master,"حملة إستدعاء","",C,"module service is outside contracting scope (decision 9)",14,0,6,0
+s9ce208f,service,settings,"إعدادات طوابير الخدمة","",C,"module service is outside contracting scope (decision 9)",22,0,5,1
+s2ddf196,service,master,"فرع خدمة طوابير","",C,"module service is outside contracting scope (decision 9)",14,0,7,0
+sb7cb708,service,master,"أصل تأجيرى","",C,"module service is outside contracting scope (decision 9)",18,0,8,3
+s0810888,cars,master,"السياره","",C,"module cars is outside contracting scope (decision 9)",21,0,8,0
+s1098409,cars,settings,"إعدادت حالة حاله السياره","",C,"module cars is outside contracting scope (decision 9)",5,0,1,1
+sa3ff4fa,cars,document,"أمر شراء سيارة","",C,"module cars is outside contracting scope (decision 9)",67,0,30,23
+sdd66dc8,cars,document,"فاتورة مشتريات","",C,"module cars is outside contracting scope (decision 9)",68,0,31,23
+s34e62ac,cars,document,"توريد سيارة","",C,"module cars is outside contracting scope (decision 9)",20,0,11,0
+s73782ae,cars,document,"فاتورة شراء سيارة","",C,"module cars is outside contracting scope (decision 9)",67,0,30,23
+sb972fea,cars,document,"مردود مشتريات سيارة","",C,"module cars is outside contracting scope (decision 9)",67,0,30,23
+sfafd3cd,cars,document,"طلب عرض أسعار سيارة","",C,"module cars is outside contracting scope (decision 9)",69,0,30,21
+s57310d5,cars,document,"أمر بيع سيارة","",C,"module cars is outside contracting scope (decision 9)",69,0,30,21
+s54d6c8e,cars,document,"اعتماد بيع سيارة","",C,"module cars is outside contracting scope (decision 9)",15,0,11,0
+se70466c,cars,document,"تخصيص سيارة","",C,"module cars is outside contracting scope (decision 9)",20,0,16,0
+s72e9add,cars,document,"إلغاء تخصيص سيارة","",C,"module cars is outside contracting scope (decision 9)",15,0,11,0
+s37a81af,cars,document,"فاتورة مبيعات سيارة مبدئية","",C,"module cars is outside contracting scope (decision 9)",69,0,30,21
+s87b86b2,cars,document,"فاتورة مبيعات سيارة","",C,"module cars is outside contracting scope (decision 9)",69,0,30,21
+sa1fbbda,cars,document,"تسليم سيارة نهائي","",C,"module cars is outside contracting scope (decision 9)",19,0,11,0
+sbbac060,cars,document,"إلغاء تسليم سيارة نهائي","",C,"module cars is outside contracting scope (decision 9)",19,0,11,0
+s825b44d,cars,document,"مردود مبيعات سيارة","",C,"module cars is outside contracting scope (decision 9)",69,0,30,21
+s18447a5,cars,document,"طلب خطاب مرور سيارة","",C,"module cars is outside contracting scope (decision 9)",15,0,11,0
+sf449b75,cars,document,"خطاب مرور سيارة","",C,"module cars is outside contracting scope (decision 9)",15,0,11,0
+s4492f0a,cars,document,"إلغاء طلب خطاب مرور سيارة","",C,"module cars is outside contracting scope (decision 9)",15,0,11,0
+s55bcea8,cars,document,"إلغاء خطاب مرور سيارة","",C,"module cars is outside contracting scope (decision 9)",15,0,11,0
+s6d7613f,crm,master,"خيط بيع","CRM Lead",C,"module crm is outside contracting scope (decision 9)",35,0,15,1
+sd975112,crm,master,"فرصة","CRM Potential",C,"module crm is outside contracting scope (decision 9)",10,0,6,0
+sd8a6dfc,crm,master,"تحليل","Analysis",C,"module crm is outside contracting scope (decision 9)",16,0,9,0
+s22f595e,crm,master,"مشروع","",C,"module crm is outside contracting scope (decision 9)",16,0,9,0
+sd3872c3,crm,document,"طلب تطوير","Development request",C,"module crm is outside contracting scope (decision 9)",17,0,11,0
+s6ffd95c,crm,document,"اتصال","",C,"module crm is outside contracting scope (decision 9)",25,0,13,0
+sb83f4ff,crm,document,"الزيارة","",C,"module crm is outside contracting scope (decision 9)",17,0,11,0
+s9b15f7e,crm,document,"طلب زيارة","",C,"module crm is outside contracting scope (decision 9)",15,0,11,0
+s2ffe40d,crm,document,"خطة عمل","",C,"module crm is outside contracting scope (decision 9)",28,0,15,1
+s8992f36,crm,master,"مهمة خدمة عملاء","",C,"module crm is outside contracting scope (decision 9)",17,0,8,0
+sc539036,crm,document,"طلب دعم","Trouble Ticket",C,"module crm is outside contracting scope (decision 9)",19,0,11,0
+s4bb85d1,crm,document,"متابعة طلب دعم","Ticket Follow Up",C,"module crm is outside contracting scope (decision 9)",19,0,11,0
+sf6dac7c,crm,document,"تنفيذ طلب دعم","Ticket Execution",C,"module crm is outside contracting scope (decision 9)",20,0,11,2
+sd2043bd,crm,document,"عقد خدمة","CRM Service Contract",C,"module crm is outside contracting scope (decision 9)",23,0,11,1
+s2bff5a9,crm,master,"الة","",C,"module crm is outside contracting scope (decision 9)",46,0,14,3
+s10d928e,crm,master,"خدمة صيانة ماكينة","",C,"module crm is outside contracting scope (decision 9)",15,0,6,2
+s4db63c0,crm,master,"قالب مهام","",C,"module crm is outside contracting scope (decision 9)",13,0,7,0
+s01de6b6,crm,document,"عقد صيانة","",C,"module crm is outside contracting scope (decision 9)",21,0,12,0
+sf27dda6,crm,document,"خطة عمل صيانة","",C,"module crm is outside contracting scope (decision 9)",19,0,12,0
+s33e42d5,crm,document,"بلاغ صيانة","",C,"module crm is outside contracting scope (decision 9)",24,0,13,0
+sf192b0c,crm,document,"مقايسة صيانة","",C,"module crm is outside contracting scope (decision 9)",15,0,11,0
+s4986e77,crm,master,"خدمة صيانة","Maintenance Service",C,"module crm is outside contracting scope (decision 9)",14,0,8,0
+s4df97cd,crm,master,"وسيط","",C,"module crm is outside contracting scope (decision 9)",14,0,7,0
+s7070c8d,crm,master,"وكيل","",C,"module crm is outside contracting scope (decision 9)",10,0,6,0
+s7d56a98,crm,master,"شركة منافسة","",C,"module crm is outside contracting scope (decision 9)",14,0,8,0
+sd0b63c5,crm,master,"صنف شركة منافسة","",C,"module crm is outside contracting scope (decision 9)",10,0,6,0
+s8e9db22,crm,master,"ضمان","",C,"module crm is outside contracting scope (decision 9)",20,0,7,0
+s466ad6d,crm,master,"سؤال شائع","",C,"module crm is outside contracting scope (decision 9)",17,0,7,0
+sa803680,payroll,master,"الأقسام الوظيفية","",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+s049b3ee,travel,master,"برنامج سياحي","",C,"module travel is outside contracting scope (decision 9)",42,0,10,2
+sae58f05,travel,document,"رحلة سياحية","",C,"module travel is outside contracting scope (decision 9)",66,0,18,1
+s767a9fe,travel,document,"قسيمة فندق","",C,"module travel is outside contracting scope (decision 9)",35,0,11,0
+sa609f7d,travel,document,"قسيمة مطعم","",C,"module travel is outside contracting scope (decision 9)",21,0,11,0
+s3788191,education,master,"المستوى الرئيسي","",C,"module education is outside contracting scope (decision 9)",10,0,6,0
+s2d0b5d8,education,master,"مادة دراسية","",C,"module education is outside contracting scope (decision 9)",29,0,8,3
+s1b4b0a1,education,document,"عقد دورة تدريبية","",C,"module education is outside contracting scope (decision 9)",21,0,13,1
+s6170060,education,document,"متابعة يومية","",C,"module education is outside contracting scope (decision 9)",22,0,12,0
+s7335329,education,document,"رصيد درجات","",C,"module education is outside contracting scope (decision 9)",20,0,12,0
+sb91c5fd,education,master,"الوجبات","",C,"module education is outside contracting scope (decision 9)",14,0,6,2
+sec65b2c,education,master,"وسيلة نقل","",C,"module education is outside contracting scope (decision 9)",10,0,6,0
+s6e1888a,education,document,"إجراء سيارة مدرسية","",C,"module education is outside contracting scope (decision 9)",15,0,11,0
+s1d82313,education,master,"خط سير سيارة مدرسية","",C,"module education is outside contracting scope (decision 9)",10,0,6,0
+s462989e,education,master,"نوع وجبة مدرسية","",C,"module education is outside contracting scope (decision 9)",10,0,6,0
+s52342c7,education,master,"تفاصيل الوجبات المدرسية","",C,"module education is outside contracting scope (decision 9)",36,0,9,4
+s36c816f,education,document,"رحلة مدرسية","",C,"module education is outside contracting scope (decision 9)",15,0,11,0
+s91d8a26,admin,master,"عنصر اللوحة","",B,"simple master without legacy logic",14,0,8,0
+sfe649ce,basic,settings,"إعدادات تطبيقات الهواتف المحمولة","",B,"module settings: definition only",182,0,35,8
+sbad2dfd,basic,document,"سند تعريف","",A,"document in platform module basic; needs review",19,0,12,0
+s8f8efa2,ecommerce,document,"مستند تحديث أسعار ماجنتو","",C,"module ecommerce is outside contracting scope (decision 9)",25,0,13,1
+s12d0576,basic,settings,"إعدادات نقاط المكافأة","",B,"module settings: definition only",5,0,2,0
+sf6fb332,ecommerce,master,"موقع شحن الكتروني","",C,"module ecommerce is outside contracting scope (decision 9)",17,0,9,0
+s31ae4c5,basic,master,"ملاحظة","",B,"simple master without legacy logic",10,0,6,0
+s597bdeb,basic,master,"ملحوظة مفصلة","",B,"simple master without legacy logic",10,0,6,0
+sb9b8b5b,basic,master,"ملحوظات اجتماع","",B,"simple master without legacy logic",10,0,6,0
+s768515e,basic,master,"نوع ملاحظة 1 حتى 5","",B,"simple master without legacy logic",10,0,6,0
+se6d1005,basic,master,"أجندة موظف","",B,"simple master without legacy logic",10,0,6,0
+sf769caa,basic,master,"تصنيف مهمة عمل","",B,"simple master without legacy logic",10,0,6,0
+s61ca9d7,admin,master,"أداة إنشاء عنصر لوحة","",B,"simple master without legacy logic",10,0,6,0
+s294acb2,admin,master,"فلتر تفاعلي للوحات","",B,"simple master without legacy logic",10,0,6,0
+s20c89f8,admin,settings,"إعدادات مقارنة الفترات","",B,"module settings: definition only",5,0,2,0
+s11e8733,basic,master,"محادثات","",B,"simple master without legacy logic",22,0,7,0
+sd0f5b37,sales,master,"تصنيف عميل","CustomerCategory",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+sa926f91,sales,document,"مستند نواقص طلبات العملاء","",A,"document/transaction in an in-scope business module",18,0,13,0
+sbc2dcd9,sales,document,"طلب استبدال مبيعات","",A,"document/transaction in an in-scope business module",69,0,30,21
+s5ddf46b,inventory,document,"سند إلغاء حجز","",A,"document/transaction in an in-scope business module",15,0,11,0
+s338bf1f,sales,document,"سند تحديث مندوب المبيعات","",A,"document/transaction in an in-scope business module",15,0,11,0
+s70d2e61,purchasing,document,"مستند تغيير حالة أمر الشراء","",A,"document/transaction in an in-scope business module",15,0,11,0
+s6062839,sales,master,"تحديد كميات الصنف للعميل","",B,"simple master without legacy logic",12,0,6,1
+s00f94ed,purchasing,master,"تعديل الخصومات","",B,"simple master without legacy logic",19,0,6,6
+s24f3006,purchasing,master,"أعادة حساب الخصومات","",B,"simple master without legacy logic",14,0,6,4
+s1e60d14,inventory,master,"ملف طريقة تعبئة","Packaging Method File",B,"simple master without legacy logic",14,0,6,2
+se763c9a,inventory,master,"ملف عملية تجميع","Assembly Process File",B,"simple master without legacy logic",10,0,6,0
+s2aa943f,hospital,master,"مبنى مستشفى","",C,"module hospital is outside contracting scope (decision 9)",19,0,7,2
+s8ce38f8,hospital,master,"قسم طبى","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s9e024cb,hospital,master,"طابق مستشفى","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s472b360,hospital,master,"تصنيف غرفة","",C,"module hospital is outside contracting scope (decision 9)",17,0,9,2
+s816cb34,hospital,master,"درجة الغرفة","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s65e2d98,hospital,master,"غرفة مستشفى","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s049a2c0,hospital,master,"سرير","",C,"module hospital is outside contracting scope (decision 9)",12,0,7,0
+s6b22733,hospital,master,"عيادة","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s49b2064,hospital,master,"طبيب","",C,"module hospital is outside contracting scope (decision 9)",12,0,6,1
+sb97cad9,hospital,master,"تخصص طبي","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s8118524,hospital,master,"فئة مريض","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s0373b13,hospital,master,"مرض","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s839d613,hospital,master,"نوع الإجراء","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s6c84d3a,hospital,master,"تصنيف طبى","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+sf600c25,hospital,master,"تصنيف خدمات طبية","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s8e64927,hospital,master,"الخدمة الطبية","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s2add99a,hospital,master,"نوع تغذية","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s091f0bc,hospital,master,"مضاد حيوى","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s14b3bf3,hospital,master,"جهاز تحليل","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+sa6a8098,hospital,master,"نوع تحليل طبي","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+sd5cec91,hospital,master,"تصنيف تحليل طبى","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s26050e5,hospital,master,"اختبار","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+sda060ad,hospital,master,"أنبوبة اختبار","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s4b323a3,hospital,master,"لون أنبوبة الإختبار","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s96dc7fe,hospital,master,"نوع أشعة","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s6c52ace,hospital,master,"تصنيف أشعة","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s2a3fe3d,hospital,master,"نوع العلاج الطبيعى","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s91c1d28,hospital,master,"تصنيف علاج طبيعى","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s50f060c,hospital,master,"نوع عملية جراحية","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s3193d0e,hospital,master,"تصنيف عملية جراحية","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s250e3d5,hospital,master,"اتفاق عملية","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s1ba077e,hospital,master,"بند اتفاق عملية","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s85a2890,hospital,master,"قائمة أسعار طبية","",C,"module hospital is outside contracting scope (decision 9)",14,0,6,3
+s56f70ce,hospital,master,"قائمة تكاليف طبية","",C,"module hospital is outside contracting scope (decision 9)",14,0,6,3
+sac221e6,hospital,master,"خصم طبى","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+s45e9817,hospital,master,"بند تكاليف طبية غير مباشرة","",C,"module hospital is outside contracting scope (decision 9)",14,0,6,3
+s5a71482,hospital,master,"قائمة تكاليف طبية غير مباشرة","",C,"module hospital is outside contracting scope (decision 9)",14,0,6,3
+sf415f9f,hospital,document,"سند حساب التكلفة الطبية الغير مباشرة الفعلية","",C,"module hospital is outside contracting scope (decision 9)",19,0,11,3
+s92bd7be,hospital,document,"تغيير خطة أسعار مريض","",C,"module hospital is outside contracting scope (decision 9)",15,0,11,0
+sab1c147,hospital,master,"بنك دم","",C,"module hospital is outside contracting scope (decision 9)",10,0,6,0
+sd27e93d,hospital,document,"مردودات مستلزمات طبية","",C,"module hospital is outside contracting scope (decision 9)",15,0,11,0
+sd9196ec,manufacturing,document,"أمر بيع","Sales Order",C,"module manufacturing is outside contracting scope (decision 9)",15,0,11,0
+sb0caf16,manufacturing,document,"سند توقعات","Sales Forecast",C,"module manufacturing is outside contracting scope (decision 9)",15,0,11,0
+s11cfbf7,manufacturing,document,"سند طلب يدوي","Manual Demand",C,"module manufacturing is outside contracting scope (decision 9)",15,0,11,0
+sdcd9ab6,payroll,document,"طلب / سند أجازة","",A,"document/transaction in an in-scope business module",15,0,11,0
+s0c37774,payroll,document,"طلب / سند سلفة","",A,"document/transaction in an in-scope business module",15,0,11,0
+s4ad80ce,payroll,document,"سند مباشرة عمل","",A,"document/transaction in an in-scope business module",15,0,11,0
+s9016026,payroll,document,"طلب / سند إنهاء الخدمة","",A,"document/transaction in an in-scope business module",15,0,11,0
+s2f34a21,payroll,master,"إدارة موظف","Employee Department",B,"simple master without legacy logic",10,0,6,0
+s7ab5671,payroll,master,"الموقع الوظيفي","Job Position",B,"simple master without legacy logic",14,0,6,2
+s05db8bc,payroll,master,"درجة وظيفية","Organizational Position",A,"used by legacy logic (server/reference-data.cjs)",14,0,6,2
+s31b3972,hr,master,"المهارة","Skill",A,"used by legacy logic (server/reference-data.cjs)",12,0,6,1
+sc9a04b2,hr,master,"خبرة","Experience",B,"simple master without legacy logic",10,0,6,0
+scd0ae1d,hr,master,"مكان عمل","Employee Work Place",A,"used by legacy logic (server/reference-data.cjs)",10,0,6,0
+sb18d2f5,hr,master,"سياسة التأمينات الاجتماعية","Social Insurance Policy",B,"simple master without legacy logic",10,0,6,0
+sa71817c,basic,master,"جنسية","Nationality",B,"simple master without legacy logic",10,0,6,0
+sf5e84fe,basic,master,"مجموعة موظفين","Employee Group",B,"simple master without legacy logic",10,0,6,0
+s413827a,education,master,"كفيل","Sponsor",C,"module education is outside contracting scope (decision 9)",10,0,6,0
+s1817c45,payroll,master,"قيمة مؤشر أداء","",B,"simple master without legacy logic",15,0,6,1
+s039ff93,payroll,master,"قيم المؤشرات اليدوية","",B,"simple master without legacy logic",16,0,8,1
+s427f5c3,payroll,document,"موافقة على مؤشر أداء نظامى","",A,"document/transaction in an in-scope business module",20,0,11,1
+s5b27a45,hr,master,"مجموعة نقاط تقييم","Evaluation Elements Group",B,"simple master without legacy logic",10,0,6,0
+seaf0078,hr,document,"طلب تقييم موظف","",A,"document/transaction in an in-scope business module",22,0,14,2
+sb601419,hr,master,"تقييم موظف","",B,"simple master without legacy logic",17,0,9,2
+s33d357b,hr,master,"الدورة التدريبية","Training Course",A,"used by legacy logic (server/reference-data.cjs)",18,0,6,4
+s4b1d41c,hr,master,"خطة التدريب","Training Plan",B,"simple master without legacy logic",15,0,6,1
+s800f034,hr,document,"تسجيل المتدربين بدورة","Course Enrollment",A,"document/transaction in an in-scope business module",17,0,11,0
+s41101e9,hr,document,"إنهاء دورة تدريبية","End Training Course",A,"document/transaction in an in-scope business module",23,0,11,4
+s0b8cac6,hr,master,"تقييم دورة تدريبية","Course Evaluation",B,"simple master without legacy logic",12,0,6,1
+s98d5b34,pos,document,"جرد","POS Cash Drawer",C,"module pos is outside contracting scope (decision 9)",29,0,12,2
+s46de101,pos,document,"فاتورة مبيعات نقاط البيع","POS Sales Invoice",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+s8b8cc17,pos,document,"فاتورة معلقة سند حجز اوردر نقاط بيع","Held Invoice POS Order Reservation",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+s8b6174c,pos,document,"سند إلغاء حجز اوردر نقاط بيع","POS Cancel Reservation",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+sd1db530,pos,document,"مردود نقاط البيع","POS Sales Return",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+sc1d9c32,pos,master,"إستبدال مبيعات نقاط البيع","POS Sales Replacement",C,"module pos is outside contracting scope (decision 9)",10,0,6,0
+seda64a3,pos,document,"سند تمديد فترة إرجاع مبيعات نقاط البيع","Nama POS Return Period Extension",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+s94b6567,pos,document,"مصروف نقاط البيع","POS Payment",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+s45f389c,pos,master,"مقبوض نقاط البيع","POS Receipt",C,"module pos is outside contracting scope (decision 9)",10,0,6,0
+s9820117,pos,document,"توريد نقاط البيع","POS Stock Receipt",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+s4473187,pos,document,"طلب تحويل مخزني نقاط البيع","POS Stock Transfer Request",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+sb2ce1ef,pos,master,"لجنة جرد نقط بيع","Point of Sale StockTaking Details Document",C,"module pos is outside contracting scope (decision 9)",10,0,6,0
+s483f4f2,pos,document,"مستند النواقص","Shortfalls Document",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+sbedb3b5,pos,document,"مستند الهوالك","Scrap Document",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+s5e3130b,pos,document,"إشعار دائن نقاط البيع","POS Credit Note",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+s337f019,pos,master,"رسالة نقاط بيع داخليه","POS Internal Message",C,"module pos is outside contracting scope (decision 9)",10,0,6,0
+s9c82124,assets,document,"تسليم عهدة","Custody Delivery Document",A,"document/transaction in an in-scope business module",15,0,11,0
+s85d5e9a,assets,document,"نقل عهدة","Custody transfer document",A,"document/transaction in an in-scope business module",15,0,11,0
+s03c7059,service,master,"نقطة فحص","",C,"module service is outside contracting scope (decision 9)",10,0,6,0
+s65dce0f,service,master,"قالب فحص","",C,"module service is outside contracting scope (decision 9)",10,0,6,0
+s948f5ee,service,document,"سند فحص و استلام","",C,"module service is outside contracting scope (decision 9)",18,0,11,0
+sb2da800,crm,master,"حملة","",C,"module crm is outside contracting scope (decision 9)",18,0,6,0
+s61bd97b,crm,master,"نوع حملة","",C,"module crm is outside contracting scope (decision 9)",10,0,6,0
+sd2b057c,crm,master,"خطة تسويق","",C,"module crm is outside contracting scope (decision 9)",13,0,6,0
+s0d2c734,crm,master,"هدف تشغيل","",C,"module crm is outside contracting scope (decision 9)",18,0,8,2
+sf0cb2d5,crm,master,"سؤال","",C,"module crm is outside contracting scope (decision 9)",10,0,6,0
+s8dc74f0,crm,master,"قالب استبيان","",C,"module crm is outside contracting scope (decision 9)",10,0,6,0
+scc63b23,crm,master,"استبيان","",C,"module crm is outside contracting scope (decision 9)",12,0,6,0
+s7091fb3,crm,master,"شكوي - إقتراح","Complaint - Suggestion",C,"module crm is outside contracting scope (decision 9)",10,0,6,0
+s76057b0,crm,document,"تغيير حالة عقد خدمة","CRM Update Contract Status",C,"module crm is outside contracting scope (decision 9)",15,0,11,0
+sc2921bb,crm,document,"عرض أسعار خدمة صيانة","Maintenance Service Sales Quotation",C,"module crm is outside contracting scope (decision 9)",15,0,11,0
+sf13e53b,crm,document,"أمر بيع خدمة صيانة","Maintenance Service Sales Order",C,"module crm is outside contracting scope (decision 9)",15,0,11,0
+se31835f,crm,document,"عقد خدمة صيانة","Maintenance Service Contract",C,"module crm is outside contracting scope (decision 9)",15,0,11,0
+s608f1f0,crm,document,"خطة عمل خدمة صيانة","Maintenance Service Work Plan",C,"module crm is outside contracting scope (decision 9)",15,0,11,0
+sb5631e1,crm,document,"بلاغ خدمة صيانة","Maintenance Service Notice",C,"module crm is outside contracting scope (decision 9)",15,0,11,0
+se22128e,crm,document,"أمر خدمة صيانة","Maintenance Service Order",C,"module crm is outside contracting scope (decision 9)",15,0,11,0
+s7bd3045,crm,document,"تنفيذ أمر خدمة صيانة","Maintenance Service Order Execution",C,"module crm is outside contracting scope (decision 9)",15,0,11,0
+s1708185,crm,document,"فاتورة خدمة صيانة","Maintenance Service Invoice",C,"module crm is outside contracting scope (decision 9)",15,0,11,0
+sea02fba,crm,document,"مردود فاتورة خدمة الصيانة","Maintenance Service Invoice Return",C,"module crm is outside contracting scope (decision 9)",15,0,11,0
+s2060ca7,mobile,master,"تعديل شاشة التطبيق","Mobile App Screen Modifier",B,"simple master without legacy logic",12,0,6,0
+s11c7f46,mobile,master,"طريقة عرض بيانات المستند فى التطبيق","Mobile Entity Title Modifier",B,"simple master without legacy logic",10,0,6,0
+sdf1c1ed,mobile,master,"ترجمة حقول تطبيق المحمول","Mobile App Translation Override",B,"simple master without legacy logic",21,0,7,0
+s2161b8d,mobile,master,"معايير إضافية لفلتر حقول تطبيق المحمول","Mobile App Fields Extra Filter",B,"simple master without legacy logic",12,0,6,0
+s1c3c396,admin,settings,"إعدادات لتحسين الأداء","Performance Optimizer",B,"module settings: definition only",5,0,0,0
+scb26561,admin,master,"ملف المعالج","",B,"simple master without legacy logic",13,0,7,0
+sbee13e8,basic,master,"منع استعمال سجل","",B,"simple master without legacy logic",17,0,6,0
+s5e6ee98,basic,master,"البحث من الشريط العلوي","",B,"simple master without legacy logic",12,0,6,0
+se866b31,basic,master,"مساعدة الحقول والمساعدات السريعة","",B,"simple master without legacy logic",21,0,6,0
+sf07193a,basic,master,"الرسائل وحالات الرفض","",B,"simple master without legacy logic",13,0,6,0
+sf31f254,basic,master,"المجموعات","Master Groups",B,"simple master without legacy logic",20,0,8,1
+sb6bd4d8,basic,master,"التحقق المبني على المعايير","Criteria Based Validation",B,"simple master without legacy logic",23,0,6,0
+s58dca4d,basic,master,"الحقول المطلوبة","",B,"simple master without legacy logic",23,0,8,0
+sc8f7425,basic,master,"سجل التعديل وتاريخ النسخ","Audit Trail and Version History",B,"simple master without legacy logic",25,0,7,1
+s5086eb7,basic,master,"المحددات","",B,"simple master without legacy logic",27,0,14,0
+s7036b31,basic,master,"المستندات والدفاتر","",B,"simple master without legacy logic",69,0,23,8
+s2b79900,basic,master,"الضرائب والفاتورة الإلكترونية","",B,"simple master without legacy logic",73,0,6,45
+s1b90cd3,basic,master,"الخصومات","",B,"simple master without legacy logic",33,0,6,12
+s9d61890,basic,master,"المحاسبة والمالية","",B,"simple master without legacy logic",55,0,15,5
+sd08b6a2,basic,master,"العملاء والمبيعات","",B,"simple master without legacy logic",20,0,11,0
+s6b73f71,basic,master,"الموافقات والمراجعة","",B,"simple master without legacy logic",29,0,6,0
+s22332a3,basic,master,"الأمان وتسجيل الدخول","",B,"simple master without legacy logic",53,0,10,8
+s418097c,basic,master,"الأداء والبحث","",B,"simple master without legacy logic",32,0,6,8
+s6f69c21,basic,master,"المظهر","",B,"simple master without legacy logic",58,0,14,1
+s581f8e4,basic,master,"شاشات الكيانات","",B,"simple master without legacy logic",45,0,7,7
+s3e1067a,basic,master,"الإشعارات والمراسلات","",B,"simple master without legacy logic",50,0,14,3
+s72296d7,basic,master,"التقارير والطباعة","",B,"simple master without legacy logic",63,0,13,3
+s795d673,basic,master,"المرفقات والتخزين","",B,"simple master without legacy logic",28,0,7,0
+sb280979,basic,master,"تفقيط العملات","",B,"simple master without legacy logic",28,0,7,0
+sc17d4b4,basic,master,"تعديل الشاشات","",B,"simple master without legacy logic",32,0,6,4
+sbe3e5f5,basic,master,"مظهر الحقول وأدوات الإدخال","",B,"simple master without legacy logic",64,0,8,1
+s73a5fc9,basic,master,"الأيقونات والألوان","",B,"simple master without legacy logic",33,0,6,2
+scce0219,basic,master,"قواعد الإدخال والحدود","",B,"simple master without legacy logic",57,0,6,17
+sac049b9,basic,master,"حقول المراجع والبحث فيها","",B,"simple master without legacy logic",71,0,6,1
+s108b2a3,basic,master,"الحقول المحسوبة وتلوين الصفوف","",B,"simple master without legacy logic",38,0,6,0
+s9ff543a,basic,master,"الترقيم التلقائي للملفات","",B,"simple master without legacy logic",49,0,16,6
+s7f91301,basic,master,"رفع القيود المدمجة","",B,"simple master without legacy logic",29,0,6,0
+sb58586e,basic,master,"سلوك السجلات وكتل الشاشة","",B,"simple master without legacy logic",27,0,6,0
+s4dafc24,basic,master,"التكامل مع الأنظمة الخارجية والروابط العامة","",B,"simple master without legacy logic",73,0,8,0
+s4e20108,basic,master,"عرض قائمة مخصصة","Custom List View",B,"simple master without legacy logic",14,0,6,0
+s51eb902,basic,master,"نماذج بريد إلكتروني جاهزة لطلبات الموافقة","Sample Approval Email Templates",B,"simple master without legacy logic",16,0,6,0
+s8a60601,basic,settings,"صلاحيات الحقول والصفحات والقوائم","",B,"module settings: definition only",16,0,2,0
+s84c4e9a,basic,master,"تصدير السجلات","",B,"simple master without legacy logic",20,0,7,0
+s2892fb5,basic,master,"استيراد السجلات","",B,"simple master without legacy logic",20,0,7,0
+s48c22f7,basic,master,"تحميل أرشيف من ملف مضغوط","",B,"simple master without legacy logic",18,0,9,0
+sd11a544,basic,settings,"الإعدادات والتكامل","",B,"module settings: definition only",11,0,3,0
+s916d174,basic,master,"الكيانات الافتراضية","",B,"simple master without legacy logic",15,0,6,0
+s1ce6ad2,basic,master,"مصادر البيانات","Data Source",B,"simple master without legacy logic",13,0,6,1
+s220d295,basic,master,"تنسيقات التقارير","Report Styles",B,"simple master without legacy logic",42,0,6,0
+s413eb4a,basic,master,"مرجع تعبيرات NamaRep","",B,"simple master without legacy logic",17,0,6,0
+s0f91a02,basic,master,"مرجع BI","",B,"simple master without legacy logic",21,0,6,0
+sfb1843a,basic,master,"مرجع","",B,"simple master without legacy logic",24,0,6,0
+s251fa62,basic,master,"فلتر الحقل بالمعايير","Field Filter with Criteria",B,"simple master without legacy logic",15,0,6,0
+sa41badb,sales,master,"ربط سندات الدفع بالفواتير","",B,"simple master without legacy logic",20,0,6,0
+s0e03194,sales,master,"الفاتورة الإلكترونية والإيصال الإلكتروني في مصر","",B,"simple master without legacy logic",26,0,8,0
+s90c17f8,sales,master,"ميزة حقل الباركود للمسح المتتالي","",B,"simple master without legacy logic",12,0,6,0
+s70efbc9,accounting,settings,"توجيهات المستندات","",B,"module settings: definition only",6,0,2,0
+sd31df3e,accounting,settings,"توجيهات سندات القبض والصرف والطلبات","",B,"module settings: definition only",62,0,14,6
+sd6f7a77,accounting,settings,"توجيهات القيود والإقفال ومستندات الحسابات الأخرى","",B,"module settings: definition only",18,0,7,2
+sdf0cfb2,accounting,settings,"توجيهات الإشعارات الدائنة والمدينة وفواتير المتنوعات","",B,"module settings: definition only",30,0,3,4
+sd5887b7,accounting,settings,"توجيهات مستندات الأوراق التجارية","",B,"module settings: definition only",17,0,2,0
+sb3d8b0d,accounting,settings,"توجيهات خطابات الضمان والاعتمادات البنكية","",B,"module settings: definition only",8,0,2,3
+s78961e6,accounting,settings,"توجيهات القروض والودائع والتسهيلات الائتمانية","",B,"module settings: definition only",7,0,0,0
+sf758237,accounting,settings,"توجيهات مستندات الاستثمار والمصروفات المقدمة","",B,"module settings: definition only",12,0,5,1
+s83d9a83,inventory,settings,"إعدادات السحب على المكشوف والتأكد من الكميات","",B,"module settings: definition only",5,0,2,0
+s89d78a1,inventory,settings,"إعدادات اقتراح الكميات","Quantity Suggestion Configuration",B,"module settings: definition only",23,0,3,7
+s1cef03e,inventory,settings,"إعدادات خصائص الصنف","",B,"module settings: definition only",2,0,0,0
+sa029568,inventory,settings,"إعدادات الأصناف والبيانات الرئيسية","",B,"module settings: definition only",5,0,2,0
+sf1c3a09,inventory,settings,"إعدادات المشتريات","",B,"module settings: definition only",5,0,2,0
+s2c154c7,inventory,settings,"إعدادات المبيعات والعروض","",B,"module settings: definition only",5,0,2,0
+s6041b4f,inventory,settings,"إعدادات التسعير وقوائم الأسعار","",B,"module settings: definition only",6,0,2,0
+s17ab8ae,inventory,settings,"إعدادات المستندات والتفاصيل","",B,"module settings: definition only",9,0,2,0
+sf9cf3ed,inventory,settings,"إعدادات الجرد المخزني","",B,"module settings: definition only",5,0,2,0
+s158e27f,inventory,settings,"إعدادات أعمار المخزون","",B,"module settings: definition only",5,0,2,0
+sa670920,inventory,master,"مواصفات باركود الصنف","",B,"simple master without legacy logic",15,0,6,0
+s903da46,inventory,settings,"إعدادات النسخ من المستند","From-Document",B,"module settings: definition only",39,0,6,0
+s5584f5c,inventory,settings,"إعدادات الصنف الفرعي","Sub-Item",B,"module settings: definition only",8,0,2,0
+s1edc550,inventory,settings,"إعدادات متابعة الكميات","Quantity Tracking",B,"module settings: definition only",2,0,0,0
+se156201,inventory,settings,"إعدادات الأسعار والضرائب والخصومات","Pricing, Taxes & Discounts",B,"module settings: definition only",39,0,2,2
+s1a8d667,inventory,settings,"إعدادات التأثيرات المحاسبية","Accounting Effects",B,"module settings: definition only",11,0,1,2
+sc4e572c,inventory,settings,"إعدادات التوليد والمحددات","Generation & Dimensions",B,"module settings: definition only",5,0,2,0
+sbf0296a,inventory,settings,"خيارات خاصة بأنواع المستندات","Document-Specific",B,"module settings: definition only",25,0,14,2
+sa238fa4,freight,master,"أوامر التشغيل","Operation Orders",C,"module freight is outside contracting scope (decision 9)",14,0,7,1
+s2180532,freight,master,"قوائم الأسعار والهوامش","",C,"module freight is outside contracting scope (decision 9)",10,0,6,0
+se51d2fc,freight,master,"الفواتير والمرتجعات","",C,"module freight is outside contracting scope (decision 9)",12,0,7,1
+s5a9f0bd,freight,master,"نظام البريد الدولي","",C,"module freight is outside contracting scope (decision 9)",10,0,6,0
+sa4fc1c2,freight,master,"المواد البريدية","",C,"module freight is outside contracting scope (decision 9)",10,0,6,0
+s2225ae3,freight,master,"الأكياس البريدية","Receptacles",C,"module freight is outside contracting scope (decision 9)",10,0,6,0
+sc893fb7,freight,master,"خدمة التوصيل","Delivery",C,"module freight is outside contracting scope (decision 9)",10,0,6,0
+scbada6d,hospital,settings,"إعدادات نظام إدارة المستشفيات","",C,"module hospital is outside contracting scope (decision 9)",7,0,2,0
+sd865d79,hospital,master,"التأمين الطبي والموافقات","",C,"module hospital is outside contracting scope (decision 9)",18,0,9,3
+s4affff0,hospital,settings,"توجيهات الإقامة والعمليات","",C,"module hospital is outside contracting scope (decision 9)",9,0,3,1
+sebf34bf,manufacturing,settings,"إعدادات التصنيع","",C,"module manufacturing is outside contracting scope (decision 9)",27,0,3,5
+s14cac0e,manufacturing,settings,"توجيهات مستندات أوامر الإنتاج والتخطيط","",C,"module manufacturing is outside contracting scope (decision 9)",27,0,10,1
+secd7391,manufacturing,settings,"توجيهات مستندات التنفيذ والتسليم","",C,"module manufacturing is outside contracting scope (decision 9)",11,0,3,0
+s90a47d9,manufacturing,settings,"توجيهات مستندات المواد الخام","",C,"module manufacturing is outside contracting scope (decision 9)",2,0,1,0
+sc948110,manufacturing,settings,"توجيهات مستندات التكاليف والموارد والقوالب","",C,"module manufacturing is outside contracting scope (decision 9)",10,0,2,4
+sb1a858b,manufacturing,settings,"توجيهات مستندات الكرتون","",C,"module manufacturing is outside contracting scope (decision 9)",5,0,2,0
+seba412b,payroll,settings,"إعدادات الموارد البشرية","",B,"module settings: definition only",56,0,1,14
+s1753804,payroll,settings,"توجيهات الرواتب والتصفية","",B,"module settings: definition only",14,0,2,3
+s8c743c8,payroll,settings,"توجيهات الحضور والإجازات","",B,"module settings: definition only",9,0,4,0
+sd660b97,payroll,settings,"توجيهات السلف والمكافآت والجزاءات","",B,"module settings: definition only",9,0,2,0
+sd7376a3,payroll,settings,"توجيهات التوظيف والعلاقات الحكومية","",B,"module settings: definition only",5,0,2,0
+s9ef626e,payroll,settings,"توجيهات التأمينات","",B,"module settings: definition only",7,0,1,5
+s7c3cd8f,payroll,master,"الحضور والانصراف","Time Attendance",B,"simple master without legacy logic",35,0,11,1
+sf760a3c,payroll,master,"الوظائف الشاغرة والمرشحون","Vacancies & Candidates",B,"simple master without legacy logic",26,0,10,3
+sfcdb947,payroll,master,"التأشيرات","HR Visas",B,"simple master without legacy logic",19,0,9,0
+sab7f810,pos,document,"فاتورة المبيعات","",C,"module pos is outside contracting scope (decision 9)",17,0,11,0
+s5e31537,pos,settings,"إعدادات الشاشة ولوحة المفاتيح والأجهزة","",C,"module pos is outside contracting scope (decision 9)",21,0,1,0
+s427fdfe,pos,document,"تسجيل الدخول بالبصمة في نقاط البيع","",C,"module pos is outside contracting scope (decision 9)",15,0,11,0
+s453125f,realestate,settings,"توجيهات مستندات البيع","",C,"module realestate is outside contracting scope (decision 9)",18,0,3,1
+s5cb03c9,realestate,settings,"توجيهات مستندات الإيجار","",C,"module realestate is outside contracting scope (decision 9)",32,0,6,10
+s69e9aa0,realestate,settings,"توجيهات مستندات التحصيل والصيانة والاستثمار والتكاليف","",C,"module realestate is outside contracting scope (decision 9)",29,0,4,7
+s29ecf51,realestate,master,"إنشاء خطة الأقساط","",C,"module realestate is outside contracting scope (decision 9)",37,0,6,14
+s559227f,realestate,document,"توزيع تكاليف المشروع على العقارات","",C,"module realestate is outside contracting scope (decision 9)",21,0,13,3
+sb2c62db,realestate,master,"أنواع الرسوم والعمولات والوسطاء والمصروفات","",C,"module realestate is outside contracting scope (decision 9)",20,0,6,2
+se7d8480,realestate,report,"تقارير العقارات","",C,"module realestate is outside contracting scope (decision 9)",4,0,1,0
+sb96d6fb,contracting,settings,"إعدادات المقاولات","",B,"module settings: definition only",63,0,8,8
+s2c21cbc,contracting,settings,"توجيه مستندات الخامات والدفعات","",B,"module settings: definition only",23,0,4,3
+s1201900,contracting,settings,"توجيه مستندات المقاولات الأخرى","",B,"module settings: definition only",32,0,6,5
+s1540f95,contracting,document,"عرض سعر المقاولات","",A,"document/transaction in an in-scope business module",20,0,13,1
+s2da1c4d,contracting,master,"الضرائب على المستخلصات","",B,"simple master without legacy logic",14,0,6,1
+s662a8ef,contracting,document,"عرض سعر مقاول الباطن","",A,"document/transaction in an in-scope business module",30,0,17,5
+sbc2b09a,contracting,document,"حصر كميات الموازنة","",A,"document/transaction in an in-scope business module",26,0,13,6
+s7930e88,contracting,document,"حصر تكاليف المقاولات","",A,"document/transaction in an in-scope business module",21,0,11,4
+s15f147f,contracting,document,"صرف الخامات للمشروع","",A,"document/transaction in an in-scope business module",23,0,12,3
+sd446b04,contracting,document,"صرف الخامات لمقاول الباطن","",A,"document/transaction in an in-scope business module",15,0,11,0
+sfcefcde,contracting,master,"طلبات وأوامر شراء المقاولات","",B,"simple master without legacy logic",13,0,7,0
+se57b679,contracting,document,"مستند السركى والأعمال اليومية","",A,"document/transaction in an in-scope business module",26,0,14,5
+s834ef8f,contracting,master,"تسكين الموظفين والمعدات وتكاليفهم","",B,"simple master without legacy logic",17,0,8,3
+s2d9c86e,contracting,document,"نقل التكلفة إلى الوحدات العقارية","",A,"document/transaction in an in-scope business module",17,0,11,1
+s4d2a10e,contracting,master,"ضبط الجودة بالموقع","",B,"simple master without legacy logic",13,0,6,0
+s2e68389,contracting,master,"خطط الفحص والاختبار","",B,"simple master without legacy logic",23,0,6,0
+s8be0700,contracting,document,"طلب فحص نشاط","",A,"document/transaction in an in-scope business module",23,0,11,0
+s55af676,contracting,master,"فحص الخامات عند التوريد","",B,"simple master without legacy logic",25,0,6,0
+s056b545,projects,settings,"إعدادات ادارة المشاريع","",B,"module settings: definition only",7,0,2,2
+s442d1cd,projects,report,"تقارير ادارة المشاريع","",B,"report: definition only",4,0,1,0
+sbcbff0b,projects,document,"عرض أسعار المشروع","",A,"document/transaction in an in-scope business module",17,0,12,0
+s085c4d9,projects,master,"مصاريف المشروع","",B,"simple master without legacy logic",26,1,13,2
+s98734f3,projects,document,"مردود فاتورة المشاريع","",A,"document/transaction in an in-scope business module",15,0,11,0
+s243ab8a,projects,settings,"توجيهات مستندات المشاريع","",B,"module settings: definition only",3,0,0,0
+sb5609cd,assets,settings,"إعدادات الوحدة","",B,"module settings: definition only",5,0,2,0
+s831cfd8,assets,master,"مواقع الأصول","",A,"used by legacy logic (server/reference-data.cjs)",14,0,7,0
+s8502b54,assets,master,"عروض الأسعار وأوامر الشراء","",B,"simple master without legacy logic",17,0,7,5
+s58dba43,assets,document,"اعتماد الأصول","",A,"document/transaction in an in-scope business module",15,0,11,0
+saf035e5,assets,master,"الفاتورة المبدئية","",B,"simple master without legacy logic",22,0,9,3
+s90178b1,assets,master,"مصروفات الاعتماد وتوزيعها","",B,"simple master without legacy logic",23,0,10,5
+s74601f2,assets,document,"سند تكليف الاعتماد","",A,"document/transaction in an in-scope business module",22,0,14,0
+sf5e7b01,assets,document,"إعادة تقييم الأصول","",A,"document/transaction in an in-scope business module",15,0,11,0
+sa7c143c,assets,master,"النقل بين الشركات","",B,"simple master without legacy logic",12,0,8,0
+s40bc760,assets,document,"تسليم العهد ونقلها","",A,"document/transaction in an in-scope business module",22,0,12,2
+s922fc73,assets,settings,"توجيهات اقتناء الأصول","",B,"module settings: definition only",11,0,2,4
+s2c2e0b8,assets,settings,"توجيهات العهد وإعتمادات الأصول","",B,"module settings: definition only",7,0,1,5
+scd38f3b,assets,report,"تقارير الأصول الثابتة","",B,"report: definition only",28,0,2,8
+s24c15aa,service,settings,"إعداد مركز الخدمة","",C,"module service is outside contracting scope (decision 9)",5,0,2,0
+s36cc6c0,service,master,"مراكز الخدمة","",C,"module service is outside contracting scope (decision 9)",18,0,8,4
+sa9eb8e2,service,master,"مهام الخدمة","",C,"module service is outside contracting scope (decision 9)",32,0,10,7
+scf48015,service,master,"الخدمات ومجموعات العمليات","",C,"module service is outside contracting scope (decision 9)",29,0,9,9
+sdce0bc2,service,master,"ملف المنتج","",C,"module service is outside contracting scope (decision 9)",38,0,12,0
+s54da98a,service,master,"الماركات والموديلات وتصنيفاتها","",C,"module service is outside contracting scope (decision 9)",15,0,9,0
+scaa20d5,service,master,"ملفات التصنيف والوسوم","",C,"module service is outside contracting scope (decision 9)",12,0,6,0
+sb2032ef,service,document,"توزيع القيمة على الجهات الدافعة","",C,"module service is outside contracting scope (decision 9)",15,0,11,0
+s2a7022a,service,document,"إيقاف واستكمال الخدمة","",C,"module service is outside contracting scope (decision 9)",18,0,11,0
+s95bee31,service,document,"صرف قطع الغيار","",C,"module service is outside contracting scope (decision 9)",18,0,13,0
+s9b41649,service,master,"الإصلاح الخارجي","",C,"module service is outside contracting scope (decision 9)",15,0,9,2
+s7274e12,service,master,"الرحلات وخطوط السير والمحطات","",C,"module service is outside contracting scope (decision 9)",27,0,9,3
+s8e44ddb,service,document,"مستندات الحركة","",C,"module service is outside contracting scope (decision 9)",25,0,15,0
+s01075fe,service,document,"مستند استلام الفاتورة","",C,"module service is outside contracting scope (decision 9)",28,0,18,0
+s56ee173,service,master,"تجميع السيارة من الهيكل والمحرك","",C,"module service is outside contracting scope (decision 9)",15,0,9,1
+s2577c2b,service,document,"مستندات الإلغاء","",C,"module service is outside contracting scope (decision 9)",15,0,11,0
+s81b788f,service,master,"تأمين السيارات مع البيع","",C,"module service is outside contracting scope (decision 9)",17,0,8,4
+s3879e9c,service,master,"وثيقة تأمين السيارة","",C,"module service is outside contracting scope (decision 9)",19,1,6,1
+s39108e8,service,document,"فاتورة شراء التأمين","",C,"module service is outside contracting scope (decision 9)",21,0,11,5
+s47890d0,service,document,"عرض سعر التقسيط","",C,"module service is outside contracting scope (decision 9)",23,0,12,6
+sced4486,service,settings,"توجيهات المستندات في مركز الخدمة","",C,"module service is outside contracting scope (decision 9)",5,0,2,0
+sb3a08c2,service,settings,"توجيهات مستندات الورشة","",C,"module service is outside contracting scope (decision 9)",41,0,5,5
+s3e785e0,service,settings,"توجيهات مستندات السيارات والتأمين والتأجير","",C,"module service is outside contracting scope (decision 9)",9,0,3,1
+s4cd74e3,crm,settings,"إعدادات خدمة العملاء","",C,"module crm is outside contracting scope (decision 9)",12,0,2,1
+sbd235d4,crm,master,"إعلانات فيسبوك لجمع العملاء المحتملين","Facebook Lead Ads",C,"module crm is outside contracting scope (decision 9)",17,0,6,0
+sbb09293,crm,document,"تحويل خيط البيع","",C,"module crm is outside contracting scope (decision 9)",17,0,13,0
+saa7fa01,crm,master,"أنواع الآلات وتصنيفاتها","",C,"module crm is outside contracting scope (decision 9)",15,0,7,2
+s0009004,crm,master,"كتالوجات الأعطال","",C,"module crm is outside contracting scope (decision 9)",15,0,6,0
+s656c1cd,crm,master,"حالات الأوامر والزيارات","",C,"module crm is outside contracting scope (decision 9)",14,0,6,0
+sfe77519,crm,document,"تنفيذ أوامر الصيانة","",C,"module crm is outside contracting scope (decision 9)",17,0,11,0
+sec0db44,crm,document,"تحديث بيانات الآلات ونقل الملكية والمعاينات","",C,"module crm is outside contracting scope (decision 9)",21,0,15,0
+sa438390,crm,settings,"توجيهات مستندات الصيانة","",C,"module crm is outside contracting scope (decision 9)",8,0,2,1
+sc0a27ac,crm,master,"سجل مخاطر خدمة العملاء","",C,"module crm is outside contracting scope (decision 9)",14,0,6,1
+sb1ec2bb,crm,document,"سند إيقاف فني عن الحجز","",C,"module crm is outside contracting scope (decision 9)",20,0,11,0
+sca09b25,crm,settings,"إعدادات حجز المواعيد","",C,"module crm is outside contracting scope (decision 9)",4,0,1,1
+s0be331a,crm,master,"الموعد الفني","",C,"module crm is outside contracting scope (decision 9)",24,0,10,3
+sf063494,crm,master,"تقويم الحجز","",C,"module crm is outside contracting scope (decision 9)",13,0,6,0
+s274c7f8,crm,document,"سند توزيع الخدمات","",C,"module crm is outside contracting scope (decision 9)",22,0,12,2
+sfaa6ffa,crm,document,"سندات نقل الفنيين","",C,"module crm is outside contracting scope (decision 9)",20,0,11,0
+s4f4201f,travel,master,"الملفات الرئيسية للسفر والرحلات","",C,"module travel is outside contracting scope (decision 9)",42,0,16,0
+s93f107d,travel,settings,"توجيهات مستندات السفر والرحلات","",C,"module travel is outside contracting scope (decision 9)",15,0,7,0
+s2ce41f4,travel,master,"الشراء من الموردين","",C,"module travel is outside contracting scope (decision 9)",15,0,9,1
+sa9ede07,travel,master,"البيع للعميل","",C,"module travel is outside contracting scope (decision 9)",19,0,7,6
+sc7da887,travel,master,"الدفعات والأقساط وشروط التعاقد","",C,"module travel is outside contracting scope (decision 9)",29,0,8,5
+s38ff765,education,master,"جداول الأقساط والتحصيل","",C,"module education is outside contracting scope (decision 9)",18,0,6,4
+s7122628,education,document,"إلغاء عقد دورة تدريبية","",C,"module education is outside contracting scope (decision 9)",15,0,11,0
+s660ed98,education,settings,"توجيهات مستندات التعليم","",C,"module education is outside contracting scope (decision 9)",9,0,0,0
+saed7596,mobile,master,"تطبيق نما للهواتف المحمولة","",B,"simple master without legacy logic",17,0,7,0
+s133a867,mobile,master,"تطبيق طوابير الخدمة","",B,"simple master without legacy logic",13,0,7,0
+sc00192b,gov,master,"الربط مع خدمة التزام","",B,"simple master without legacy logic",17,0,6,0
+s33cfd49,ai,master,"خادم MCP لنظام نما","",B,"simple master without legacy logic",34,0,6,0
