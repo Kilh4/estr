@@ -28,6 +28,22 @@ public sealed class DatabaseFixture : IAsyncLifetime
     private PostgresFixture? pg;
     private WebApplicationFactory<Program>? api;
 
+    /// <summary>
+    /// The test host must not depend on the machine it runs on. Every option that production reads from the environment
+    /// (the owner's dev API sets Estr__Audit__AnchorDirectory and Estr__Audit__AnchorKeyFile as user variables) is set here
+    /// explicitly; a test that needs anchoring sets its own values after calling this.
+    /// </summary>
+    public static void ConfigureHermetic(IWebHostBuilder builder, string appConnectionString)
+    {
+        builder.UseSetting("ConnectionStrings:App", appConnectionString);
+        builder.UseSetting("Estr:Outbox:Worker", "false");
+        builder.UseSetting("Estr:Audit:Worker", "false");
+        builder.UseSetting("Estr:Identity:Pbkdf2Iterations", TestIterations);
+        builder.UseSetting("Estr:Audit:AnchorDirectory", string.Empty);
+        builder.UseSetting("Estr:Audit:AnchorKeyFile", string.Empty);
+        builder.UseEnvironment("Testing");
+    }
+
     public PostgresFixture Pg => pg ?? throw new InvalidOperationException("fixture not initialised");
 
     public WebApplicationFactory<Program> Api => api ?? throw new InvalidOperationException("fixture not initialised");
@@ -136,13 +152,10 @@ public sealed class DatabaseFixture : IAsyncLifetime
     public async ValueTask InitializeAsync()
     {
         pg = await PostgresFixture.CreateAsync(TestContext.Current.CancellationToken);
+        TestContext.Current.SendDiagnosticMessage($"[estr-tests] integration database on PostgreSQL server mode: {pg.ServerMode}");
         api = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
         {
-            b.UseSetting("ConnectionStrings:App", pg.AppConnectionString);
-            b.UseSetting("Estr:Outbox:Worker", "false");
-            b.UseSetting("Estr:Audit:Worker", "false");
-            b.UseSetting("Estr:Identity:Pbkdf2Iterations", TestIterations);
-            b.UseEnvironment("Testing");
+            DatabaseFixture.ConfigureHermetic(b, pg.AppConnectionString);
         });
     }
 

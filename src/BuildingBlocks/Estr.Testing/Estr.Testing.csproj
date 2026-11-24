@@ -3,6 +3,7 @@
   <ItemGroup>
     <PackageReference Include="Npgsql" />
     <PackageReference Include="YamlDotNet" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
     <ProjectReference Include="..\Estr.Persistence\Estr.Persistence.csproj" />
   </ItemGroup>
 </Project>

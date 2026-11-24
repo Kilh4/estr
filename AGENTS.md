@@ -45,7 +45,7 @@ Visual identity: every screen follows `docs/design/identity.md` and the tokens i
 
 ```
 dotnet build Estr.sln -warnaserror
-dotnet test --project tests/Estr.IntegrationTests   # real PostgreSQL: ESTR_TEST_PG / ESTR_TEST_PG_PASSWORD (see eng/dev.ps1)
+dotnet test --project tests/Estr.IntegrationTests   # real PostgreSQL 18 in a Testcontainers container (start Docker Desktop); external server only with ESTR_TEST_PG_EXTERNAL=1 + ESTR_TEST_PG / ESTR_TEST_PG_PASSWORD
 dotnet test --project tests/Estr.GoldenTests        # golden cases against the real system
 dotnet test --project tests/Estr.ArchitectureTests  # fitness functions FF-01..04, FF-17
 dotnet run --project src/Hosts/Estr.Migrator -- verify

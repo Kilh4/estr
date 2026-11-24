@@ -1,12 +1,12 @@
 ﻿# Developer commands on Windows. Every run writes its full output to artifacts/logs/<command>.log.
 #   pwsh eng/dev.ps1 build        dotnet build Estr.sln -warnaserror
-#   pwsh eng/dev.ps1 test         architecture + integration tests (real PostgreSQL), then golden tests
+#   pwsh eng/dev.ps1 test         unit, architecture and integration tests (real PostgreSQL 18 in a Testcontainers container; start Docker Desktop), then golden tests
 #   pwsh eng/dev.ps1 test-arch | test-int | test-golden
 #   pwsh eng/dev.ps1 db-setup     create estr_dev, the application role, and the tenant "shabeel" (host shabeel.localhost)
 #   pwsh eng/dev.ps1 api          run the API on http://localhost:5080
 #   pwsh eng/dev.ps1 desktop      run the WPF program against the local API
 # Passwords are read from user environment variables, never from files:
-#   ESTR_DEV_PG_SUPERPASSWORD     the local PostgreSQL superuser password (set by the installer step)
+#   ESTR_DEV_PG_SUPERPASSWORD     the local PostgreSQL superuser password (set by the installer step); tests use it only with ESTR_TEST_PG_EXTERNAL=1
 #   ESTR_APP_DB_PASSWORD          the application role password (created by db-setup if missing)
 #   ESTR_DEV_ADMIN_PASSWORD       the dev user 'admin' of tenant shabeel (created by db-setup if missing)
 param([Parameter(Mandatory = $true)][string]$Command)

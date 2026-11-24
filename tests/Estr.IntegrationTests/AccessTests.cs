@@ -3,7 +3,6 @@ using System.Net.Http.Headers;
 using Estr.ApiClient;
 using Estr.Persistence;
 using Estr.Testing;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
@@ -303,11 +302,7 @@ public sealed class AccessTests(DatabaseFixture fx)
         var clock = new MutableTimeProvider(TimeProvider.System.GetUtcNow());
         await using var api = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
         {
-            b.UseSetting("ConnectionStrings:App", fx.Pg.AppConnectionString);
-            b.UseSetting("Estr:Outbox:Worker", "false");
-            b.UseSetting("Estr:Audit:Worker", "false");
-            b.UseSetting("Estr:Identity:Pbkdf2Iterations", DatabaseFixture.TestIterations);
-            b.UseEnvironment("Testing");
+            DatabaseFixture.ConfigureHermetic(b, fx.Pg.AppConnectionString);
             b.ConfigureTestServices(s => s.AddSingleton<TimeProvider>(clock));
         });
         HttpClient Http() => api.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri($"http://{host}/") });

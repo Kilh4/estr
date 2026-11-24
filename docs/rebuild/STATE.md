@@ -32,6 +32,44 @@
   **لم يُختبر:** تشغيل برنامج ويندوز بعد تغيير الخطوط والألوان (البناء نجح، والنافذة لم تُفتح)، والدخان من برنامج ويندوز للشرائح 11 إلى 15.
 - ملاحظة مفتوحة: عند تشغيل الخادم على جهاز المالك صباح 2026-11-24 كتب `AuditIntegrityWorker`: `Audit integrity FAILED for tenant shabeel: 1 finding(s)`. لم يُحقَّق فيها بعد.
 
+### الخطوة 1 على جهاز المالك (2026-11-24، ويندوز 11، .NET SDK 10.0.404، PostgreSQL 18)
+
+| الأمر | النتيجة الفعلية |
+| --- | --- |
+| `dotnet build Estr.sln -warnaserror` | `Build succeeded. 0 Warning(s) 0 Error(s)` |
+| `dotnet test --no-build --project tests/Estr.UnitTests` | `total: 103 failed: 0 succeeded: 103` |
+| `dotnet test --no-build --project tests/Estr.ArchitectureTests` | `total: 34 failed: 0 succeeded: 34` |
+| `dotnet test --no-build --project tests/Estr.IntegrationTests` (قبل الإصلاح) | `total: 105 failed: 1 succeeded: 104`: `AuditTests.A_check_on_request_verifies_the_chain_and_is_itself_recorded` عند `ok` |
+| `dotnet test --no-build --project tests/Estr.GoldenTests` | `total: 6 failed: 5 succeeded: 1` (لم يُبنَ) |
+
+- السبب: متغيرا المستخدم `Estr__Audit__AnchorDirectory` و`Estr__Audit__AnchorKeyFile` على الجهاز تسربا إلى خادم الاختبار، فاشتغل التثبيت. ملاحظة الفحص: `anchor/key: the anchor key file cannot be read: DirectoryNotFoundException`. وبحذف المتغيرين للعملية وحدها: `total: 1 failed: 0 succeeded: 1`.
+- الإصلاح في الاختبارات فقط: `DatabaseFixture.ConfigureHermetic` تستعمله المصانع الخمسة، ويضبط إعدادات التثبيت فارغة ما لم يطلبها الاختبار. لم يُغيَّر كود الإنتاج، ولم يُضعَف أي تأكيد.
+- بعد الإصلاح، والمتغيران ما زالا مضبوطين، أعاد المراجع المستقل التشغيل: البناء `0 Warning(s) 0 Error(s)` · التكامل `total: 105 failed: 0 succeeded: 105` · الوحدة `103/103` · اللياقة `34/34` · الذهبية `total: 6 failed: 5 succeeded: 1` (لم يُبنَ). الحكم: موافقة.
+- الخطوة 2 (وكيل Ruflo، وتحقق القائد من الصورة): `dotnet run --project src/Hosts/Estr.Api` ← `Now listening on: http://localhost:5080`، ثم `dotnet run --project src/Clients/Estr.Desktop` ← نافذة «فحص الاتصال بالخادم»، والدخول بـ`admin` يعرض «مرحبًا مدير النظام» وشجرة HQ. الخطوط من خطوط إستر المضمّنة لا Segoe UI، والأزرار بلون الكوبالت، والخلفية فاتحة، والاتجاه من اليمين لليسار. الخطوط الـ11 موجودة في `Estr.Desktop.g.resources`. **لم تطابق الهوية بعد:** رؤوس التبويب بنمط WPF الافتراضي، ولا شعار، ولا الهيكل المصمم (موثق في `identity.md` تحت «ما بقي»).
+- الخطوة 3 (قيد التحقيق عند إعادة تشغيل الجهاز): `GET /v1/audit/integrity/checks` ← آخر فحصين (17:53Z و05:52Z) `ok:false`، `anchoring:true`، `anchorsChecked:0`، وملاحظة واحدة `anchor/key: the anchor key file cannot be read: DirectoryNotFoundException`. السلسلة بلا ملاحظات (29 سطرًا، الرأس 29). المجلد `%LOCALAPPDATA%\Estr` غير موجود. لم يُعرف بعد: هل كُتبت أختام سابقًا ثم حُذفت؟ لا يُنشأ مفتاح جديد قبل قرار المالك.
+- الخطوة 3، النتيجة (وكيل Ruflo باحث، وتحقق القائد بنفسه): المفتاح والأختام **لم تُحذف**. أنشأها `db-setup` في 2026-11-17 من داخل تطبيق Claude Desktop (حزمة MSIX)، فحوّل ويندوز الكتابة إلى `%LOCALAPPDATA%\Packages\AnthropicPBC.Claude_fnn82j28hfe8t\LocalCache\Local\Estr`. فيه `audit-anchor-key.pem` و`.pub.pem` وختما shabeel عند السطرين 21 و26. أي عملية عادية (الخادم) تبحث في `%LOCALAPPDATA%\Estr` فلا تجده، ومن هنا `DirectoryNotFoundException`. `artifacts/logs/db-setup.log` في 2026-11-18: `verify: ok (migrations, RLS, audit chains, invariants, anchors)`. السلسلة بلا ملاحظات حتى الرأس 35. لم يُشغَّل `verify` مع الأختام اليوم (لا كلمة مرور postgres لدى الوكيل). قرار المالك: نسخ المجلد إلى المسار الحقيقي.
+- الخطوة 3، المعالجة (وكيل Ruflo `step3-remediator`): `Copy-Item -Recurse` من مجلد الحزمة إلى `C:\Users\bdalm\AppData\Local\Estr`، وبصمات SHA-256 للملفات الأربعة متطابقة، والأصل لم يُمس. بعد إعادة تشغيل الخادم، `POST v1/audit/integrity/checks` ← `ok:true, anchoring:true, anchorsChecked:3, findings:[]`. فحص العامل عند الإقلاع راجع الختمين 21 و26، ثم كتب ختمًا جديدًا عند السطر 35. `Estr.Migrator verify --anchors … --anchor-key …pub.pem` ← `exit 1`: `FAIL migration t_shabeel:0011_workflow_zero_amount.sql: not applied`، ولا ملاحظة على الأختام أو السلسلة. الترحيل 0011 من التزام Codex `dd3b128` الذي لم يُراجع بعد (الخطوة 6)، فلا يُطبَّق على `estr_dev` قبل مراجعته.
+- الخطوة 3، المراجعة المستقلة (`step3-reviewer`، لم يحقق ولم يعالج): **موافقة**. أعاد التحقق بنفسه:
+  - البصمات متطابقة، والمصدر 4 ملفات والمجلد الحقيقي 5.
+  - الأختام 21 و26 و35 كلها بالمفتاح `cfaec1df6692ded0`.
+  - `POST v1/audit/integrity/checks` ← `ok:true, linesChecked:40, anchorsChecked:3, findings:[]`.
+  - تحذيران:
+    1. السطور 27 إلى 35 لم يكن لها ختم خارجي قبل الختم 35. لو أُعيدت كتابتها باتساق بصلاحية مدير القاعدة لما كُشفت، والختم 35 يثبّت حالتها الحالية. لا دليل على تلاعب.
+    2. سبب تحويل MSIX مدعوم بقوة لكنه غير مثبت مباشرة. القاعدة: لا يُشغَّل `db-setup` من داخل تطبيق Claude Desktop.
+  - ملاحظات: نسخة ثانية من المفتاح الخاص في مجلد الحزمة (يقرر المالك حذفها)؛ الأختام على الجهاز نفسه مقبولة للتطوير فقط (ADR-020)؛ في `dd3b128` ملف `.pyc` محفوظ بالخطأ.
+- الخطوة 4، Testcontainers (بموافقة المالك 2026-11-24؛ الكاتب `step4-testcontainers`، والمراجع `step4-reviewer` لم يكتب الكود):
+  - الحزمة: `Testcontainers.PostgreSql 4.17.0` للاختبار فقط، في `Estr.Testing`، ولا يشير إليها أي مشروع إنتاجي. **سبب الإضافة:** كل تشغيل لاختبارات التكامل يرفع حاوية `postgres:18` جديدة (منفذ وكلمة مرور عشوائيان، وتُحذف في النهاية، وRyuk احتياطًا)، فتعمل الاختبارات على PostgreSQL حقيقي دون الاعتماد على خادم المطوّر المحلي (قاعدة المالك).
+  - الوضع الخارجي فقط بـ`ESTR_TEST_PG_EXTERNAL=1`، وهو لمهمة ويندوز في CI التي لا تشغّل حاويات لينكس.
+  - `dotnet build Estr.sln -warnaserror` ← `0 Warning(s) 0 Error(s)`.
+  - `dotnet test --project tests/Estr.IntegrationTests --output Detailed` ← `[estr-tests] PostgreSQL mode: container; server_version 18.7 (Debian 18.7-1.pgdg13+5)` · `total: 106 failed: 0 succeeded: 106` (105 سابقة + `DatabaseModeTests`). بعده `docker ps -a` فارغ.
+  - الوضع الخارجي على الخادم المحلي ← `mode: external` · `106/106`.
+  - الوحدة `103/103` · اللياقة `34/34` · الذهبية `total: 6 failed: 5 succeeded: 1` (لم يُبنَ).
+  - Docker مطفأ فعلًا (`DockerCli.exe -Shutdown`) ← `total: 106 failed: 106`، و`grep -c "Start Docker Desktop"` = 106، فلا رجوع صامت. أُعيد تشغيل Docker ← `Hello from Docker!`.
+  - المراجعة الأولى طلبت تعديلين: الرسالة لم تظهر لأن `Build()` كان خارج `try`، وسطر الوضع لم يظهر في CI. أُصلحا وأُعيد فحصهما، والحكم: موافقة.
+  - **لم يُختبر:** CI على GitHub بهذا التغيير.
+- Docker: `winget install Docker.DockerDesktop` (4.100.1) ← `Successfully installed`؛ `wsl --install --no-distribution` بصلاحية المسؤول ← `exit 0`. بعده `wsl --status` قال إن المحاكاة الافتراضية غير مفعّلة؛ المالك يعيد تشغيل الجهاز. لم يُجرَّب Docker بعد.
+- دليل للخطوة 3: ملف المفتاح الذي يشير إليه المتغير ومجلده ومجلد التثبيت كلها غير موجودة (`Test-Path` = False)، والملاحظة الواحدة في التنبيه غالبًا هي نفسها. لم يُثبت بعد.
+
 ## مكان العمل
 
 | المجلد | ما فيه |

@@ -13,17 +13,7 @@ jobs:
   linux:
     name: linux (build, unit, fitness, integration on PostgreSQL 18)
     runs-on: ubuntu-24.04
-    services:
-      postgres:
-        image: postgres:18
-        env:
-          POSTGRES_PASSWORD: ci-only-not-a-secret
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
-    env:
-      ESTR_TEST_PG: Host=localhost;Port=5432;Username=postgres
-      ESTR_TEST_PG_PASSWORD: ci-only-not-a-secret
+    # Integration tests start their own postgres:18 container with Testcontainers (Docker is preinstalled on ubuntu runners).
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -34,8 +24,8 @@ jobs:
         run: dotnet test --no-build --project tests/Estr.UnitTests
       - name: Fitness functions
         run: dotnet test --no-build --project tests/Estr.ArchitectureTests
-      - name: Integration tests (real PostgreSQL)
-        run: dotnet test --no-build --project tests/Estr.IntegrationTests
+      - name: Integration tests (real PostgreSQL 18 in a Testcontainers container)
+        run: dotnet test --no-build --project tests/Estr.IntegrationTests --output Detailed
       - name: Golden cases (expected to fail until their slices are built)
         run: dotnet test --no-build --project tests/Estr.GoldenTests
         continue-on-error: true
@@ -53,6 +43,8 @@ jobs:
           $pw = [guid]::NewGuid().ToString('N')
           "ESTR_TEST_PG_PASSWORD=$pw" >> $env:GITHUB_ENV
           "ESTR_TEST_PG=Host=localhost;Port=5432;Username=postgres" >> $env:GITHUB_ENV
+          # GitHub's Windows runner cannot run Linux containers: use this native server, explicitly (the fixture logs the mode).
+          "ESTR_TEST_PG_EXTERNAL=1" >> $env:GITHUB_ENV
           choco install postgresql18 --params "/Password:$pw" -y --no-progress
       - name: Build (warnings are errors)
         run: dotnet build Estr.sln -warnaserror
@@ -60,8 +52,8 @@ jobs:
         run: dotnet test --no-build --project tests/Estr.UnitTests
       - name: Fitness functions
         run: dotnet test --no-build --project tests/Estr.ArchitectureTests
-      - name: Integration tests (real PostgreSQL)
-        run: dotnet test --no-build --project tests/Estr.IntegrationTests
+      - name: Integration tests (real PostgreSQL 18, external server mode)
+        run: dotnet test --no-build --project tests/Estr.IntegrationTests --output Detailed
 
   web:
     name: web (Angular lint, tests, build)

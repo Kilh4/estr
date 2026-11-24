@@ -5,7 +5,6 @@ using System.Text.Json;
 using Estr.ApiClient;
 using Estr.Persistence;
 using Estr.Platform.Audit.Infrastructure;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using static Estr.IntegrationTests.ApiCalls;
@@ -177,13 +176,9 @@ public sealed class AuditTests(DatabaseFixture fx)
 
         await using var api = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
         {
-            b.UseSetting("ConnectionStrings:App", fx.Pg.AppConnectionString);
-            b.UseSetting("Estr:Outbox:Worker", "false");
-            b.UseSetting("Estr:Audit:Worker", "false");
-            b.UseSetting("Estr:Identity:Pbkdf2Iterations", DatabaseFixture.TestIterations);
+            DatabaseFixture.ConfigureHermetic(b, fx.Pg.AppConnectionString);
             b.UseSetting("Estr:Audit:AnchorDirectory", Path.Combine(root, "anchors"));
             b.UseSetting("Estr:Audit:AnchorKeyFile", keyFile);
-            b.UseEnvironment("Testing");
         });
         try
         {
@@ -243,12 +238,9 @@ public sealed class AuditTests(DatabaseFixture fx)
 
         await using var api = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
         {
-            b.UseSetting("ConnectionStrings:App", fx.Pg.AppConnectionString);
-            b.UseSetting("Estr:Outbox:Worker", "false");
-            b.UseSetting("Estr:Audit:Worker", "false");
+            DatabaseFixture.ConfigureHermetic(b, fx.Pg.AppConnectionString);
             b.UseSetting("Estr:Audit:AnchorDirectory", Path.Combine(root, "anchors"));
             b.UseSetting("Estr:Audit:AnchorKeyFile", pubFile);
-            b.UseEnvironment("Testing");
         });
         try
         {

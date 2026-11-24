@@ -6,8 +6,8 @@ namespace Estr.Testing;
 
 /// <summary>
 /// A fresh PostgreSQL database and application role for one test run, migrated with the real migrator, with two tenants.
-/// Connection: ESTR_TEST_PG (default "Host=localhost;Port=5432;Username=postgres"); password from ESTR_TEST_PG_PASSWORD,
-/// then ESTR_DEV_PG_SUPERPASSWORD, then PGPASSWORD. Nothing is written to a file.
+/// The server comes from <see cref="PostgresServer"/>: a throwaway postgres:18 container by default, or the server named by
+/// ESTR_TEST_PG when ESTR_TEST_PG_EXTERNAL=1. Nothing is written to a file.
 /// </summary>
 public sealed class PostgresFixture : IAsyncDisposable
 {
@@ -32,6 +32,9 @@ public sealed class PostgresFixture : IAsyncDisposable
 
     public string Database { get; }
 
+    /// <summary>"container" (postgres:18 started by Testcontainers) or "external" (ESTR_TEST_PG_EXTERNAL=1).</summary>
+    public string ServerMode { get; private init; } = string.Empty;
+
     public string AppRole { get; }
 
     public string AdminConnectionString { get; }
@@ -51,15 +54,20 @@ public sealed class PostgresFixture : IAsyncDisposable
 
     public static async Task<PostgresFixture> CreateAsync(CancellationToken cancellationToken = default)
     {
-        var baseCs = new NpgsqlConnectionStringBuilder(Environment.GetEnvironmentVariable("ESTR_TEST_PG") ?? "Host=localhost;Port=5432;Username=postgres");
-        if (string.IsNullOrEmpty(baseCs.Password))
+        var host = await PostgresServer.AcquireAsync(cancellationToken);
+        try
         {
-            baseCs.Password = Environment.GetEnvironmentVariable("ESTR_TEST_PG_PASSWORD")
-                ?? Environment.GetEnvironmentVariable("ESTR_DEV_PG_SUPERPASSWORD")
-                ?? Environment.GetEnvironmentVariable("PGPASSWORD")
-                ?? throw new InvalidOperationException("Set ESTR_TEST_PG_PASSWORD (or PGPASSWORD) to the PostgreSQL test superuser password.");
+            return await CreateOnAsync(new NpgsqlConnectionStringBuilder(host.Superuser.ConnectionString), host.Mode, cancellationToken);
         }
+        catch
+        {
+            await PostgresServer.ReleaseAsync();
+            throw;
+        }
+    }
 
+    private static async Task<PostgresFixture> CreateOnAsync(NpgsqlConnectionStringBuilder baseCs, string mode, CancellationToken cancellationToken)
+    {
         var suffix = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(5));
         var database = "estr_t_" + suffix;
         var appRole = "estr_app_" + suffix;
@@ -91,7 +99,7 @@ public sealed class PostgresFixture : IAsyncDisposable
             await migrator.ApplyAsync(appRole, TextWriter.Null, cancellationToken);
             var shabeel = await migrator.CreateTenantAsync("shabeel", ShabeelHost, "شركة شبيل العربية للمقاولات المحدودة", appRole, TextWriter.Null, cancellationToken);
             var other = await migrator.CreateTenantAsync("other", OtherHost, "منشأة أخرى للاختبار", appRole, TextWriter.Null, cancellationToken);
-            return new PostgresFixture(server, database, appRole, adminCs, appCs, admin, app, shabeel, other);
+            return new PostgresFixture(server, database, appRole, adminCs, appCs, admin, app, shabeel, other) { ServerMode = mode };
         }
         catch
         {
@@ -128,5 +136,6 @@ public sealed class PostgresFixture : IAsyncDisposable
         }
 
         await server.DisposeAsync();
+        await PostgresServer.ReleaseAsync();
     }
 }
