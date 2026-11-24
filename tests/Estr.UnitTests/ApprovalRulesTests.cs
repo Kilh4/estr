@@ -96,6 +96,40 @@ public sealed class ApprovalRulesTests
         Assert.Null(ApprovalRules.Next(small, 1));
     }
 
+    private static readonly RouteStep Tier1 = new(1, "الأول", "approver", Sar(0m), Sar(5_000m));
+
+    private static readonly RouteStep Tier2 = new(2, "الثاني", "approver", Sar(5_000m), null);
+
+    [Fact]
+    public void An_amountless_request_passes_every_step_of_the_route_while_one_with_an_amount_still_skips_by_range()
+    {
+        // BR-WF17 (owner decision W2): no amount means all steps; BR-WF03 is unchanged for a request that has one.
+        Assert.Equal([StepStatus.Pending, StepStatus.Waiting], ApprovalRules.Plan([Tier1, Tier2], Sar(0m), "م").Select(p => p.Status));
+        Assert.Equal([StepStatus.Pending, StepStatus.Skipped], ApprovalRules.Plan([Tier1, Tier2], Sar(3_000m), "م").Select(p => p.Status));
+        Assert.Equal([StepStatus.Pending, StepStatus.Waiting], ApprovalRules.Plan([Tier1, Tier2], Sar(5_000m), "م").Select(p => p.Status));
+        Assert.Equal([StepStatus.Skipped, StepStatus.Pending], ApprovalRules.Plan([Tier1, Tier2], Sar(5_000.01m), "م").Select(p => p.Status));
+    }
+
+    [Fact]
+    public void An_amountless_request_is_planned_even_when_no_step_starts_at_zero_and_a_gap_still_refuses_a_request_with_an_amount()
+    {
+        var onlyBig = ApprovalRules.Plan([Director], Sar(0m), "م");
+        Assert.Equal([StepStatus.Pending], onlyBig.Select(p => p.Status));
+        Assert.True(ApprovalRules.StepApplies(Director, Sar(0m)));
+        Assert.False(ApprovalRules.StepApplies(Director, Sar(10m)));
+        Assert.Equal("workflow.no_applicable_step", Assert.Throws<DomainException>(() => ApprovalRules.Plan([Director], Sar(10m), "م")).Code);
+    }
+
+    [Fact]
+    public void A_zero_request_is_fully_approved_at_zero_by_every_step_and_never_partially()
+    {
+        var zero = Sar(0m);
+        var plan = ApprovalRules.Plan([Tier1, Tier2], zero, "م");
+        Assert.Equal(zero, ApprovalRules.ApprovedSoFar(plan, zero));
+        Assert.Equal("approved", ApprovalRules.ApprovedOutcome(zero, zero));
+        Assert.Equal("workflow.partial_amount", Assert.Throws<DomainException>(() => ApprovalRules.PartialAmount("0.50", zero)).Code);
+    }
+
     [Fact]
     public void An_amount_no_step_covers_is_refused_never_approved_silently()
     {

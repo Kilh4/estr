@@ -121,6 +121,29 @@ def header_total(lines: list[D]) -> D:
     """The header is the sum of the rounded lines, never the rounding of the unrounded sum."""
     return sum(lines, D("0.00"))
 
+# ---------- Approval workflow (BR-WF03, BR-WF17): which steps of a route a request passes ----------
+def step_applies(min_amount: D, max_amount, amount: D) -> bool:
+    """BR-WF03: a step applies from its minimum up to its maximum, both included (max None = no upper limit)."""
+    return amount >= min_amount and (max_amount is None or amount <= max_amount)
+
+def step_selection(steps: list[tuple[D, "D | None"]], amount: D) -> list[str]:
+    """BR-WF17: the plan of a request. An amountless (zero) request passes EVERY step; otherwise steps outside the amount are skipped.
+    The first step that applies is pending, the later ones wait. No step applying raises (never an automatic approval)."""
+    out, first = [], True
+    for lo, hi in steps:
+        if not (amount == 0 or step_applies(lo, hi, amount)):
+            out.append("skipped")
+        else:
+            out.append("pending" if first else "waiting")
+            first = False
+    if first:
+        raise ValueError("no_applicable_step")
+    return out
+
+def full_approval_amount(requested: D) -> D:
+    """BR-WF17: a full approval lets through exactly what was requested, so a zero request is approved at 0.00."""
+    return q2(requested)
+
 # ---------- ZATCA first-invoice PIH candidates ----------
 def pih_candidates():
     h = hashlib.sha256(b"0")

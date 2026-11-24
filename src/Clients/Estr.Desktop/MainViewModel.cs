@@ -80,7 +80,7 @@ public sealed record UnitChoice(Guid Id, string Title)
 public sealed record ApprovalRow(Guid Id, int? Step, string Title, string Detail, Guid DocumentId, string Status, string DocumentType = "")
 {
     public static ApprovalRow From(ApprovalSummary a) => new(
-        a.Id, a.PendingStep, $"{a.DocumentRef} — {a.Amount} ريال",
+        a.Id, a.PendingStep, $"{a.DocumentRef} — {a.Amount} {a.CurrencyName}",
         $"{a.DocumentTypeName} · {a.StatusName}{(a.PendingStepName is { } step ? $" · الخطوة: {step}" : string.Empty)} · أُرسل {a.RequestedAt.ToLocalTime():yyyy-MM-dd HH:mm}", a.DocumentId, a.Status, a.DocumentType);
 }
 
@@ -495,7 +495,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         foreach (var step in detail.Steps)
         {
             var actor = step.ActedBy is { } by ? " — " + by : string.Empty;
-            var amount = step.ApprovedAmount is { } approved ? $" — المبلغ المعتمد {approved} ريال" : string.Empty;
+            var amount = step.ApprovedAmount is { } approved ? $" — المبلغ المعتمد {approved} {detail.Request.CurrencyName}" : string.Empty;
             var comment = string.IsNullOrEmpty(step.Comment) ? string.Empty : " — " + step.Comment;
             lines.Add($"{step.No}. {step.Name} ({step.RoleName}، {step.Range}): {step.StatusName}{actor}{amount}{comment}");
         }

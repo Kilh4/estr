@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 const screen = JSON.parse(readFileSync(new URL('../../contracts/screens/workflow.decision.screen.json', import.meta.url)));
 const request = {
   id: 'd0f3db15-417d-418c-92a5-a7b76ce27fe0', documentRef: 'REQ-001', documentTypeName: 'طلب اعتماد',
-  amount: '100.00', requestedAt: '2026-01-01T10:00:00Z', statusName: 'بانتظار الاعتماد', pendingStep: 2, pendingStepName: 'مراجعة مدير المشروع'
+  amount: '100.00', currency: 'SAR', currencyName: 'ريال', requestedAt: '2026-01-01T10:00:00Z', statusName: 'بانتظار الاعتماد', pendingStep: 2, pendingStepName: 'مراجعة مدير المشروع'
 };
 const detail = { request, youCanDecide: true, approvedAmount: null, steps: [], notes: [] };
 

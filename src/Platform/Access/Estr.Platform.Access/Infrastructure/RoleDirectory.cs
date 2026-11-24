@@ -31,6 +31,23 @@ public sealed class RoleDirectory(TimeProvider clock) : IRoleDirectory
     public Task<IReadOnlyList<Guid>> HoldersAsync(IUnitOfWork unit, string roleCode, Guid orgUnitId, CancellationToken cancellationToken) =>
         HoldersAsync(unit, roleCode, orgUnitId, null, cancellationToken);
 
+    public async Task<IReadOnlyList<RoleGrant>> HeldAsync(IUnitOfWork unit, Guid userId, CancellationToken cancellationToken)
+    {
+        var s = (INpgsqlTransactionScope)unit;
+        await using var cmd = s.Command($"SELECT DISTINCT a.role_code, a.unit_id FROM role_assignments a WHERE a.tenant_id = @t AND a.user_id = @user AND {Live} ORDER BY a.role_code, a.unit_id");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("user", userId);
+        cmd.Parameters.AddWithValue("now", clock.GetUtcNow().UtcDateTime);
+        await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+        var list = new List<RoleGrant>();
+        while (await r.ReadAsync(cancellationToken))
+        {
+            list.Add(new RoleGrant(r.GetString(0), r.GetGuid(1)));
+        }
+
+        return list;
+    }
+
     private async Task<IReadOnlyList<Guid>> HoldersAsync(IUnitOfWork unit, string roleCode, Guid orgUnitId, Guid? onlyUser, CancellationToken cancellationToken)
     {
         var s = (INpgsqlTransactionScope)unit;

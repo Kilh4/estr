@@ -1,6 +1,11 @@
 using System.Net;
 using System.Text.Json;
+using Estr.Application;
 using Estr.Persistence;
+using Estr.Platform.Access.Contracts;
+using Estr.Platform.Workflow.Application;
+using Estr.Web;
+using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
 using static Estr.IntegrationTests.ApiCalls;
 
@@ -193,7 +198,7 @@ public sealed class WorkflowTests(DatabaseFixture fx)
         Assert.Equal(2, (await SendAsync(requester, HttpMethod.Get, $"v1/workflow/requests/{after}")).Body.GetProperty("steps").GetArrayLength());
 
         Assert.Equal("workflow.no_change", (await SendAsync(w.Admin, HttpMethod.Post, $"v1/workflow/routes/{route}/versions",
-            new { steps = new[] { Step("مدير", "0"), Step("مالي", "10000") } })).Code);
+            new { steps = new[] { Step("مدير", "0"), Step("مالي", "10000") }, note = "بلا تغيير" })).Code);
         Assert.Equal("workflow.role_cannot_decide", (await SendAsync(w.Admin, HttpMethod.Post, $"v1/workflow/routes/{route}/versions",
             new { steps = new[] { Step("هيكل", "0", role: "structure_manager") } })).Code);
         Assert.Equal("workflow.route_exists", (await DefineAsync(w, w.Root, Step("مكرر", "0"))).Code);
@@ -238,6 +243,140 @@ public sealed class WorkflowTests(DatabaseFixture fx)
         Assert.Equal(PostgresErrorCodes.InsufficientPrivilege, await AppSqlStateAsync(w.Tenant, $"DELETE FROM approval_requests WHERE id = '{id}'"));
         Assert.Equal(PostgresErrorCodes.InsufficientPrivilege, await AppSqlStateAsync(w.Tenant, $"UPDATE approval_requests SET amount = 1 WHERE id = '{id}'"));
         Assert.Empty(await fx.Pg.Migrator.VerifyInvariantsAsync(w.Tenant.Schema, Ct));
+    }
+
+    [Fact]
+    public async Task An_empty_revision_reason_is_refused_first_and_writes_no_version()
+    {
+        var w = await WorldAsync();
+        var route = (await DefineAsync(w, w.Root, Step("مدير", "0"))).Body.GetProperty("route").GetProperty("id").GetGuid();
+        var changed = new { steps = new[] { Step("مدير", "0"), Step("مالي", "10000") } };
+        Assert.Equal("workflow.revision_reason_required", (await SendAsync(w.Admin, HttpMethod.Post, $"v1/workflow/routes/{route}/versions", changed)).Code);
+        Assert.Equal("workflow.revision_reason_required", (await SendAsync(w.Admin, HttpMethod.Post, $"v1/workflow/routes/{route}/versions", new { changed.steps, note = "   " })).Code);
+        // Refused before any comparison: the same steps with no reason ask for the reason, not for a change.
+        Assert.Equal("workflow.revision_reason_required", (await SendAsync(w.Admin, HttpMethod.Post, $"v1/workflow/routes/{route}/versions", new { steps = new[] { Step("مدير", "0") } })).Code);
+        Assert.Single((await SendAsync(w.Admin, HttpMethod.Get, $"v1/workflow/routes/{route}")).Body.GetProperty("versions").EnumerateArray());
+        Assert.Equal(HttpStatusCode.Created, (await SendAsync(w.Admin, HttpMethod.Post, $"v1/workflow/routes/{route}/versions", new { changed.steps, note = "طلب المالية" })).Status);
+    }
+
+    private static JsonElement Approval(ApiAnswer sent)
+    {
+        Assert.Equal(HttpStatusCode.Created, sent.Status);
+        return sent.Body.GetProperty("approval");
+    }
+
+    [Fact]
+    public async Task A_request_with_no_amount_passes_every_step_while_one_with_an_amount_follows_the_ranges()
+    {
+        var w = await WorldAsync();
+        Assert.Equal(HttpStatusCode.Created, (await DefineAsync(w, w.Root, Step("الأول", "0", "5000"), Step("الثاني", "5000"))).Status);
+        using var requester = await UserAsync(w, "reqx", ("requester", w.Project));
+        Assert.Equal(["pending", "waiting"], StepStates(Approval(await SendAsync(requester, HttpMethod.Post, "v1/workflow/general-requests", new { unitId = w.Project, subject = "مذكرة", details = "بلا مبلغ" }))));
+        Assert.Equal(["pending", "waiting"], StepStates(Approval(await RequestAsync(requester, w.Project, "0"))));
+        Assert.Equal(["pending", "skipped"], StepStates(Approval(await RequestAsync(requester, w.Project, "3000"))));
+        Assert.Equal(["pending", "waiting"], StepStates(Approval(await RequestAsync(requester, w.Project, "5000"))));
+        Assert.Equal(["skipped", "pending"], StepStates(Approval(await RequestAsync(requester, w.Project, "5000.01"))));
+
+        var preview = (await SendAsync(requester, HttpMethod.Get, $"v1/workflow/preview?documentType={General}&unitId={w.Project}")).Body;
+        Assert.True(preview.GetProperty("canSend").GetBoolean());
+        Assert.Equal([true, true], preview.GetProperty("steps").EnumerateArray().Select(s => s.GetProperty("applies").GetBoolean()).ToList());
+    }
+
+    [Fact]
+    public async Task A_zero_amount_request_is_approved_in_full_at_zero_by_every_step_and_the_database_agrees()
+    {
+        var w = await WorldAsync();
+        await DefineAsync(w, w.Root, Step("مدير", "0", "5000"), Step("مالي", "5000"));
+        using var requester = await UserAsync(w, "reqx", ("requester", w.Project));
+        using var manager = await UserAsync(w, "mgrx", ("approver", w.Project));
+        using var finance = await UserAsync(w, "finx", ("approver", w.Root));
+        var sent = await SendAsync(requester, HttpMethod.Post, "v1/workflow/general-requests", new { unitId = w.Project, subject = "مذكرة داخلية", details = "بلا مبلغ" });
+        var id = ApprovalId(sent);
+
+        Assert.Equal("workflow.partial_amount", (await SendAsync(manager, HttpMethod.Post, $"v1/workflow/requests/{id}/decisions", new { decision = "approve_partial", comment = "جزء", approvedAmount = "0.50" })).Code);
+        var first = await DecideAsync(manager, id, "approve", "موافق");
+        Assert.Equal(["approved", "pending"], StepStates(first.Body));
+        Assert.Equal("0.00", first.Body.GetProperty("steps")[0].GetProperty("approvedAmount").GetString());
+        var done = await DecideAsync(finance, id, "approve");
+        Assert.Equal(("approved", "0.00"), (Status(done.Body), done.Body.GetProperty("approvedAmount").GetString()));
+        Assert.Equal(["approved", "approved"], StepStates(done.Body));
+
+        await using (var rows = fx.Pg.Admin.CreateCommand($"SELECT count(*) FROM {w.Tenant.Schema}.approval_request_steps WHERE request_id = '{id}' AND status = 'approved' AND approved_amount = 0"))
+        {
+            Assert.Equal(2L, await rows.ExecuteScalarAsync(Ct));
+        }
+
+        Assert.Empty(await fx.Pg.Migrator.VerifyInvariantsAsync(w.Tenant.Schema, Ct));
+        // The 0011 trigger still holds: a zero approved amount on a request that has an amount is refused by the database.
+        var priced = ApprovalId(await RequestAsync(requester, w.Project, "300"));
+        Assert.Equal(PostgresErrorCodes.CheckViolation, await AppSqlStateAsync(w.Tenant, $"UPDATE approval_request_steps SET approved_amount = 0 WHERE request_id = '{priced}' AND step_no = 1"));
+    }
+
+    [Fact]
+    public async Task The_inbox_filters_by_role_and_place_in_the_query_and_pages_correctly_among_many_requests_elsewhere()
+    {
+        var w = await WorldAsync();
+        await DefineAsync(w, w.Root, Step("مدير", "0"));
+        using var requester = await UserAsync(w, "reqx", ("requester", w.Root));
+        var mine = new List<Guid>();
+        var elsewhere = new List<Guid>();
+        for (var i = 0; i < 18; i++)
+        {
+            var inProject = i % 4 == 0;
+            var id = ApprovalId(await RequestAsync(requester, inProject ? w.Project : w.Directorate, "10", $"طلب {i}"));
+            (inProject ? mine : elsewhere).Add(id);
+        }
+
+        using var manager = await UserAsync(w, "mgrx", ("approver", w.Project));
+        using var finance = await UserAsync(w, "finx", ("approver", w.Root));
+        using var beside = await UserAsync(w, "eastx", ("approver", w.Directorate));
+        using var outsider = await UserAsync(w, "outx", ("requester", w.Project));
+        Assert.Equal(mine, await InboxAsync(manager));
+        Assert.Equal(elsewhere, await InboxAsync(beside));
+        Assert.Equal(mine.Concat(elsewhere).Order().ToList(), (await InboxAsync(finance)).Order().ToList());
+        Assert.Empty(await InboxAsync(outsider));
+
+        var store = fx.Api.Services.GetRequiredService<IWorkflowStore>();
+        var units = fx.Api.Services.GetRequiredService<IUnitOfWorkFactory>();
+        await using var unit = await units.BeginAsync(new HttpCommandContext(w.Tenant.Id, "system:test", null, "corr-inbox"), Ct);
+        var seen = new List<Guid>();
+        RequestRow? after = null;
+        var pages = 0;
+        while (true)
+        {
+            var page = await store.OpenRequestsAsync(unit, Guid.NewGuid(), [new RoleGrant("approver", w.Project)], after, 2, Ct);
+            pages++;
+            seen.AddRange(page.Select(r => r.Request.Id));
+            if (page.Count < 2)
+            {
+                break;
+            }
+
+            after = page[^1].Request;
+        }
+
+        Assert.Equal(mine, seen);
+        Assert.Equal(3, pages);
+        var wrongRole = await store.OpenRequestsAsync(unit, Guid.NewGuid(), [new RoleGrant("requester", w.Project), new RoleGrant("approver", w.Directorate)], null, 50, Ct);
+        Assert.Equal(elsewhere, wrongRole.Select(r => r.Request.Id).ToList());
+        Assert.Empty(await store.OpenRequestsAsync(unit, Guid.NewGuid(), [], null, 50, Ct));
+    }
+
+    [Fact]
+    public async Task Amount_views_carry_the_currency_code_and_its_arabic_name_for_the_clients()
+    {
+        var w = await WorldAsync();
+        var defined = await DefineAsync(w, w.Root, Step("مدير", "0", "5000"));
+        var step = defined.Body.GetProperty("versions")[0].GetProperty("steps")[0];
+        Assert.Equal(("SAR", "ريال", "من 0.00 إلى 5000.00 ريال"), (step.GetProperty("currency").GetString(), step.GetProperty("currencyName").GetString(), step.GetProperty("range").GetString()));
+        using var requester = await UserAsync(w, "reqx", ("requester", w.Project));
+        using var manager = await UserAsync(w, "mgrx", ("approver", w.Project));
+        var sent = await RequestAsync(requester, w.Project, "300");
+        Assert.Equal(("SAR", "ريال"), (sent.Body.GetProperty("currency").GetString(), sent.Body.GetProperty("currencyName").GetString()));
+        var summary = sent.Body.GetProperty("approval").GetProperty("request");
+        Assert.Equal(("SAR", "ريال"), (summary.GetProperty("currency").GetString(), summary.GetProperty("currencyName").GetString()));
+        var inbox = (await SendAsync(manager, HttpMethod.Get, "v1/workflow/inbox")).Body.GetProperty("requests")[0];
+        Assert.Equal(("SAR", "ريال"), (inbox.GetProperty("currency").GetString(), inbox.GetProperty("currencyName").GetString()));
     }
 
     /// <summary>The SQLSTATE the application role gets for the statement, acting as 'system' so RLS shows every row; null if it ran.</summary>

@@ -44,8 +44,8 @@
           <span class="status">{{ record.request.statusName }}</span>
           <h2>{{ record.request.documentRef }}</h2>
           <p>{{ record.request.documentTypeName }} · {{ date(record.request.requestedAt) }}</p>
-          <dl><dt>المبلغ المطلوب</dt><dd><bdi>{{ record.request.amount }}</bdi> ر.س.</dd>
-            @if (record.approvedAmount !== null) { <dt>المبلغ المعتمد</dt><dd><bdi>{{ record.approvedAmount }}</bdi> ر.س.</dd> }
+          <dl><dt>المبلغ المطلوب</dt><dd><bdi>{{ record.request.amount }}</bdi> {{ record.request.currencyName }}</dd>
+            @if (record.approvedAmount !== null) { <dt>المبلغ المعتمد</dt><dd><bdi>{{ record.approvedAmount }}</bdi> {{ record.request.currencyName }}</dd> }
           </dl>
           <h3>مسار الاعتماد</h3>
           <ol class="steps">

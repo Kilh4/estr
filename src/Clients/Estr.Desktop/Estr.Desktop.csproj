@@ -9,7 +9,6 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
-    <InternalsVisibleTo Include="Estr.Desktop.UiTests" />
     <ProjectReference Include="..\Estr.ApiClient\Estr.ApiClient.csproj" />
   </ItemGroup>
   <ItemGroup>

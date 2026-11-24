@@ -163,6 +163,27 @@ def check_line_total(case: dict) -> list[str]:
     return errors
 
 
+def check_amountless_routing(case: dict) -> list[str]:
+    """BR-WF17: step selection by amount (zero = all steps) and the approved amount of a full approval."""
+    g = _given(case)
+    steps = [(D(x["min"]), None if x.get("max") is None else D(x["max"])) for x in g["route"]["steps"]]
+    saved, errors = _saved(case), []
+    for c in case["then"]:
+        amount = D(saved[c["with"]["request"].lstrip("$")]["amount"])
+        computed = {"plan_at_submission": ref.step_selection(steps, amount)}
+        if "approved_amount_after_full_approval" in c["expect"]:
+            computed["approved_amount_after_full_approval"] = str(ref.full_approval_amount(amount))
+        errors += _diff(computed, c["expect"])
+    for r in case.get("refusals", []):
+        try:
+            ref.step_selection(steps, D(r["with"]["amount"]))
+            errors.append(f"refusal {r['with']['amount']}: the reference accepted it")
+        except ValueError as e:
+            if str(e) != r["expect_error"]["code"].split(".")[-1]:
+                errors.append(f"refusal {r['with']['amount']}: computed {e}, case {r['expect_error']['code']}")
+    return errors
+
+
 def _diff(computed: dict, expected: dict) -> list[str]:
     errors = [f"{k}: computed {computed.get(k)}, case {v}" for k, v in expected.items() if computed.get(k) != v]
     errors += [f"{k}: computed but missing from case" for k in computed if k not in expected]
@@ -178,6 +199,7 @@ CHECKS = {
     "BR-MNY02": check_quantity,
     "BR-MNY03": check_unit_price,
     "BR-MNY04": check_line_total,
+    "BR-WF17": check_amountless_routing,
 }
 
 

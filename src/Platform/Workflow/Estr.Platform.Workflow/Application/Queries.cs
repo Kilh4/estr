@@ -24,7 +24,8 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
             foreach (var s in v.Steps)
             {
                 steps.Add(new RouteStepView(s.No, s.Name, s.RoleCode, await RoleNameAsync(unit, s.RoleCode, roleNames, cancellationToken),
-                    ApprovalRules.AmountText(s.MinAmount), s.MaxAmount is { } m ? ApprovalRules.AmountText(m) : null, ApprovalRules.Range(s)));
+                    ApprovalRules.AmountText(s.MinAmount), s.MaxAmount is { } m ? ApprovalRules.AmountText(m) : null, ApprovalRules.Range(s),
+                    s.MinAmount.Currency.Code, ApprovalRules.CurrencyName(s.MinAmount.Currency)));
             }
 
             list.Add(new RouteVersionView(v.Version, v.EffectiveFrom, v.Note, v.CreatedBy, v.CreatedAt, v.Version == inForce, steps,
@@ -41,7 +42,8 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
 
     public async Task<RequestSummaryView> RequestSummaryAsync(IUnitOfWork unit, RequestRow r, PlannedStep? pending, CancellationToken cancellationToken) =>
         new(r.Id, r.DocumentType, await store.DocumentTypeNameAsync(unit, r.DocumentType, cancellationToken) ?? r.DocumentType, r.DocumentId, r.DocumentRef,
-            r.UnitId, ApprovalRules.AmountText(r.Amount), r.Status, WorkflowNames.RequestStatus(r.Status), r.RequestedAt, pending?.Step.No, pending?.Step.Name);
+            r.UnitId, ApprovalRules.AmountText(r.Amount), r.Status, WorkflowNames.RequestStatus(r.Status), r.RequestedAt, pending?.Step.No, pending?.Step.Name,
+            r.Amount.Currency.Code, ApprovalRules.CurrencyName(r.Amount.Currency));
 
     public async Task<RequestDetailView> RequestAsync(IUnitOfWork unit, ICommandContext context, Guid requestId, CancellationToken cancellationToken)
     {
@@ -86,7 +88,8 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
         var request = await store.LatestRequestAsync(unit, GeneralRequestCommands.DocumentType, id, cancellationToken)
             ?? throw new InvalidOperationException("A general request is always sent in the transaction that wrote it.");
         return new GeneralRequestView(row.Id, row.UnitId, row.Subject, row.Details, ApprovalRules.AmountText(row.Amount), row.CreatedAt,
-            await RequestAsync(unit, context, request.Id, cancellationToken));
+            await RequestAsync(unit, context, request.Id, cancellationToken),
+            row.Amount.Currency.Code, ApprovalRules.CurrencyName(row.Amount.Currency));
     }
 
     public async Task<ExceptionView> ExceptionAsync(IUnitOfWork unit, Guid id, CancellationToken cancellationToken)
@@ -116,7 +119,7 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
         Estr.Kernel.Money amount;
         try
         {
-            amount = ApprovalRules.Amount(amountText, "المبلغ");
+            amount = ApprovalRules.Amount(string.IsNullOrWhiteSpace(amountText) ? "0" : amountText, "المبلغ");
         }
         catch (Estr.Kernel.DomainException e)
         {
@@ -134,7 +137,7 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
         var soleApprovers = new HashSet<Guid>();
         foreach (var step in route.Steps)
         {
-            var applies = step.AppliesTo(amount);
+            var applies = ApprovalRules.StepApplies(step, amount);
             var approvers = new List<string>();
             if (applies)
             {
@@ -160,7 +163,7 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
 
         if (!steps.Any(s => s.Applies))
         {
-            problems.Add(new("workflow.no_applicable_step", $"لا خطوة في مسار «{route.Name}» تشمل مبلغ {ApprovalRules.AmountText(amount)} ريال."));
+            problems.Add(new("workflow.no_applicable_step", $"لا خطوة في مسار «{route.Name}» تشمل مبلغ {ApprovalRules.AmountText(amount)} {ApprovalRules.CurrencyName(amount.Currency)}."));
         }
 
         var canSend = steps.Any(s => s.Applies);
@@ -242,37 +245,18 @@ public sealed class WorkflowQueries(IUnitOfWorkFactory units, IWorkflowStore sto
             return list;
         }
 
+        // The role and place test runs in SQL (grants of the caller against each request's unit), so a user who holds the role on
+        // none of N open requests reads none of them, and every row of a page is an answer: no C# filtering, no skipped page.
         const int limit = 200;
-        RequestRow? after = null;
-        var coverage = new Dictionary<(Guid Unit, string Role), bool>();
-        while (list.Count < limit)
+        var grants = await roles.HeldAsync(unit, user, cancellationToken);
+        if (grants.Count == 0)
         {
-            var page = await store.OpenRequestsAsync(unit, user, after, limit, cancellationToken);
-            foreach (var (request, pending) in page)
-            {
-                var key = (request.UnitId, pending.Step.RoleCode);
-                if (!coverage.TryGetValue(key, out var holdsRole))
-                {
-                    holdsRole = await roles.HoldsRoleAsync(unit, user, key.RoleCode, key.UnitId, cancellationToken);
-                    coverage.Add(key, holdsRole);
-                }
+            return list;
+        }
 
-                if (holdsRole)
-                {
-                    list.Add(await views.RequestSummaryAsync(unit, request, pending, cancellationToken));
-                    if (list.Count == limit)
-                    {
-                        return list;
-                    }
-                }
-            }
-
-            if (page.Count < limit)
-            {
-                break;
-            }
-
-            after = page[^1].Request;
+        foreach (var (request, pending) in await store.OpenRequestsAsync(unit, user, grants, null, limit, cancellationToken))
+        {
+            list.Add(await views.RequestSummaryAsync(unit, request, pending, cancellationToken));
         }
 
         return list;

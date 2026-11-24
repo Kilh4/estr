@@ -38,10 +38,10 @@ public sealed record ChoiceItemInfo(
 
 public sealed record ChoiceListDetail(ChoiceListInfo List, DateOnly Day, IReadOnlyList<ChoiceItemInfo> Items);
 
-/// <summary>An approval request as lists show it (slice 13). Amount is SAR text.</summary>
+/// <summary>An approval request as lists show it (slice 13). Amount is text; <c>Currency</c> its ISO code, <c>CurrencyName</c> how to show it (the server names it once).</summary>
 public sealed record ApprovalSummary(
     Guid Id, string DocumentType, string DocumentTypeName, Guid DocumentId, string DocumentRef, Guid UnitId, string Amount, string Status,
-    string StatusName, DateTimeOffset RequestedAt, int? PendingStep, string? PendingStepName);
+    string StatusName, DateTimeOffset RequestedAt, int? PendingStep, string? PendingStepName, string Currency, string CurrencyName);
 
 public sealed record ApprovalStepInfo(int No, string Name, string RoleCode, string RoleName, string Range, string Status, string StatusName, string? ActedBy, DateTimeOffset? ActedAt, string Comment, string? ApprovedAmount = null);
 
@@ -60,7 +60,7 @@ public sealed record PreviewInfo(bool CanSend, string? RouteName, int? Version, 
 
 public sealed record ExceptionInfo(Guid Id, string Kind, string Title, string Detail, string? Owner, DateTimeOffset DueAt, bool Overdue, string Status, string SubjectType, Guid SubjectId, int? StepNo, DateTimeOffset RaisedAt, string? Resolution);
 
-public sealed record GeneralRequestInfo(Guid Id, Guid UnitId, string Subject, string Details, string Amount, DateTimeOffset CreatedAt, ApprovalDetail Approval);
+public sealed record GeneralRequestInfo(Guid Id, Guid UnitId, string Subject, string Details, string Amount, DateTimeOffset CreatedAt, ApprovalDetail Approval, string Currency, string CurrencyName);
 
 /// <summary>An error the server answered with: stable code and an Arabic message that says what to do.</summary>
 public sealed class EstrApiException(int status, string code, string message) : Exception(message)

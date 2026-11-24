@@ -5,7 +5,7 @@ interface BrowserSession { id: string; csrf: string }
 export interface User { displayName: string; sessionId: string }
 export interface Summary {
   id: string; documentRef: string; documentTypeName: string; statusName: string;
-  amount: string; requestedAt: string; pendingStep: number | null; pendingStepName: string | null;
+  amount: string; currency: string; currencyName: string; requestedAt: string; pendingStep: number | null; pendingStepName: string | null;
 }
 export interface Detail {
   request: Summary; youCanDecide: boolean; approvedAmount: string | null;

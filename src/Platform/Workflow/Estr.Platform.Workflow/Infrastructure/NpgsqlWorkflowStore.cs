@@ -1,6 +1,7 @@
 using Estr.Application;
 using Estr.Kernel;
 using Estr.Persistence;
+using Estr.Platform.Access.Contracts;
 using Estr.Platform.Workflow.Application;
 using Estr.Platform.Workflow.Domain;
 using Npgsql;
@@ -359,7 +360,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         return list;
     }
 
-    public async Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, Guid actor, RequestRow? after, int limit, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, Guid actor, IReadOnlyList<RoleGrant> grants, RequestRow? after, int limit, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
         await using var cmd = s.Command(
@@ -371,10 +372,15 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
               AND q.requested_by <> @actor
               AND NOT EXISTS (SELECT 1 FROM approval_request_steps previous WHERE previous.tenant_id = q.tenant_id
                               AND previous.request_id = q.id AND previous.status = 'approved' AND previous.acted_by = @actor)
+              AND EXISTS (SELECT 1 FROM unnest(@grant_roles::text[], @grant_units::uuid[]) AS g(role_code, unit_id)
+                          JOIN org_unit_paths p ON p.tenant_id = q.tenant_id AND p.ancestor_id = g.unit_id AND p.descendant_id = q.unit_id
+                          WHERE g.role_code = s.role_code)
               AND (@first OR (q.requested_at, q.id) > (@after_time, @after_id))
             ORDER BY q.requested_at, q.id
             LIMIT @limit
             """);
+        cmd.Parameters.Add(new NpgsqlParameter("grant_roles", NpgsqlDbType.Array | NpgsqlDbType.Text) { Value = grants.Select(g => g.RoleCode).ToArray() });
+        cmd.Parameters.Add(new NpgsqlParameter("grant_units", NpgsqlDbType.Array | NpgsqlDbType.Uuid) { Value = grants.Select(g => g.UnitId).ToArray() });
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("actor", actor);
         cmd.Parameters.AddWithValue("first", after is null);

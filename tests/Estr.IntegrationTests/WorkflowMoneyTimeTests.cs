@@ -3,6 +3,7 @@ using System.Net;
 using System.Text.Json;
 using Estr.Application;
 using Estr.Kernel;
+using Estr.Platform.Access.Contracts;
 using Estr.Platform.Workflow.Application;
 using Estr.Platform.Workflow.Contracts;
 using Estr.Platform.Workflow.Domain;
@@ -50,7 +51,7 @@ public sealed class WorkflowMoneyTimeTests(DatabaseFixture fx)
     {
         var w = await WorldAsync();
         Assert.Equal(HttpStatusCode.Created, (await DefineAsync(w, Step("صغير", "0", "1500.00"), Step("كبير", "1500.01"))).Status);
-        foreach (var (amount, expected) in new[] { ("0", "pending|skipped"), ("0.00", "pending|skipped"), ("1500", "pending|skipped"), ("1500.00", "pending|skipped"), ("1500.01", "skipped|pending") })
+        foreach (var (amount, expected) in new[] { ("0", "pending|waiting"), ("0.00", "pending|waiting"), ("1500", "pending|skipped"), ("1500.00", "pending|skipped"), ("1500.01", "skipped|pending") })
         {
             var sent = await RequestAsync(w.Admin, w.Root, amount);
             Assert.Equal(HttpStatusCode.Created, sent.Status);
@@ -211,7 +212,7 @@ public sealed class WorkflowMoneyTimeTests(DatabaseFixture fx)
         RequestRow? after = null;
         for (var page = 0; page < 5; page++)
         {
-            var rows = await store.OpenRequestsAsync(unit, Guid.NewGuid(), after, 2, Ct);
+            var rows = await store.OpenRequestsAsync(unit, Guid.NewGuid(), [new RoleGrant("approver", w.Root)], after, 2, Ct);
             seen.AddRange(rows.Select(r => r.Request.Id));
             if (rows.Count < 2)
             {

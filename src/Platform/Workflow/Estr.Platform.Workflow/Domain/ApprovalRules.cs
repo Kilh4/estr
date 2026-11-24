@@ -120,8 +120,20 @@ public static partial class ApprovalRules
     }
 
     /// <summary>
-    /// BR-WF03: the plan of a request. Steps outside the amount are skipped; the first that applies is pending, the rest wait.
-    /// No step applying is refused, never approved silently (ADR-approval-auto-and-postpone is still open).
+    /// BR-WF17 (owner decision W2, 2026-11-25): a request with no amount (zero) passes every step of the route. Nobody can say
+    /// which amount range an amountless request belongs to, so no step is skipped for it.
+    /// </summary>
+    public static bool StepApplies(RouteStep step, Money amount)
+    {
+        ArgumentNullException.ThrowIfNull(step);
+        ArgumentNullException.ThrowIfNull(amount);
+        return amount.IsZero || step.AppliesTo(amount);
+    }
+
+    /// <summary>
+    /// BR-WF03, BR-WF17: the plan of a request. For a request with an amount, steps outside it are skipped; for an amountless one,
+    /// none is. The first applying step is pending, the rest wait. No step applying is refused, never approved silently
+    /// (ADR-approval-auto-and-postpone is still open).
     /// </summary>
     public static IReadOnlyList<PlannedStep> Plan(IReadOnlyList<RouteStep> steps, Money amount, string routeName)
     {
@@ -130,7 +142,7 @@ public static partial class ApprovalRules
         var plan = new List<PlannedStep>(steps.Count);
         foreach (var step in steps.OrderBy(s => s.No))
         {
-            var status = !step.AppliesTo(amount) ? StepStatus.Skipped : first ? StepStatus.Pending : StepStatus.Waiting;
+            var status = !StepApplies(step, amount) ? StepStatus.Skipped : first ? StepStatus.Pending : StepStatus.Waiting;
             first &= status == StepStatus.Skipped;
             plan.Add(new PlannedStep(step, status, null, null, string.Empty));
         }
@@ -138,7 +150,7 @@ public static partial class ApprovalRules
         if (first)
         {
             throw new DomainException("workflow.no_applicable_step",
-                $"لا خطوة في مسار «{routeName}» تشمل مبلغ {AmountText(amount)} ريال، فلا يُرسل الطلب ولا يُعتمد آليًا. يصحح مسؤول المسارات حدود الخطوات.");
+                $"لا خطوة في مسار «{routeName}» تشمل مبلغ {AmountText(amount)} {CurrencyName(amount.Currency)}، فلا يُرسل الطلب ولا يُعتمد آليًا. يصحح مسؤول المسارات حدود الخطوات.");
         }
 
         return plan;
@@ -177,7 +189,7 @@ public static partial class ApprovalRules
         var amount = Amount(text, "المبلغ المعتمد جزئيًا");
         if (amount.IsZero || amount.IsNegative || amount >= soFar)
         {
-            throw new DomainException("workflow.partial_amount", $"الاعتماد الجزئي بمبلغ أكبر من صفر وأقل من {AmountText(soFar)} ريال. للمبلغ كله اختر «اعتماد».");
+            throw new DomainException("workflow.partial_amount", $"الاعتماد الجزئي بمبلغ أكبر من صفر وأقل من {AmountText(soFar)} {CurrencyName(soFar.Currency)}. للمبلغ كله اختر «اعتماد».");
         }
 
         return amount;
@@ -265,7 +277,14 @@ public static partial class ApprovalRules
     }
 
     public static string Range(RouteStep s) =>
-        s.MaxAmount is { } max ? $"من {AmountText(s.MinAmount)} إلى {AmountText(max)} ريال" : $"من {AmountText(s.MinAmount)} ريال فأكثر";
+        s.MaxAmount is { } max ? $"من {AmountText(s.MinAmount)} إلى {AmountText(max)} {CurrencyName(s.MinAmount.Currency)}" : $"من {AmountText(s.MinAmount)} {CurrencyName(s.MinAmount.Currency)} فأكثر";
+
+    /// <summary>The one place that names a currency in Arabic for views and messages; an unknown code shows as itself.</summary>
+    public static string CurrencyName(Currency currency)
+    {
+        ArgumentNullException.ThrowIfNull(currency);
+        return currency == Currency.Sar ? "ريال" : currency.Code;
+    }
 
     [GeneratedRegex(@"^[0-9]{1,15}(\.[0-9]{1,2})?$", RegexOptions.CultureInvariant)]
     private static partial Regex AmountPattern();

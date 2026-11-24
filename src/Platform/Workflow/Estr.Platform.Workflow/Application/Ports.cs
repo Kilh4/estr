@@ -1,5 +1,6 @@
 using Estr.Application;
 using Estr.Kernel;
+using Estr.Platform.Access.Contracts;
 using Estr.Platform.Workflow.Domain;
 
 namespace Estr.Platform.Workflow.Application;
@@ -85,8 +86,11 @@ public interface IWorkflowStore
 
     Task<IReadOnlyList<NoteRow>> NotesAsync(IUnitOfWork unit, Guid requestId, CancellationToken cancellationToken);
 
-    /// <summary>Open requests the caller can see (RLS), with their pending step, oldest first.</summary>
-    Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, Guid actor, RequestRow? after, int limit, CancellationToken cancellationToken);
+    /// <summary>
+    /// Open requests the caller can see (RLS) and may decide now, with their pending step, oldest first. The role and place test is in
+    /// the query: the pending step's role must be one of <paramref name="grants"/>, held at the request's unit or above it.
+    /// </summary>
+    Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, Guid actor, IReadOnlyList<RoleGrant> grants, RequestRow? after, int limit, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<RequestRow>> RequestsByAsync(IUnitOfWork unit, Guid requestedBy, int limit, CancellationToken cancellationToken);
 

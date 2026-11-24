@@ -37,6 +37,9 @@ public sealed record RoleCreatedV1(string RoleCode, IReadOnlyList<string> Permis
 /// <summary>A role as another module reads it: its name and the permissions it carries.</summary>
 public sealed record RoleRef(string Code, string Name, IReadOnlyList<string> Permissions);
 
+/// <summary>A live role assignment of a user: the role and the organization unit it is held at (it covers that unit and everything under it).</summary>
+public sealed record RoleGrant(string RoleCode, Guid UnitId);
+
 /// <summary>
 /// Who holds a role over a unit, for modules that route work to roles (Workflow). An assignment at a unit covers the unit
 /// and everything under it, the same rule as permissions. All reads run inside the caller's unit of work.
@@ -50,4 +53,10 @@ public interface IRoleDirectory
 
     /// <summary>The users who hold the role, live now, over the organization unit.</summary>
     Task<IReadOnlyList<Guid>> HoldersAsync(IUnitOfWork unit, string roleCode, Guid orgUnitId, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// The user's live assignments (role and unit), so a module can filter its own rows by "holds the role over the row's unit"
+    /// in its own SQL instead of asking once per row. The same live rule as <see cref="HoldsRoleAsync"/>.
+    /// </summary>
+    Task<IReadOnlyList<RoleGrant>> HeldAsync(IUnitOfWork unit, Guid userId, CancellationToken cancellationToken);
 }

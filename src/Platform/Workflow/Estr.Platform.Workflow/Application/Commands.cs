@@ -93,6 +93,11 @@ public sealed class RouteCommands(IUnitOfWorkFactory units, IWorkflowStore store
                 throw new DomainException("workflow.note_too_long", "سبب التعديل حتى 500 حرف.");
             }
 
+            if (note.Length == 0)
+            {
+                throw new DomainException("workflow.revision_reason_required", "اكتب سبب تعديل مسار الاعتماد قبل حفظ النسخة.");
+            }
+
             await store.LockRoutesAsync(unit, route.DocumentType, cancellationToken);
             var last = (await store.VersionsAsync(unit, route.Id, cancellationToken))[^1];
             var changes = ApprovalRules.Diff(last.Steps, steps);
@@ -103,10 +108,6 @@ public sealed class RouteCommands(IUnitOfWorkFactory units, IWorkflowStore store
 
             var now = Now();
             var version = new RouteVersionRow(route.Id, last.Version + 1, ApprovalRules.EffectiveFrom(command.EffectiveFrom, now, last.EffectiveFrom), note, now, context.Actor, steps);
-            if (note.Length == 0)
-            {
-                throw new DomainException("workflow.revision_reason_required", "اكتب سبب تعديل مسار الاعتماد قبل حفظ النسخة.");
-            }
             await store.InsertVersionAsync(unit, version, cancellationToken);
             var view = await views.RouteAsync(unit, route.Id, cancellationToken);
             await unit.AuditAsync(new AuditEntry(operation, "approval_route", route.Id.ToString(), new { version = version.Version, changes, note }), cancellationToken);

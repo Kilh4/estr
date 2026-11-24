@@ -18,7 +18,7 @@
           { "value": "reject", "label": { "ar": "رفض" } }
         ] },
         { "name": "comment", "type": "textarea", "label": { "ar": "ملاحظة القرار" }, "state": "input" },
-        { "name": "approvedAmount", "type": "money", "moneyClass": "billing", "label": { "ar": "المبلغ المعتمد بالريال" }, "state": "hidden" }
+        { "name": "approvedAmount", "type": "money", "moneyClass": "billing", "label": { "ar": "المبلغ المعتمد" }, "state": "hidden" }
       ]
     }
   ],
