@@ -9,6 +9,19 @@
 ## البيئة التي شُغّلت فيها الأوامر
 - Linux (Ubuntu 24.04.5)، و.NET SDK 10.0.115 من مستودع Ubuntu، وNode v22.23.5، وPython 3، وPostgreSQL 16.15 محلي.
 - **غير متاح:** `nuget.org` و`dotnet.microsoft.com` (رفض الوكيل 403)، وويندوز (WPF)، وجهاز جوال، وطابعة، وقاعدة أونكس، وSDK الهيئة.
+- **الجلسة 2 (2026-11-24):** Windows 11 Pro 10.0.26300، و.NET SDK 10.0.404 (مثبّت، ومعه 9.0.321)، وNode v22.18.0، وnpm 10.9.3، وPython 3.14.0 (`py`)، وDocker 29.9.3 (محرك لينكس)، وPostgreSQL 16.16 في حاوية `postgres:16`، وgit 2.56.1. إنترنت متاح. لا psql على الجهاز (يُشغَّل داخل الحاوية)، ولا `gh`، ولا Rust.
+
+## خط أساس الجلسة 2 (قبل أي تغيير، ويندوز، الفرع `phase0-session2` من `bae5876`)
+| الأمر | النتيجة الفعلية |
+| --- | --- |
+| `dotnet build Estr.sln -warnaserror --no-incremental` | Build succeeded، 0 Warning(s)، 0 Error(s)، exit=0 |
+| `dotnet run --no-build --project tests/Estr.Kernel.Tests` | 7 passed، 0 failed، exit=0 |
+| `dotnet run --no-build --project src/Platform/Ping/Estr.Ping.Tests` | 10 passed، 0 failed، exit=0 |
+| `dotnet run --no-build --project tests/Estr.ArchitectureTests` | 14 passed، 0 failed، exit=0 |
+| `dotnet run --no-build --project tests/Estr.GoldenTests` | 0 passed، 4 failed («not built yet»)، 1 pending، exit=1 (الفشل المقصود) |
+| `py tools/reference-calcs/verify_golden.py` | أول تشغيل: `ModuleNotFoundError: yaml`. بعد `pip install --user pyyaml==6.0.3` (6.0.2 لا عجلة لها على Python 3.14 وفشل بناؤها): 4 match، 0 differ، 2 pending، exit=0. ملاحظة: `py -I` يعطّل مجلد المستخدم فلا يجد الحزمة؛ شُغّل بلا `-I` كما في CI |
+| `bash tools/spikes/isolation/run.sh` | على الجهاز: `psql: command not found`، exit=1. داخل حاوية postgres:16: فشل بـ `$'\r': command not found` لأن git على ويندوز (`core.autocrlf=true`) حوّل نهايات الأسطر إلى CRLF ولا يوجد `.gitattributes` — **عيب في المستودع**. من نسخة مؤقتة بنهايات LF: M1 تجاوز (120000.0000)، M2 التزام واحد (60000.0000، serialization failure)، M3 التزام واحد (60000.0000، budget exceeded)، M4 تجاوز (120000.0000)، exit=0. يطابق الجلسة 1 |
+| آخر إصدار .NET 10 من `builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json` | runtime 10.0.15 بتاريخ 2026-11-10 (إصدار أمني)، وأحدث SDK 10.0.404، والمرحلة `active` |
 
 ## سجل الجلسات
 | التاريخ | المرحلة | الشريحة | BR | الأمر المشغَّل | النتيجة الفعلية | دوال اللياقة | المراجِع |
