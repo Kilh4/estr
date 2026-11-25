@@ -1,0 +1,450 @@
+{
+  "id": "legacy.sales.s1a8a8f0",
+  "module": "sales",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "قائمة أسعار المبيعات",
+    "en": "Sales Price List"
+  },
+  "group": "قوائم الأسعار والعروض",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "إعداد الرأسية (Header Configuration)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "المعلومات الأساسية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الاسم"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "required": true,
+              "label": {
+                "ar": "الأولوية"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "required": true,
+              "label": {
+                "ar": "إدارة نطاق التاريخ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "استهداف العملاء"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الفاتورة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "محددات السعر"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تفاصيل قائمة الأسعار (Price List Details)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "تحديد الصنف"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "رمز الصنف"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "محددات الصنف"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "required": true,
+              "label": {
+                "ar": "تطبيق على الأصناف"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "هيكل التسعير"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "السعر الافتراضي"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "السعر المخصص"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "أدنى سعر"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "أعلى سعر"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "السعر بعد الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "الكمية"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "أقصى كمية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "وحدة قياس",
+              "required": true,
+              "label": {
+                "ar": "وحدة القياس"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "الكمية بوحدة القياس الأساسية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "استهداف العملاء والتصنيف"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "محددات السعر"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الفاتورة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الصلاحية الأمنية"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الحد الأدنى والافتراضي والأقصى مدى واحد"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "الكمية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "تصنيف سجل",
+              "required": true,
+              "label": {
+                "ar": "التصنيف"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "required": true,
+              "label": {
+                "ar": "الأولوية"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الرأسية (Header Settings)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الإعداد الأساسي"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "required": true,
+              "label": {
+                "ar": "الرمز /الاسم"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الميزات المتقدمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "محددات السعر"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s1a8a8f0",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

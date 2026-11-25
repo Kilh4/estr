@@ -1,0 +1,835 @@
+{
+  "id": "legacy.travel.sae58f05",
+  "module": "travel",
+  "kind": "document",
+  "tier": "C",
+  "title": {
+    "ar": "رحلة سياحية",
+    "en": ""
+  },
+  "group": "المستندات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "رقم المستند",
+                "en": "Document Code"
+              },
+              "help": {
+                "ar": "الدفتر والكود كما في كل مستندات النظام"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير / (Issue Date( التاريخ الفعلي )Value Date)"
+              },
+              "help": {
+                "ar": "تاريخا المستند. وكلاهما ُينقل إلى أي أوامر شراء ُتوّلدها الرحلة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الحالة",
+                "en": "Status"
+              },
+              "help": {
+                "ar": "مبدئي، قيد التنفيذ، منتهي، ألغيت — وصف تحتفظ به، انظر أدناه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المرشد السياحي",
+                "en": "Tour Guide"
+              },
+              "help": {
+                "ar": "المرشد المنّفذ للرحلة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قائد الرحلة",
+                "en": "Tour Leader"
+              },
+              "help": {
+                "ar": "الموظف الذي يقودها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "منظم الرحلة",
+                "en": "Tour Operator"
+              },
+              "help": {
+                "ar": "الموظف صاحب الملف. تبدأ الرحلة الجديدة بالموظف المرتبط بالمستخدم الذي أنشأها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عناية",
+                "en": "Care Of"
+              },
+              "help": {
+                "ar": "الموظف الذي يتعامل معه الوكيل. واختيار الوكيل يملأ هذا الحقل من مندوب ذلك العميل، ويمكنك تغييره"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Description"
+              },
+              "help": {
+                "ar": "نص حر لما يحتاج ملف المجموعة أن يقوله"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تفاصيل الضيف"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الوكيل",
+                "en": "Agent"
+              },
+              "help": {
+                "ar": "العميل الذي أرسل إليك المجموعة — وكالة السفر في الخارج أو العميل المباشر. وهو ملف سُتصدر له الفاتورة لاحقًا عميل عادي، وهو من"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "اسم العميل Agent( )Name"
+              },
+              "help": {
+                "ar": "نص حر، حين يختلف الاسم على الملف عن اسم السجل الرئيسي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "برنامج الرحلة Tour( )Program"
+              },
+              "help": {
+                "ar": "البرنامج المبنية عليه الرحلة. واختياره يملأ الرحلة — انظر القسم التالي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "اسم المجموعة Group( )Name"
+              },
+              "help": {
+                "ar": "ما يسّمي به موظفو التشغيل هذه المجموعة SPANISH GRP 12/04:"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الجنسية",
+                "en": "Nationality"
+              },
+              "help": {
+                "ar": "جنسية المجموعة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تفاصيل الرحلات الجوية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مطار الوصول",
+                "en": "Arrival Airport"
+              },
+              "help": {
+                "ar": "مدينة السفر التي تهبط فيها المجموعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "رحلة الوصول الجوية",
+                "en": "Arrival Flight"
+              },
+              "help": {
+                "ar": "رقم الرحلة، نص حر MS 986 —"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ رحلة الوصول / وقت رحلة الوصول"
+              },
+              "help": {
+                "ar": "موعد الهبوط. والتاريخ يجب أن يقع داخل نافذة الوصول والقيام"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مطار القيام",
+                "en": "Departure Airport"
+              },
+              "help": {
+                "ar": "المدينة التي تغادر منها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "رحلة القيام الجوية",
+                "en": "Departure Flight"
+              },
+              "help": {
+                "ar": "رقم رحلة المغادرة"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ رحلة القيام / وقت رحلة القيام"
+              },
+              "help": {
+                "ar": "موعد المغادرة، داخل النافذة نفسها"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "تفاصيل الإقامة (Accommodation Details)"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "تفاصيل الإقامة (Accommodation Details)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الدولة / المدينة"
+              },
+              "help": {
+                "ar": "موقع الفندق. والمدينة يجب أن تنتمي إلى الدولة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "فندق",
+                "en": "Hotel"
+              },
+              "help": {
+                "ar": "الفندق. وبحثه مفلتر بدولة السطر ومدينته"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "أمر شراء فندق",
+                "en": "Hotel Purchase Order"
+              },
+              "help": {
+                "ar": "يملؤه زر أوامر الشراء — الأمر الصادر لهذه الإقامة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "إدخال / (Check In( إخراج )Check Out)"
+              },
+              "help": {
+                "ar": "التاريخان الحقيقيان. وكلاهما يجب أن يقع داخل نافذة الوصول والقيام"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الليالي",
+                "en": "Nights"
+              },
+              "help": {
+                "ar": "ُيعاد حسابه تلقائيًا كلما غّيرت أحد التاريخين، فيظل مطابقًا لهما دائمًا"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "TPL / DBL / SGL / PAX"
+              },
+              "help": {
+                "ar": "غرف هذه الإقامة. وإدراج سطر — أو اختيار فندق عليه — ينسخ أرقام الرأس إليه، ثم تعّدلها من هناك"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قسيمة الفندق",
+                "en": "Hotel Voucher"
+              },
+              "help": {
+                "ar": "قسيمة الفندق الصادرة لهذه الإقامة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "وجبات",
+                "en": "Meals"
+              },
+              "help": {
+                "ar": "نص حر لأساس الإعاشة BB —، HB، FB"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الموقف",
+                "en": "Situation"
+              },
+              "help": {
+                "ar": "OK / RQ / WL"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "الخدمات (Services)"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "الخدمات (Services)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الدولة / المدينة"
+              },
+              "help": {
+                "ar": "أين ُتقَّدم"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "خدمة",
+              "label": {
+                "ar": "الخدمة",
+                "en": "Service"
+              },
+              "help": {
+                "ar": "الخدمة السياحية"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ / (Date( الوقت )Time)"
+              },
+              "help": {
+                "ar": "متى ُتقَّدم. والتاريخ يجب أن يقع داخل نافذة الوصول والقيام"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "PAX"
+              },
+              "help": {
+                "ar": "كم فردًا يستفيد منها. واختيار الخدمة ينسخ عدد أفراد الرأس إلى السطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "الوصف",
+                "en": "Description"
+              },
+              "help": {
+                "ar": "نص حر طويل"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مندوب مبيعات",
+              "label": {
+                "ar": "المندوب",
+                "en": "Representative"
+              },
+              "help": {
+                "ar": "الموظف الذي يستقبل المجموعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المرشد السياحي / قائد الرحلة"
+              },
+              "help": {
+                "ar": "من يرافق هذه الخدمة. واختيار الخدمة يجلب مرشد الرأس وقائده إلى السطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مورد",
+              "label": {
+                "ar": "مورد",
+                "en": "Supplier"
+              },
+              "help": {
+                "ar": "من يقّدم الخدمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المطعم",
+                "en": "Restaurant"
+              },
+              "help": {
+                "ar": "المطعم في خدمة الإعاشة. مفلتر بدولة السطر ومدينته"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قسيمة المطعم",
+                "en": "Restaurant Voucher"
+              },
+              "help": {
+                "ar": "قسيمة المطعم لهذه الوجبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "أمر شراء الخدمة السياحية",
+                "en": "Service Purchase Order"
+              },
+              "help": {
+                "ar": "الأمر الصادر للمورد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "أمر شراء المرشد السياحي",
+                "en": "Tour Guide Purchase Order"
+              },
+              "help": {
+                "ar": "الأمر الصادر للمرشد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "أمر شراء المطعم",
+                "en": "Restaurant Purchase Order"
+              },
+              "help": {
+                "ar": "الأمر الصادر للمطعم"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "الرحلات الجوية (Flights)"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "الرحلات الجوية (Flights)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الرحلة الجوية",
+                "en": "Flight"
+              },
+              "help": {
+                "ar": "رقم الرحلة أو وصفها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الطريق",
+                "en": "Route"
+              },
+              "help": {
+                "ar": "CAI-LXR"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ / الوقت"
+              },
+              "help": {
+                "ar": "متى تطير، داخل نافذة الوصول والقيام"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "PAX"
+              },
+              "help": {
+                "ar": "المقاعد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مرجع",
+                "en": "Reference"
+              },
+              "help": {
+                "ar": "رقم الحجز لدى شركة الطيران"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مورد",
+              "label": {
+                "ar": "مورد",
+                "en": "Supplier"
+              },
+              "help": {
+                "ar": "من تشتري منه المقاعد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الموقف",
+                "en": "Situation"
+              },
+              "help": {
+                "ar": "OK / RQ / WL"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المهلة",
+                "en": "Time Limit"
+              },
+              "help": {
+                "ar": "الموعد النهائي للإصدار — التاريخ الذي ُتفَّرغ فيه المقاعد إن لم ُتصدر التذاكر"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              },
+              "help": {
+                "ar": "نص حر طويل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "أمر شراء رحلة الطيران",
+                "en": "Flight Purchase Order"
+              },
+              "help": {
+                "ar": "الأمر الصادر لهذه المقاعد"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sae58f05",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

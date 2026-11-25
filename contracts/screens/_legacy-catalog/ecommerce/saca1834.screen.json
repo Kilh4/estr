@@ -1,0 +1,57 @@
+{
+  "id": "legacy.ecommerce.saca1834",
+  "module": "ecommerce",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إعدادات تكامل زد",
+    "en": "Zid Integration"
+  },
+  "group": "المنصات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "قبل أن تبدأ"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "معرف المخزن الإلكتروني Ecommerce Store( )ID"
+              },
+              "help": {
+                "ar": "رقم المتجر الذي تعطيه زد للمتجر. يرسله نما مع كل طلب يخص المنتجات والمخزون."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "كلمة مرور التطبيق الإلكتروني Ecommerce( )App",
+                "en": "Token"
+              },
+              "help": {
+                "ar": "تشترط الشاشة وجود قيمة فيه. أما الربط نفسه فيدخل برمز الوصول الذي يتسّلمه عند ربط المتجر، كما هو موضح أدناه."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "saca1834",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

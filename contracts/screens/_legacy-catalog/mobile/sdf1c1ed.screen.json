@@ -1,0 +1,302 @@
+{
+  "id": "legacy.mobile.sdf1c1ed",
+  "module": "mobile",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "ترجمة حقول تطبيق المحمول",
+    "en": "Mobile App Translation Override"
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "(Modifier"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "(Modifier"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع السجل في التطبيق"
+              },
+              "help": {
+                "ar": "شاشة التطبيق التي تعيد كتابة بطاقاتها — وفي SearchView الشاشة التي فيها حقل البحث. إجباري."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع العرض"
+              },
+              "help": {
+                "ar": "— Listview قائمة السجلات الخاصة بالشاشة — SearchView. قائمة النتائج التي ُتفتح عندما يبحث المستخدم في حقل مرجع. إجباري."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل"
+              },
+              "help": {
+                "ar": "في SearchView فقط: حقل البحث الذي تنطبق عليه القاعدة — مثلًا fromDoc، المستند الذي ُينشأ منه سند القبض الإلكتروني. ويجب أن يكون فارغًا في .Listview"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "اسم القائمة في التطبيق"
+              },
+              "help": {
+                "ar": "لشاشة سند التوصيل في وضع Listview فقط، ولها قائمتان AssignDeliveryDocs: (التوصيلات التي تنتظر من يأخذها( وPendingOrders )التوصيلات المطلوب تنفيذها). اتركه فارغًا في غيرها."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "قالب … 1 قالب 10"
+              },
+              "help": {
+                "ar": "نص البطاقة، قالب لكل سطر، مكتوب بلغة — Tempo مثلًا. }customer.name1{ - }code{"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "(Override"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "(Override"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع السجل في التطبيق"
+              },
+              "help": {
+                "ar": "اختياري. اتركه فارغًا لتغيير العنوان في كل التطبيق. واملأه لتغييره في تلك الشاشة وحدها — مثلًا لتسمية description1 «رقم الرف » في شاشة الجرد مع بقاء اسمه المعتاد في غيرها."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل"
+              },
+              "help": {
+                "ar": "مدخل القاموس الذي ُيستبدل. القائمة المنسدلة تقترح المداخل التي يستخدمها التطبيق، مثل description1 و customer و. Settings إجباري."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عنوان عربي / عنوان إنجليزي"
+              },
+              "help": {
+                "ar": "الصياغة الجديدة لكل لغة. املأ أحدهما أو كليهما: الفارغ يترك عنوان تلك اللغة كما كان."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "(Extra Filter"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "(Extra Filter"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "اسم الشاشة"
+              },
+              "help": {
+                "ar": "شاشة التطبيق، ُتختار من الاقتراحات SalesOrder ( و Vacation و.)… ElectronicStockTaking"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل"
+              },
+              "help": {
+                "ar": "حقل البحث في تلك الشاشة. الاقتراحات تسرد حقول الشاشة المختارة القابلة للفلترة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المعايير"
+              },
+              "help": {
+                "ar": "شرط ثابت ُيختار من تعريفات المعايير — مثلًا «العملاء الذين مندوبهم هو المستخدم الحالي ». قالب معايير شرط مكتوب بلغة Tempo ُيحسب من المستند الذي يملؤه المستخدم في تلك اللحظة — مثلًا عرض أصناف المخزن المختار في المستند فقط. راجع دليل لغة Tempo لكتابة المعايير الديناميكية."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sdf1c1ed",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

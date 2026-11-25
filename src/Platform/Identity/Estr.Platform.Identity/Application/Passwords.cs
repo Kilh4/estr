@@ -1,3 +1,4 @@
+using Estr.Contracts.Abstractions;
 using Estr.Application;
 using Estr.Kernel;
 using Estr.Platform.Identity.Domain;
@@ -11,7 +12,7 @@ public sealed record ChangePassword(string? CurrentPassword, string? NewPassword
 /// and is none of the last <see cref="SecurityPolicy.History"/> (the current one included). Other sessions are signed out (new behaviour).
 /// Not idempotency-keyed: the body carries secrets and must not be fingerprinted into the database.
 /// </summary>
-public sealed class ChangePasswordHandler(IUnitOfWorkFactory units, IIdentityStore store, IPasswordHasher hasher, TimeProvider clock)
+public sealed class ChangePasswordHandler(IUnitOfWorkFactory units, IIdentityStore store, IPasswordHasher hasher, TimeProvider clock, CommonPasswords commonPasswords)
 {
     public async Task HandleAsync(ICommandContext context, Guid userId, Guid currentSessionId, ChangePassword command, CancellationToken cancellationToken)
     {
@@ -31,7 +32,7 @@ public sealed class ChangePasswordHandler(IUnitOfWorkFactory units, IIdentitySto
             throw new DomainException("identity.password_current_wrong", "كلمة المرور الحالية غير صحيحة.");
         }
 
-        PasswordRules.Validate(command.NewPassword, user.Username, policy);
+        PasswordRules.Validate(command.NewPassword, user.Username, policy, commonPasswords);
         var newPassword = command.NewPassword!;
         if (policy.History > 0)
         {
@@ -53,7 +54,7 @@ public sealed class ChangePasswordHandler(IUnitOfWorkFactory units, IIdentitySto
 public sealed record CreateUser(string? Username, string? DisplayName, string? Password);
 
 /// <summary>Creates a user (bootstrap by the migrator now; by an administrator with permission from slice 10).</summary>
-public sealed class CreateUserHandler(IUnitOfWorkFactory units, IIdentityStore store, IPasswordHasher hasher, TimeProvider clock)
+public sealed class CreateUserHandler(IUnitOfWorkFactory units, IIdentityStore store, IPasswordHasher hasher, TimeProvider clock, CommonPasswords commonPasswords)
 {
     public async Task<Guid> HandleAsync(ICommandContext context, CreateUser command, CancellationToken cancellationToken)
     {
@@ -66,7 +67,7 @@ public sealed class CreateUserHandler(IUnitOfWorkFactory units, IIdentityStore s
 
         await using var unit = await units.BeginAsync(context, cancellationToken);
         var policy = await store.PolicyAsync(unit, cancellationToken);
-        PasswordRules.Validate(command.Password, username, policy);
+        PasswordRules.Validate(command.Password, username, policy, commonPasswords);
         var key = UsernameKey.Of(username)!;
         if (await store.FindUserByKeyAsync(unit, key, cancellationToken) is not null)
         {

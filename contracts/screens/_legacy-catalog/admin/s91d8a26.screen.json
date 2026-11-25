@@ -1,0 +1,196 @@
+{
+  "id": "legacy.admin.s91d8a26",
+  "module": "admin",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "عنصر اللوحة",
+    "en": ""
+  },
+  "group": "لوحات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "لوحة تطبيق الموبايل"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العنصر"
+              },
+              "help": {
+                "ar": "عنصر اللوحة الذي ُيرسم."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "معرف المجموعة"
+              },
+              "help": {
+                "ar": "كود قصير. الأسطر التي تحمل المعرف نفسه ُتعرض معًا كمجموعة واحدة. إجباري."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إسم المجموعة العربي / إسم المجموعة الإنجليزي"
+              },
+              "help": {
+                "ar": "عنوان المجموعة. املأ أحدهما وُينسخ إلى الآخر عند الحفظ."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المجموعه الرئيسيه"
+              },
+              "help": {
+                "ar": "تحدد المجموعة التي تفتح عليها اللوحة. عّلمها على أسطر مجموعة واحدة فقط. لا يستطيع التطبيق رسم إلا بعض أنواع العناصر: PieChart وChart 3D Pie وجدول وColumnWithRotatedLabels وColumn With Categories And Labels وHTML. والعنصر من أي نوع آخر ُيرفض العنصر الذي لا يملك المستخدم صلاحية عرضه ُيتخّط ى بصمت، وُترسم بقية اللوحة. فإذا افتقد مستخدم رسمًا يراه زميله، فابدأ بفحص صلاحية العرض لذلك المستخدم على العنصر. عند حفظ اللوحة."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s91d8a26",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

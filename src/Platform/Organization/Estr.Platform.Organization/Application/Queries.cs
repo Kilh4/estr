@@ -1,4 +1,5 @@
 using Estr.Application;
+using Estr.Kernel;
 using Estr.Platform.Organization.Domain;
 
 namespace Estr.Platform.Organization.Application;

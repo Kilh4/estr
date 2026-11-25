@@ -1,4 +1,4 @@
-using Estr.Application;
+using Estr.Contracts.Abstractions;
 
 namespace Estr.Platform.Audit.Application;
 

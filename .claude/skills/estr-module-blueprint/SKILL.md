@@ -15,7 +15,7 @@ description: "Create or extend an ESTR backend module in C#/.NET: project layout
 | `Application` | أوامر، استعلامات، معالجات، سياسات، DTO | `Domain`، `Estr.Application`، `Contracts` لوحدات أخرى |
 | `Infrastructure` | `DbContext` الوحدة، خرائط EF، ترحيلات، نماذج قراءة | `Application`، `Estr.Persistence` |
 | `Api` | مسارات، تحويل الطلب والرد | `Application`، `Estr.Web` |
-| `Contracts` | أحداث تكامل، واجهات استعلام يجوز لغيرها استخدامها | `Estr.Kernel` فقط |
+| `Contracts` | أحداث تكامل، واجهات استعلام يجوز لغيرها استخدامها | `Estr.Kernel` و`Estr.Contracts.Abstractions` فقط (الأخيرة فيها `IUnitOfWork` وحده مع `AuditEntry` و`StoredResponse`) |
 | `Tests` | وحدة، حالات ذهبية، تكامل | الكل |
 
 `tests/Estr.ArchitectureTests` يفشل البناء إذا: اعتمد `Domain` على EF أو ASP.NET، أو استعملت وحدة مشروعًا غير `Contracts` من وحدة أخرى، أو ظهر SQL يذكر جدول وحدة أخرى.

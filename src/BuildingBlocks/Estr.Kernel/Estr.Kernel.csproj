@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Shared kernel: values only, no tables (target-architecture §19.1). Depends on nothing. -->
+  <!-- Shared kernel: values and synchronous vocabulary only (Money, TenantId, ICommandContext, IIntegrationEvent). No tables, no Task-returning interface (FF-03); Task-returning ports live in Estr.Contracts.Abstractions. Depends on nothing. -->
   <PropertyGroup>
     <RootNamespace>Estr.Kernel</RootNamespace>
   </PropertyGroup>

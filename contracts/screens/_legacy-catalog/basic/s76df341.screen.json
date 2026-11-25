@@ -1,0 +1,368 @@
+{
+  "id": "legacy.basic.s76df341",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "طريقة دفع",
+    "en": "Payment Method"
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "أجهزة الدفع (Payment Terminals)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Provider"
+              },
+              "help": {
+                "ar": "NearPay أو InterPay أو .Geidea وحده NearPay يغّير طريقة وصول نما إلى الجهاز، كما يأتي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عنوان السيرفر IP( )Address"
+              },
+              "help": {
+                "ar": "عنوان جهاز NearPay على شبكة المحل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المنفذ",
+                "en": "Port"
+              },
+              "help": {
+                "ar": "المنفذ الذي يستقبل عليه الجهاز."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Method Group"
+              },
+              "help": {
+                "ar": "سجل Payment Gateway Method Group الذي يحّول البطاقة التي استخدمها العميل إلى طريقة دفع. املأه دائًما."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "النقد والورديات وكاشير نقطة البيع"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة دفع نقدي",
+                "en": "Cash Payment Method"
+              },
+              "help": {
+                "ar": "يجعل الطريقة نقدية، فُتحسب مع النقد في الدرج. لا تغّيره بعد استخدام الطريقة، فتغييره هو سبب رسالة Payment method {0} repeated in multi line عند غلق الوردية، المشروحة في أسئلة نقاط البيع الشائعة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تصفير الرصيد مع غلق الوردية Reset( )Balance",
+                "en": "With Shift Close"
+              },
+              "help": {
+                "ar": "غلق وردية الكاشير يصّفر رصيد النظام لهذه الطريقة كله بدل ترحيله إلى الوردية التالية."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "الجانب المدين لفرق الورديه / الجانب الدائن لفرق الورديه"
+              },
+              "help": {
+                "ar": "أين ُيسَّجل العجز أو الزيادة المكتشفة عند غلق الوردية لهذه الطريقة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "اخفاء في شاشة الورديات",
+                "en": "Hide In Shifts"
+              },
+              "help": {
+                "ar": "ُيخرج الطريقة من شاشات ورديات نقاط البيع."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إخفاء في شاشة الدفع في نقاط البيع Hide( )In",
+                "en": "POS Payment Dialog"
+              },
+              "help": {
+                "ar": "يخفي الطريقة من شاشة الدفع في نقطة البيع، وتعليمه يعّلم الخيارين التاليين أيًضا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إخفاء في دفع المبيعات / إخفاء في دفع المردودات"
+              },
+              "help": {
+                "ar": "يخفي الطريقة في المبيعات فقط أو في المردودات فقط."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة دفع حرجه لنقاط البيع Critical Pos( )Payment",
+                "en": "Method"
+              },
+              "help": {
+                "ar": "لا يختار الطريقة إلا مستخدمو نقاط البيع الذين يحمل ملف صلاحياتهم امكانية استعمال طرق الدفع الحرجة."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الأيام قبل السماح بالمرتجع Days( )Before",
+                "en": "Allowing Return"
+              },
+              "help": {
+                "ar": "فاتورة نقطة البيع المدفوعة بهذه الطريقة لا ُترتجع قبل مرور هذا العدد من الأيام. ويجب أوًلا تفعيل الإعداد العام تفعيل عدد الأيام قبل السماح بالمرتجع حسب طريقة الدفع."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "خصم نسبة من الفاتورة مع طريقة الدفع (في خصم الهيدر)"
+              },
+              "help": {
+                "ar": "نسبة خصم تمنحها نقطة البيع على الفاتورة كلها حين ُتدفع بهذه الطريقة، كعرض مثًلا. بطاقة بنك"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "الاختصار",
+                "en": "Keyboard Shortcut"
+              },
+              "help": {
+                "ar": "مفتاح، مع Ctrl أو Alt أو Shift اختيارًيا، يختار الطريقة في شاشة الدفع بنقطة البيع."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "الرسوم والعمولات"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "من قيمة / إلي قيمة",
+                "en": "From Value / To Value"
+              },
+              "help": {
+                "ar": "مبالغ الدفع التي ينطبق عليها السطر. اترك أي طرف فارًغا ليكون بلا حد."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "من تاريخ / إلى تاريخ",
+                "en": "From Date / To Date"
+              },
+              "help": {
+                "ar": "الفترة التي ينطبق فيها السطر، مقارنًة بتاريخ قيمة المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع / قائمة الأنواع",
+                "en": "Entity Type / Entity Type List"
+              },
+              "help": {
+                "ar": "أنواع المستندات التي ينطبق عليها السطر. اتركهما فارغين لكل المستندات."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصي قيمة",
+                "en": "Maximum Value"
+              },
+              "help": {
+                "ar": "حد أقصى للرسوم التي يحسبها السطر."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s76df341",
+    "file": "data.js",
+    "logicFiles": [
+      "server/app.cjs",
+      "server/links.cjs",
+      "server/reference-data.cjs"
+    ]
+  },
+  "extraFields": true
+}

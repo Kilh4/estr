@@ -1,3 +1,6 @@
+using Estr.Contracts.Abstractions;
+using Estr.Kernel;
+
 namespace Estr.Application;
 
 /// <summary>The stored answer of a command, and whether it was replayed for a repeated Idempotency-Key.</summary>

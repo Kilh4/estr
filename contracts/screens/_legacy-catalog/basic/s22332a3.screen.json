@@ -1,0 +1,638 @@
+{
+  "id": "legacy.basic.s22332a3",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "الأمان وتسجيل الدخول",
+    "en": ""
+  },
+  "group": "الإعدادات العامة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اقصي عدد يتم السماح للمستخدم بادخال كلمة المرور خطأ",
+                "en": "Max Failed Login Attempts"
+              },
+              "help": {
+                "ar": "تسجيل الدخول والجلسات"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصي عدد مرات تسجيل الدخول المتزامن للمستخدم الواحد",
+                "en": "Maximum Concurrent Sessions Per User"
+              },
+              "help": {
+                "ar": "تسجيل الدخول والجلسات"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "تسجيل الخروج اليا عند عدم وجود نشاط لمدة (دقيقة )",
+                "en": "Automatically Logout If No Activity for (Minutes)"
+              },
+              "help": {
+                "ar": "تسجيل الدخول والجلسات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تسجيل الخروج حتي مع (الاحتفاظ بتسجيل الدخول)",
+                "en": "Automatically Logout even with (Stay signed in)"
+              },
+              "help": {
+                "ar": "تسجيل الدخول والجلسات"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقل طول لحقل كلمة مرور المستخدم",
+                "en": "Minimum Password Length"
+              },
+              "help": {
+                "ar": "سياسة كلمة المرور"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقل عدد من الحروف الواجب توافرها",
+                "en": "Minimum Alphabetic characters"
+              },
+              "help": {
+                "ar": "سياسة كلمة المرور"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقل عدد من الرموز الواجب توافرها",
+                "en": "Minimum Special characters"
+              },
+              "help": {
+                "ar": "سياسة كلمة المرور"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقل عدد من الأرقام الواجب توافرها",
+                "en": "Minimum Numeric characters"
+              },
+              "help": {
+                "ar": "سياسة كلمة المرور"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تحتوي على حروف صغيرة وكبيرة",
+                "en": "Contains Upper and Lower Case"
+              },
+              "help": {
+                "ar": "سياسة كلمة المرور"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع استعمال نفس كلمة المرور القديمة عند تغييرها",
+                "en": "Prevent Using The Same Old Password When Changing It"
+              },
+              "help": {
+                "ar": "سياسة كلمة المرور"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Send Password By Mail Template",
+                "en": "Send Password By Mail Template"
+              },
+              "help": {
+                "ar": "سياسة كلمة المرور"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Send Password By SMS Template",
+                "en": "Send Password By SMS Template"
+              },
+              "help": {
+                "ar": "سياسة كلمة المرور"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع المصادقة الثنائية لتسجيل الدخول",
+                "en": "Login Two-Factor Authentication Method"
+              },
+              "help": {
+                "ar": "المصادقة الثنائية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تنبيه OTP للمصادقة الثنائية",
+                "en": "Notification For Two-Factor Authentication OTP"
+              },
+              "help": {
+                "ar": "المصادقة الثنائية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "OTP Format",
+                "en": "OTP Format"
+              },
+              "help": {
+                "ar": "المصادقة الثنائية"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "طول",
+                "en": "OTP Length"
+              },
+              "help": {
+                "ar": "المصادقة الثنائية"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "وقت انتهاء صلاحية",
+                "en": "OTP Expiry Time"
+              },
+              "help": {
+                "ar": "المصادقة الثنائية"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مدة الانتظار قبل إعادة إرسال",
+                "en": "OTP Resend Delay"
+              },
+              "help": {
+                "ar": "المصادقة الثنائية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Estidamah Environment Url",
+                "en": "Estidamah Environment Url"
+              },
+              "help": {
+                "ar": "المصادقة الثنائية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Estidamah Api Key",
+                "en": "Estidamah Api Key"
+              },
+              "help": {
+                "ar": "المصادقة الثنائية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Estidamah Encryption Key",
+                "en": "Estidamah Encryption Key"
+              },
+              "help": {
+                "ar": "المصادقة الثنائية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Estidamah Encryption IV",
+                "en": "Estidamah Encryption IV"
+              },
+              "help": {
+                "ar": "المصادقة الثنائية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Use LDAP For Users Login",
+                "en": "Use LDAP For Users Login"
+              },
+              "help": {
+                "ar": "LDAP"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "LDAP Server URL (eg. ldap://192.168.1.10:3268 (",
+                "en": "LDAP Server URL )eg. ldap://192.168.1.10:3268 )"
+              },
+              "help": {
+                "ar": "LDAP"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Default LDAP Domain",
+                "en": "Default LDAP Domain"
+              },
+              "help": {
+                "ar": "LDAP"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Allow Disabling Code Field With Security",
+                "en": "Allow Disabling Code Field With Security"
+              },
+              "help": {
+                "ar": "أمان السجلات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Allow Filling Disabled Fields With Creators",
+                "en": "Allow Filling Disabled Fields With Creators"
+              },
+              "help": {
+                "ar": "أمان السجلات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "دمج ملفات الصلاحية البديلة في المستخدم الرئيسي",
+                "en": "Merge Alternate Security Profiles Into Main User"
+              },
+              "help": {
+                "ar": "أمان السجلات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عرض السجلات الممنوعة من الاستعمال في البحث",
+                "en": "Display Prevented Records In Search"
+              },
+              "help": {
+                "ar": "أمان السجلات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم عرض السجلات الممنوعة من الاستعمال في القوائم",
+                "en": "Do Not Display Prevented Records In List View"
+              },
+              "help": {
+                "ar": "أمان السجلات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل صلاحيات السجل مع القوائم في كل الشاشات",
+                "en": "Ignore Record Capabilities In All List Views"
+              },
+              "help": {
+                "ar": "أمان السجلات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع حذف المستخدم المرتبط ب",
+                "en": "Prevent Delete User Related To Entity System Entries"
+              },
+              "help": {
+                "ar": "أمان السجلات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل صلاحيات السجل مع شاشات محددة",
+                "en": "Ignore Record Capabilities In Certain Entities"
+              },
+              "help": {
+                "ar": "أمان السجلات"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع",
+                "en": "Entity Type"
+              },
+              "help": {
+                "ar": "أمان السجلات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قائمة الأنواع",
+                "en": "Entity Type List"
+              },
+              "help": {
+                "ar": "أمان السجلات"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه إضافة مستخدم",
+                "en": "User Add Request Term"
+              },
+              "help": {
+                "ar": "طلبات إضافة مستخدميال ن"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "دفتر إضافة مستخدم",
+                "en": "User Add Request Book"
+              },
+              "help": {
+                "ar": "طلبات إضافة مستخدميال ن"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم عرض نوع المستخدم موظف",
+                "en": "Don't Display Employee Type"
+              },
+              "help": {
+                "ar": "طلبات إضافة مستخدميال ن"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم عرض نوع المستخدم مقاول",
+                "en": "Don't Display Contractor Type"
+              },
+              "help": {
+                "ar": "طلبات إضافة مستخدميال ن"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم عرض نوع المستخدم عميل",
+                "en": "Don't Display Customer Type"
+              },
+              "help": {
+                "ar": "طلبات إضافة مستخدميال ن"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم عرض نوع المستخدم مورد",
+                "en": "Don't Display Supplier Type"
+              },
+              "help": {
+                "ar": "طلبات إضافة مستخدميال ن"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "رسالة الترحيب العربي في طلب إضافة مستخدم",
+                "en": "User Add Request Welcome Message In Arabic"
+              },
+              "help": {
+                "ar": "طلبات إضافة مستخدميال ن"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "رسالة الترحيب الإنجليزية في طلب إضافة مستخدم",
+                "en": "User Add Request Welcome Message In English"
+              },
+              "help": {
+                "ar": "طلبات إضافة مستخدميال ن"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s22332a3",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

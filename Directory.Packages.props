@@ -28,5 +28,7 @@
     <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
     <!-- Layer-dependency rules inside a module (FF-03), reads IL so method bodies count. MIT. -->
     <PackageVersion Include="NetArchTest.Rules" Version="1.3.2" />
+    <!-- Mono.Cecil 0.11.3 is the IL reader NetArchTest.Rules 1.3.2 already pulls in; pinned here at that exact version so the self-tests, which hand NetArchTest an in-memory module, cannot drift with it (see docs/engineering/dependencies.md). MIT. Not a new dependency. -->
+    <PackageVersion Include="Mono.Cecil" Version="0.11.3" />
   </ItemGroup>
 </Project>

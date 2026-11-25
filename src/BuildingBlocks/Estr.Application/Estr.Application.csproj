@@ -5,5 +5,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\Estr.Contracts.Abstractions\Estr.Contracts.Abstractions.csproj" />
   </ItemGroup>
 </Project>

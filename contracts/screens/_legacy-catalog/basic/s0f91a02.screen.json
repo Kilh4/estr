@@ -1,0 +1,260 @@
+{
+  "id": "legacy.basic.s0f91a02",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "مرجع BI",
+    "en": ""
+  },
+  "group": "ذكاء الأعمال",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "بيانات إضافية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "headerTempoEn / headerTempoAr"
+              },
+              "help": {
+                "ar": "قالب الترويسة مع استبدال. }col{"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "headerColumnEn / headerColumnAr"
+              },
+              "help": {
+                "ar": "اسم العمود مباشرًة (بديل للقالب )."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "valueColumn / valueTempo"
+              },
+              "help": {
+                "ar": "الرقم الرئيسي — قالب أو عمود مباشر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "iconCode"
+              },
+              "help": {
+                "ar": "اسم أيقونة Material؛ يدعم استبدال }col{ لتغيير الأيقونة لكل صف."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "badgePercentColumn / badgePercentTempo"
+              },
+              "help": {
+                "ar": "شارة نسبة تغيير اختيارية (الزخرفة الوحيدة الشبيهة بالرسم البياني في widget القديم)."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "linkColumn / linkTempo"
+              },
+              "help": {
+                "ar": "رابط عند النقر — قالب Tempo أو عمود مباشر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "numberFormat"
+              },
+              "help": {
+                "ar": "قناع \"0,0\" ( numeral.js، \"0,0.00\"،.) \"0a\" لغة تنسيق مختلفة عن كائن formatting المنّظم المستخدم في أماكن أخرى."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "suffix"
+              },
+              "help": {
+                "ar": "نص ثابت ُيلحق بعد القيمة المنسقة )مثل.) \"SAR \""
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "static Material icon // OR per-row column with icon code"
+              },
+              "help": {
+                "ar": "// Icon \"icon\": { \"code\": \"people\", \"field\": null, \"color\": \"#3b82f6\", \"colorField\": null, \"bg\": \"#dbeafe\", \"bgField\": null ,{"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "inline mode — CSV / JSON-array column on a single row"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "none | xs | sm | md | lg"
+              },
+              "help": {
+                "ar": "// Card-level styling \"cardStyle\": { \"bg\": \"#ffffff\", \"borderColor\": \"#e2e8f0\", \"borderWidth\": \"1px\", \"borderRadius\": \"12px\", \"padding\": \"16px\", \"shadow\": \"sm\""
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s0f91a02",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

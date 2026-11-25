@@ -1,0 +1,379 @@
+{
+  "id": "legacy.hr.s5100826",
+  "module": "hr",
+  "kind": "master",
+  "tier": "A",
+  "title": {
+    "ar": "نوع معاملة",
+    "en": ""
+  },
+  "group": "معاملات إداريه",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "كتالوج الرسوم"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي / الاسم الإنجليزي",
+                "en": "Arabic Name / English Name"
+              },
+              "help": {
+                "ar": "اسم المعاملة الظاهر (مثل رسم تجديد إقامة )."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "السعر الافتراضي",
+                "en": "Default Price"
+              },
+              "help": {
+                "ar": "المبلغ المقتَرح تلقائًيا عند اختيار هذه المعاملة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقل سعر / اقصي سعر",
+                "en": "Min Price / Max Price"
+              },
+              "help": {
+                "ar": "الحّد الأدنى والأعلى اللذان يجب أن يقع الرسم المسَّجل بينهما."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب",
+                "en": "Account"
+              },
+              "help": {
+                "ar": "حساب دفتر الأستاذ الذي ُيحَّمل عليه الرسم."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الشركة / الفرع / القطاع / الإدارة",
+                "en": "Legal Entity / Branch / Sector / Department"
+              },
+              "help": {
+                "ar": "المحّددات التي تحصر أين ُيستخَدم نوع المعاملة."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "شهادة العمل"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف",
+                "en": "Employee"
+              },
+              "help": {
+                "ar": "الموظف الذي يخّص ه الخطاب."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الجهة المخاطبة",
+                "en": "Addressee"
+              },
+              "help": {
+                "ar": "الجهة المكتوب إليها الخطاب (بنك، سفارة…)."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الغرض من الخطاب",
+                "en": "Letter Purpose"
+              },
+              "help": {
+                "ar": "سبب إصدار الشهادة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "الأقامة (رقم / تاريخ الإصدار / تاريخ الأنتهاء)",
+                "en": "Residency (Number / Issue / End)"
+              },
+              "help": {
+                "ar": "بيانات الإقامة المستنَس خة في الخطاب."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التعيين",
+                "en": "Hiring Date"
+              },
+              "help": {
+                "ar": "تاريخ بدء العمل."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الراتب الشهري (المبلغ / العملة )",
+                "en": "Monthly Salary (Amount / Currency)"
+              },
+              "help": {
+                "ar": "الراتب الذي تؤّكده الشهادة."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تسجيل رسم"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "جهة الصرف",
+                "en": "Receiving Party"
+              },
+              "help": {
+                "ar": "الجهة التي ُيصَرف إليها المبلغ."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الجهة المستفيدة",
+                "en": "Beneficiary Side"
+              },
+              "help": {
+                "ar": "الجهة المستفيدة من المعاملة (الموظف غالًبا)."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع المعاملة",
+                "en": "Transaction Type"
+              },
+              "help": {
+                "ar": "الرسم المدفوع من قائمة أنواع المعاملات أعلاه."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "المبلغ (المبلغ / العملة )",
+                "en": "Amount (Amount / Currency)"
+              },
+              "help": {
+                "ar": "مبلغ الرسم وعملته."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تم السداد",
+                "en": "Is Paid"
+              },
+              "help": {
+                "ar": "هل ُس ِّدد الرسم فعًلا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "السبب",
+                "en": "Reason"
+              },
+              "help": {
+                "ar": "شرح نّص ي حّر للرسم."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "التفاصيل (جدول)",
+                "en": "Details (grid)"
+              },
+              "help": {
+                "ar": "عّدة سطور رسوم — لكٍّل جهة صرفه ونوع معاملته ومبلغه ومؤّشر سداده."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s5100826",
+    "file": "data.js",
+    "logicFiles": [
+      "server/reference-data.cjs"
+    ]
+  },
+  "extraFields": true
+}

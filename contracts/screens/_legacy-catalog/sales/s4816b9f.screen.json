@@ -1,0 +1,525 @@
+{
+  "id": "legacy.sales.s4816b9f",
+  "module": "sales",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "سند حجز",
+    "en": "Reservation Document"
+  },
+  "group": "المستندات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "توجيه المستند"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "حجز",
+                "en": "Reserve"
+              },
+              "help": {
+                "ar": "المفتاح الرئيسي: مستندات هذا التوجيه تحجز المخزون لسطورها."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "حجز من كميات الحجز وليس من كمية المستند",
+                "en": "Reserve From Reservation"
+              },
+              "help": {
+                "ar": "لمستندات المبيعات فقط: يحجز الكمية المحجوزة في السطر بدل كميته الأساسية."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "فلتر سطور الحجز",
+                "en": "Reservation Lines Criteria"
+              },
+              "help": {
+                "ar": "لا يحجز إلا السطور المطابقة لهذه المعايير — بحسب حالة الحجز في السطر مثًلا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مصدر مخزن الحجز",
+                "en": "Reservation Warehouse Source"
+              },
+              "help": {
+                "ar": "يحجز على المخزن العادي للسطر، أو على مخزن الحجز المستقل فيه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مصدر موقع الحجز",
+                "en": "Reservation Locator Source"
+              },
+              "help": {
+                "ar": "الاختيار نفسه للموقع."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "حقول الكمية الملغي حجزها",
+                "en": "Reservation Satisfied Fields"
+              },
+              "help": {
+                "ar": "لا يحجز إلا ما بقي مفتوًحا في السطر: ُتخصم من الحجز الكمية التي نّفذتها مستندات لاحقة (كمية المتابعة الأولى أو الثانية )."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع إلغاء الحجز إلغاء حجز المستندات المرتبطة",
+                "en": "Prevent Cancel Reservation Cancel Reservation Of Related Doc"
+              },
+              "help": {
+                "ar": "يرفض زر إلغاء الحجز (الإلغاء اليدوي في قائمة المزيد) في مستندات هذا التوجيه، وكذلك مسار الكيان المجدول الذي يلغي الحجز باستعلام. حفظ هذا المستند يفرج عن حجز المستند الذي ُأنشئ منه — ففوترة الأمر تحرر حجز الأمر."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تحديث حجز المستندات المرتبطة",
+                "en": "Update Reservation Of Related Docs"
+              },
+              "help": {
+                "ar": "بدل الإفراج عنه، يعيد حساب حجز المستند المصدر ليغطي ما بقي مفتوًحا فقط. ولا يجتمع مع خيار الإلغاء."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "التاكد من تسلسل الحجز",
+                "en": "Check Reservation Sequentiality"
+              },
+              "help": {
+                "ar": "الأسبق حجًزا أولى: ُيرفض المستند الذي يسّلم مقابل حجز إذا لم يكِفه الرصيد الموجود بعد استبعاد الحجوزات التي سبقت مستنده المصدر."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "التاكد من التسلسل في الحفظ اول مرة فقط",
+                "en": "Check Reservation Sequentiality In First Save Only"
+              },
+              "help": {
+                "ar": "يجري ذلك التأكد في أول حفظ للمستند فقط."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "التاكد من الكميات المتاحة قبل الحفظ",
+                "en": "Check Available Quantities Before Save"
+              },
+              "help": {
+                "ar": "يتأكد من توفر الكميات عند حفظ المستند، حتى لو لم يكن المستند نفسه يحجزها."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار المحجوز عند التأكد من الكميات",
+                "en": "Force Do Not Include Reserved With Qty Validation"
+              },
+              "help": {
+                "ar": "في هذا المستند ُتستبعد حجوزات المستندات الأخرى من التأكد من الكميات، حتى للأصناف المضبوطة على احتسابها."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "تحديث حالة الحجز في المستند المرتبط",
+                "en": "Update Reservation Status In From Doc"
+              },
+              "help": {
+                "ar": "لتوجيهات مستند الحجز فقط: يكتب حالة الحجز لكل سطر في المستند الذي ُأنشئ منه."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "الحجز بأستخدام جدول التوصيل النظامي",
+                "en": "Reserve Using Delivery System Table"
+              },
+              "help": {
+                "ar": "يحجز من جدول التوصيل النظامي بدل سطور المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "حجز من كمية جدول التوصيل النظامي",
+                "en": "Reserve From Delivery System Table Quantity"
+              },
+              "help": {
+                "ar": "أي عمود كمية في جدول التوصيل النظامي ُيحجز."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "إعدادات صنف"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "خصم المحجوز من المتاح للبيع",
+                "en": "Include Reserved In Balance"
+              },
+              "help": {
+                "ar": "يحتسب التأكد من الكميات حجوزات المستندات الأخرى: المحجوز للخارج ينقص المتاح، والمحجوز للداخل يزيده."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بالسحب على المكشوف في الحجز",
+                "en": "Allow Overdraft In Reservation"
+              },
+              "help": {
+                "ar": "يسمح بأن يصبح رصيد الصنف سالًبا في كل المستندات عدا الصرف المخزني والتوريد المخزني ومستندات التحويل الثلاثة."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "Supply Chain"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "التأكد من الكميات في المستندات التي تقوم بالحجز",
+                "en": "Check Quantities In Reservation Documents"
+              },
+              "help": {
+                "ar": "هل تخضع المستندات التي تحجز للتأكد من الكميات المتاحة أصًلا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "طلب التحويل يقوم بحجز الكميات للخارج فقط",
+                "en": "Transfer Request Reserve Quantity Out Only"
+              },
+              "help": {
+                "ar": "طلب التحويل يحجز جانب الخروج فقط؛ وعند إيقافه يحجز جانب الدخول في مخزن الوجهة أيًضا."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تحديث كمية الحجز مع تغيير كمية المستند",
+                "en": "Update Reservation Quantity With Prime Quantity Change"
+              },
+              "help": {
+                "ar": "تعديل كمية سطر المبيعات يحّدث كميته المحجوزة لتطابقها."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية السحب على المكشوف",
+                "en": "Over Draft Policy"
+              },
+              "help": {
+                "ar": "السياسة العامة للشركة حين يرث الصنف وقسمه."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "محددات تسمح بالسحب على المكشوف",
+                "en": "Dimensions With Allowed Over Draft"
+              },
+              "help": {
+                "ar": "يسمح بالسحب على المكشوف أو يمنعه لسطور المخازن والمواقع والمحددات المطابقة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تضمين الحجز عند التأكد من السحب على المكشوف بالتاريخ",
+                "en": "Include Reservation In Check Overdraft By Date"
+              },
+              "help": {
+                "ar": "يحتسب التأكد بالتاريخ الحجوزات حتى تاريخ المستند أيًضا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم التاكد من السحب على المكشوف بالتاريخ في الحجز",
+                "en": "Do Not Check Overdraft By Date For Reservation"
+              },
+              "help": {
+                "ar": "المستندات التي تحجز تتخطى التأكد بالتاريخ."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إعدادات التجاهل مع الحجز",
+                "en": "Ignore Settings With Reservation"
+              },
+              "help": {
+                "ar": "هل تتجاهل الحجوزات المحددات نفسها التي تتجاهلها الحركات الفعلية، أم مجموعة خاصة بها."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل المحددات التالية عند التأكد من الكميات بالتاريخ مع الحجز",
+                "en": "Do Not Consider Dimensions In Overdraft By Date With Reserva"
+              },
+              "help": {
+                "ar": "تلك المجموعة الخاصة بالحجوزات."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s4816b9f",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

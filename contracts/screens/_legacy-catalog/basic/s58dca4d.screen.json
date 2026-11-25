@@ -1,0 +1,330 @@
+{
+  "id": "legacy.basic.s58dca4d",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "الحقول المطلوبة",
+    "en": ""
+  },
+  "group": "الرقابة والحوكمة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الجداول الثلاثة، وأيها تريد"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "الجداول الثلاثة، وأيها تريد"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع",
+                "en": "Entity Type"
+              },
+              "help": {
+                "ar": "الشاشة التي تنطبق عليها القاعدة — عميل، فاتورة مبيعات، موظف."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "قائمة الأنواع",
+                "en": "Entity Type List"
+              },
+              "help": {
+                "ar": "قائمة محفوظة من الأنواع، فيغطي السطر الواحد عدة شاشات دفعة واحدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل",
+                "en": "On Field"
+              },
+              "help": {
+                "ar": "الحقل الذي تجعله إلزاميًا. اختر النوع أولًا فيقترح لك العمود أسماء الحقول المتاحة، فنادرًا ما تضطر لكتابة اسم من الذاكرة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "لا تطبيق مع الموبايل Do Not Apply With( )Mobile",
+                "en": "App"
+              },
+              "help": {
+                "ar": "ضع علامة لاستثناء السجلات الُمنشأة من تطبيق نما للموبايل. وتبقى القاعدة سارية فيما عدا ذلك."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "الحقول المطلوبة بناءاً على تحقق شرط"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "الحقول المطلوبة بناءاً على تحقق شرط"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عندما",
+                "en": "When"
+              },
+              "help": {
+                "ar": "معيار محفوظ. فلا يصير الحقل إلزاميًا إلا في السجلات التي يطابقها المعيار."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام عندما",
+                "en": "When Query"
+              },
+              "help": {
+                "ar": "استعلام يجيب بنعم أو لا عن السجل الجاري حفظه. نفس الأثر، لكن مكتوبًا استعلامًا بدل معيار محفوظ."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "يجب مطابقة السطور Lines Should( )Match"
+              },
+              "help": {
+                "ar": "لا معنى له إلا حين يكون الحقل داخل جدول — انظر أدناه."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "تجاهل الحقول المطلوبة عندما"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "تجاهل الحقول المطلوبة عندما"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع"
+              },
+              "help": {
+                "ar": "…يكون السجل من هذا النوع. اتركه فارغًا ليعني أي نوع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحقل"
+              },
+              "help": {
+                "ar": "…تكون القاعدة على هذا الحقل. اتركه فارغًا ليعني كل الحقول."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الفترة / السنة المالية"
+              },
+              "help": {
+                "ar": "…يقع المستند في هذه الفترة أو السنة. والمستندات وحدها هي التي تحمل هذين، أما الملفات الرئيسية فتتجاهل العمودين."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مستخدم",
+              "label": {
+                "ar": "المستخدم"
+              },
+              "help": {
+                "ar": "…يكون هذا المستخدم بعينه هو من يحفظ."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح ل"
+              },
+              "help": {
+                "ar": "…يكون المستخدم الحافظ هو هذا الموظف، أو ينتمي إلى هذا الملف الأمني أو مجموعة الموظفين أو المجموعة الرئيسية. والعمود من جزأين — تختار أّي الأربعة تقصد، ثم تختار السجل."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الشركة، المجموعة التحليلية، القطاع، الفرع، الإدارة"
+              },
+              "help": {
+                "ar": "…يحمل السجل هذه القيمة من المحددات."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s58dca4d",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

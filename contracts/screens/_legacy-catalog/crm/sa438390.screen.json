@@ -1,0 +1,136 @@
+{
+  "id": "legacy.crm.sa438390",
+  "module": "crm",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "توجيهات مستندات الصيانة",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "بقية إعدادات منظومة الآلات"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "بقية إعدادات منظومة الآلات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "استعال سندات الدفع في أعمار الديون",
+                "en": "Use Payment Docs As Debt Ages"
+              },
+              "help": {
+                "ar": "في فاتورة الآلات فقط. ُتحتسب سطور الدفع الخارجية في الفاتورة — سندات القبض المسجلة عليها — صفوًفا في أعمار الديون أيًضا، فيراها تحليل أعمار الديون. وإن لم ُيعَّلم فلا."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "خصم مصاريف خدمة … 1 خصم مصاريف"
+              },
+              "help": {
+                "ar": "في الفاتورتين. ُتعاَمل مصاريف الخدمة تلك خصًما من"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "خدمة  4",
+                "en": "Service Fees 1–4 Deduction"
+              },
+              "help": {
+                "ar": "صافي الفاتورة بدل إضافتها إليه، وُيعكس قيدها تبًعا لذلك."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sa438390",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

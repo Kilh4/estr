@@ -1,0 +1,142 @@
+{
+  "id": "legacy.ai.sc070160",
+  "module": "ai",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات الذكاء الاصطناعي",
+    "en": "AI Configuration"
+  },
+  "group": "الذكاء الاصطناعي",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "نماذج المحادثة (Models Definition)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Cloud Provider"
+              },
+              "help": {
+                "ar": "مزّود الخدمة (انظر القائمة أدناه)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Model Name"
+              },
+              "help": {
+                "ar": "اسم/معّرف النموذج لدى المزّود، مثل gpt-4o أو ...-claude"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Model URL"
+              },
+              "help": {
+                "ar": "عنوان نقطة الوصول. لا يقرؤه إلا مزّودان: DeepSeek، الذي يرجع إلى https://api.deepseek.com/v1 إن ُترك فارًغا، والمزّود المتوافق مع OpenAI، الذي يرجع إلى http://localhost:11434/v1 (أي Ollama محلي ). وبقية المزّودين يتجاهلونه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "API Key"
+              },
+              "help": {
+                "ar": "مفتاح المصادقة لدى المزّود (ُيحفظ مشّفًرا)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Top P"
+              },
+              "help": {
+                "ar": "معامل اختياري يتحكم في تنّوع الإجابة. لا يستخدمه إلا مزّودا Gemini وOpenAI، والباقون يتجاهلونه"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الفهرس الدلالي"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Open AI Embedding Key"
+              },
+              "help": {
+                "ar": "مفتاح OpenAI المستخدم لتوليد التضمينات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Text Embedding Model"
+              },
+              "help": {
+                "ar": "نموذج التضمين text-embedding-3-small: أو text-embedding-3-large أو text-embedding-ada-002"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Vector Store URI"
+              },
+              "help": {
+                "ar": "عنوان قاعدة المتجهات Zilliz( أو )Milvus"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Vector Store Token"
+              },
+              "help": {
+                "ar": "رمز الوصول إلى قاعدة المتجهات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Vector Store Username / Password"
+              },
+              "help": {
+                "ar": "بيانات اعتماد بديلة لقاعدة المتجهات (اختيارية )"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sc070160",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

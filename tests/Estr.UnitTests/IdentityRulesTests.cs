@@ -7,6 +7,7 @@ namespace Estr.UnitTests;
 /// <summary>Pure identity rules, with the policy defaults of ESTR 5.0 (legacy/server/security.cjs).</summary>
 public sealed class IdentityRulesTests
 {
+    private static readonly CommonPasswords Common = CommonPasswordsFile.Load();
     private static readonly SecurityPolicy Defaults = new(12, 0, 3, 5, 15, 1440, 24, 7, 60, 8);
     private static readonly DateTime T0 = new(2026, 11, 17, 6, 0, 0, DateTimeKind.Utc);
 
@@ -67,7 +68,7 @@ public sealed class IdentityRulesTests
     [InlineData("               ", "acc2", "identity.password_length")]
     public void Password_rules_refuse(string password, string username, string code)
     {
-        var ex = Assert.Throws<DomainException>(() => PasswordRules.Validate(password, username, Defaults));
+        var ex = Assert.Throws<DomainException>(() => PasswordRules.Validate(password, username, Defaults, Common));
         Assert.Equal(code, ex.Code);
     }
 
@@ -75,9 +76,9 @@ public sealed class IdentityRulesTests
     public void Classes_apply_when_the_policy_asks_for_them()
     {
         var strict = Defaults with { Classes = 3 };
-        Assert.Equal("identity.password_classes", Assert.Throws<DomainException>(() => PasswordRules.Validate("all-lowercase-words", "acc3", strict)).Code);
-        PasswordRules.Validate("Strong-Pass-2026", "acc4", strict);
-        PasswordRules.Validate("كلمة-مرور-عربية-2026", "acc5", strict); // Arabic letters count as the letter class
+        Assert.Equal("identity.password_classes", Assert.Throws<DomainException>(() => PasswordRules.Validate("all-lowercase-words", "acc3", strict, Common)).Code);
+        PasswordRules.Validate("Strong-Pass-2026", "acc4", strict, Common);
+        PasswordRules.Validate("كلمة-مرور-عربية-2026", "acc5", strict, Common); // Arabic letters count as the letter class
     }
 
     [Fact]

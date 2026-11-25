@@ -1,0 +1,412 @@
+{
+  "id": "legacy.inventory.se156201",
+  "module": "inventory",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات الأسعار والضرائب والخصومات",
+    "en": "Pricing, Taxes & Discounts"
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "أسعار المشتريات وقفل الأمر (Purchase Prices & Or"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "أسعار المشتريات وقفل الأمر (Purchase Prices & Or"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "منع تعديل سعر أمر الشراء"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "منع تعديل تخفيض إجمالي أمر الشراء"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "منع تعديل تخفيض أمر الشراء"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "منع تعديل خصم 1 أمر الشراء"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "منع تعديل خصم 2 أمر الشراء"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "استراتيجية أسعار الموردين (Vendor Price Strategy"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "استراتيجية أسعار الموردين (Vendor Price Strategy"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تطبيق خصم 1 للموردين"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تطبيق خصم 2 للموردين"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تطبيق خصم 3 للموردين"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تطبيق خصم 4 للموردين"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تطبيق خصم 5 للموردين"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تطبيق خصم 6 للموردين"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تطبيق خصم 7 للموردين"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تطبيق خصم 8 للموردين"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "استبعاد الضرائب والخصومات من التكلفة (Excluding "
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "استبعاد الضرائب والخصومات من التكلفة (Excluding "
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم إضافة ضريبة 1 للتكلفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم إضافة ضريبة 2 للتكلفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم إضافة ضريبة 3 للتكلفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم إضافة ضريبة 4 للتكلفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم احتساب خصم 1 للتكلفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم احتساب خصم 2 للتكلفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم احتساب خصم 3 للتكلفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم احتساب خصم 4 للتكلفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم احتساب خصم 5 للتكلفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم احتساب خصم 6 للتكلفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم احتساب خصم 7 للتكلفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم احتساب خصم 8 للتكلفة"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "تسعير المبيعات (Sales Pricing)"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "تسعير المبيعات (Sales Pricing)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "إنشاء فاتورة ماجنتو عند تطابق الشروط Create Magento( )Invoice",
+                "en": "When Condition Applied"
+              },
+              "help": {
+                "ar": "ينشئ الفاتورة في ماجنتو لذلك الأمر، إذا طابق المستند معايير إنشاء الفاتورة في الموقع."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "إنشاء شحن فاتورة ماجنتو عند تطابق الشروط Create( )Magento",
+                "en": "Invoice Shipping When Condition Applied"
+              },
+              "help": {
+                "ar": "ينشئ الشحنة في ماجنتو لذلك الأمر، إذا طابق المستند معايير إنشاء الشحن في الموقع."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "التحكم في تحديث الأسعار (Price-Update Control)"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "التحكم في تحديث الأسعار (Price-Update Control)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اقتراح السعر الافتراضي للصنف للصنف كسعر للسطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اقتراح أقصى سعر للصنف —  يقترح أقصى سعر للصنف للسطر",
+                "en": "Suggest Maximum Price"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تحديث الأسعار بعد بناًء على"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تحديث أسعار وخصومات الأصناف المنسوخة من بناًء على"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تحديث الأسعار عند وجود سند بيع في بناًء على"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تحديث الأسعار بعد تغيير التوجيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "عدم تحديث الأسعار بعد تغيير التاريخ"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "se156201",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

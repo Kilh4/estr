@@ -8,7 +8,7 @@ public sealed record ThrottleState(int Failed, int Locks, DateTime? LockedUntil,
     public bool IsLocked(DateTime now) => LockedUntil is { } until && until > now;
 
     /// <summary>Minutes left, rounded up, as ESTR 5.0 shows them.</summary>
-    public int MinutesLeft(DateTime now) => LockedUntil is { } until && until > now ? (int)Math.Ceiling((until - now).TotalMinutes) : 0;
+    public int MinutesLeft(DateTime now) => LockedUntil is { } until && until > now ? (int)(((until - now).Ticks + TimeSpan.TicksPerMinute - 1) / TimeSpan.TicksPerMinute) : 0;
 }
 
 /// <summary>

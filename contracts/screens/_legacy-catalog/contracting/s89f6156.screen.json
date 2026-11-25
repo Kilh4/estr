@@ -1,0 +1,288 @@
+{
+  "id": "legacy.contracting.s89f6156",
+  "module": "contracting",
+  "kind": "master",
+  "tier": "A",
+  "title": {
+    "ar": "بند قياسي",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "كتالوج البنود القياسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الكود، المجموعة، الاسم العربي، الاسم الإنجليزي"
+              },
+              "help": {
+                "ar": "تعريف الملف الرئيسي المعتاد"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع"
+              },
+              "help": {
+                "ar": "رئيسي أو فرعي — انظر قسم البنود الرئيسية والفرعية أدناه. البند الجديد يبدأ رئيسيًا"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "وحدة قياس",
+              "label": {
+                "ar": "الوحدة"
+              },
+              "help": {
+                "ar": "وحدة قياس المقاولات التي ُيقاس بها العمل"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سعر الوحدة الافتراضي"
+              },
+              "help": {
+                "ar": "السعر الذي ينزل على سطر البند حين لا ُتطابق أي قائمة أسعار"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "عملة",
+              "label": {
+                "ar": "العملة"
+              },
+              "help": {
+                "ar": "تأخذ افتراضيًا عملة الشركة التي تعمل عليها"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الصنف الافتراضيات التجارية"
+              },
+              "help": {
+                "ar": "ربط اختياري بصنف مخزني، للبند النادر الذي يقابل صنفًا قابلًا للبيع مقابلة واحدة بواحد"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة مبيعات 1، ضريبة مبيعات 2"
+              },
+              "help": {
+                "ar": "نسب ضريبة المبيعات التي ُتنسخ على كل سطر بند. لا تكون سالبة ولا تتجاوز 100"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سياسة الضريبة بند مستخلص ضريبي"
+              },
+              "help": {
+                "ar": "سياسة الضريبة المطَّبقة على السطور المبنية على هذا البند َّل المنتج الذي ُيب غ به هذا البند لمصلحة الضرائب. انظر الضرائب على المستخلصات"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "نسبة السماحية"
+              },
+              "help": {
+                "ar": "مقدار ما ُيسمح للموقع بتنفيذه فوق الكمية المتعاقد عليها. لا معنى لها إلا على بند فرعي، وُتعَّط ل على الرئيسي"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقل كمية بيع، أقل كمية بالمضاعفات"
+              },
+              "help": {
+                "ar": "قيود بيعية على الكمية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة مراحل",
+              "label": {
+                "ar": "مجموعة مراحل"
+              },
+              "help": {
+                "ar": "مجموعة المراحل الافتراضية للسطور المبنية على هذا البند. ُتفَّرغ وُتعَّط ل على البند الرئيسي"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "مجموعة الشروط القياسية"
+              },
+              "help": {
+                "ar": "اختر مجموعة فُيملأ جدول الشروط من محتواها"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s89f6156",
+    "file": "data.js",
+    "logicFiles": [
+      "server/links.cjs"
+    ]
+  },
+  "extraFields": true
+}

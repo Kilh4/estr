@@ -120,6 +120,58 @@
     - **windows:** البناء `0 Warning(s) 0 Error(s)` · الوحدة 155 · اللياقة 60 · `PostgreSQL mode: external; server_version 18.7` · التكامل `total: 123 failed: 0`.
     - **web:** `Application bundle generation complete`.
     - **contracts:** `generated files are current` · `match: 9, mismatch: 0`.
+### بعد فتح PR #2 (2026-11-25) — اكتمل وحُفظ
+- **ff-hardening بعد استئنافه** (`review-ff-contracts`: ثلاث جولات، والحكم الأخير **موافقة**):
+  - **ESTR0002:** لا عشري ثنائي، ولا `dynamic`، ولا `System.Numerics` العشرية، ويُحلَّل الكود المولَّد أيضًا.
+  - **منع الإسكات:** ممنوع كليًا ومفحوص (pragma، وNoWarn عبر خاصية، وRunAnalyzers، وAnalyzer Remove، ووسم «مولَّد»، وCI).
+  - **`Estr.Contracts.Abstractions`:** مشروع جديد فيه `IUnitOfWork`. العقود تعتمد على Kernel وAbstractions فقط.
+  - **طبقة النطاق:** قائمة مسموح (BCL وKernel ونطاق الوحدة نفسها)، وقائمة منع تشمل `System.IO` كاملًا والشبكة والبيانات والعمليات والإعدادات. ولا P/Invoke في النطاق والعقود والنواة (فحص Cecil).
+  - **`PasswordRules`:** صارت تستلم `CommonPasswords` كبيانات، والقراءة في البنية التحتية. السلوك مطابق.
+  - **`IntegrityInterval`:** من دقيقة إلى 168 ساعة، ويرفض ما سواه عند التشغيل برسالة عربية.
+  - **سجل تصنيف المشاريع:** في جدول واحد، مع اختبارات ذاتية لكل قاعدة، و`Mono.Cecil 0.11.3` مثبَّت.
+- **الأسرار** (`review-tests-secrets`، **موافقة نهائية**): 17 اختبار `node --test`، و5 اختبارات للفاحص المستقل، والقائمة المسموحة 24 قيمة مأخوذة من التسجيلات.
+- **أدوات ثُبّتت بموافقة المالك:**
+  - `winget install EclipseAdoptium.Temurin.21.JDK` ← `openjdk version "21.0.13.1"`.
+  - `EclipseAdoptium.Temurin.11.JDK` ← `"11.0.33"`.
+  - `JAVA_HOME` للمستخدم ← JDK 21.
+  - Playwright `chromium-1255`.
+  - أدوات أندرويد لم تُثبَّت بعد، لأنها تنتظر نسخة Capacitor وتفعيل Windows Hypervisor Platform.
+- **تشغيل القائد على الشجرة النهائية** (`--artifacts-path artifacts/build-final`):
+  - `dotnet build Estr.sln -warnaserror` ← `0 Warning(s) 0 Error(s)`.
+  - الوحدة `total: 209 failed: 0` · المعمارية `total: 319 failed: 0`.
+  - التكامل `PostgreSQL mode: container; server_version 18.7` · `total: 131 failed: 0`.
+  - الذهبية `total: 11 failed: 10` (لم يُبنَ).
+  - `verify.py` ← `OK` · `verify_legacy.py` ← `978 files, 0 failures` · `verify_cases.py` ← `match: 9, mismatch: 0`.
+  - tokens ← `current`.
+  - `redact.test.cjs` ← `pass 17 fail 0` · `scrub --check` ← `changed 0` · `test_scan_recorded.py` ← `Ran 5 tests OK` · `scan_recorded.py` ← `0 findings`.
+  - web ← `pass 3 fail 0`.
+
+### سجل الجلسة نفسها قبل الحفظ
+- **طلبات المالك:** لا نسخة أضعف ولا ميزة أقل (محفوظ في الذاكرة). يُستعاد كتالوج الشاشات القديمة كاملًا. تُكمل بوابة المرحلة 0 وتقوَّى نواة المنصة، ويُبنى نظام بيانات ERP عالمي.
+- **الكتالوج** (`catalog-restorer`، وراجعه `catalog-reviewer` ووافق):
+  - 978 شاشة و`tools/catalog-converter` استُعيدت من `origin/archive/github-phase0`، وأُعيد توليدها بالمسرد الحالي.
+  - صيغة صارمة `contracts/screens/legacy-screen.schema.json`، وفاحص `tools/screens/verify_legacy.py` في CI ← `978 files, 0 failures`.
+  - 27 رمزًا في `docs/glossary.md` صارت PascalCase، والمحوّل يرفض أي رمز غير صالح.
+  - طلب الدمج بعدها ← `434 files changed, 39734 insertions(+), 2864 deletions(-)` بدل 251 ألف سطر محذوف.
+- **تدقيق بقايا الأرشيف** (`archive-auditor`): لا يُستعاد Ping القديم ولا TestHarness ولا Kernel.Tests، فهي أضعف. ونُقل منها كل ما ينقص بنسخة أقوى:
+  - `tests-adr-port`، **موافقة**: ADR-016 مع M4 مقاس على PG 18.7 (`committed total 120.0000 against budget 100.00`)، واختبارات حدود مفتاح التكرار، وصفوف التقريب، و`verify_cases.py` يفشل إن لم تطابق أي حالة.
+  - `secrets-redaction`: الجولة الأولى «طلب تعديل» (B1–B5) وأُصلحت. 12 اختبار `node --test` ← `pass 12`. الفاحص صار مستقلًا: 25 مخالفة على النسخة المدسوسة ← 0 بعد التنظيف. `scrub --check` ← `changed 0`. **تنتظر إعادة المراجعة.** قرار المالك: لا إعادة كتابة لتاريخ git.
+  - `ff-hardening`: المحلل ESTR0002 (لا عشري ثنائي)، وفحوص معمارية تختبر نفسها، ونقل اعتماد العقود إلى Kernel. المراجعة طلبت تعديلات F1–F9:
+    - ثغرات إسكات المحلل.
+    - نقل `IUnitOfWork` إلى `Estr.Contracts.Abstractions` جديد.
+    - ثغرات صغيرة في المحلل.
+    - التحقق من ساعات فحص التدقيق.
+    - قاعدة: الوحدات لا تعتمد على الخادم أو العميل.
+    - سجل تصنيف المشاريع.
+
+    **توقف الوكيل في منتصفها عند حد الاستخدام**، وشجرة العمل فيها تغييراته الجزئية. **التالي:** يُستأنف الوكيل نفسه، ثم يُبنى ويُراجع، ولا يُحفظ قبل ذلك.
+- **الخطة الكاملة:** `docs/rebuild/MASTER-PLAN-2026-11-25.md` (`master-architect`): بوابة المرحلة 0 في 15 شريحة، والمرحلة 1 في 26 شريحة، ونظام البيانات C0–C10 مع ADR-022..037.
+- **قرارات المالك على الخطة (2026-11-25):**
+  - اعتماد الخطة وADR-022 (أساسات بيانات المنصة في المرحلة 1 فقط)، وقبول ADR-017 وADR-020 وADR-021 وADR-033.
+  - تثبيت Temurin JDK 21 مع تصحيح JAVA_HOME، وAndroid command-line tools مع SDK بلا Android Studio، وPlaywright Chromium، وTemurin JDK 11 لزاتكا.
+  - لا جوال حقيقي: يُستعمل المحاكي، ويلزمه Windows Hypervisor Platform وإعادة تشغيل.
+  - ADR-approval-auto-and-postpone: اعتماد تلقائي تحت حد، وتأجيل بحد مرتين، وتفويض عند الإجازة.
+- **أسئلة الخطة 4–10 لم تُسأل بعد:** نظام خادم الفرع، وحزم OpenAPI وCapacitor وOpenTelemetry وغيرها، وتخزين WORM والنسخ الاحتياطي، و`applicationId` للجوال، وتسمية المحاسب ومدير المشروع والمستشار القانوني، وملفات أونكس وSDK زاتكا 3.4.8، ومسار تقرير صحة البيانات.
 - Docker: `winget install Docker.DockerDesktop` (4.100.1) ← `Successfully installed`؛ `wsl --install --no-distribution` بصلاحية المسؤول ← `exit 0`. بعده `wsl --status` قال إن المحاكاة الافتراضية غير مفعّلة؛ المالك يعيد تشغيل الجهاز. لم يُجرَّب Docker بعد.
 - دليل للخطوة 3: ملف المفتاح الذي يشير إليه المتغير ومجلده ومجلد التثبيت كلها غير موجودة (`Test-Path` = False)، والملاحظة الواحدة في التنبيه غالبًا هي نفسها. لم يُثبت بعد.
 

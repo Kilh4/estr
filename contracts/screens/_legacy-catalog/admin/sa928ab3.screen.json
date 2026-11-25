@@ -1,0 +1,135 @@
+{
+  "id": "legacy.admin.sa928ab3",
+  "module": "admin",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات الرسائل القصيرة و WhatsApp",
+    "en": "SMS and WhatsApp Configuration"
+  },
+  "group": "التنبيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "صفحة Yeastar في رسالة WhatsApp"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الإعدادات",
+                "en": "Configuration"
+              },
+              "help": {
+                "ar": "إعدادات Yeastar التي أنشأتها في الخطوة السابقة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Template Name"
+              },
+              "help": {
+                "ar": "اسم القالب كما هو معتمد تمامًا، مثل salsequotion_ar"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "ملحق كود المرسل Sender Code( )Extension"
+              },
+              "help": {
+                "ar": "التحويلة التي ُترسل الرسالة باسمها. يقبل صيغة Tempo، فيمكن أن يكون تحويلة ثابتة ( 102 ( أو قيمة ُتقرأ من السجل ) }n1{ )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Media URL"
+              },
+              "help": {
+                "ar": "اختياري. رابط الملف المرفق، مثل طباعة عرض السعر. يجب أن يكون متاحًا عبر الإنترنت"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "قالب اسم الملف File Name( )Template"
+              },
+              "help": {
+                "ar": "اختياري. الاسم الذي يراه المستلم للملف المرفق، مثل }code{"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المدخلات",
+                "en": "Parameters"
+              },
+              "help": {
+                "ar": "سطر لكل متغير في القالب: المدخل يحمل اسم المتغير ( code1 ( وقالب المدخل يحمل قيمته ) }code{ ) بهذه القيم يخرج عرض السعر SQ260902208 من نما بهذا الشكل: -"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "إعداد أرقام متعددة في إعدادات WhatsApp"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Sender ID"
+              },
+              "help": {
+                "ar": "معّرف المرسل (مثل رقم الهاتف أو كود الموظف ) — نعم"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Public ID"
+              },
+              "help": {
+                "ar": "معّرف الـ Instance الخاص بهذا الرقم — نعم، ما عدا Morasalaty وWasenderAPI لأنهما لا يستخدمانه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Secret"
+              },
+              "help": {
+                "ar": "الرمز السري - يمكن تركه فارغًا لُيقرأ من الحقل الرئيسي — لا"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sa928ab3",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

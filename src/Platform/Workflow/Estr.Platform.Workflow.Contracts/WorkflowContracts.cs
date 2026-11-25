@@ -1,4 +1,5 @@
-using Estr.Application;
+using Estr.Contracts.Abstractions;
+using Estr.Kernel;
 
 namespace Estr.Platform.Workflow.Contracts;
 

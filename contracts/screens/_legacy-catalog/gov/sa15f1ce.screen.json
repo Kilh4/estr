@@ -1,0 +1,250 @@
+{
+  "id": "legacy.gov.sa15f1ce",
+  "module": "gov",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "جدول أكواد التزام",
+    "en": "Eltezam Codes Table"
+  },
+  "group": "التزام",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "شاشة الجدول"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود / الاسم العربي / الاسم الإنجليزي"
+              },
+              "help": {
+                "ar": "مرجع الجدول نفسه — والإجراء يستخدم اسم القائمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع جدول أكواد التزام (Eltezam Lookup Type("
+              },
+              "help": {
+                "ar": "إجباري. قائمة أكواد الوزارة التي يترجمها هذا الجدول، باسمها لدى الوزارة NationalityCode(،JobClassCode، …)"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود الوزارة الافتراضي",
+                "en": "Default MCS Code"
+              },
+              "help": {
+                "ar": "الكود الذي ُيرسل عند عدم تطابق أي شيء آخر. وفي القائمة التي تستخدم فيها الجهة كلها قيمة واحدة، يكفيك هذا الحقل"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "قالب كود الوزارة MCS Code( )Template"
+              },
+              "help": {
+                "ar": "حقل ُيقرأ منه الكود (أو قيمة ُتترجم)، ُيكتب مثل خانات «من حقل بالموظف » في الإعدادات description5:، }ref4{،. ref4.name1 وُيقرأ من سجل «نما» أولًا ثم من الموظف ويحتوي جدول التفاصيل (Details) على صفوف الربط: العمود معناه"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود وزارة الخدمة المدنية",
+                "en": "MCS Code"
+              },
+              "help": {
+                "ar": "إجباري. الكود كما تنشره الوزارة بالضبط"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "الوصف العربي لكود الوزارة",
+                "en": "MCS Arabic Description"
+              },
+              "help": {
+                "ar": "وصف الوزارة بالعربية — للرجوع إليه"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "الوصف الإنجليزي لكود الوزارة",
+                "en": "MCS English Description"
+              },
+              "help": {
+                "ar": "وصف الوزارة بالإنجليزية — للرجوع إليه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "سجل نما",
+                "en": "NaMa Record"
+              },
+              "help": {
+                "ar": "السجل في «نما» الذي يعني هذا الكود — درجة وظيفية، مكان عمل، مفرد راتب …"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة نما",
+                "en": "NaMa Value"
+              },
+              "help": {
+                "ar": "أو النص في «نما» الذي يعني هذا الكود — جنسية، نوع، تخصص…"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sa15f1ce",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

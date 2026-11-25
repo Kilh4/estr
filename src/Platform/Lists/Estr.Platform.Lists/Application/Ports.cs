@@ -1,4 +1,4 @@
-using Estr.Application;
+using Estr.Contracts.Abstractions;
 using Estr.Platform.Lists.Domain;
 
 namespace Estr.Platform.Lists.Application;

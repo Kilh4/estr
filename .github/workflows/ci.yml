@@ -88,4 +88,11 @@ jobs:
         run: |
           pip install pyyaml jsonschema
           python tools/screens/verify.py
+          python tools/screens/verify_legacy.py
           python tools/reference-calcs/verify_cases.py
+      - name: No secret in the recorded legacy traces
+        run: |
+          node --test tools/golden-extractor/redact.test.cjs
+          node tools/golden-extractor/scrub.cjs golden/_recorded --check
+          python tools/secrets/test_scan_recorded.py
+          python tools/secrets/scan_recorded.py golden/_recorded

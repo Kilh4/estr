@@ -1,0 +1,630 @@
+{
+  "id": "legacy.admin.s0b34f16",
+  "module": "admin",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "ملف الصلاحيات",
+    "en": "Security Profile"
+  },
+  "group": "الصلاحيات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "مخفية عن قصد"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "صلاحيات كاملة",
+                "en": "Full Authority"
+              },
+              "help": {
+                "ar": "غير مفّعل )مفّعل في ملف )default — يمنح كل شيء — راجع صلاحيات كاملة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مطالعة التقارير النظامية View System( )Reports"
+              },
+              "help": {
+                "ar": "غير مفّعل — صلاحية التقارير النظامية العامة — راجع صفحة الصلاحيات المخصصة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بإعادة حفظ الملفات Allow Record( )Recommiting"
+              },
+              "help": {
+                "ar": "مفّعل — إعادة حفظ سجل محفوظ."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بإعادة إصدار التأثيرات المحاسبية",
+                "en": "Allow ReGenerate Accounting Effects"
+              },
+              "help": {
+                "ar": "مفّعل — إعادة إصدار التأثيرات المحاسبية للسجل."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بإعادة إصدار التأثيرات المخزنية Allow( )ReGenerate",
+                "en": "Inventory Effects"
+              },
+              "help": {
+                "ar": "مفّعل — إعادة إصدار التأثيرات المخزنية للسجل."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بمزامنة الملفات Allow ReReplicate( (Record"
+              },
+              "help": {
+                "ar": "مفّعل — إرسال السجل إلى المواقع الأخرى من جديد.)Replication)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "صلاحيات المطالعة"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "صلاحيات المطالعة"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "كل الصلاحيات",
+                "en": "Full"
+              },
+              "help": {
+                "ar": "يمنح كل الصلاحيات على أنواع هذا السطر — \"صلاحيات كاملة \" على مستوى السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مطالعة السجل",
+                "en": "Record View"
+              },
+              "help": {
+                "ar": "فتح السجل وقراءة تفاصيله."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مطالعة القوائم",
+                "en": "List View"
+              },
+              "help": {
+                "ar": "مشاهدة شاشات القوائم الخاصة بالنوع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العرض بالبحث",
+                "en": "Search View"
+              },
+              "help": {
+                "ar": "ظهور سجلات النوع في نتائج البحث في الحقول المرجعية. منح مطالعة القوائم يتضمن البحث."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اقل عدد حروف للبدأ بالبحث Min Search Query( )Length"
+              },
+              "help": {
+                "ar": "يجب أن يكتب المستخدم هذا العدد من الحروف على الأقل قبل أن يعيد البحث نتائج — مفيد للملفات الضخمة كالأصناف والعملاء."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مطالعة السجلات التي أنشأها فقط View Only( )Created",
+                "en": "Records"
+              },
+              "help": {
+                "ar": "لا يرى المستخدم إلا السجلات التي أنشأها بنفسه. راجع الصلاحيات على مستوى السجلات."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بمطالعة سجلات الآخرين عند البحث Allow( )View",
+                "en": "Other Records At Search"
+              },
+              "help": {
+                "ar": "تلطيف للعلامة السابقة: سجلات الآخرين تظهر في نتائج البحث المرجعي رغم أن شاشاتها ممنوعة عليه."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "الإضافة والتعديل والحذف"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "الإضافة والتعديل والحذف"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الإضافة والتعديل",
+                "en": "Can Edit"
+              },
+              "help": {
+                "ar": "مستوى وليس مجرد علامة Disabled: (لا كتابة إطلاقًا( Save Draft ← )مسودات فقط( Commit ← )إنشاء وحفظ، لكن السجل المحفوظ ُيقفل( Edit After Commit ← )تعديل كامل حتى بعد الحفظ )."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تعديل السجلات التي أنشأها فقط",
+                "en": "Edit Only Created Records"
+              },
+              "help": {
+                "ar": "يعّدل فقط ما أنشأه بنفسه. يتطلب مستوى. Edit After Commit"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحذف",
+                "en": "Can Delete"
+              },
+              "help": {
+                "ar": "حذف السجلات."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حذف السجلات التي أنشأها",
+                "en": "Delete Only Created Records"
+              },
+              "help": {
+                "ar": "يحذف فقط ما أنشأه بنفسه. يتطلب صلاحية الحذف."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حذف المسودات Draft Deletion( )Capability"
+              },
+              "help": {
+                "ar": "تحكم مستقل في حذف المسودات Yes: أو No أو Same As Delete (نفس صلاحية الحذف )."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حذف المسودات التي أنشأها فقط",
+                "en": "Delete Only Created Drafts"
+              },
+              "help": {
+                "ar": "يحذف فقط المسودات التي أنشأها."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع حفظ مسودة Prevent Save( )Draft"
+              },
+              "help": {
+                "ar": "تعطيل آلية المسودات كليًا لهذا النوع."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع التعديل بعد الطباعة Prevent( )Edit",
+                "en": "After Print"
+              },
+              "help": {
+                "ar": "بعد طباعة السجل لا يمكن تعديله."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع الحذف بعد الطباعة Prevent( )Delete",
+                "en": "After Print"
+              },
+              "help": {
+                "ar": "بعد طباعة السجل لا يمكن حذفه."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع التعديل بعد الموافقة Prevent( )Edit",
+                "en": "After Approval"
+              },
+              "help": {
+                "ar": "بعد اكتمال موافقة السجل لا يمكن تعديله."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع الحذف بعد الموافقة Prevent( )Delete",
+                "en": "After Approval"
+              },
+              "help": {
+                "ar": "بعد اكتمال موافقة السجل لا يمكن حذفه."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "الطباعة"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "الطباعة"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الطباعة",
+                "en": "Can Print"
+              },
+              "help": {
+                "ar": "Disabled أو One (ُيطبع السجل مرة واحدة) أو .More Than One"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصى عدد مرات طباعة",
+                "en": "Max Print Count"
+              },
+              "help": {
+                "ar": "سقف رقمي لعدد مرات طباعة نفس السجل."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع طباعة المسودات",
+                "en": "Do Not Allow Print Drafts"
+              },
+              "help": {
+                "ar": "المسودات لا ُتطبع."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "المراجعة (Revision)"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "المراجعة (Revision)"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مراجعة",
+                "en": "Can Revise"
+              },
+              "help": {
+                "ar": "يستطيع المستخدم ختم المستندات كمراَجعة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مستويات المراجعة",
+                "en": "Revise Levels"
+              },
+              "help": {
+                "ar": "المستويات المسموح له بختمها، ُتكتب قائمًة مفصولة بفواصل. 1,2 — واتركه فارغًا للسماح بكل المستويات."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "إلغاء المراجعة / مستويات إلغاء المراجعة Can UnRevise( )",
+                "en": "UnRevise Levels"
+              },
+              "help": {
+                "ar": "نفس الثنائية لإزالة ختم المراجعة."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "نقل البيانات ومتفرقات"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "نقل البيانات ومتفرقات"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "نسخة مماثلة",
+                "en": "Can Duplicate"
+              },
+              "help": {
+                "ar": "إنشاء نسخة مماثلة من سجل موجود (مفعلة افتراضيًا)."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "نسخ من / نسخ إلى",
+                "en": "Copy From / Copy To"
+              },
+              "help": {
+                "ar": "السماح بأن يكون النوع مصدرًا / هدفًا لميزة \"النسخ من كيان آخر\"."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استيراد / تصدير",
+                "en": "Can Import / Can Export"
+              },
+              "help": {
+                "ar": "استيراد وتصدير سجلات النوع عبر إكسل."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المطالعة من المستند المصدر Can View With From( )Doc"
+              },
+              "help": {
+                "ar": "فتح السجل من مراجع \"من مستند\" في الشاشات الأخرى."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع مطالعة القيود النظامية Prevent View System( )Transaction"
+              },
+              "help": {
+                "ar": "إخفاء الآثار النظامية للسجل (القيود والحركات المخزنية )."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع قائمة المزيد",
+                "en": "Prevent View More Menu"
+              },
+              "help": {
+                "ar": "إخفاء قائمة \"المزيد\" على شاشات النوع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تغيير الصلاحية",
+                "en": "Can Change Capability"
+              },
+              "help": {
+                "ar": "السماح بإسناد/تغيير صلاحية على مستوى السجل الواحد (راجع الصلاحيات على مستوى السجلات )."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s0b34f16",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

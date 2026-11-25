@@ -1,0 +1,362 @@
+{
+  "id": "legacy.basic.s53fd300",
+  "module": "basic",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "مستند أرشيفي",
+    "en": "Archive Document"
+  },
+  "group": "إدارة المستندات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الحقول"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود / الكود الإنجليزي",
+                "en": "Code / English Code"
+              },
+              "help": {
+                "ar": "هوية الملف الأساسي المعتادة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي / الاسم الإنجليزي",
+                "en": "Name1 / Name2"
+              },
+              "help": {
+                "ar": "الاسم بالعربية والاسم بالإنجليزية على الترتيب."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مالك المستند",
+                "en": "Document Owner"
+              },
+              "help": {
+                "ar": "لمن تخّص الورقة. مقصور على عميل وموظف ومورد وطرف ثالث وأصل ثابت. وتبدأ السجلات الجديدة بنوع «عميل» فغّيره إن لم يكن مقصوًدا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المجلد",
+                "en": "Folder"
+              },
+              "help": {
+                "ar": "مكان الحفظ، وهو ما يقود القيم الافتراضية المذكورة أعلاه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الأهميه",
+                "en": "Importance"
+              },
+              "help": {
+                "ar": "رقم يمكن الفلترة والترتيب به."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "حالة المستند",
+                "en": "Document State"
+              },
+              "help": {
+                "ar": "يملؤها النظام وهي دائًما غير قابلة للتعديل. انظر أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "نسخة من",
+                "en": "Copy Of"
+              },
+              "help": {
+                "ar": "يشير إلى الأصل حين يكون السجل ناتًجا عن زر «نسخ إلى»."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "موضوع",
+                "en": "Topic"
+              },
+              "help": {
+                "ar": "التصنيف الموضوعي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "أرشيف",
+                "en": "Location"
+              },
+              "help": {
+                "ar": "الأرشيف الذي يحوي الورقة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الموقع الفرعي / الموقع التفصيلي",
+                "en": "Sub Location / Detailed Location"
+              },
+              "help": {
+                "ar": "الرّف والموقع، نًّص ا حًّرا مع اقتراحات."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التجديد",
+                "en": "Renewal Date"
+              },
+              "help": {
+                "ar": "موعد تجديد المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ الانتهاء",
+                "en": "Expiration Date"
+              },
+              "help": {
+                "ar": "موعد انتهاء صلاحيته."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "النسخة الحالية",
+                "en": "Current Version"
+              },
+              "help": {
+                "ar": "الملف المرفق الرئيسي، أي صورة المستند نفسه."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s53fd300",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

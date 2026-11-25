@@ -1,4 +1,4 @@
-using Estr.Application;
+using Estr.Contracts.Abstractions;
 using Estr.Kernel;
 using Estr.Persistence;
 using Estr.Platform.Access.Contracts;

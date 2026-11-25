@@ -1,0 +1,85 @@
+{
+  "id": "legacy.ecommerce.sf499371",
+  "module": "ecommerce",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إشعارات طلبات أمازون",
+    "en": "Amazon Order Notifications"
+  },
+  "group": "المنصات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الجزء الثاني"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معرف السوق في أمازون"
+              },
+              "help": {
+                "ar": "السوق الخاص بك"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Amazon SQS Queue ARN"
+              },
+              "help": {
+                "ar": "الـ ARN من الجزء الأول، الخطوة 1"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "AWS Access Key"
+              },
+              "help": {
+                "ar": "الـ Access Key ID من الجزء الأول، الخطوة 3"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "AWS Secret Key"
+              },
+              "help": {
+                "ar": "الـ Secret Access Key من الجزء الأول، الخطوة 3"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "حقل حالة الطلب Order Status Field( )Id"
+              },
+              "help": {
+                "ar": "إلزامي في مواقع أمازون — لا ُيحفظ الموقع بدونه. اكتب فيه معّرف حقل نصي في مستند البيع (حقل نصي احتياطي مثًلا) يكتب فيه نما حالة الطلب في أمازون. يقارن نما كل إشعار بالحالة المحفوظة فيه، ويتخّط ى الطلب إن لم يتغّير شيء."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sf499371",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

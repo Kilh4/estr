@@ -1,0 +1,104 @@
+{
+  "id": "legacy.assets.s2c2e0b8",
+  "module": "assets",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "توجيهات العهد وإعتمادات الأصول",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "توجيه شراء العهدة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "خاضع للضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "سياسة الضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "الضريبة قابلة للتعديل"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "توجيه مستند المصروف"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "شركة التأمين"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "required": true,
+              "label": {
+                "ar": "عدم التأثير في التكاليف"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "خاضع للضريبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "سياسة الضريبة"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s2c2e0b8",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

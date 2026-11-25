@@ -1,4 +1,4 @@
-using Estr.Application;
+using Estr.Contracts.Abstractions;
 using Estr.Persistence;
 using Estr.Platform.Diagnostics.Application;
 using Estr.Platform.Diagnostics.Domain;

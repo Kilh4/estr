@@ -1,0 +1,287 @@
+{
+  "id": "legacy.sales.s1f2b9b2",
+  "module": "sales",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "جدول الدفعات",
+    "en": "Payment Schedule"
+  },
+  "group": "الخصومات والضرائب",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الخطوة الخامسة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع الدفعة",
+                "en": "Payment Type"
+              },
+              "help": {
+                "ar": "قيمة ثابتة أو نسبة مئوية — نسبة مئوية"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "نسبة الدفعة",
+                "en": "Payment Percent"
+              },
+              "help": {
+                "ar": "نسبة من الإجمالي — 25%"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة الثابتة",
+                "en": "Fixed Value"
+              },
+              "help": {
+                "ar": "مبلغ دفع ثابت — 5,000"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "فترة الدفع",
+                "en": "Payment Period"
+              },
+              "help": {
+                "ar": "أيام/أشهر بعد تاريخ المستند — 30 يوًما"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              },
+              "help": {
+                "ar": "ملاحظات حول هذه الدفعة — القسط الأول"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الاسم"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Installm ent Doc"
+              },
+              "help": {
+                "ar": "مستند القسط — مرجع المستند الذي يحتوي على جدول الدفع"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Installm ent Code"
+              },
+              "help": {
+                "ar": "كود القسط — كود فريد ُيعّرف القسط المحدد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Paid Value"
+              },
+              "help": {
+                "ar": "القيمة لمدفوعا ة — المبلغ المدفوع مقابل هذا القسط"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Due Date"
+              },
+              "help": {
+                "ar": "تاريخ تحقالاس قا — تاريخ استحقاق القسط الأصلي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Remaini ng"
+              },
+              "help": {
+                "ar": "المتبقي — الرصيد المستحق بعد هذا الدفع"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Net Value"
+              },
+              "help": {
+                "ar": "صافي القيمة — القيمة الإجمالية للقسط"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Collectio n Discount"
+              },
+              "help": {
+                "ar": "خصم يالتحص ل — خصم ُيمنح على هذا القسط عند تحصيله — للسداد المبكر مثًلا. وُيحسب ضمن المدفوع من القسط مع القيمة المدفوعة، فُيسَّدد القسط وإن كان المال المدفوع أقل. ويقّيده السند عبر جانَبي خصم التحصيل في توجيهه. ولا يمكن أن يكون سالًبا: «خصم التحصيل لا يمكن أن يكون سالًبا»."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s1f2b9b2",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

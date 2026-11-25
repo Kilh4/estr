@@ -17,6 +17,11 @@ public sealed class RoundingPolicyTests
     [InlineData("-3", "0.835", "-2.51")]
     [InlineData("1", "2.355", "2.36")]
     [InlineData("-1", "2.355", "-2.36")]
+    // Rows from the archive audit, each recomputed with tools/reference-calcs/estr_ref.py line_total (2026-11-25).
+    [InlineData("2.5", "10.15", "25.38")]
+    [InlineData("1", "13.375", "13.38")]
+    [InlineData("0.5", "2.01", "1.01")]
+    [InlineData("-0.5", "2.01", "-1.01")]
     public void Line_total_matches_legacy_calc(string quantity, string unitPrice, string expected)
     {
         var total = RoundingPolicy.LineTotal(Quantity.Of(decimal.Parse(quantity, CultureInfo.InvariantCulture)), decimal.Parse(unitPrice, CultureInfo.InvariantCulture), Currency.Sar);
@@ -36,6 +41,17 @@ public sealed class RoundingPolicyTests
         var line = RoundingPolicy.LineTotal(Quantity.Of(3m), 0.835m, Currency.Sar);
         Assert.Equal("5.02", (line + line).ToAmountText());
         Assert.Equal("5.02", RoundingPolicy.SumOfLines([line, line], Currency.Sar).ToAmountText());
+    }
+
+    [Fact]
+    public void Header_of_two_half_riyal_lines_is_2_02_not_2_01()
+    {
+        // 0.5 × 2.01 = 1.005 → 1.01 per line; the header is 1.01 + 1.01 = 2.02, whereas rounding the unrounded sum 2.010 gives 2.01
+        // (estr_ref.header_total vs q2 of the unrounded sum, 2026-11-25).
+        var line = RoundingPolicy.LineTotal(Quantity.Of(0.5m), 2.01m, Currency.Sar);
+        Assert.Equal("1.01", line.ToAmountText());
+        Assert.Equal("2.02", RoundingPolicy.SumOfLines([line, line], Currency.Sar).ToAmountText());
+        Assert.Equal("2.01", Money.Of(1.005m + 1.005m, Currency.Sar).Rounded().ToAmountText());
     }
 
     [Fact]
@@ -75,6 +91,25 @@ public sealed class RoundingPolicyTests
     {
         var ex = Assert.Throws<DomainException>(() => RoundingPolicy.LineTotal(Quantity.Of(999_999_999_999m), 999_999_999_999m, Currency.Sar));
         Assert.Equal("money.range", ex.Code);
+    }
+
+    [Fact]
+    public void Currency_code_is_matched_exactly_so_upper_case_sar_is_the_riyal()
+    {
+        Assert.Same(Currency.Sar, Currency.Of("SAR"));
+    }
+
+    [Theory]
+    [InlineData("sar")]
+    [InlineData("Sar")]
+    [InlineData(" SAR")]
+    [InlineData("")]
+    public void Currency_code_is_case_and_space_exact_so_other_spellings_are_refused(string code)
+    {
+        // Currency.Of compares with StringComparison.Ordinal on purpose: the wire value is the ISO code "SAR" exactly.
+        // The archive accepted "sar"; HEAD refuses it, and this test records that rule.
+        var ex = Assert.Throws<DomainException>(() => Currency.Of(code));
+        Assert.Equal("currency.unsupported", ex.Code);
     }
 
     [Fact]

@@ -1,0 +1,69 @@
+{
+  "id": "legacy.accounting.sea843f3",
+  "module": "accounting",
+  "kind": "report",
+  "tier": "B",
+  "title": {
+    "ar": "القوائم المالية",
+    "en": "Financial Statements"
+  },
+  "group": "التقارير",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "مدخلات التقرير"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "من تاريخ",
+                "en": "From"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "إلى تاريخ",
+                "en": "To"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sea843f3",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

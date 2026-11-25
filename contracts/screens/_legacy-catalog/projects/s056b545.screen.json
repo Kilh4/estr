@@ -1,0 +1,127 @@
+{
+  "id": "legacy.projects.s056b545",
+  "module": "projects",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات ادارة المشاريع",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الخيارات"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الخيارات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "معدل عمل اليوم العادي Normal( )Time",
+                "en": "Rate"
+              },
+              "help": {
+                "ar": "الهامش المطبق حين تجّمع فاتورة المشروع الوقت المعتمد — تصبح قيمة السطر المجَّمع = معدل الموظف ×الساعات المعتمدة × هذا الُمعاِمل. والفراغ أو الصفر ينتج سطورًا بقيمة صفر"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الساعات المعيارية شهريًا",
+                "en": "standard Monthly Hours"
+              },
+              "help": {
+                "ar": "المقسوم عليه الذي يحّول الراتب الشهري إلى تكلفة ساعة — مع الخيار التالي يضبط تكلفة الساعة في كل سطر تنفيذ = الراتب الشهري ÷ هذا الرقم"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s056b545",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

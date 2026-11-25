@@ -5,3 +5,4 @@
 Rule ID | Category | Severity | Notes
 --------|----------|----------|--------------------
 ESTR0001 | Estr.Money | Error | DefaultMoneyAnalyzer, no default(Money) (AGENTS.md)
+ESTR0002 | Estr.Money | Error | FloatingPointAnalyzer, no double, float, Half, System.Numerics float types or floating literal, and no dynamic (AGENTS.md, FF-02)

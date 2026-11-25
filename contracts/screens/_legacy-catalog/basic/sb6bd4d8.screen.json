@@ -1,0 +1,293 @@
+{
+  "id": "legacy.basic.sb6bd4d8",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "التحقق المبني على المعايير",
+    "en": "Criteria Based Validation"
+  },
+  "group": "الرقابة والحوكمة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تحديد ما يراقبه سجل التحقق"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع المستهدف",
+                "en": "Target Type"
+              },
+              "help": {
+                "ar": "شاشة واحدة، مثل SalesInvoice أو StockIssue أو. Employee وهذا هو الاختيار المعتاد."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تطبق أيًضا على Apply( )Also To"
+              },
+              "help": {
+                "ar": "سجل قائمة أنواع كيانات، ليغطي سجل تحقق واحد عائلة كاملة من الشاشات (كل مستندات المبيعات، كل ملفات الذمم…). ويمكن جمعه مع النوع المستهدف."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مطبق على Applicable( )For"
+              },
+              "help": {
+                "ar": "نطاق شامل: كل الشاشات أو المستندات أو الملفات. استعمله للقواعد العامة مثل «لا يجوز ترك الفرع «عام» على أي مستند»."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول القواعد"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عندما / يجب أن"
+              },
+              "help": {
+                "ar": "سجلات معايير محفوظة ُتستخدم شّقين للقاعدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام عندما / استعلام يجب أن"
+              },
+              "help": {
+                "ar": "صيغة SQL للشّقين نفسيهما."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "يجب مطابقة السطور"
+              },
+              "help": {
+                "ar": "تقييم القاعدة سطًرا سطًرا داخل المستند بدل الحكم على المستند ككل. انظر قسم «العمل مع سطور المستند» أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تعريف الموافقة / خطوات الموافقة",
+                "en": "CSV"
+              },
+              "help": {
+                "ar": "حصر قاعدة مع الموافقة في دورة موافقة بعينها، وفي أرقام خطوات محددة.( 2,3 )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "رسالة الخطأ (عربي / إنجليزي )"
+              },
+              "help": {
+                "ar": "ما يقرأه المستخدم. ولا بد من لغة واحدة على الأقل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "استعلام لمحتوى رسالة الخطأ"
+              },
+              "help": {
+                "ar": "استعلام إضافي تستطيع إدراج أعمدته داخل الرسالة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "حقل الخطأ / تحديد الخطأ برقم السطر"
+              },
+              "help": {
+                "ar": "ربط الخطأ بحقل بعينه ليبرزه النظام على الشاشة."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع المعيار"
+              },
+              "help": {
+                "ar": "خطأ أو تحذير أو تأكيد. والفراغ يعني «خطأ»."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "غير نشط"
+              },
+              "help": {
+                "ar": "إيقاف قاعدة واحدة دون حذفها."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات"
+              },
+              "help": {
+                "ar": "ملاحظة لنفسك مستقبًلا. لا يراها غيرك."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sb6bd4d8",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

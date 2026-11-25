@@ -1,0 +1,143 @@
+{
+  "id": "legacy.payroll.sd660b97",
+  "module": "payroll",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "توجيهات السلف والمكافآت والجزاءات",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "توجيه المكافآت والجزاءات"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "توجيه المكافآت والجزاءات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "مدين / دائن"
+              },
+              "help": {
+                "ar": "الجانبان المحاسبيان."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "له تأثير محاسبي"
+              },
+              "help": {
+                "ar": "التأشير يعني أن المستند يؤثر — عكس معنى «بدون تاثير محاسبي » في سند الراتب."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "احتساب المدين والدائن من نوع المكافأة"
+              },
+              "help": {
+                "ar": "تأتي الحسابات من نوع المكافأة أو الجزاء لا من الجانبين أعلاه. وهكذا يخدم توجيه واحد قائمة أنواع مكافآت يؤثر كل منها في موضع مختلف."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة صرف المكافأة / الجزاء"
+              },
+              "help": {
+                "ar": "إما الصرف فوًرا فُيدفع المبلغ أو ُيخصم وحده في حينه، وإما الصرف مع الراتب فينتظر ويظهر في قسيمة الراتب التالية."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sd660b97",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

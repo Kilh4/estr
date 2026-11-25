@@ -1,0 +1,125 @@
+{
+  "id": "legacy.payroll.s64a2a0f",
+  "module": "payroll",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات إذن الانصراف",
+    "en": ""
+  },
+  "group": "الأساسيات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "عمودان بالعنوان نفسه"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصى عدد ساعات إذون انصراف شهريا Max( )Permission",
+                "en": "Hours Per Month"
+              },
+              "help": {
+                "ar": "إجمالي ساعات إذن الانصراف التي يمكن للموظف أخذها في الشهر."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصى عدد ساعات للإذن الواحد Max Single( )Permission",
+                "en": "Hours"
+              },
+              "help": {
+                "ar": "أطول مدة يمكن أن يكون عليها إذن واحد."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقصى عدد إذون انصراف شهريا Max Permissions( )Per",
+                "en": "Month"
+              },
+              "help": {
+                "ar": "عدد الأذون المنفصلة المسموح بها في الشهر، بصرف النظر عن طول كل منها."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "إذن الانصراف"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي لسند الإذن — من تاريخ / إلى تاريخ"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معيار سند الإذن / استعلام سند الإذن"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "محددات الموظف — الشركة، الفرع، القطاع"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إدارة موظف (محدد الإدارة في ملف الموظف )"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "محددات الموظف — المجموعة التحليلية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إدارة موظف (سجل إدارة الموظف في الموارد البشرية )"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s64a2a0f",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,353 @@
+{
+  "id": "legacy.payroll.s5ba7c71",
+  "module": "payroll",
+  "kind": "document",
+  "tier": "A",
+  "title": {
+    "ar": "طلب سلفة / سند سلفة",
+    "en": ""
+  },
+  "group": "السلف",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الحقول الأساسية في سند السلفة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع السلفة",
+                "en": "Loan Type"
+              },
+              "help": {
+                "ar": "نوع السلفة الذي تنتمي إليه هذه السلفة — يحدد شروط الاستحقاق، ومفرد الاسترداد، وقاعدة السداد الآلي /اليدوي."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "قيمة السلفة",
+                "en": "Loan Amount"
+              },
+              "help": {
+                "ar": "المبلغ المصروف فعليًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الأقساط",
+                "en": "Installments Count"
+              },
+              "help": {
+                "ar": "عدد الأقساط التي ُتقَّس م عليها السلفة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ بدء السداد / تاريخ نهاية السداد",
+                "en": "Payment Start / End Date"
+              },
+              "help": {
+                "ar": "النطاق الذي تقع خلاله الأقساط؛ ُيحسب تاريخ النهاية تلقائيًا بمجرد معرفة العدد ونوع الفترة."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع فترة القسط",
+                "en": "Loan Period Type"
+              },
+              "help": {
+                "ar": "أسبوعي (Weekly( أو شهري — )Monthly) المسافة الزمنية بين الأقساط."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة المثبته للقسط / قيمة أول قسط / قيمة أخر قسط",
+                "en": "Installment Fixed / First / Last Value"
+              },
+              "help": {
+                "ar": "قيم اختيارية بديلة: قيمة ثابتة لكل قسط عادي، أو قيمة مختلفة للقسط الأول أو الأخير فقط (لامتصاص فروق التقريب )."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع التقريب / قيمة التقريب",
+                "en": "Rounding Type / Value"
+              },
+              "help": {
+                "ar": "طريقة تقريب قيم الأقساط — لأعلى، لأسفل، لأقرب رقم، أو بدون تقريب — مع قيمة تقريب اختيارية."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تقويم الرواتب",
+                "en": "HR Calendar"
+              },
+              "help": {
+                "ar": "التقويم المستخدم في توزيع تواريخ الأقساط."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "سند سداد سلفة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "الموظف",
+                "en": "Employee"
+              },
+              "help": {
+                "ar": "من يقوم بالسداد."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "كود القسط (بالجدول)",
+                "en": "Installment Code"
+              },
+              "help": {
+                "ar": "سطر القسط في سند السلفة الذي ينطبق عليه هذا السداد؛ اختيار قسط يعبئ تلقائيًا تاريخ سداده وما تبقى منه غير مسدد (قيمة القسط ناقص ما ُس دد أو ُأعفي منه بالفعل)."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "المبلغ المسدد (بالجدول)",
+                "en": "Paid Amount"
+              },
+              "help": {
+                "ar": "المبلغ الُمحَّص ل فعليًا لهذا القسط في هذا السند — يمكن أن يكون أقل من كامل القيمة المتبقية في حالة السداد الجزئي."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s5ba7c71",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

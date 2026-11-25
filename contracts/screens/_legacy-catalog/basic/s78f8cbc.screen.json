@@ -1,0 +1,267 @@
+{
+  "id": "legacy.basic.s78f8cbc",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "منطقة",
+    "en": "Region"
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المنطقة (AddressRegion)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع المنطقه"
+              },
+              "help": {
+                "ar": "إلزامي. دوله أو محافظه أو مدينه أو حي أو شارع."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المنطقة الأعلي"
+              },
+              "help": {
+                "ar": "المنطقة التي فوقها بمستوى. إلزامية لكل شيء ما عدا الدولة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "يستخدم في العناوين"
+              },
+              "help": {
+                "ar": "لا يعرض حقل منطقة جغرافيه في العنوان إلا المناطق التي ُعّلم عليها هذا الخيار. عّلمه على المناطق التي يختار منها المستخدمون، وهي غالًبا أدنى مستوى تحتفظ به."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مستخدم لنقاط البيع"
+              },
+              "help": {
+                "ar": "يرسل المنطقة إلى أجهزة نقاط البيع مع باقي بياناتها الأساسية."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "الوصف"
+              },
+              "help": {
+                "ar": "نص حر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الرسالة"
+              },
+              "help": {
+                "ar": "السبب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "«يجب ألا يكون للدوله مجموعه اعلي »"
+              },
+              "help": {
+                "ar": "السجل دولة وحقل المنطقة الأعلي مملوء."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "«الامجموعه الأعلي للمحافظه يجب ان تكون دوله»"
+              },
+              "help": {
+                "ar": "السجل محافظة والمنطقة الأعلى ليست دولة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "«المجموعه الأعلي للمدينه يجب أن تكون محافظه»"
+              },
+              "help": {
+                "ar": "السجل مدينة والمنطقة الأعلى ليست محافظة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "«المجموعة الأعلي للشارع يجب أن تكون منطقة »"
+              },
+              "help": {
+                "ar": "السجل شارع والمنطقة الأعلى ليست حًيا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Invalid Parent"
+              },
+              "help": {
+                "ar": "السجل جعل نفسه منطقته الأعلى. هذه الرسالة ليس لها نص عربي، فتظهر بالإنجليزية على الشاشة العربية أيًضا."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s78f8cbc",
+    "file": "data.js",
+    "logicFiles": [
+      "server/reference-data.cjs"
+    ]
+  },
+  "extraFields": true
+}

@@ -1,0 +1,147 @@
+{
+  "id": "legacy.admin.sa949cef",
+  "module": "admin",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات النظام",
+    "en": ""
+  },
+  "group": "الإعدادات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الضبط المتاحة في الإعداد العام"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع المصادقة الثنائية لتسجيل الدخول"
+              },
+              "help": {
+                "ar": "العامل الثاني الذي يطلبه تسجيل الدخول — None — None · Message OTP · Estidamah API"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تنبيه OTP للمصادقة الثنائية"
+              },
+              "help": {
+                "ar": "تعريف التنبيه الذي يحمل الرمز — أي تعريف تنبيه يدوي — مطلوب حين تكون الطريقة Message OTP"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "OTP Format"
+              },
+              "help": {
+                "ar": "شكل الرمز الُموَّلد — Numeric — Numeric (123456( · Alphabetic (ABCDEF) · AlphaNumeric )A1B2C3)"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "طول",
+                "en": "OTP"
+              },
+              "help": {
+                "ar": "عدد أحرف الرمز — 6 إذا ُترك الحقل فارغًا أو صفرًا — أي عدد"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "وقت انتهاء صلاحية",
+                "en": "OTP"
+              },
+              "help": {
+                "ar": "الثواني قبل أن يتوقف قبول الرمز — 3 دقائق إذا ُترك الحقل فارغًا — دقائق صحيحة — ُتقسم القيمة على 60، فتعمل 90 ثانية كدقيقة واحدة"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مدة الانتظار قبل إعادة إرسال",
+                "en": "OTP"
+              },
+              "help": {
+                "ar": "الثواني قبل أن ُيسمح بطلب الرمز من جديد — 60 إذا ُترك الحقل فارغًا أو صفرًا — أي عدد"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات الخاصة بـ Estidamah"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Estidamah Environment Url"
+              },
+              "help": {
+                "ar": "عنوان البوابة (ُيفحص عند الحفظ )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Estidamah Api Key"
+              },
+              "help": {
+                "ar": "مفتاح الحساب المرَس ل مع كل نداء (لا ُيفحص عند الحفظ، ومع ذلك تطلبه البوابة )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Estidamah Encryption Key"
+              },
+              "help": {
+                "ar": "مفتاح التشفير لتأمين بيانات الاعتماد (ُيفحص عند الحفظ )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Estidamah Encryption IV"
+              },
+              "help": {
+                "ar": "متجه التهيئة للتشفير (ُيفحص عند الحفظ )"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sa949cef",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

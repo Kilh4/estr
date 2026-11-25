@@ -1,0 +1,1216 @@
+{
+  "id": "legacy.pos.s01bba80",
+  "module": "pos",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إعدادات الخدمة السياحية في نقاط البيع",
+    "en": ""
+  },
+  "group": "الإعدادات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "أسباب الهالك"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "التخفيض",
+                "en": "Discount"
+              },
+              "help": {
+                "ar": "أي خانة خصم )الخصم … 1 الخصم.)8"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "النسبة",
+                "en": "Percentage"
+              },
+              "help": {
+                "ar": "الخصم كنسبة من السعر الأصلي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مدين / دائن",
+                "en": "Debit / Credit"
+              },
+              "help": {
+                "ar": "جانبان محاسبيان اختياريان لهذا الخصم."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "البيع وسطور الفاتورة"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "البيع وسطور الفاتورة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "إمكانية تعديل كود الصنف",
+                "en": "Can Edit Item Code"
+              },
+              "help": {
+                "ar": "تغيير الصنف في سطر ُمدخل بالفعل."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية حذف سطر المبيعات",
+                "en": "Can Delete Sales Line"
+              },
+              "help": {
+                "ar": "حذف سطر من الفاتورة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية تحويل سطر إلى هالك",
+                "en": "Can Depreciate Sales Line"
+              },
+              "help": {
+                "ar": "تعليم سطر كهالك (بضاعة تالفة )."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إمكانية تعديل سعر الصنف",
+                "en": "Can Edit Item Price"
+              },
+              "help": {
+                "ar": "كتابة سعر وحدة مختلف."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إمكانية تعديل سعر صنف الخدمة",
+                "en": "Can Edit Service Item Price"
+              },
+              "help": {
+                "ar": "تغيير سعر صنف خدمة مثل الخدمة السياحية."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إمكانية تعديل تكلفة خدمة التوصيل (في الجدول فقط)",
+                "en": "Can Edit Delivery Cost"
+              },
+              "help": {
+                "ar": "تغيير رسوم التوصيل."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إمكانية تعديل الكمية على سطر المبيعات",
+                "en": "Can Edit Line Quantity"
+              },
+              "help": {
+                "ar": "تغيير كمية السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية تعديل وحدة المبيعات",
+                "en": "Can Edit Sales Uom"
+              },
+              "help": {
+                "ar": "البيع بوحدة قياس أخرى."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية تعديل محددات الصنف",
+                "en": "Can Edit Item Dims"
+              },
+              "help": {
+                "ar": "تغيير رقم الشحنة والرقم المسلسل وتاريخي الإنتاج والانتهاء والمقاس واللون والإصدار والصندوق والرقم المسلسل الثاني في السطر العادي. وبدونها ُتقفل هذه الخانات، إلا إذا كانت الصلاحية مدرجة لطلب تفويض مشرف (انظر قسم «طلب موافقة المشرف بدل الرفض » أعلاه)، فيطلب النقر المزدوج على الخانة حينها مشرًفا. ولا تشمل السطور التي أضافها عرض — انظر الصف التالي."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية تعديل محددات الأصناف المجانية",
+                "en": "Can Edit Free Item Dims"
+              },
+              "help": {
+                "ar": "تغيير الخصائص نفسها في سطر أضافه عرض (صنف مجاني، أو صنف جاء به العرض ). فالكاشير الذي لديه إمكانية تعديل محددات الصنف وحدها يغّير المقاس في السطور العادية دون هذه السطور."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية إعطاء تخفيض كلي على الفاتورة",
+                "en": "Can Make Document Discount"
+              },
+              "help": {
+                "ar": "إدخال خصم على مستوى الفاتورة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إمكانية إعطاء ضريبة على السطر",
+                "en": "Can Make Line Taxes"
+              },
+              "help": {
+                "ar": "تعديل ضرائب السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية إلغاء الضرائب",
+                "en": "Can Cancel Taxes"
+              },
+              "help": {
+                "ar": "حذف الضرائب من الفاتورة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية أعطاء أصناف مجانية",
+                "en": "Can Give Free Items"
+              },
+              "help": {
+                "ar": "إضافة أصناف مجاًنا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية تعديل تصنيف الفاتورة",
+                "en": "Can Edit Invoice Classificati on"
+              },
+              "help": {
+                "ar": "تغيير تصنيف الفاتورة (صالة، تيك أواي، توصيل…)."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية تعديل مندوب المبيعات",
+                "en": "Can Edit Sales Man"
+              },
+              "help": {
+                "ar": "اختيار المندوب في فاتورة جديدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بتعديل المندوب في الفاتورة التي تم صدورها بالفعل",
+                "en": "Allow Salesman Update"
+              },
+              "help": {
+                "ar": "تغيير المندوب في فاتورة محفوظة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بإخفاء Dialog العروض",
+                "en": "Allow Hide Offers Dialog"
+              },
+              "help": {
+                "ar": "إغلاق نافذة العروض دون اختيار."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إمكانية تكرار أخر سطر بكمية سالبة (في الجدول فقط)",
+                "en": "Can Make Negative Duplicate"
+              },
+              "help": {
+                "ar": "الضغط على مفتاح السالب لتكرار آخر سطر بكمية سالبة."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "قراءة كود الصنف من خلال قارئ الباركود فقط (في الجدول فقط، قيد)",
+                "en": "Read Item Code Using Scanner Only"
+              },
+              "help": {
+                "ar": "لا يضيف الكاشير الأصناف إلا بالمسح بالقارئ، لا بكتابة الكود."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الفاتورة ككل"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الفاتورة ككل"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية إلغاء فاتورة قبل الحفظ",
+                "en": "Can Cancel Invoice Before Save"
+              },
+              "help": {
+                "ar": "التخلي عن فاتورة جارية."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية تعليق فاتورة",
+                "en": "Can Hold Invoice"
+              },
+              "help": {
+                "ar": "تعليق فاتورة لاستدعائها لاحًقا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية حذف الفواتير المعلقة",
+                "en": "Can Delete Held Invoices"
+              },
+              "help": {
+                "ar": "حذف الفاتورة المعّلقة المفتوحة على الشاشة (مسح فاتورة معلقة، Alt+F6 )، وحذف كل الفواتير والمردودات والاستبدالات المعّلقة على الماكينة دفعة واحدة )مسح الفواتير المعلقة،.( Shift+F6 من دونها ُيخفى البندان من القائمة )ما لم ُتبِق إعدادات نقاط البيع هذه البنود ظاهرة(، وُيرفض الاختصاران، أو يطلبان موافقة مشرف إن كانت الصلاحية مدرجة لطلب التفويض )انظر «طلب موافقة المشرف بدل الرفض » أعلاه)."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية طباعة فاتورة معلقة",
+                "en": "Can Print Held Invoice"
+              },
+              "help": {
+                "ar": "طباعة فاتورة ما زالت معلقة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية فتح مستند قديم",
+                "en": "Can Open Old Documen t"
+              },
+              "help": {
+                "ar": "فتح مستند محفوظ."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع عرض فواتير نقاط البيع القديمة (في الجدول فقط، قيد)",
+                "en": "Prevent Opening Old Invoices"
+              },
+              "help": {
+                "ar": "يمنع فتح الفواتير المحفوظة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع عرض مردودات نقاط البيع القديمة (في الجدول فقط، قيد)",
+                "en": "Prevent Opening Old Returns"
+              },
+              "help": {
+                "ar": "يمنع فتح المردودات المحفوظة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عرض فواتير الوردية الحالية فقط (قيد)",
+                "en": "Show Current Shift Invoices Only"
+              },
+              "help": {
+                "ar": "البحث عن الفواتير القديمة لا يعرض إلا فواتير الوردية الحالية."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية طباعة الفاتورة الكامله",
+                "en": "Can Print Full Invoice"
+              },
+              "help": {
+                "ar": "طباعة نموذج الفاتورة الكامل.(A4)"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية إعادة طباعة المستندات",
+                "en": "Can RePrint Documen ts"
+              },
+              "help": {
+                "ar": "إعادة طباعة مستند محفوظ."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية منع طباعة الفواتير (في الجدول فقط)",
+                "en": "Can Prevent Printing Invoices"
+              },
+              "help": {
+                "ar": "تعليم «عدم الطباعة » في نافذة الدفع."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الدفع ودرج النقدية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الدفع ودرج النقدية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية الدفع آجل",
+                "en": "Can Pay With Credit Val"
+              },
+              "help": {
+                "ar": "ترك جزء من الفاتورة على حساب العميل."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية تأجيل دفع الفاتوره",
+                "en": "Can Delay Invoice Payment"
+              },
+              "help": {
+                "ar": "حفظ الفاتورة الآن وتحصيلها لاحًقا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع خصم الكسر (قيد)",
+                "en": "Prevent Fraction Discount"
+              },
+              "help": {
+                "ar": "يمنع خصم «جبر الكسور» الصغير (الذي حده اقصي قيمة مسموحه لخصم الكسور في الماكينة أو في إعدادات نقاط البيع)."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع تعديل قيمة إشعار الدائن في الدفع (في الجدول فقط، قيد)",
+                "en": "Can Not Modify Credit Note Value In Payment"
+              },
+              "help": {
+                "ar": "يقفل مبلغ الإشعار الدائن المستخدم في الدفع، ويستطيع المشرف فتحه من الزر المجاور للحقل.(Alt+F2) لاحظ أن كل الصلاحيات تفّعل هذا القفل أيًضا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع إمكانية الدفع (في الجدول فقط، قيد)",
+                "en": "Prevent Payment"
+              },
+              "help": {
+                "ar": "لا يستطيع المستخدم تحصيل أي دفع — مفيد لمستخدم يأخذ الطلبات ويسّلم الفواتير للكاشير."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية فتح - غلق الدرج",
+                "en": "Can Open Cash Drawer"
+              },
+              "help": {
+                "ar": "زر فتح الدرج في شريط أدوات الماكينة."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "العملاء"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "العملاء"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية إضافة عميل",
+                "en": "Can Add Customer"
+              },
+              "help": {
+                "ar": "إنشاء عميل جديد من الماكينة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية تعديل العميل",
+                "en": "Can Edit Customer"
+              },
+              "help": {
+                "ar": "تعديل عميل موجود."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية البحث عن عميل",
+                "en": "Can Search On Customers"
+              },
+              "help": {
+                "ar": "َّل البحث في قائمة العملاء. مع مة افتراضًيا في الملف الجديد."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "المردودات والاستبدالات"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المردودات والاستبدالات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية عمل مردود مبيعات",
+                "en": "Can Make Return"
+              },
+              "help": {
+                "ar": "عمل مردود مبيعات."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية عمل إستبدال مبيعات",
+                "en": "Can Make Replacement"
+              },
+              "help": {
+                "ar": "عمل استبدال."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية عمل مردود بدون فاتورة",
+                "en": "Can Return Without Invoice"
+              },
+              "help": {
+                "ar": "مردود لا يشير إلى فاتورة أصلية."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "يمكن الإستبدال بدون أصل الفاتورة",
+                "en": "Can Replace Without Invoice"
+              },
+              "help": {
+                "ar": "استبدال لا يشير إلى فاتورة أصلية."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "إمكانية البحث في كود الفاتورة في المردود والاستبدال",
+                "en": "Can Search On Invoice In Return And Replacement"
+              },
+              "help": {
+                "ar": "البحث عن الفاتورة الأصلية من المردود أو الاستبدال."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "إمكانية البحث بجزء من كود الفاتورة في المردود و الاستبدال",
+                "en": "Can Search By Invoice Code Part in return and replacement"
+              },
+              "help": {
+                "ar": "إيجاد الفاتورة الأصلية بكتابة جزء من كودها."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية اختيار فاتورة المبيعات في المردود (في الجدول فقط)",
+                "en": "Can Select Sales Invoice In Returns"
+              },
+              "help": {
+                "ar": "اختيار الفاتورة الأصلية في المردود."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "يمكن تعديل سعر الوحده في المردود",
+                "en": "Can Edit Return Unit Price"
+              },
+              "help": {
+                "ar": "تغيير سعر الوحدة المردود."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "يمكن تعديل التخفيض أو الضريبة في المردود",
+                "en": "Can Edit Return Discount or Tax"
+              },
+              "help": {
+                "ar": "تغيير الخصومات أو الضرائب في المردود."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية عمل مردود بوردية مستخدم اخر",
+                "en": "Can Return In Other User Shift"
+              },
+              "help": {
+                "ar": "حفظ مردود في وردية فتحها مستخدم آخر."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية عمل استبدال بوردية مستخدم اخر",
+                "en": "Can Replace In Other User Shift"
+              },
+              "help": {
+                "ar": "حفظ استبدال في وردية فتحها مستخدم آخر."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الورديات ومستندات النقدية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الورديات ومستندات النقدية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية فتح - غلق وردية",
+                "en": "Can Open-Close Shifts"
+              },
+              "help": {
+                "ar": "فتح الورديات وغلقها."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية فتح وردية (في الجدول فقط)",
+                "en": "Can Open Shift"
+              },
+              "help": {
+                "ar": "فتح الوردية فقط — لمستخدم لا ينبغي أن يغلق."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية غلق وردية (في الجدول فقط)",
+                "en": "Can Close Shift"
+              },
+              "help": {
+                "ar": "غلق الوردية فقط."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية غلق وردية مستخدم آخر",
+                "en": "Can Close Another User Shift"
+              },
+              "help": {
+                "ar": "غلق وردية فتحها مستخدم آخر."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إمكانية استخدام وردية مستخدم أخر يمكن مراجعه الرصيد الدفتري",
+                "en": "Can Use Another User Shift Can View System Balance"
+              },
+              "help": {
+                "ar": "البيع في وردية فتحها مستخدم آخر (راجع إعدادات الوردية ). رؤية ما يتوقعه النظام في الدرج أثناء الجرد. اتركها غير معَّلمة للجرد الأعمى."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية طباعة مستند غلق وردية (في الجدول فقط)",
+                "en": "Can Print Shift Closing Document"
+              },
+              "help": {
+                "ar": "طباعة إيصال غلق الوردية."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية عمل جرد",
+                "en": "Can Make Cash Count"
+              },
+              "help": {
+                "ar": "جرد النقدية أثناء الوردية."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية عمل سند مدفوعات",
+                "en": "Can Make Payment Document"
+              },
+              "help": {
+                "ar": "صرف نقدية من الدرج."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية عمل سند مقبوضات",
+                "en": "Can Make Receipt Document"
+              },
+              "help": {
+                "ar": "قبض نقدية في الدرج."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عرض مصروفات الوردية الحالية فقط (قيد)",
+                "en": "Show Current Shift Payments Only"
+              },
+              "help": {
+                "ar": "البحث عن المصروفات لا يعرض إلا مصروفات الوردية الحالية."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عرض مقبوضات الوردية الحالية فقط (قيد)",
+                "en": "Show Current Shift Receipts Only"
+              },
+              "help": {
+                "ar": "البحث عن المقبوضات لا يعرض إلا مقبوضات الوردية الحالية."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "المخزون على الماكينة"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المخزون على الماكينة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية عمل طلب تحويل مخزني",
+                "en": "Can Make Stock Transfer Request"
+              },
+              "help": {
+                "ar": "طلب بضاعة من مخزن آخر."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية عمل توريد مخزني من التحويل المخزني",
+                "en": "Can Receipt From Stock Transfer"
+              },
+              "help": {
+                "ar": "استلام بضاعة مقابل تحويل."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية عمل توريد مخزني من فاتورة المشتريات",
+                "en": "Can Receipt From Purchase Invoice"
+              },
+              "help": {
+                "ar": "استلام بضاعة مقابل فاتورة مشتريات."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية عمل سند نواقص",
+                "en": "Can Make Shortfalls Document"
+              },
+              "help": {
+                "ar": "تسجيل النواقص."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية عمل سند هوالك",
+                "en": "Can Make Scrap Document"
+              },
+              "help": {
+                "ar": "تسجيل الهوالك."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إمكانية إستعلام عن سعر",
+                "en": "can Inquire For Prices"
+              },
+              "help": {
+                "ar": "استخدام الاستعلام عن السعر."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "إمكانية البحث في كود الصنف",
+                "en": "Can Search On Item Code"
+              },
+              "help": {
+                "ar": "البحث عن الأصناف بالكود."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الشاشة والأدوات"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الشاشة والأدوات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية تعديل الإعدادات",
+                "en": "Can Edit Settings"
+              },
+              "help": {
+                "ar": "فتح إعدادات الماكينة من شريط الأدوات أو القائمة الجانبية."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "إمكانية الإطلاع على أخطاء نقل البيانات",
+                "en": "Can Show Data Transfer Errors"
+              },
+              "help": {
+                "ar": "رؤية المستندات التي فشلت مزامنتها."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية الأطلاع على معرف الحقول",
+                "en": "Can Show Field Ids"
+              },
+              "help": {
+                "ar": "رؤية الأسماء الفنية للحقول (ُتستخدم عند تصميم الشاشات )."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية استعمال الآلة الحاسبة",
+                "en": "Can Use Calculator"
+              },
+              "help": {
+                "ar": "الآلة الحاسبة على الشاشة."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إمكانية استعمال لوحة المفاتيح",
+                "en": "Can Use KeyBoard"
+              },
+              "help": {
+                "ar": "لوحة المفاتيح على الشاشة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إمكانية تسجيل بصمة إصبع الموظفين (في الجدول فقط)",
+                "en": "Can Enroll Fingerprints"
+              },
+              "help": {
+                "ar": "تسجيل بصمات المستخدمين (راجع الدخول بالبصمة )."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم إمكانية الاطلاع على التنبيهات (قيد)",
+                "en": "Prevent View Notifications"
+              },
+              "help": {
+                "ar": "يخفي التنبيهات."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تعطيل الاختصارات (قيد)",
+                "en": "Deactivate Shortcuts"
+              },
+              "help": {
+                "ar": "اختصارات لوحة المفاتيح لا تعمل لهذا المستخدم."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع تغيير ترتيب اعمدة الجداول (قيد، مجموعة متقدم)",
+                "en": "Prevent Reorder Columns"
+              },
+              "help": {
+                "ar": "لا يستطيع المستخدم سحب أعمدة الجداول لترتيب جديد."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع تغيير حجم اعمده الجداول (قيد، مجموعة متقدم)",
+                "en": "Prevent Resize Columns"
+              },
+              "help": {
+                "ar": "لا يستطيع المستخدم تغيير عرض أعمدة الجداول."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الخدمة السياحية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الخدمة السياحية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة صنف السياحية ِتْلقائًيا في الفاتورة الخدمة",
+                "en": "Automatically In Invoice Add Service Item"
+              },
+              "help": {
+                "ar": "كل فاتورة جديدة تبدأ بسطر الخدمة. v"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة صنف الخدمة السياحية تلقائيًا عند اختيار",
+                "en": "Automatically Add Service"
+              },
+              "help": {
+                "ar": "ُيضاف السطر حين يختار الكاشير طاولة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "طاولة",
+                "en": "Item When Selecting Table"
+              },
+              "help": {
+                "ar": "— الجلوس في المطعم يدفع الخدمة، والتيك أواي لا."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة صنف الخدمة السياحية تلقائيًا عند اختيار تصنيف الفاتورة",
+                "en": "Automatically Add Service Item When Selecting Invoice Classi"
+              },
+              "help": {
+                "ar": "حين يتغير التصنيف ُيضاف السطر إن طابقه سطر إعدادات، وُيحذف إن لم يطابقه شيء."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "التوصيل"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "التوصيل"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة صنف التوصيل ِتْلقائًيا في الفاتورة خدمة",
+                "en": "In Invoice Add Delivery Item Automatically"
+              },
+              "help": {
+                "ar": "كل فاتورة جديدة تبدأ بسطر التوصيل. v"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة صنف خدمة",
+                "en": "Add Delivery Item When"
+              },
+              "help": {
+                "ar": "اختيار العميل يضيف السطر إن طابقه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "التوصيل مع اختيار عميل",
+                "en": "Selecting Customer"
+              },
+              "help": {
+                "ar": "سطر تكلفة، ويحذفه إن لم يطابقه شيء."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إضافة صنف تلقائيًا عند اختيار تصنيف التوصيل",
+                "en": "When Selecting Invoice Automatically Add Delivery Item"
+              },
+              "help": {
+                "ar": "مثل تصنيف «توصيل». مثله لكن بتغّير تصنيف الفاتورة —"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "الفاتورة",
+                "en": "Classification"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s01bba80",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

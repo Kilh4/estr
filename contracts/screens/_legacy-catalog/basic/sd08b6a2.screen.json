@@ -1,0 +1,268 @@
+{
+  "id": "legacy.basic.sd08b6a2",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "العملاء والمبيعات",
+    "en": ""
+  },
+  "group": "الإعدادات العامة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "استخدام الموظف الحالي كبائع آليا",
+                "en": "use Current User As Sales Man"
+              },
+              "help": {
+                "ar": "المندوب"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم تغيير المندوب في الفواتير ان وجد مع اختيار العميل",
+                "en": "Do Not Override Sales Man When Changing Customer In Invoices"
+              },
+              "help": {
+                "ar": "المندوب"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "البحث عن بائع للعميل في سند تحديث مندوب مبيعات",
+                "en": "Search for sales man for customer at update sales man docume"
+              },
+              "help": {
+                "ar": "المندوب"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "استعمال البائع بدلا من المستخدم للأسعار",
+                "en": "Use Sales Man For Price Lists"
+              },
+              "help": {
+                "ar": "المندوب"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "أستخدام هاتف المستخدم ككود",
+                "en": "Use Phone As Code"
+              },
+              "help": {
+                "ar": "تكويد العملاء"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "هيئة الكود",
+                "en": "Code Mask"
+              },
+              "help": {
+                "ar": "تكويد العملاء"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "رابط خادم",
+                "en": "Nama CRM Server URL"
+              },
+              "help": {
+                "ar": "الاتصال بنظام Nama CRM"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إسم المستخدم للعميل",
+                "en": "Customer User Name"
+              },
+              "help": {
+                "ar": "الاتصال بنظام Nama CRM"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "كلمة سر العميل",
+                "en": "Customer Password"
+              },
+              "help": {
+                "ar": "الاتصال بنظام Nama CRM"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إستخدام قالب تغير طلب الدعم الإنجليزي",
+                "en": "Use English CRM Trouble Ticket Change Template"
+              },
+              "help": {
+                "ar": "التنبيه الذي يصل المستخدم حين تتغير حالة طلب الدعم الخاص به على Nama CRM ُيكتب من القالب الإنجليزي بدلًا من العربي."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sd08b6a2",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

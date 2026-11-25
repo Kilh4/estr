@@ -1,0 +1,350 @@
+{
+  "id": "legacy.basic.s5086eb7",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "المحددات",
+    "en": ""
+  },
+  "group": "الإعدادات العامة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عرض المستندات العامة لكل المستخدمين",
+                "en": "Show Public Document To All"
+              },
+              "help": {
+                "ar": "الشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل تطابق الشركة اذا لم يتم تحديد تطابق لاي محدد اخر",
+                "en": "Ignore Legal Entity Consistency if All Dimensions are Ignore"
+              },
+              "help": {
+                "ar": "الشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بتعديل محددات المحددات",
+                "en": "Allow Changing Dimensions Of Dimensions"
+              },
+              "help": {
+                "ar": "الشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "قالب مخصص لوصف المحددات عربى",
+                "en": "Custom Dimensions Description Template Ar"
+              },
+              "help": {
+                "ar": "الشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "قالب مخصص لوصف المحددات إنجليزى",
+                "en": "Custom Dimensions Description Template En"
+              },
+              "help": {
+                "ar": "الشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "مفعل",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "المحددات الأربعة الاختيارية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ترتيب القطاع",
+                "en": "Sector Order"
+              },
+              "help": {
+                "ar": "المحددات الأربعة الاختيارية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عند وجود عدم اتساق",
+                "en": "Consistency Level"
+              },
+              "help": {
+                "ar": "المحددات الأربعة الاختيارية"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع الوصول عند عدم الاتساق",
+                "en": "Accessibility Enabled"
+              },
+              "help": {
+                "ar": "المحددات الأربعة الاختيارية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ترتيب الفرع",
+                "en": "Branch Order"
+              },
+              "help": {
+                "ar": "المحددات الأربعة الاختيارية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ترتيب القسم",
+                "en": "Department Order"
+              },
+              "help": {
+                "ar": "المحددات الأربعة الاختيارية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ترتيب المجموعة التحليلية",
+                "en": "Analysis Set Order"
+              },
+              "help": {
+                "ar": "المحددات الأربعة الاختيارية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ترتيب مقطع القطاع",
+                "en": "Sector Segment Order"
+              },
+              "help": {
+                "ar": "أجزاء كود الحساب"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ترتيب مقطع الفرع",
+                "en": "Branch Segment Order"
+              },
+              "help": {
+                "ar": "أجزاء كود الحساب"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ترتيب مقطع الإدارة",
+                "en": "Department Segment Order"
+              },
+              "help": {
+                "ar": "أجزاء كود الحساب"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ترتيب جزء المجموعة التحليلية",
+                "en": "Analysis Set Segment Order"
+              },
+              "help": {
+                "ar": "أجزاء كود الحساب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "فاصل المقطع",
+                "en": "Segment Separator"
+              },
+              "help": {
+                "ar": "أجزاء كود الحساب"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s5086eb7",
+    "file": "data.js",
+    "logicFiles": [
+      "server/docs/dataset.cjs"
+    ]
+  },
+  "extraFields": true
+}

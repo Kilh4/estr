@@ -1,0 +1,756 @@
+{
+  "id": "legacy.manufacturing.se3451c1",
+  "module": "manufacturing",
+  "kind": "document",
+  "tier": "C",
+  "title": {
+    "ar": "سند تخطيط",
+    "en": ""
+  },
+  "group": "تخطيط موارد",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "حقول الرأس"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Code"
+              },
+              "help": {
+                "ar": "الكود — كود المستند الموّلد تلقائيًا"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ — تاريخ المستند"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "From Date"
+              },
+              "help": {
+                "ar": "من تاريخ — تاريخ بداية تجميع الطلب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "To Date"
+              },
+              "help": {
+                "ar": "إلى تاريخ — تاريخ نهاية تجميع الطلب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Aggregation Period Type"
+              },
+              "help": {
+                "ar": "نوع فترة التجميع — طريقة تجميع الاحتياجات (يومي، أسبوعي، شهري، ربع سنوي، سنوي )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Req Qty Method Type"
+              },
+              "help": {
+                "ar": "نوع الحقل المتعامل عليه — للتوقعات: استخدام الكميات الفعلية أو المتوقعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Scenario"
+              },
+              "help": {
+                "ar": "السيناريو — سيناريو اختياري لتحليل \"ماذا لو\""
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Previous MRP Document"
+              },
+              "help": {
+                "ar": "سند التخطيط السابق — ربط بتشغيل MRP السابق (للتخطيط المتجدد)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Purchase Doc Type"
+              },
+              "help": {
+                "ar": "نوع مستند الشراء — نوع مستند الشراء المراد توليده (أمر شراء أو طلب صنف )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Production Doc Type"
+              },
+              "help": {
+                "ar": "نوع مستند الإنتاج — نوع مستند الإنتاج المراد توليده (أمر إنتاج، طلب أمر إنتاج )"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "سطور الاحتياجات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Item"
+              },
+              "help": {
+                "ar": "الصنف — الصنف المطلوب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Required Qty"
+              },
+              "help": {
+                "ar": "الكمية المطلوبة — الكمية المحتاجة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Required On"
+              },
+              "help": {
+                "ar": "مطلوب في — التاريخ الذي ُتحتاج فيه الكمية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Dimensions"
+              },
+              "help": {
+                "ar": "المحددات — قيم المحددات (مخزن، موقع، lot، مقاس، لون، إلخ )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Total Available"
+              },
+              "help": {
+                "ar": "الإجمالي المتاح — كمية المخزون الحالية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Predicted Purchase"
+              },
+              "help": {
+                "ar": "المشتريات المتوقعة — المشتريات الواردة المتوقعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Predicted Sales"
+              },
+              "help": {
+                "ar": "المبيعات المتوقعة — المبيعات الصادرة المتوقعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "BOM"
+              },
+              "help": {
+                "ar": "مكونات المنتج — قائمة المكونات المراد استخدامها (إذا كان الصنف قابلًا للتصنيع)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Routing"
+              },
+              "help": {
+                "ar": "عملية التشغيل — التوجيه المراد استخدامه (إذا كان الصنف قابلًا للتصنيع)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "سطر التحليل"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Item"
+              },
+              "help": {
+                "ar": "الصنف — الصنف الجاري تحليله"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Required On"
+              },
+              "help": {
+                "ar": "مطلوب في — التاريخ المطلوب فيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Order On"
+              },
+              "help": {
+                "ar": "تاريخ الطلب — تاريخ تقديم الطلب (مع مراعاة وقت الانتظار)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Required Qty"
+              },
+              "help": {
+                "ar": "الكمية المطلوبة — الاحتياج الإجمالي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Available"
+              },
+              "help": {
+                "ar": "المتاح — الكمية المتاحة حاليًا"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Potential Available"
+              },
+              "help": {
+                "ar": "المتاح المحتمل — المتوقع توفره"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Safety Stock"
+              },
+              "help": {
+                "ar": "مخزون الأمان — احتياج مخزون الأمان"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Total Required"
+              },
+              "help": {
+                "ar": "الإجمالي المطلوب — الاحتياج الإجمالي قبل التعديلات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Net Required"
+              },
+              "help": {
+                "ar": "الاحتياج الصافي — الاحتياج الصافي بعد مراعاة التوافر"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Net Required After Edit"
+              },
+              "help": {
+                "ar": "الاحتياج الصافي بعد التعديل — الاحتياج النهائي بما يشمل التعديلات اليدوية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Batch Size"
+              },
+              "help": {
+                "ar": "حجم الدفعة — حجم دفعة الإنتاج"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Batches Count"
+              },
+              "help": {
+                "ar": "عدد الدفعات — عدد الدفعات المراد إنتاجها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Remaining"
+              },
+              "help": {
+                "ar": "المتبقي — الكمية المتبقية بعد تلبية الاحتياج"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "BOM"
+              },
+              "help": {
+                "ar": "مكونات المنتج — قائمة المكونات المستخدمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Routing"
+              },
+              "help": {
+                "ar": "عملية التشغيل — التوجيه المستخدم"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "خطوط الإنتاج المخطط (Planned Production Lines)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Selected"
+              },
+              "help": {
+                "ar": "حدد للتضمين في توليد المستند"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Item"
+              },
+              "help": {
+                "ar": "الصنف المراد إنتاجه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Quantity"
+              },
+              "help": {
+                "ar": "الكمية المراد إنتاجها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Date"
+              },
+              "help": {
+                "ar": "تاريخ الإنتاج (مع مراعاة وقت الانتظار)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "BOM"
+              },
+              "help": {
+                "ar": "قائمة المكونات المراد استخدامها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Routing"
+              },
+              "help": {
+                "ar": "التوجيه المراد استخدامه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Warehouse"
+              },
+              "help": {
+                "ar": "مخزن الإنتاج"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Order Type"
+              },
+              "help": {
+                "ar": "أمر إنتاج أو طلب أمر إنتاج"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Doc"
+              },
+              "help": {
+                "ar": "المستند الموّلد (بعد التوليد)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "خطوط الشراء المخطط (Planned Purchase Lines)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Selected"
+              },
+              "help": {
+                "ar": "حدد للتضمين في توليد المستند"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Item"
+              },
+              "help": {
+                "ar": "الصنف المراد شراؤه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Quantity"
+              },
+              "help": {
+                "ar": "الكمية المراد شراؤها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Date"
+              },
+              "help": {
+                "ar": "تاريخ الشراء (مع مراعاة وقت الانتظار)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Supplier"
+              },
+              "help": {
+                "ar": "المورد المفضل (إذا تم إعداده)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Warehouse"
+              },
+              "help": {
+                "ar": "مخزن الاستلام"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Order Type"
+              },
+              "help": {
+                "ar": "أمر شراء أو طلب صنف"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Doc"
+              },
+              "help": {
+                "ar": "المستند الموّلد (بعد التوليد)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "se3451c1",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

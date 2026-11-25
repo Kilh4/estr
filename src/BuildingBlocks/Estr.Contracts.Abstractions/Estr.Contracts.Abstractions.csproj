@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Task-returning ports that a module's published Contracts may mention in their signatures (the caller's unit of work). Depends on Estr.Kernel only; no infrastructure,
+       no application plumbing. Estr.Kernel itself stays free of Task-returning interfaces (FF-03). -->
+  <PropertyGroup>
+    <RootNamespace>Estr.Contracts.Abstractions</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Estr.Kernel\Estr.Kernel.csproj" />
+  </ItemGroup>
+</Project>

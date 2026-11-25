@@ -20,6 +20,6 @@ powershell -ExecutionPolicy Bypass -File eng\dev.ps1 desktop     # برنامج 
 
 | الأداة | الأمر |
 | --- | --- |
-| تحويل كتالوج الشاشات (978) | `node tools/catalog-converter/convert.ts --legacy ../legacy` |
+| تحويل كتالوج الشاشات (978) | `node tools/catalog-converter/convert.ts ../legacy .` |
 | تسجيل ما يجيبه إستر 5.0 | `node tools/golden-extractor/extract.cjs --legacy ../legacy --files flow3,gl9` |
 | مطابقة الحالات الذهبية مع الحاسبة المرجعية | `python tools/reference-calcs/verify_cases.py` |

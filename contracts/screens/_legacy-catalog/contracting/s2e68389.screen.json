@@ -1,0 +1,299 @@
+{
+  "id": "legacy.contracting.s2e68389",
+  "module": "contracting",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "خطط الفحص والاختبار",
+    "en": ""
+  },
+  "group": "ضبط جودة المقاولات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "الخطة"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Activity Description"
+              },
+              "help": {
+                "ar": "النشاط المخَّط ط له — تركيب حديد التسليح، صّب الخرسانة، الردم. وهي خانة نص طويل فتتسع لجملة كاملة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Inspection Requirements"
+              },
+              "help": {
+                "ar": "ما يلزم فعله لفحصه، بلغة العقد نفسها — «اختبار هبوط لكل سيارة؛ 6 مكعبات لكل 50 م³»"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Reference Document"
+              },
+              "help": {
+                "ar": "المواصفة أو المعيار الذي جاء منه الاشتراط — رقم بند المواصفات، بند في كود"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Report Reference No"
+              },
+              "help": {
+                "ar": "سلسلة الترقيم التي ستحملها تقارير الفحص الناتجة، حتى ُيمكن رّد التقرير إلى سطر الخطة الذي طلبه"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "السجل"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "السجل"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "ITP"
+              },
+              "help": {
+                "ar": "مرجع إلى مستند ITP محفوظ. وهذا هو الرابط الوحيد بين مستند ومستند في عائلة الجودة كلها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Revision"
+              },
+              "help": {
+                "ar": "حرف المراجعة أو رقمها لذلك التقديم Rev.B —، Rev.A"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Description"
+              },
+              "help": {
+                "ar": "ما تغّط يه الخطة، في عبارة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Type"
+              },
+              "help": {
+                "ar": "تصنيفك أنت — مدني، كهروميكانيكا، مدني + كهروميكانيكا"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Approved"
+              },
+              "help": {
+                "ar": "نتيجة التقديم"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Status"
+              },
+              "help": {
+                "ar": "أين وصل التقديم"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Status Date"
+              },
+              "help": {
+                "ar": "تاريخ تسجيل الحالة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Approved For Client"
+              },
+              "help": {
+                "ar": "هل قبله العميل، بخلاف الاستشاري"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Date"
+              },
+              "help": {
+                "ar": "تاريخ السطر — وهو عادًة تاريخ عودة النتيجة"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s2e68389",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -74,6 +74,8 @@ description: "Define ESTR screens once as JSON and render them in both Angular a
 3. يصنف الشاشة: أ (لها كيان typed)، ب (`SimpleMaster`)، ج (مؤجلة).
 4. يخرج `*.screen.json` وتقريرًا: كم شاشة في كل طبقة، وكم حقل بلا مصدر.
 
+المخرجات في `contracts/screens/_legacy-catalog/<module>/<id>.screen.json` (978 ملفًا، حالتها `converted-unreviewed`). هذا ليس عقد شاشة حيًا: له مخططه الصارم `contracts/screens/legacy-screen.schema.json` (كل كائن مغلق) ويتحقق منه CI بـ`python tools/screens/verify_legacy.py` على كل الملفات بلا استثناء. تشغيل المحول: `node tools/catalog-converter/convert.ts ../legacy .` (يتطلب نسخة `legacy/` المجاورة ولا يعمل في CI). التوليد حتمي: نفس المسرد ونفس `legacy/` يعطيان ملفات متطابقة بايتًا ببايت. الكتالوج المحفوظ مولَّد بمسرد المرحلة 0؛ بعد توسيع `docs/glossary.md` أعد التوليد.
+
 ## المحركان
 
 | | Angular (`web/src/screen-engine`) | WPF (`Estr.Desktop/ScreenEngine`) |

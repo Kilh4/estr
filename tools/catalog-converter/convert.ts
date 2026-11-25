@@ -1,277 +1,186 @@
-// Converts the legacy ESTR 5.0 screen catalog (legacy/data.js + legacy/model.js) into draft
-// screen definitions and a classification report.
-//
-//   node tools/catalog-converter/convert.ts --legacy ../legacy [--out contracts/screens/_draft] [--report docs/rebuild/catalog]
-//
-// The legacy folder is only read. Nothing here is production code and nothing is copied from the
-// legacy implementation: its own modules are *executed* to learn what the old system really shows
-// (model.js for the effective fields, server/links.cjs for the reviewed reference sources).
-//
-// Rules this tool follows (see .claude/skills/estr-screen-engine/SKILL.md):
-//   * a field name comes from docs/glossary.md, or from the English label the catalog itself carries;
-//     otherwise it is listed for review and gets a placeholder. No silent machine translation.
-//   * a `ref` without a reviewed source is reported, never guessed.
-//   * a screen without fields of its own is flagged: it must not be published as is.
+/**
+ * Catalog converter (phase 0 task 2, estr-screen-engine skill).
+ * Reads legacy/data.js through legacy/model.js, writes one *.screen.json per screen, a tier table and review lists.
+ * It never invents a field name: a label gets a `name` only from an exact match in docs/glossary.md; every other
+ * label goes to the review list. Legacy files are only read.
+ *
+ * Usage (from the workspace that contains estr/ and legacy/):
+ *   node estr/tools/catalog-converter/convert.ts <legacyDir> <estrDir>
+ */
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
 import { createRequire } from 'node:module';
-import { DatabaseSync } from 'node:sqlite';
-import { createHash } from 'node:crypto';
-import fs from 'node:fs';
-import path from 'node:path';
 import vm from 'node:vm';
 
-type LegacyField = { l: string; t: string; h?: string; e?: string };
-type LegacySection = { n: string; f: LegacyField[]; std?: number; mined?: number };
+type LegacyField = { l: string; t: string; h?: string; e?: string; m?: number };
+type LegacySection = { n: string; f: LegacyField[]; std?: number };
 type LegacyGrid = { n: string; c: LegacyField[] };
-type LegacyTab = { n: string; secs: LegacySection[]; opts: LegacySection[]; grids: LegacyGrid[] };
-type LegacyScreen = {
-  id: string; m: string; g: string; n: string; e: string; t: string;
-  secs: unknown[]; opts: unknown[]; grids: unknown[]; acts: unknown[];
-};
-type SourceInfo = { label: string; kind: 'master' | 'party' | 'doc' | 'none'; target: string | null; targetName: string };
+type LegacyTab = { n: string; secs: LegacySection[]; grids: LegacyGrid[]; opts: LegacySection[] };
+type LegacyScreen = { id: string; m: string; g: string; n: string; e: string; t: string; acts?: unknown[]; secs: unknown[]; grids: unknown[]; opts: unknown[] };
+type Tier = 'A' | 'B' | 'C';
 
-const args = new Map<string, string>();
-for (let i = 2; i < process.argv.length; i += 2) args.set(process.argv[i].replace(/^--/, ''), process.argv[i + 1]);
-const repoRoot = path.resolve(import.meta.dirname, '..', '..');
-const legacyDir = path.resolve(args.get('legacy') ?? path.join(repoRoot, '..', 'legacy'));
-const outDir = path.resolve(args.get('out') ?? path.join(repoRoot, 'contracts', 'screens', '_draft'));
-const reportDir = path.resolve(args.get('report') ?? path.join(repoRoot, 'docs', 'rebuild', 'catalog'));
+const [legacyArg, estrArg] = process.argv.slice(2);
+const legacyDir = legacyArg ? resolve(legacyArg) : '';
+const estrDir = estrArg ? resolve(estrArg) : '';
+if (!legacyDir || !estrDir) {
+  console.error('usage: node convert.ts <legacyDir> <estrDir>');
+  process.exit(2);
+}
 
-// ---------------------------------------------------------------- scope and module mapping
-// Deferred by docs/target-architecture.md §6 (tier C): modules with no logic in ESTR 5.0.
-const DEFERRED_BY_ARCHITECTURE = new Set(['hospital', 'education', 'travel', 'cars', 'freight', 'realestate', 'manufacturing', 'ecommerce']);
-// Owner decision 2026-11-17 (ADR-018): point of sale, CRM and the service centre are in scope (ESTR is also sold as a
-// standalone product), so nothing is "proposed deferred" any more. Kept as an empty set so the rule stays visible.
-const PROPOSED_DEFERRED = new Set<string>();
-const MODULE_MAP: Record<string, string> = {
-  basic: 'master-data', accounting: 'finance.general-ledger', banks: 'finance.treasury', inventory: 'inventory',
-  sales: 'sales', purchasing: 'procurement', contracting: 'contracting', projects: 'project-control',
-  assets: 'finance.assets', payroll: 'people.payroll', hr: 'people.hr', admin: 'platform', gov: 'integrations',
-  ai: 'ai', mobile: 'platform.mobile',
-  pos: 'sales.point-of-sale', crm: 'crm', service: 'service-center',
-};
-const KIND: Record<string, string> = { M: 'master', D: 'document', S: 'settings', R: 'report', T: 'table', X: 'table' };
-
-// ---------------------------------------------------------------- load legacy (read only)
-const require = createRequire(import.meta.url);
+// --- load the legacy catalog and its model (read-only) -------------------------------------------
 const sandbox: { window: { ERP_DATA?: { modules: string[][]; screens: LegacyScreen[] } } } = { window: {} };
-vm.runInNewContext(fs.readFileSync(path.join(legacyDir, 'data.js'), 'utf8'), sandbox, { filename: 'data.js' });
-const catalog = sandbox.window.ERP_DATA;
-if (!catalog) throw new Error('legacy/data.js did not define window.ERP_DATA');
-const legacyModel = require(path.join(legacyDir, 'model.js')) as {
-  model(s: LegacyScreen): { tabs: LegacyTab[] };
-  schema(s: LegacyScreen): { fields: Map<string, LegacyField>; grids: Map<string, LegacyField[]> };
-};
-const legacyLinks = require(path.join(legacyDir, 'server', 'links.cjs')) as {
-  createLinks(db: unknown, deps: unknown): { publicMap(s: LegacyScreen): { fields: Record<string, SourceInfo>; columns: Record<string, SourceInfo> } };
-};
-const screens = catalog.screens;
-const screenById = new Map(screens.map(s => [s.id, s]));
-const links = legacyLinks.createLinks(new DatabaseSync(':memory:'), {
-  screens: screenById, catalog, form: (s: LegacyScreen) => legacyModel.schema(s), getScreen: (id: string) => screenById.get(id), strict: true,
-});
+vm.runInNewContext(readFileSync(join(legacyDir, 'data.js'), 'utf8'), sandbox);
+const catalog = sandbox.window.ERP_DATA!;
+const require = createRequire(import.meta.url);
+const model = require(join(legacyDir, 'model.js')) as { model(s: LegacyScreen): { tabs: LegacyTab[] } };
+const { SYNONYMS } = require(join(legacyDir, 'server', 'links.cjs')) as { SYNONYMS: Record<string, string> };
 
-// ---------------------------------------------------------------- evidence: does legacy logic name this screen?
-const logicFiles = [
-  ...fs.readdirSync(path.join(legacyDir, 'server')).filter(f => f.endsWith('.cjs')).map(f => path.join('server', f)),
-  'calc.js',
-];
-const logicText = logicFiles.map(f => ({ file: f.replaceAll('\\', '/'), text: fs.readFileSync(path.join(legacyDir, f), 'utf8') }));
-const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-function logicRefs(screenName: string): string[] {
-  // The screen name as a whole quoted string or a whole regex body: 'أمر شراء', "أمر شراء", /أمر شراء/
-  const re = new RegExp(`['"\`/]${escapeRe(screenName)}['"\`/]`);
-  return logicText.filter(f => re.test(f.text)).map(f => f.file);
-}
-
-// ---------------------------------------------------------------- naming
-const fold = (s: string) => s.normalize('NFKC').replace(/[ً-ْـ]/g, '').replace(/[إأآ]/g, 'ا').replace(/\s+/g, ' ').trim();
+// --- glossary: exact Arabic term → code name -----------------------------------------------------
 const glossary = new Map<string, string>();
-{
-  const file = path.join(repoRoot, 'docs', 'glossary.md');
-  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
-    const cells = line.split('|').map(c => c.trim());
-    if (cells.length < 4 || cells[1] === 'العربي' || cells[1].startsWith('---') || !cells[1]) continue;
-    const code = cells[2].split(/[ (]/)[0];
-    if (/^[A-Za-z][A-Za-z0-9]*$/.test(code)) glossary.set(fold(cells[1]), code[0].toLowerCase() + code.slice(1));
-  }
-}
-function camel(english: string): string {
-  const words = english.replace(/[^A-Za-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
-  if (!words.length) return '';
-  const out = words.map((w, i) => (i === 0 ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1).toLowerCase())).join('');
-  return /^[0-9]/.test(out) ? `n${out}` : out;
-}
-const kebab = (english: string) => english.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
-const shortHash = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex').slice(0, 8);
-type Naming = { name: string; nameSource: 'glossary' | 'catalog-en' | 'unresolved' };
-const unresolvedLabels = new Map<string, { count: number; screens: Set<string>; type: string }>();
-function nameOf(field: LegacyField, screenId: string): Naming {
-  const g = glossary.get(fold(field.l));
-  if (g) return { name: g, nameSource: 'glossary' };
-  const c = field.e ? camel(field.e) : '';
-  if (c) return { name: c, nameSource: 'catalog-en' };
-  const entry = unresolvedLabels.get(field.l) ?? { count: 0, screens: new Set<string>(), type: field.t };
-  entry.count++; entry.screens.add(screenId); unresolvedLabels.set(field.l, entry);
-  return { name: `u_${shortHash(field.l)}`, nameSource: 'unresolved' };
-}
-
-// ---------------------------------------------------------------- typing
-// Legacy `num` is split into number | quantity | money | percent. The split is a label heuristic and is
-// marked as such; the field's real type is decided when its entity is designed.
-const PERCENT = /%|نسبة|معدل الضريبة/;
-const QUANTITY = /كمية|الكمية|العدد|عدد |الرصيد الكمي|ساعات|الوزن|الطول|العرض|الارتفاع|المساحة|الحجم/;
-const MONEY = /سعر|قيمة|القيمة|إجمالي|اجمالي|الصافي|صافي|مبلغ|المبلغ|تكلفة|التكلفة|ضريبة|خصم|الخصم|رصيد|مدين|دائن|المدفوع|المتبقي|راتب|الراتب|أجر|بدل|عمولة|غرامة|دفعة|قسط|ثمن|مصروف|إيراد|ربح|تخفيض|استقطاع/;
-function numKind(label: string): string {
-  if (PERCENT.test(label)) return 'percent';
-  if (MONEY.test(label)) return 'money';
-  if (QUANTITY.test(label)) return 'quantity';
-  return 'number';
-}
-
-// ---------------------------------------------------------------- conversion
-type OutField = Record<string, unknown>;
-type Stats = { fields: number; refs: number; refsNoSource: number; unresolvedNames: number; moneyNoClass: number; numHeuristic: number };
-function convertField(f: LegacyField, s: LegacyScreen, src: SourceInfo | undefined, used: Map<string, number>, stats: Stats): OutField {
-  const naming = nameOf(f, s.id);
-  let name = naming.name;
-  const n = (used.get(name) ?? 0) + 1; used.set(name, n);
-  const review: string[] = [];
-  if (n > 1) { name = `${name}${n}`; review.push('duplicateName'); }
-  if (naming.nameSource === 'unresolved') { review.push('name'); stats.unresolvedNames++; }
-  const out: OutField = { name, nameSource: naming.nameSource, label: f.e ? { ar: f.l, en: f.e } : { ar: f.l } };
-  stats.fields++;
-  if (f.t === 'num') {
-    out.type = numKind(f.l); out.typeSource = 'heuristic'; stats.numHeuristic++; review.push('numericKind');
-    if (out.type === 'money') { out.moneyClass = null; stats.moneyNoClass++; review.push('moneyClass'); }
-  } else out.type = f.t;
-  if (f.t === 'ref') {
-    stats.refs++;
-    if (src && src.kind === 'master' && src.target) out.source = { kind: 'master', legacyScreen: src.target, legacyName: src.targetName };
-    else if (src && src.kind === 'party') out.source = { kind: 'party' };
-    else if (src && src.kind === 'doc') out.source = { kind: 'document' };
-    else { out.source = null; stats.refsNoSource++; review.push('source'); }
-  }
-  if (f.h) out.help = { ar: f.h };
-  if (review.length) out.review = review;
-  return out;
-}
-
-type Row = Record<string, string | number>;
-const rows: Row[] = [];
-const usedIds = new Map<string, string>();
-const tierCount: Record<string, number> = { A: 0, B: 0, C: 0 };
-const perModule = new Map<string, { A: number; B: number; C: number }>();
-const totals: Stats = { fields: 0, refs: 0, refsNoSource: 0, unresolvedNames: 0, moneyNoClass: 0, numHeuristic: 0 };
-let standardFormOnly = 0;
-fs.rmSync(outDir, { recursive: true, force: true });
-
-for (const original of screens) {
-  const s = structuredClone(original);       // model() caches on the object and may append a column; never touch the loaded catalog
-  const ownContent = s.secs.length + s.opts.length + s.grids.length > 0;
-  const tabs = legacyModel.model(s).tabs;
-  const sources = links.publicMap(structuredClone(original));
-  const refs = logicRefs(s.n);
-  const stats: Stats = { fields: 0, refs: 0, refsNoSource: 0, unresolvedNames: 0, moneyNoClass: 0, numHeuristic: 0 };
-  const used = new Map<string, number>();
-
-  // tier
-  let tier: 'A' | 'B' | 'C', reason: string;
-  if (DEFERRED_BY_ARCHITECTURE.has(s.m)) { tier = 'C'; reason = 'module deferred by target-architecture §6'; }
-  else if (PROPOSED_DEFERRED.has(s.m)) { tier = 'C'; reason = 'PROPOSED: module outside MASTER-PROMPT scope 9 and without legacy logic; owner to confirm'; }
-  else if (refs.length) { tier = 'A'; reason = 'named by legacy logic'; }
-  else if (s.t === 'D') { tier = 'A'; reason = 'document in an in-scope module'; }
-  else if (s.t === 'R' || s.t === 'T' || s.t === 'X') { tier = 'A'; reason = 'report or operational table in an in-scope module'; }
-  else { tier = 'B'; reason = s.t === 'S' ? 'settings without logic of its own' : 'simple master without logic of its own'; }
-
-  const newModule = MODULE_MAP[s.m] ?? `deferred.${s.m}`;
-  let id = `${newModule}.${kebab(s.e) || s.id}`;
-  if (usedIds.has(id)) id = `${id}-${s.id}`;
-  usedIds.set(id, s.id);
-
-  const outTabs = tabs.map((tab, ti) => {
-    const sections: unknown[] = [];
-    const pairs: [LegacySection[], string, string][] = [[tab.secs, 's', 'section'], [tab.opts, 'o', 'options']];
-    for (const [list, code, kind] of pairs) {
-      list.forEach((sec, si) => sections.push({
-        kind, title: { ar: sec.n }, standard: !!sec.std,
-        fields: sec.f.map((f, fi) => ({ ...convertField(f, s, sources.fields[`t${ti}${code}${si}-${fi}`], used, stats), legacyKey: `t${ti}${code}${si}-${fi}` })),
-      }));
+for (const line of readFileSync(join(estrDir, 'docs', 'glossary.md'), 'utf8').split('\n')) {
+  const cells = line.split('|').map((c) => c.trim());
+  if (cells.length >= 4 && cells[1] && cells[2] && !cells[1].startsWith('---') && cells[1] !== 'العربي') {
+    if (!/^[A-Z][A-Za-z0-9]*$/.test(cells[2])) {
+      console.error(`glossary.md: code "${cells[2]}" for "${cells[1]}" is not a PascalCase identifier; fix the Code column`);
+      process.exit(1);
     }
-    const grids = tab.grids.map((g, gi) => {
-      const usedCols = new Map<string, number>();
-      return {
-        title: { ar: g.n }, legacyKey: `${ti}_${gi}`,
-        columns: g.c.map((c, ci) => ({ ...convertField(c, s, sources.columns[`${ti}_${gi}:${ci}`], usedCols, stats), legacyKey: `${ti}_${gi}:${ci}` })),
-      };
-    });
-    return { title: { ar: tab.n }, sections, grids };
-  });
-
-  const definition = {
-    $schema: '../../../screen.schema.json',
-    id, module: newModule, kind: KIND[s.t] ?? 'table',
-    title: { ar: s.n, en: s.e },
-    draft: true,
-    conversion: {
-      tier, reason, legacyId: s.id, legacyModule: s.m, legacyGroup: s.g, legacyType: s.t,
-      logicRefs: refs, catalogHasOwnFields: ownContent,
-      publishable: ownContent && stats.unresolvedNames === 0 && stats.refsNoSource === 0,
-    },
-    tabs: outTabs,
-  };
-  const file = path.join(outDir, `tier-${tier.toLowerCase()}`, newModule, `${id.slice(newModule.length + 1)}.screen.json`);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(definition, null, 1) + '\n');
-
-  if (!ownContent) standardFormOnly++;
-  tierCount[tier]++;
-  const pm = perModule.get(s.m) ?? { A: 0, B: 0, C: 0 }; pm[tier]++; perModule.set(s.m, pm);
-  for (const k of Object.keys(totals) as (keyof Stats)[]) totals[k] += stats[k];
-  rows.push({
-    id, legacy_id: s.id, legacy_module: s.m, module: newModule, type: s.t, name_ar: s.n, name_en: s.e, tier, reason,
-    logic_refs: refs.join(' '), fields: stats.fields, refs: stats.refs, refs_without_source: stats.refsNoSource,
-    unresolved_names: stats.unresolvedNames, own_fields: ownContent ? 'yes' : 'no',
-  });
+    glossary.set(cells[1], cells[2].charAt(0).toLowerCase() + cells[2].slice(1));
+  }
 }
 
-// ---------------------------------------------------------------- reports
-fs.mkdirSync(reportDir, { recursive: true });
-const csv = (v: string | number) => { const t = String(v); return /[",\n]/.test(t) ? `"${t.replaceAll('"', '""')}"` : t; };
-const header = Object.keys(rows[0]);
-fs.writeFileSync(path.join(reportDir, 'classification.csv'), '﻿' + [header.join(','), ...rows.map(r => header.map(h => csv(r[h])).join(','))].join('\n') + '\n');
-const review = [...unresolvedLabels.entries()].sort((a, b) => b[1].count - a[1].count);
-fs.writeFileSync(path.join(reportDir, 'names-to-review.csv'), '﻿' + ['label_ar,type,occurrences,screens,placeholder',
-  ...review.map(([label, v]) => [csv(label), v.type, v.count, v.screens.size, `u_${shortHash(label)}`].join(','))].join('\n') + '\n');
+// --- evidence of logic: the screen name appears in legacy server code or calc.js -----------------
+function filesUnder(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory() ? filesUnder(join(dir, d.name)) : d.name.endsWith('.cjs') ? [join(dir, d.name)] : []);
+}
+const logicFiles = [...filesUnder(join(legacyDir, 'server')), join(legacyDir, 'calc.js')];
+const logicText = logicFiles.map((f) => ({ f: f.slice(legacyDir.length + 1).replaceAll('\\', '/'), text: readFileSync(f, 'utf8') }));
+function logicHits(name: string): string[] {
+  const quoted = [`'${name}'`, `"${name}"`, `\`${name}\``];
+  return logicText.filter((x) => quoted.some((q) => x.text.includes(q))).map((x) => x.f);
+}
 
-const moduleTitle = new Map(catalog.modules.map(m => [m[0], m[1]]));
-const md: string[] = [];
-md.push('# تصنيف كتالوج الشاشات', '',
-  '> مولَّد بـ`tools/catalog-converter/convert.ts` من `legacy/data.js` و`legacy/model.js`. لا يُعدَّل يدويًا؛ أعد تشغيل الأداة.', '',
-  `عدد الشاشات: **${screens.length}**. الطبقات معرّفة في \`docs/target-architecture.md\` §6.`, '',
-  '| الطبقة | العدد | المعنى |', '| --- | --- | --- |',
-  `| أ: منطق كامل | ${tierCount.A} | كيان typed وقواعد BR وحالات ذهبية |`,
-  `| ب: محرك الشاشات | ${tierCount.B} | \`SimpleMaster\` + تعريف شاشة، بلا كود لكل شاشة |`,
-  `| ج: مؤجل | ${tierCount.C} | التعريف محفوظ ولا يُفعَّل |`, '',
-  '## حسب الوحدة', '', '| الوحدة القديمة | الاسم | الوحدة الجديدة | أ | ب | ج |', '| --- | --- | --- | --- | --- | --- |');
-for (const [m, c] of [...perModule.entries()].sort((a, b) => (b[1].A + b[1].B + b[1].C) - (a[1].A + a[1].B + a[1].C)))
-  md.push(`| ${m} | ${moduleTitle.get(m) ?? ''} | ${MODULE_MAP[m] ?? `deferred.${m}`} | ${c.A} | ${c.B} | ${c.C} |`);
-md.push('', '## ما يحتاج مراجعة قبل النشر', '',
-  '| البند | العدد |', '| --- | --- |',
-  `| حقول وأعمدة (بعد تطبيق model.js) | ${totals.fields} |`,
-  `| حقول مرجعية | ${totals.refs} |`,
-  `| حقول مرجعية بلا مصدر محدد | ${totals.refsNoSource} |`,
-  `| حقول بلا اسم كود (لا في المسرد ولا تسمية إنجليزية في الكتالوج) | ${totals.unresolvedNames} |`,
-  `| تسميات مختلفة بلا اسم كود | ${unresolvedLabels.size} |`,
-  `| حقول رقمية قُسمت بالاستدلال (رقم/كمية/مبلغ/نسبة) | ${totals.numHeuristic} |`,
-  `| حقول مالية بلا فئة مال | ${totals.moneyNoClass} |`,
-  `| شاشات بلا حقول خاصة بها (النموذج القياسي فقط)، لا تُنشر كما هي | ${standardFormOnly} |`, '',
-  '## قاعدة التصنيف', '',
-  '1. وحدة مؤجلة بنص المعمارية (§6): ج.',
-  '2. نقاط البيع وخدمة العملاء ومركز الخدمة داخل النطاق بقرار المالك (ADR-018).',
-  '3. شاشة يذكرها منطق إستر 5.0 باسمها (في `server/*.cjs` أو `calc.js`): أ.',
-  '4. مستند أو تقرير أو جدول تشغيلي في وحدة داخل النطاق: أ.',
-  '5. ملف رئيسي أو إعدادات بلا منطق خاص: ب.', '',
-  'الملفات: `classification.csv` (سطر لكل شاشة مع الدليل)، `names-to-review.csv` (التسميات التي تحتاج اسم كود في المسرد)، والتعريفات المسودة في `contracts/screens/_draft/`.', '');
-fs.writeFileSync(path.join(reportDir, 'summary.md'), md.join('\n'));
+// --- tiers (target-architecture §6, MASTER-PROMPT decision 9) ------------------------------------
+const TIER_C_MODULES = new Set(['hospital', 'education', 'travel', 'cars', 'freight', 'realestate', 'manufacturing', 'ecommerce', 'pos', 'crm', 'service']);
+const TIER_A_MODULES = new Set(['accounting', 'banks', 'inventory', 'purchasing', 'sales', 'contracting', 'projects', 'assets', 'payroll', 'hr', 'gov']);
+function tierOf(s: LegacyScreen, hits: string[]): { tier: Tier; reason: string } {
+  if (TIER_C_MODULES.has(s.m)) return { tier: 'C', reason: `module ${s.m} is outside contracting scope (decision 9)` };
+  if ((s.t === 'D' || s.t === 'T' || s.t === 'X') && TIER_A_MODULES.has(s.m)) return { tier: 'A', reason: 'document/transaction in an in-scope business module' };
+  if (hits.length > 0 && TIER_A_MODULES.has(s.m)) return { tier: 'A', reason: `used by legacy logic (${hits.slice(0, 3).join(', ')}${hits.length > 3 ? '…' : ''})` };
+  if (s.t === 'D' || s.t === 'T' || s.t === 'X') return { tier: 'A', reason: `document in platform module ${s.m}; needs review` };
+  return { tier: 'B', reason: s.t === 'R' ? 'report: definition only' : s.t === 'S' ? 'module settings: definition only' : 'simple master without legacy logic' };
+}
 
-console.log(JSON.stringify({ screens: screens.length, tiers: tierCount, standardFormOnly, ...totals, distinctUnresolvedLabels: unresolvedLabels.size, glossaryTerms: glossary.size }, null, 1));
+// --- field types: split legacy `num` (estr-screen-engine). Guesses are flagged, never silent ------
+function fieldType(f: LegacyField): { type: string; guessed: boolean } {
+  if (f.t !== 'num') return { type: f.t === 'textarea' ? 'textarea' : f.t, guessed: false };
+  const l = f.l;
+  if (/%|نسبة/.test(l)) return { type: 'percent', guessed: true };
+  if (/كمية|الكمية|عدد/.test(l)) return { type: 'quantity', guessed: true };
+  if (/سعر|قيمة|مبلغ|الصافي|ضريبة|إجمالي|اجمالي|رصيد|تكلفة|خصم|استقطاع|راتب|أجر|بدل/.test(l)) return { type: 'money', guessed: true };
+  return { type: 'number', guessed: true };
+}
+
+const KIND: Record<string, string> = { M: 'master', D: 'document', S: 'settings', R: 'report', T: 'transaction', X: 'transaction' };
+const outRoot = join(estrDir, 'contracts', 'screens', '_legacy-catalog');
+if (existsSync(outRoot)) rmSync(outRoot, { recursive: true });
+
+const unnamed = new Map<string, { count: number; types: Set<string>; legacySource?: string }>();
+const rows: string[] = ['legacy_id,module,kind,name_ar,name_en,tier,reason,fields,named_fields,refs_without_source,guessed_types'];
+const tierCount: Record<string, Record<Tier, number>> = {};
+let totalFields = 0, totalNamed = 0, totalRefs = 0, totalGuessed = 0;
+
+for (const s of catalog.screens) {
+  const hits = logicHits(s.n);
+  const { tier, reason } = tierOf(s, hits);
+  (tierCount[s.m] ??= { A: 0, B: 0, C: 0 })[tier]++;
+  const m = model.model(s);
+  let nFields = 0, nNamed = 0, nRefs = 0, nGuessed = 0;
+  const convertField = (f: LegacyField) => {
+    nFields++;
+    const name = glossary.get(f.l) ?? null;
+    const { type, guessed } = fieldType(f);
+    if (name) nNamed++;
+    if (guessed) nGuessed++;
+    const legacySource = f.t === 'ref' ? (SYNONYMS[f.l] || undefined) : undefined;
+    if (f.t === 'ref') nRefs++;
+    if (!name) {
+      const u = unnamed.get(f.l) ?? { count: 0, types: new Set<string>(), legacySource };
+      u.count++; u.types.add(f.t); unnamed.set(f.l, u);
+    }
+    return {
+      name, type,
+      ...(guessed ? { typeGuessed: true } : {}),
+      ...(f.t === 'ref' ? { source: null, ...(legacySource ? { legacySource } : {}) } : {}),
+      ...(f.m ? { required: true } : {}),
+      label: { ar: f.l, ...(f.e ? { en: f.e } : {}) },
+      ...(f.h ? { help: { ar: f.h } } : {}),
+    };
+  };
+  const def = {
+    id: `legacy.${s.m}.${s.id}`,
+    module: s.m,
+    kind: KIND[s.t] ?? 'unknown',
+    tier,
+    title: { ar: s.n, en: s.e },
+    group: s.g,
+    status: 'converted-unreviewed',
+    tabs: m.tabs.map((t) => ({
+      title: { ar: t.n },
+      sections: [...t.secs, ...t.opts].map((sec) => ({ title: { ar: sec.n }, fields: sec.f.map(convertField) })),
+      grids: t.grids.map((g) => ({ title: { ar: g.n }, columns: g.c.map(convertField) })),
+    })),
+    legacy: { id: s.id, file: 'data.js', logicFiles: hits },
+    extraFields: true,
+  };
+  totalFields += nFields; totalNamed += nNamed; totalRefs += nRefs; totalGuessed += nGuessed;
+  const file = join(outRoot, s.m, `${s.id}.screen.json`);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, JSON.stringify(def, null, 2) + '\n');
+  const csv = (v: string) => `"${v.replace(/"/g, '""')}"`;
+  rows.push([s.id, s.m, KIND[s.t] ?? s.t, csv(s.n), csv(s.e), tier, csv(reason), nFields, nNamed, nRefs, nGuessed].join(','));
+}
+
+// --- reports ---------------------------------------------------------------------------------------
+const reb = join(estrDir, 'docs', 'rebuild');
+writeFileSync(join(reb, 'catalog-tiers.csv'), '﻿' + rows.join('\n') + '\n');
+const unnamedRows = ['label_ar,legacy_types,screens_using_it,legacy_ref_target'];
+[...unnamed.entries()].sort((a, b) => b[1].count - a[1].count).forEach(([l, u]) =>
+  unnamedRows.push([`"${l.replace(/"/g, '""')}"`, [...u.types].join('|'), u.count, u.legacySource ?? ''].join(',')));
+writeFileSync(join(reb, 'catalog-unnamed-fields.csv'), '﻿' + unnamedRows.join('\n') + '\n');
+
+const modNames = new Map(catalog.modules.map((x) => [x[0], x[1]]));
+const sum = { A: 0, B: 0, C: 0 };
+const tableRows = Object.entries(tierCount).sort((a, b) => a[0].localeCompare(b[0])).map(([mod, c]) => {
+  sum.A += c.A; sum.B += c.B; sum.C += c.C;
+  return `| ${mod} | ${modNames.get(mod) ?? ''} | ${c.A} | ${c.B} | ${c.C} | ${c.A + c.B + c.C} |`;
+});
+const md = `# تصنيف كتالوج الشاشات (978 شاشة) — مُولَّد
+
+> ولّده \`tools/catalog-converter/convert.ts\` من \`legacy/data.js\` و\`legacy/model.js\`. لا يُعدَّل يدويًا؛ يُعاد توليده.
+> التصنيف **اقتراح آلي بقاعدة مكتوبة** ويحتاج مراجعة المالك قبل اعتماده.
+
+## القاعدة
+1. وحدة خارج نطاق المقاولات (القرار المحسوم 9، المعمارية §6): \`${[...TIER_C_MODULES].join('، ')}\` ← **ج مؤجل**.
+2. مستند أو حركة (D/T/X) في وحدة أعمال داخل النطاق (\`${[...TIER_A_MODULES].join('، ')}\`) ← **أ منطق كامل**.
+3. ملف رئيسي أو إعداد في وحدة داخل النطاق واسمه مستعمل في منطق الخادم القديم (\`server/*.cjs\` أو \`calc.js\`) ← **أ**.
+4. مستند في وحدة منصة (basic، admin، ai، mobile) ← **أ** مع علامة مراجعة.
+5. الباقي (ملفات رئيسية بسيطة، إعدادات، تقارير) ← **ب محرك شاشات**.
+
+## النتيجة
+| الوحدة | الاسم | أ منطق كامل | ب محرك شاشات | ج مؤجل | المجموع |
+| --- | --- | --- | --- | --- | --- |
+${tableRows.join('\n')}
+| **المجموع** | | **${sum.A}** | **${sum.B}** | **${sum.C}** | **${sum.A + sum.B + sum.C}** |
+
+## الحقول
+- الحقول المحوَّلة: ${totalFields}. لها اسم من المسرد بمطابقة تامة: ${totalNamed}. بلا اسم (للمراجعة): ${totalFields - totalNamed}، بـ${unnamed.size} تسمية مختلفة في \`catalog-unnamed-fields.csv\`.
+- حقول مرجعية: ${totalRefs}، كلها \`source: null\` حتى يُربط كل مرجع بكيان جديد؛ \`legacySource\` يحفظ هدفها في \`server/links.cjs\` حيث وُجد.
+- حقول \`num\` قُسمت إلى money/quantity/percent/number بتخمين من التسمية: ${totalGuessed}، كلها معلَّمة \`typeGuessed: true\`.
+
+## الملفات
+- التعريفات: \`contracts/screens/_legacy-catalog/<module>/<id>.screen.json\` (حالتها \`converted-unreviewed\`)، ومخططها الصارم \`contracts/screens/legacy-screen.schema.json\`، والتحقق \`python tools/screens/verify_legacy.py\`.
+- الجدول الكامل لكل شاشة: \`docs/rebuild/catalog-tiers.csv\`.
+`;
+writeFileSync(join(reb, 'catalog-tiers.md'), md);
+console.log(`screens: ${catalog.screens.length} | A=${sum.A} B=${sum.B} C=${sum.C} | fields=${totalFields} named=${totalNamed} unnamedLabels=${unnamed.size} refs=${totalRefs} guessedTypes=${totalGuessed}`);

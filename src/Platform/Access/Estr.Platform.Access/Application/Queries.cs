@@ -1,4 +1,6 @@
+using Estr.Contracts.Abstractions;
 using Estr.Application;
+using Estr.Kernel;
 using Estr.Platform.Access.Contracts;
 using Estr.Platform.Access.Domain;
 

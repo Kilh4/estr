@@ -1,0 +1,430 @@
+{
+  "id": "legacy.service.sa9eb8e2",
+  "module": "service",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "مهام الخدمة",
+    "en": ""
+  },
+  "group": "إعداد الورشة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الكود، المجموعة، الاسم العربي، الاسم الإنجليزي",
+                "en": "Code, Group, Name1, Name2"
+              },
+              "help": {
+                "ar": "بيانات التعريف name1. عربي و name2 إنجليزي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الماركة",
+                "en": "Brand"
+              },
+              "help": {
+                "ar": "تصنيف على مستوى الرأس — لأي ماركة تنتمي هذه المهمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الموديل",
+                "en": "Item Model"
+              },
+              "help": {
+                "ar": "تصنيف على مستوى الرأس — لأي موديل."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "متوسط مدة العملية",
+                "en": "Average Period"
+              },
+              "help": {
+                "ar": "المدة المعيارية العامة بالساعات 1.0. لتغيير الزيت. وهي المستخَدمة حين لا يوجد سطر مطابق للموديل."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "تصنيف سجل",
+              "label": {
+                "ar": "التصنيف",
+                "en": "classification"
+              },
+              "help": {
+                "ar": "وسم حّر من ملف تصنيف الخدمة."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول «منتج»"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الماركه",
+                "en": "Brand"
+              },
+              "help": {
+                "ar": "الماركة. إلزامية في كل سطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الموديل",
+                "en": "Item Model"
+              },
+              "help": {
+                "ar": "الموديل. MDL-SAIF16 —"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مدة التشغيل",
+                "en": "Labor Time"
+              },
+              "help": {
+                "ar": "الساعات التي تستغرقها المهمة على هذا الموديل. 1.0 —"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "سعر الساعة",
+                "en": "Hour Price"
+              },
+              "help": {
+                "ar": "السعر. 120 —"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سعر ساعة المورد",
+                "en": "Manufacturer Suggested Retail Hour Price"
+              },
+              "help": {
+                "ar": "سعر المصّنع للساعة نفسها."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي السعر",
+                "en": "Total"
+              },
+              "help": {
+                "ar": "مدة التشغيل × سعر الساعة، ُيملأ لك."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي سعر المورد",
+                "en": "Manufacturer Suggested Retail Total Price"
+              },
+              "help": {
+                "ar": "الحاصل نفسه بسعر المصّنع."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تصنيف سجل",
+                "en": "Record Category"
+              },
+              "help": {
+                "ar": "اختياري. يتيح الاحتفاظ بأسعار مختلفة لتصنيفات مستندات مختلفة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "ضريبة مبيعات وضريبة ٢ / ٣ / ٤، الصافي بعد الضريبة",
+                "en": "Item Tax, Tax 2/3/4, Total After Taxes"
+              },
+              "help": {
+                "ar": "المعالجة الضريبية المحمولة مع السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "الوصف",
+                "en": "Description"
+              },
+              "help": {
+                "ar": "نص حر."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الشركة، الفرع، القطاع، الإدارة، المجموعة التحليلية",
+                "en": "Legal Entity, Branch, Sector, Department, Analysis set"
+              },
+              "help": {
+                "ar": "محددات السطر."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "التفاصيل"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "المواد الخام"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مادة خام",
+                "en": "Material"
+              },
+              "help": {
+                "ar": "قطعة الغيار SP-OIL-5W30 —،. SP-FLT-OIL"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الموديل / الماركة",
+                "en": "Item Model / Item Brand"
+              },
+              "help": {
+                "ar": "على أي سيارات ينطبق السطر."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الوحدة الرئيسية: الوحدة والكمية",
+                "en": "Primary UOM / Quantity"
+              },
+              "help": {
+                "ar": "كم تستهلك المهمة — ٥ لترات زيت وفلتر واحد."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "طريقة الصرف",
+                "en": "Issue Type"
+              },
+              "help": {
+                "ar": "صرف تلقائي أو يدوي لهذه القطعة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المطابقة في السحب",
+                "en": "Restrict In Issuing"
+              },
+              "help": {
+                "ar": "هل ُيلَزم المخزن بالكمية المخططة عند الصرف."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Description"
+              },
+              "help": {
+                "ar": "نص حر."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sa9eb8e2",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

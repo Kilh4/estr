@@ -1,0 +1,421 @@
+{
+  "id": "legacy.admin.se807673",
+  "module": "admin",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "تعريف موافقة",
+    "en": "Approval Definition"
+  },
+  "group": "الموافقات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الخطوة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Approval Entity"
+              },
+              "help": {
+                "ar": "نوع السجل المراد اعتماده"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Priority"
+              },
+              "help": {
+                "ar": "ترتيب المعالجة عند تطابق تعريفات متعددة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Use With Insert"
+              },
+              "help": {
+                "ar": "التشغيل عند السجلات الجديدة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Use With Update"
+              },
+              "help": {
+                "ar": "التشغيل عند التعديلات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Comment Required"
+              },
+              "help": {
+                "ar": "إلزام المعتِمدين بإضافة تعليقات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Require Execution"
+              },
+              "help": {
+                "ar": "إضافة خطوة تنفيذ نهائية لُمنشئ الطلب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Confirm Before Starting"
+              },
+              "help": {
+                "ar": "عرض مربع حوار تأكيد قبل بدء الموافقة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Revise On Completion"
+              },
+              "help": {
+                "ar": "تمييز السجل كمراَجع بعد الموافقة (يقفل التعديل/الحذف )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Allow Modify While Under Approval"
+              },
+              "help": {
+                "ar": "السماح بتعديل السجلات أثناء عملية الموافقة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Require OTP For All Steps"
+              },
+              "help": {
+                "ar": "اشتراط التحقق عبر OTP لجميع قرارات الموافقة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الموافقة للسطور",
+                "en": "Approve Lines"
+              },
+              "help": {
+                "ar": "طلب الموافقة على السطور التي تستوفي شروط التعريف بدًلا من السجل كله، ويبّت المعتِمدون في هذه السطور"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عند رفض سطر يتم حذفه",
+                "en": "Reject Line Delete It"
+              },
+              "help": {
+                "ar": "حين تنتهي الحالة بالموافقة ُتحذف من السجل السطور التي رفضها أحد المعتِمدين. ولا يقبله إلا نوع سجل يدعم الموافقة على مستوى السطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بالتعديل بعد الاستخدام",
+                "en": "Allow Edit After Usage"
+              },
+              "help": {
+                "ar": "يسمح بتعديل هذا التعريف ما دامت هناك سجلات مبنية عليه تنتظر الموافقة، وبدونه ُيرفض هذا الحفظ"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "طلب ملاحظة في روابط الموافقة Request Comment In( )Approval",
+                "en": "Links"
+              },
+              "help": {
+                "ar": "ُيطلب من المعتِمد الذي يبّت من روابط بريد الموافقة أن يكتب ملاحظة"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تجاهل صلاحيات الاستخدام عند الموافقة Ignore Usage( )Capability",
+                "en": "When Approving"
+              },
+              "help": {
+                "ar": "حين يحفظ قراُر المعتِمد السجَّل لا ُتفحص صلاحيات الاستخدام لدى المعتِمد على السجلات التي يشير إليها"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "حذف باقي مسئولين الموافقة عند التصعيد Remove Other( )Employees",
+                "en": "From approval When Escalate"
+              },
+              "help": {
+                "ar": "حين يصّعد المعتِمد الخطوة إلى موظف بعينه ُيستبعد باقي المرشحين على الخطوة، فلا يبّت فيها إلا الموظف الُمصَّعد إليه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "WhatsApp Message والمرسل المفضل لواتساب وMessage",
+                "en": "Telegram"
+              },
+              "help": {
+                "ar": "إرسال الطلب إلى كل معتِمد أيًضا عبر واتساب أو تيليجرام"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Fallback"
+              },
+              "help": {
+                "ar": "الموظف للتعامل مع أخطاء النظام (مطلوب )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Alternate"
+              },
+              "help": {
+                "ar": "الموظف الذي يمكنه الموافقة على أي خطوة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Other Alternates"
+              },
+              "help": {
+                "ar": "بدلاء ديناميكيون (المشرف، القائم على الحقل، إلخ )"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Approval Reference 1 Source"
+              },
+              "help": {
+                "ar": "الحقل المصدر لمرجع الموافقة الأول (approvalRef1Source)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Approval Reference 2 Source"
+              },
+              "help": {
+                "ar": "الحقل المصدر لمرجع الموافقة الثاني (approvalRef2Source)"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Consider Request Date As Creation Date"
+              },
+              "help": {
+                "ar": "استخدام تاريخ طلب الموافقة كتاريخ إنشاء السجل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Summary Template"
+              },
+              "help": {
+                "ar": "قالب Tempo لملخصات الموافقة المخصصة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Summary Query"
+              },
+              "help": {
+                "ar": "استعلام SQL لجمع بيانات توليد الملخص"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Flush Before Summary"
+              },
+              "help": {
+                "ar": "إلزام التغييرات في قاعدة البيانات قبل توليد الملخص"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "se807673",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

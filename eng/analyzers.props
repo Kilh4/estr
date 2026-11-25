@@ -1,5 +1,5 @@
 <Project>
-  <!-- Build-time rules (target-architecture §15). Every project gets the banned-API analyzer and the ESTR analyzers (ESTR0001: no default(Money)). -->
+  <!-- Build-time rules (target-architecture §15). Every project gets the banned-API analyzer and the ESTR analyzers (ESTR0001: no default(Money); ESTR0002: no floating point, no exemption). -->
   <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
     <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
     <!-- Items are evaluated after all properties, so IsTestProject set in the project file is visible here. -->
@@ -13,7 +13,7 @@
   </ItemGroup>
   <PropertyGroup>
     <!-- RS0030: use of a banned API is an error. CA2007 (ConfigureAwait) is enforced only in libraries shared with WPF, see Estr.ApiClient.csproj. -->
-    <WarningsAsErrors>$(WarningsAsErrors);RS0030;ESTR0001</WarningsAsErrors>
+    <WarningsAsErrors>$(WarningsAsErrors);RS0030;ESTR0001;ESTR0002</WarningsAsErrors>
     <!-- CA1848/CA1873 (LoggerMessage delegates) and CA1515 (make types internal) are noise for a modular monolith that exposes modules to its hosts. -->
     <NoWarn>$(NoWarn);CA1848;CA1873;CA1515;CA1716</NoWarn>
   </PropertyGroup>

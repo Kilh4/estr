@@ -1,0 +1,86 @@
+{
+  "id": "legacy.manufacturing.sfa17f7b",
+  "module": "manufacturing",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إعدادات تخطيط الكرتون",
+    "en": ""
+  },
+  "group": "الكرتون",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات التخطيط"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "أقل عدد قطعيات للرول"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "أقل طول للرول"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "أقل تريم"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الثانوي للتريم"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "required": true,
+              "label": {
+                "ar": "أقصى وقت بالدقائق للبحث"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "required": true,
+              "label": {
+                "ar": "عدد خيوط المعالج"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sfa17f7b",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,92 @@
+{
+  "id": "legacy.cars.s1098409",
+  "module": "cars",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إعدادت حالة حاله السياره",
+    "en": ""
+  },
+  "group": "ملفات السيارات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الرأس"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الحالة المبدئية",
+                "en": "Initial SubItem Status"
+              },
+              "help": {
+                "ar": "إجباري. الحالة التي ُتعد السيارة فيها قبل أول حركة، والتي ترتد إليها إن ُحذفت حركاتها كلها"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الحالة الرئيسية المبدئية",
+                "en": "Sub Item Initial Main Status"
+              },
+              "help": {
+                "ar": "إجباري. المثل، لمحور الحالة الرئيسية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مجموعة الصنف الفرعي الُمنشأ",
+                "en": "Created SubItem Master Group"
+              },
+              "help": {
+                "ar": "المجموعة التي تنزل فيها السيارات الجديدة، ومنها قاعدة ترقيمها ومحدداتها العامة. ويفشل الإنشاء التلقائي إن ُتركت فارغة"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الكمية الرئيسية يجب ان تساوي الواحد الصحيح",
+                "en": "Prime Quantity Must Be One"
+              },
+              "help": {
+                "ar": "يرفض أي سطر مستند يحمل سيارة وكمية غير الواحد"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "نسخ الحقول من الصنف",
+                "en": "Copy Fields From InvItem"
+              },
+              "help": {
+                "ar": "خريطة حقول ُتطَّبق على كل سيارات الصنف كلما ُحفظ الصنف"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s1098409",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

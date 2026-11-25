@@ -1,0 +1,65 @@
+{
+  "id": "legacy.ecommerce.s103966f",
+  "module": "ecommerce",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إعدادات تكامل أثير",
+    "en": "Atheer Integration"
+  },
+  "group": "المنصات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "العنوان الذي تتصل به أثير"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "operation"
+              },
+              "help": {
+                "ar": "إحدى العمليات الأربع الموضحة أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "siteCode"
+              },
+              "help": {
+                "ar": "كود سجل Magento Site الخاص بأثير، مثل. ATHEER"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "user، pass"
+              },
+              "help": {
+                "ar": "اسم المستخدم وكلمة المرور في نما من الخطوة.5"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s103966f",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

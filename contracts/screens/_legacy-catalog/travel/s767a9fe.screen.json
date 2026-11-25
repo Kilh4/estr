@@ -1,0 +1,449 @@
+{
+  "id": "legacy.travel.s767a9fe",
+  "module": "travel",
+  "kind": "document",
+  "tier": "C",
+  "title": {
+    "ar": "قسيمة فندق",
+    "en": ""
+  },
+  "group": "المستندات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "لمن الحجز، وأين"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "رحلة",
+                "en": "Tour"
+              },
+              "help": {
+                "ar": "الرحلة السياحية التي تخّص ها هذه الإقامة، حتى يمكن الوصول للقسيمة من الرحلة التي تخدمها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "ضيف",
+                "en": "Guest"
+              },
+              "help": {
+                "ar": "الجهة التي ُس ّجل الحجز باسمها — عمليًا العميل أو شركة السياحة التي بيعت لها الرحلة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "فندق",
+                "en": "Hotel"
+              },
+              "help": {
+                "ar": "الفندق الذي ُتسَّلم إليه القسيمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Description"
+              },
+              "help": {
+                "ar": "أي شيء يحتاج الفندق أن يعرفه بالكلمات"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "كيف توزع الغرف"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "SGL"
+              },
+              "help": {
+                "ar": "غرف مفردة — شخص واحد في الغرفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "DBL"
+              },
+              "help": {
+                "ar": "غرف مزدوجة — شخصان يتشاركان الغرفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "TPL"
+              },
+              "help": {
+                "ar": "غرف ثلاثية — ثلاثة أشخاص يتشاركون الغرفة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "جناح",
+                "en": "Suite"
+              },
+              "help": {
+                "ar": "الأجنحة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "أي نظام وجبات ينطبق"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "سرير",
+                "en": "Bed"
+              },
+              "help": {
+                "ar": "غرفة فقط / سرير فقط — الغرفة ولا شيء غيرها — كل وجبة ُتدفع على حدة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "BB"
+              },
+              "help": {
+                "ar": "مبيت وإفطار — الغرفة مع الإفطار"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "HB"
+              },
+              "help": {
+                "ar": "نصف إقامة — الإفطار مع وجبة رئيسية أخرى، غالبًا العشاء"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "FB"
+              },
+              "help": {
+                "ar": "إقامة كاملة — الإفطار والغداء والعشاء"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "SAL"
+              },
+              "help": {
+                "ar": "شامل جزئي — كل الوجبات مع المشروبات الخفيفة وأساسيات ما بين الوجبات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "AL"
+              },
+              "help": {
+                "ar": "شامل كامل — كل ما يغطيه برنامج الفندق الشامل، والمشروبات ضمنه"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "قسيمة مطعم (Restaurant Voucher)"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "رحلة",
+                "en": "Tour"
+              },
+              "help": {
+                "ar": "الرحلة السياحية التي تخّص ها الوجبة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "ضيف (Guest( المطعم )Restaurant)"
+              },
+              "help": {
+                "ar": "الجهة التي ُس ّجل الحجز لحسابها، كما في قسيمة الفندق المطعم الذي ُتسَّلم إليه القسيمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "وقت الوجبة",
+                "en": "Meal Date"
+              },
+              "help": {
+                "ar": "اليوم الذي ُتنتظر فيه المجموعة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "وجبات",
+                "en": "Meals"
+              },
+              "help": {
+                "ar": "نص حّر يصف ما سُيقَّدم — «قائمة غداء محددة»، «عشاء مفتوح مع خيار نباتي لأربعة أفراد»"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "PAX بالغ / طفل"
+              },
+              "help": {
+                "ar": "عدد الأفراد وتوزيعه، تمامًا كما في قسيمة الفندق"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Description"
+              },
+              "help": {
+                "ar": "أي شيء آخر ينبغي أن يعرفه المطعم"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s767a9fe",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

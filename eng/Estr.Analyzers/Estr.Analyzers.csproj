@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Build-time Roslyn analyzers for ESTR rules the compiler cannot express (ESTR0001: no default(Money)).
+  <!-- Build-time Roslyn analyzers for ESTR rules the compiler cannot express (ESTR0001: no default(Money); ESTR0002: no floating point).
        netstandard2.0 so every compiler host loads it; wired into every project by eng/analyzers.props. Never shipped. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>

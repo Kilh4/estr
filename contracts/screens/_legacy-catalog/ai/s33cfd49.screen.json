@@ -1,0 +1,456 @@
+{
+  "id": "legacy.ai.s33cfd49",
+  "module": "ai",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "خادم MCP لنظام نما",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "— import_ResolveEntityType تحويل مصطلح إلى نوع ك"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "query"
+              },
+              "help": {
+                "ar": "لا — المصطلح المراد البحث عنه، مثل فاتورة مبيعات أو. sales invoice اتركه، أو أرسل ، لتصّفح القائمة كاملًة بدل البحث"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "page"
+              },
+              "help": {
+                "ar": "لا — رقم الصفحة )يبدأ من )1 في وضع التصّفح"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "pageSize"
+              },
+              "help": {
+                "ar": "لا — حجم الصفحة في وضع التصّفح 50 — افتراضًيا و200 كحد أقصى"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "— import_DescribeFields الحقول التي تستطيع البحث"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "entityType"
+              },
+              "help": {
+                "ar": "نعم — نوع الكيان المراد وصفه، مثل SalesInvoice"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "collections"
+              },
+              "help": {
+                "ar": "لا — جداول تفصيلية ُتضاف إلى الإجابة (أسماء مفصولة بفواصل، مثل details، وهي بنود فاتورة المبيعات ) — وحقول الرأس ُتعاد دائًما"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "— import_SearchByTranslation البحث عن كيان أو حق"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "query"
+              },
+              "help": {
+                "ar": "نعم — المصطلح المراد البحث عنه بالعربية أو الإنجليزية"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "limit"
+              },
+              "help": {
+                "ar": "لا — أقصى عدد نتائج 25 — افتراضًيا و100 كحد أقصى"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "— import_GetRecord قراءة سجل"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "entityType"
+              },
+              "help": {
+                "ar": "نعم — نوع الكيان"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "idOrCode"
+              },
+              "help": {
+                "ar": "نعم — كود السجل أو معرفه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "mode"
+              },
+              "help": {
+                "ar": "لا — visible (الافتراضي ): الحقول الظاهرة على الشاشة فقط — أو: all كل الحقول"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "fields"
+              },
+              "help": {
+                "ar": "لا — معرفات حقول محددة ُتعاد وحدها )تتجاوز ) mode"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "— import_GetEnumValues القيم المسموحة لحقل قائمة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "entityType"
+              },
+              "help": {
+                "ar": "نعم — نوع الكيان صاحب الحقل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "fieldId"
+              },
+              "help": {
+                "ar": "لا — معرف الحقل، مثل details.transItemType (نوع السطر في بند فاتورة المبيعات ). ويقبل أكثر من معرف مفصولة بفواصل؛ واتركه لتحصل على كل حقول القوائم في الكيان"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "— import_GetEntitySchema الجداول والأعمدة خلف ال"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "entityType"
+              },
+              "help": {
+                "ar": "نعم — نوع الكيان، مثل SalesInvoice"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "— import_ImportRecord استيراد سجلات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "recordsJson"
+              },
+              "help": {
+                "ar": "نعم — السجلات المراد استيرادها"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "importMode"
+              },
+              "help": {
+                "ar": "نعم — : CreateOnly إضافة فقط — الكود الموجود مسبًقا خطأ؛: UpdateOnly تعديل الموجود فقط — الكود غير المعروف خطأ؛: CreateOrUpdate السماح بالاثنين. ُتطاَبق السجلات بالكود، لذا CreateOnly هو الخيار الآمن كلما كان القصد الإضافة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "saveAsDraft"
+              },
+              "help": {
+                "ar": "لا — : true حفظ كمسودة غير معتمدة false — (الافتراضي ): حفظ واعتماد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "appendDetailLines"
+              },
+              "help": {
+                "ar": "لا — يؤثر فقط عند تعديل سجل موجود: true ُيبقي بنوده الحالية ويضيف المرسلة بعدها false — (الافتراضي ) يستبدلها، فأي بند لم ُيرسل ُيفقد"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "— import_PrepareAttachmentUpload رابط لرفع ملف"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "fileName"
+              },
+              "help": {
+                "ar": "لا — الاسم الذي ُيحفظ به المرفق مع امتداده، مثل. invoice-1001.pdf إن ُترك فارًغا ُيستخدم الاسم الذي يحمله الملف المرفوع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "— import_PrepareAttachmentDownload رابط لتنزيل م"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "entityType"
+              },
+              "help": {
+                "ar": "نعم — نوع كيان السجل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "idOrCode"
+              },
+              "help": {
+                "ar": "نعم — كود السجل أو معّرفه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "fieldId"
+              },
+              "help": {
+                "ar": "نعم — معّرف حقل المرفق كما يظهر في مخطط الاستيراد. ولحقل في جدول تفصيلي أعِط المعّرف الكامل collection.field"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "lineNumber"
+              },
+              "help": {
+                "ar": "لا — رقم البند بدًءا من — 1 إلزامي لحقل في جدول تفصيلي"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "— import_PrepareAttachmentDownloadById رابط تنزي"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "attachmentId"
+              },
+              "help": {
+                "ar": "نعم — قيمة id من كائن }\"id\", \"fileName\", \"size\"{ الذي أعادته GetRecord أو FindRecords لحقل مرفق"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s33cfd49",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

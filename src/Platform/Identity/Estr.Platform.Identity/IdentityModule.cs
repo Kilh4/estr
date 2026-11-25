@@ -20,6 +20,7 @@ public static class IdentityModule
             var configured = sp.GetRequiredService<IConfiguration>().GetValue<int?>("Estr:Identity:Pbkdf2Iterations");
             return new Pbkdf2PasswordHasher(configured ?? Pbkdf2PasswordHasher.ProductionIterations);
         });
+        services.AddSingleton(_ => CommonPasswordsFile.Load());
         services.AddSingleton<IIdentityStore, NpgsqlIdentityStore>();
         services.AddSingleton<Estr.Platform.Identity.Contracts.IUserDirectory, NpgsqlUserDirectory>();
         services.AddSingleton<LoginHandler>();

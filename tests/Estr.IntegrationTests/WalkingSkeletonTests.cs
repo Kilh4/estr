@@ -100,6 +100,47 @@ public sealed class WalkingSkeletonTests(DatabaseFixture fx)
     }
 
     [Theory]
+    [InlineData(1)]
+    [InlineData(7)]
+    [InlineData(201)]
+    [InlineData(500)]
+    public async Task Idempotency_key_length_is_bounded(int length)
+    {
+        // A key shorter than 8 or longer than 200 characters is refused and writes nothing (NpgsqlUnitOfWork.ClaimIdempotencyKeyAsync).
+        var client = await fx.SignedInAsync(PostgresFixture.ShabeelHost);
+        var key = new string('k', length);
+        var message = "مفتاح بطول " + length + " " + Guid.NewGuid().ToString("N");
+        var ex = await Assert.ThrowsAsync<EstrApiException>(() => client.CreatePingAsync(message, key, Ct));
+        Assert.Equal(422, ex.Status);
+        Assert.Equal("idempotency.key_invalid", ex.Code);
+
+        await using var pings = fx.Pg.Admin.CreateCommand("SELECT count(*) FROM t_shabeel.ping WHERE message = @m");
+        pings.Parameters.AddWithValue("m", message);
+        Assert.Equal(0L, await pings.ExecuteScalarAsync(Ct));
+        await using var keys = fx.Pg.Admin.CreateCommand("SELECT count(*) FROM t_shabeel.idempotency_keys WHERE key = @k");
+        keys.Parameters.AddWithValue("k", key);
+        Assert.Equal(0L, await keys.ExecuteScalarAsync(Ct));
+    }
+
+    [Theory]
+    [InlineData(8)]
+    [InlineData(200)]
+    public async Task Idempotency_key_boundaries_8_and_200_are_accepted(int length)
+    {
+        var client = await fx.SignedInAsync(PostgresFixture.ShabeelHost);
+        var key = Guid.NewGuid().ToString("N").PadRight(length, 'z')[..length];
+        var message = "حد المفتاح " + length + " " + Guid.NewGuid().ToString("N");
+        var created = await client.CreatePingAsync(message, key, Ct);
+        Assert.False(created.Replayed);
+        await using var pings = fx.Pg.Admin.CreateCommand("SELECT count(*) FROM t_shabeel.ping WHERE message = @m");
+        pings.Parameters.AddWithValue("m", message);
+        Assert.Equal(1L, await pings.ExecuteScalarAsync(Ct));
+        await using var keys = fx.Pg.Admin.CreateCommand("SELECT count(*) FROM t_shabeel.idempotency_keys WHERE key = @k");
+        keys.Parameters.AddWithValue("k", key);
+        Assert.Equal(1L, await keys.ExecuteScalarAsync(Ct));
+    }
+
+    [Theory]
     [InlineData("")]
     [InlineData("   ")]
     public async Task Empty_message_is_a_business_refusal(string message)

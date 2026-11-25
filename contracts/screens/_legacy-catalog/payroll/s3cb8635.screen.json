@@ -1,0 +1,528 @@
+{
+  "id": "legacy.payroll.s3cb8635",
+  "module": "payroll",
+  "kind": "master",
+  "tier": "A",
+  "title": {
+    "ar": "نوع الأجازة",
+    "en": ""
+  },
+  "group": "الأجازات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "التصنيف والاستحقاق"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تصنيف الاجازة",
+                "en": "Vacation Class"
+              },
+              "help": {
+                "ar": "أجازة سنوية (Annual Vacation( هي التصنيف الخاص الذي يتعامل معه باقي نظام الموارد البشرية باعتباره الرصيد الرئيسي )حسابات مدة الخدمة، تصفية المستحقات، وملف أرصدة الخبرات كلها ترتبط به(؛ أما أخرى )Other 1/2/3) 1/2/3 فهي فئات إضافية حرة تحددها أنت — أجازة مرضية، أجازة زواج، أجازة وفاة، وهكذا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "سياسة استحقاق الأجازة",
+                "en": "Vacation Calculation Policy"
+              },
+              "help": {
+                "ar": "متى ُيقّيد استحقاق السنة: أول السنة مع الأخذ في الحسبان تاريخ التعيين Beginning Of Year( Commencement Date Regarding(، مع بداية الشهر Month Start( With(، مع نهاية الشهر With( End Month(، أو أول السنة بغض النظر عن تاريخ التعيين Beginning Of Year Regardless of(.)Commencement Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "شهور العمل قبل استحقاق الأجازة",
+                "en": "Applicable After"
+              },
+              "help": {
+                "ar": "كم شهر خدمة يجب أن يمر قبل أن يحق للموظف أخذ هذه الأجازة أصلًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أيام الأجازة الأفتراضية",
+                "en": "Default Vacation Days"
+              },
+              "help": {
+                "ar": "عدد الأيام الثابت — ُيستخدم ما لم يكن هناك ملف أرصدة أجازات مرتبط (انظر أدناه)."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "ملف أرصدة الأجازات (بناءا على الخبرات )",
+                "en": "Vacation Balance Range File"
+              },
+              "help": {
+                "ar": "إحالة إلى جدول استحقاق متدرج حسب سنوات الخبرة، بدلًا من رقم ثابت واحد."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الحد الأقصى للأجازة (يوم)",
+                "en": "Vacation Days (Max)"
+              },
+              "help": {
+                "ar": "أطول مدة يمكن أن يمتد إليها سند أجازة واحد من هذا النوع."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الحد الأقصى لرصيد الأجازة (يوم)",
+                "en": "Balance Days (Max)"
+              },
+              "help": {
+                "ar": "سقف على الرصيد المتراكم نفسه."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد مرات الاجازه خلال فترة الخدمة",
+                "en": "Vacation Number During Service Period"
+              },
+              "help": {
+                "ar": "يحدد كم مرة يمكن أخذ هذه الأجازة خلال فترة العمل بالكامل (مفيد لأنواع الأجازات التي ُتؤخذ مرة واحدة فقط، مثل أجازة الحج أو أجازة الزواج )."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "أي الأيام تستهلكها الأجازة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تشمل العطلة الأسبوعية (أرصدة)",
+                "en": "Include Weekend (Balance)"
+              },
+              "help": {
+                "ar": "مفّعل (الافتراضي ): ُتخصم أيام العطلة الأسبوعية الواقعة داخل الأجازة من الرصيد كأي يوم آخر. غير مفّعل: ُتتجاوز."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "لا تشمل العطلة الأسبوعية إذا كانت قبل يوم العودة مباشرة",
+                "en": "Exclude Last Weekend If Immediately Before Return"
+              },
+              "help": {
+                "ar": "أيام العطلة الأسبوعية المتصلة بتاريخ العودة مباشرة لا ُتخصم. مثال: مع عطلة أسبوعية الجمعة والسبت، أجازة من الأحد 1 وعودتها الأحد 15 تستهلك 12 يومًا بدلًا من.14 لا يعمل إلا وتشمل العطلة الأسبوعية (أرصدة ) مفّعل — فإذا كان غير مفّعل فلا ُتحتسب أي عطلة أسبوعية أصلًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تشمل العطلة الرسمية (أرصدة)",
+                "en": "Include Holiday (Balance)"
+              },
+              "help": {
+                "ar": "نفس الاختيار للعطلات الرسمية. مفّعل افتراضيًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "لا تشمل العطلة الرسمية إذا كانت قبل يوم العودة مباشرة",
+                "en": "Exclude Last Holiday If Immediately Before Return"
+              },
+              "help": {
+                "ar": "العطلات الرسمية المتصلة بتاريخ العودة مباشرة لا ُتخصم. لا يعمل إلا وتشمل العطلة الرسمية (أرصدة ) مفّعل. وإذا ُفّعل الخياران معًا ُتتجاوز سلسلة أيام العطلة الأسبوعية والرسمية المتصلة قبل العودة كلها."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معاملة أجازة اسبوعية (رواتب )",
+                "en": "Weekend Policy (Salary("
+              },
+              "help": {
+                "ar": "مثل األرصدة — Like Balances( الافتراضي ) يجعل الرواتب تتبع تشمل العطلة الأسبوعية (أرصدة (. أما تشمل )Include( أو التشمل )Exclude) فيجعل الرواتب تحتسب أيام العطلة الأسبوعية أو تتجاوزها أيًا كان خيار الأرصدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معاملة عطلة رسمية (رواتب )",
+                "en": "Holiday Policy (Salary)"
+              },
+              "help": {
+                "ar": "نفس الاختيارات الثلاثة للعطلات الرسمية."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معاملة راحة اسبوعية (أرصدة)",
+                "en": "Week Rest Policy (Balance("
+              },
+              "help": {
+                "ar": "كيف ُتحتسب أيام الراحة الإسبوعية على الرصيد: مثل العطلة األسبوعية Like Weekend( — الافتراضي ) يعاملها كأيام عطلة أسبوعية؛ وتشمل أو التشمل يحسم الأمر مستقلًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "معاملة راحة اسبوعية (رواتب )",
+                "en": "Week Rest Policy (Salary)"
+              },
+              "help": {
+                "ar": "نفس الاختيار للرواتب؛ ومثل العطلة األسبوعية يتبع معاملة العطلة الأسبوعية في الرواتب."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "مصير الرصيد المتبقي وتأثيره على الراتب"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "سياسة ترحيل الأجازة",
+                "en": "Vacation Transfer Policy"
+              },
+              "help": {
+                "ar": "ماذا يحدث للأيام غير المستهلكة عند نهاية العام: تجاهل — Ignored( تضيع ببساطة (، تعويض — Repaid( ُتصرف نقدًا، انظر تعويض ونقل الأجازات (، أو ترحيل — Migrated( ُتضاف إلى رصيد العام التالي (."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الترحيل بحد أدني من المستهلك سنويا",
+                "en": "Minimum Consumed Days Per Year"
+              },
+              "help": {
+                "ar": "حد أدنى لعدد الأيام التي يجب استهلاكها فعليًا قبل السماح بترحيل أو تعويض الباقي."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بتعدى رصيد الاجازة",
+                "en": "No Max Limit (Allow Over Balance)"
+              },
+              "help": {
+                "ar": "يسمح لرصيد هذا النوع من الأجازة بأن يصبح سالبًا بلا أي حد، أي يتخطى النظام فحص الرصيد تمامًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بتعدى رصيد الاجازه بمدة (أيام)",
+                "en": "Allowed Days For Balance Exceed"
+              },
+              "help": {
+                "ar": "عدد الأيام التي ُيسمح للرصيد أن يصل إليها بالسالب. ُيعمل به والخيار السابق غير مفّعل، فإذا ُفّعل الخيار السابق فلا يوجد حد أصلًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "بدون مرتب و يخصم من نهاية الخدمة",
+                "en": "Without Salary Deducted From Termination"
+              },
+              "help": {
+                "ar": "تعتبر هذه أجازة بدون مرتب، وأيامها ُتخصم فعلًا من حساب مكافأة نهاية الخدمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "بدون مرتب ولا يخصم من نهاية الخدمة",
+                "en": "Without Salary Not Deducted From Termination"
+              },
+              "help": {
+                "ar": "أجازة بدون مرتب لكنها لا تؤثر على حساب المكافأة."
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "استقطاع نسبة من المفردات",
+                "en": "Deduct Percentage From Salary Components"
+              },
+              "help": {
+                "ar": "بدلًا من خصم اليوم بالكامل أو عدم خصمه إطلاقًا، ُتخصم نسبة فقط من مفردات رواتب معينة — ُتعَّرف في جدول استقطاع نسبة من المفردات Deduction Percentage(.)Lines"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "المفردات الواجب تجاهلها مع الاجازه بدون مرتب",
+                "en": "Discard Components"
+              },
+              "help": {
+                "ar": "مفردات الراتب التي يتم تجاهلها ببساطة (لا خصم ولا صرف ) أثناء هذه الأجازة بدون مرتب."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "العلَم الذي يغذي تصفية نهاية الخدمة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تخصم من مدة العمل",
+                "en": "Deducted From Work Period"
+              },
+              "help": {
+                "ar": "عند التفعيل، لا ُتحتسب أيام هذا النوع من الأجازة ضمن مدة الخدمة المعتمدة — بل ُتنقص من مدة الخدمة التي ُيبنى عليها لاحقًا حساب مكافأة نهاية الخدمة."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "سند إدخال رصيد أجازة إفتتاحية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "الفترة / التاريخ الفعلي",
+                "en": "Period / Value Date"
+              },
+              "help": {
+                "ar": "فترة الموارد البشرية والتاريخ الذي ُيعتبر هذا الرصيد الافتتاحي قائمًا منه."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "موظف",
+              "label": {
+                "ar": "التفاصيل — الموظف",
+                "en": "Employee"
+              },
+              "help": {
+                "ar": "الموظف الذي يحدد هذا السطر رصيدًا له."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "التفاصيل — نوع الأجازة",
+                "en": "Vacation Type"
+              },
+              "help": {
+                "ar": "نوع الأجازة الذي يحدد هذا السطر رصيده."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التفاصيل — من تاريخ",
+                "en": "From Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي ُيعتبر الرصيد ساريًا منه (له صلة بسياسات الاستحقاق )."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "التفاصيل — الرصيد الحالي",
+                "en": "Current Balance"
+              },
+              "help": {
+                "ar": "عدد أيام الرصيد الافتتاحي المقّيد للموظف من هذا النوع."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s3cb8635",
+    "file": "data.js",
+    "logicFiles": [
+      "server/reference-data.cjs",
+      "server/seed.cjs"
+    ]
+  },
+  "extraFields": true
+}

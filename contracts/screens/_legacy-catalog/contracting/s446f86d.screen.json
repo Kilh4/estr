@@ -1,0 +1,306 @@
+{
+  "id": "legacy.contracting.s446f86d",
+  "module": "contracting",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "موازنة مقاولات تقديرية",
+    "en": ""
+  },
+  "group": "الملفات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الترويسة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "عقد مشروع",
+              "label": {
+                "ar": "عقد المشروع"
+              },
+              "help": {
+                "ar": "العقد الذي تخّط ط له هذه الموازنة؛ تركه فارغًا مسموح، لكنه ُيعّط ل تحققات كود بند المشروع الموصوفة أدناه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الموازنة التنفيذية"
+              },
+              "help": {
+                "ar": "الموازنة المقابلة — وملؤه هنا يملأ الحقل المقابل هناك"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المشروع والعميل"
+              },
+              "help": {
+                "ar": "الموقع والعميل، كما على العقد"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إستشاري",
+              "label": {
+                "ar": "الإستشاري"
+              },
+              "help": {
+                "ar": "الاستشاري المشرف؛ مرجع للتسمية والتقارير ولا ُيحتسب منه شيء"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "العقار الأعلى"
+              },
+              "help": {
+                "ar": "مشروع الوحدات العقارية الذي يتبعه هذا الإنشاء، حين ُيراد نقل تكلفة الإنشاء إلى الوحدات"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المصدر"
+              },
+              "help": {
+                "ar": "من أين ُنسخت قائمة الكميات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تكويد البنود يدويا"
+              },
+              "help": {
+                "ar": "يوقف التكويد الآلي للبنود لتكتب أكوادك بنفسك"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع العقد والعقد الرئيسي"
+              },
+              "help": {
+                "ar": "كما على العقد؛ والثاني هو السجل الأصل الذي يتفّرع منه هذا، وهو إجباري حين يكون النوع ملحق"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة مراحل",
+              "label": {
+                "ar": "مجموعة مراحل"
+              },
+              "help": {
+                "ar": "مجموعة المراحل الافتراضية التي ُتطَّبق على البنود"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "حساب السعر من الربح عند الحفظ"
+              },
+              "help": {
+                "ar": "عّلمه فُيحتسب سعر كل بند من تكلفته زائد هامش الربح، بدل أن ُيشتق الهامش من سعر تكتبه"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "البنود"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "صفحة البنود"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود بند المشروع"
+              },
+              "help": {
+                "ar": "يسّمي نظير السطر في عقد المشروع المرتبط. وُيتحقق منه عند الحفظ: يجب أن يكون الكود موجودًا على ذلك العقد."
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود بند الموازنة التنفيذية"
+              },
+              "help": {
+                "ar": "يسّمي نظير السطر في الموازنة التنفيذية المقترنة، بالكود أيضًا، وُيتحقق منه عند الحفظ كذلك."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "وصف بند الموازنة التنفيذية"
+              },
+              "help": {
+                "ar": "وصف حّر للسطر المقابل."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s446f86d",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

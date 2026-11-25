@@ -1,0 +1,126 @@
+{
+  "id": "legacy.payroll.s9ef626e",
+  "module": "payroll",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "توجيهات التأمينات",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "توجيهات تأمين السيارات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مجموعة الخصومات — دائن التخفيض ومدين التخفيض"
+              },
+              "help": {
+                "ar": "✓ — — — ✓ — ✓"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مجموعة قيمة الرسوم — دائن الرسوم ومدين الرسوم"
+              },
+              "help": {
+                "ar": "✓ — — — — — —"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "يمكن تعديل الضريبة termConfig.modifiableTax"
+              },
+              "help": {
+                "ar": "✓ — ✓ — — — —"
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سلسلة قيد إثبات القسط (أدناه)"
+              },
+              "help": {
+                "ar": "✓ — ✓ — — — —"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "عنوانا الرسوم مستعاران من موديول آخر"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "عنوانا الرسوم مستعاران من موديول آخر"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إنشاء قيد إثبات استحقاق قسط تأمين السيارة"
+              },
+              "help": {
+                "ar": "ُينشئ حفُظالمستند القيَد الذي يثبت استحقاق قسط التأمين أيًضا."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "دفتر / توجيه قيد إثبات استحقاق قسط تأمين السيارة"
+              },
+              "help": {
+                "ar": "أين يوَدع ذلك القيد وكيف يؤثر."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "حفظ قيد إثبات استحقاق قسط تأمين السيارة المنشأ كمسودة"
+              },
+              "help": {
+                "ar": "ُينشأ القيد مسودًة فيراجعه أحدهم قبل أن يؤثر."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s9ef626e",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

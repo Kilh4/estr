@@ -6,7 +6,11 @@ namespace Estr.ArchitectureTests;
 /// <summary>FF-02: no double or float anywhere in production code (constitution 2). Amounts, quantities, prices and rates are decimal.</summary>
 public sealed class MoneyTypeTests
 {
-    private static readonly HashSet<Type> Forbidden = [typeof(double), typeof(float), typeof(double?), typeof(float?)];
+    // This file is the one place that must NAME the forbidden types, to look for them by reflection. ESTR0002 is therefore lifted for these lines only;
+    // FF02_ESTR0002_is_never_suppressed_in_src below keeps the exception from spreading to src.
+#pragma warning disable ESTR0002
+    private static readonly HashSet<Type> Forbidden = [typeof(double), typeof(float), typeof(double?), typeof(float?), typeof(Half), typeof(Half?)];
+#pragma warning restore ESTR0002
 
     [Fact]
     public void FF02_no_floating_point_in_fields_properties_or_signatures()

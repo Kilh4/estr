@@ -1,0 +1,69 @@
+{
+  "id": "legacy.realestate.se7d8480",
+  "module": "realestate",
+  "kind": "report",
+  "tier": "C",
+  "title": {
+    "ar": "تقارير العقارات",
+    "en": ""
+  },
+  "group": "التقارير",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "مدخلات التقرير"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "من تاريخ",
+                "en": "From"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "إلى تاريخ",
+                "en": "To"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "se7d8480",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

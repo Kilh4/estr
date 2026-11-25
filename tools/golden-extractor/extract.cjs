@@ -9,6 +9,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
+const { redactString } = require('./redact.cjs');
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, v, i, a) => (i % 2 === 0 ? acc.push([v.replace(/^--/, ''), a[i + 1]]) : acc, acc), []));
 const repo = path.resolve(__dirname, '..', '..');
@@ -33,8 +34,11 @@ for (const f of files) {
   const tap = run.stdout || '';
   const pass = Number((tap.match(/^# pass (\d+)/m) || [])[1] || 0);
   const fail = Number((tap.match(/^# fail (\d+)/m) || [])[1] || 0);
-  results.push({ file: f, exit: run.status, pass, fail, seconds: Math.round((Date.now() - started) / 1000) });
-  fs.writeFileSync(path.join(out, 'traces', f.replace('.test.cjs', '.tap')), tap + (run.stderr ? '\n# stderr\n' + run.stderr : ''));
+  const skippedFile = path.join(out, 'traces', f.replace('.test.cjs', '.skipped'));
+  const nonLoopbackSkipped = fs.existsSync(skippedFile) ? Number(fs.readFileSync(skippedFile, 'utf8')) : 0;
+  fs.rmSync(skippedFile, { force: true });
+  results.push({ file: f, exit: run.status, pass, fail, seconds: Math.round((Date.now() - started) / 1000), nonLoopbackSkipped });
+  fs.writeFileSync(path.join(out, 'traces', f.replace('.test.cjs', '.tap')), redactString(tap + (run.stderr ? '\n# stderr\n' + run.stderr : '')));
   console.log(`${f}: exit ${run.status} pass ${pass} fail ${fail}`);
 }
 

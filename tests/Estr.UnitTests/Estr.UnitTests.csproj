@@ -16,6 +16,7 @@
     <ProjectReference Include="..\..\src\Platform\Identity\Estr.Platform.Identity\Estr.Platform.Identity.csproj" />
     <ProjectReference Include="..\..\src\Platform\Organization\Estr.Platform.Organization\Estr.Platform.Organization.csproj" />
     <ProjectReference Include="..\..\src\Platform\Access\Estr.Platform.Access\Estr.Platform.Access.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Audit\Estr.Platform.Audit\Estr.Platform.Audit.csproj" />
     <ProjectReference Include="..\..\src\Platform\Lists\Estr.Platform.Lists\Estr.Platform.Lists.csproj" />
     <ProjectReference Include="..\..\src\Platform\Workflow\Estr.Platform.Workflow\Estr.Platform.Workflow.csproj" />
   </ItemGroup>

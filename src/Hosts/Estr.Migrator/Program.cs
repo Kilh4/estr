@@ -91,7 +91,7 @@ switch (command)
         var password = Environment.GetEnvironmentVariable(Option("password-env"))
             ?? throw new InvalidOperationException("The password environment variable is not set.");
         var handler = new CreateUserHandler(new NpgsqlUnitOfWorkFactory(admin, tenants, TimeProvider.System), new NpgsqlIdentityStore(),
-            new Pbkdf2PasswordHasher(Pbkdf2PasswordHasher.ProductionIterations), TimeProvider.System);
+            new Pbkdf2PasswordHasher(Pbkdf2PasswordHasher.ProductionIterations), TimeProvider.System, CommonPasswordsFile.Load());
         var context = new IdentityContext(tenant.Id, "system:migrator", "migrator:create-user");
         var id = await handler.HandleAsync(context, new CreateUser(Option("username"), Option("name"), password), cts.Token);
         Console.WriteLine($"create-user: {Option("username")} {id}");

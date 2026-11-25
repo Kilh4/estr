@@ -29,7 +29,7 @@ estr/
 ├─ golden/                الحالات الذهبية، مجلد لكل مجال
 ├─ contracts/             openapi/  events/  screens/
 ├─ src/
-│  ├─ BuildingBlocks/     Estr.Kernel  Estr.Application  Estr.Persistence  Estr.Messaging  Estr.Web  Estr.Testing
+│  ├─ BuildingBlocks/     Estr.Kernel  Estr.Contracts.Abstractions  Estr.Application  Estr.Persistence  Estr.Messaging  Estr.Web  Estr.Testing
 │  ├─ Platform/           Identity  Access  Tenancy  Organization  Numbering  Workflow  Audit  Files  Screens  Notifications  Automation
 │  ├─ Modules/            Finance.GeneralLedger  Finance.OpenItems  Finance.Treasury  Finance.Assets  Finance.Close
 │  │                      MasterData  Procurement  Inventory  Sales  Contracting  ProjectControl  SiteOperations  People
@@ -56,9 +56,11 @@ src/Modules/Procurement/
 ├─ Application/      الأوامر والاستعلامات ومعالجاتها وسياساتها
 ├─ Infrastructure/   EF Core: الخرائط، الترحيلات، نماذج القراءة
 ├─ Api/              المسارات وتحويل الطلب والرد
-├─ Contracts/        الأحداث والواجهات التي يجوز لغيرها استخدامها
+├─ Contracts/        الأحداث والواجهات التي يجوز لغيرها استخدامها (تعتمد على Estr.Kernel وEstr.Contracts.Abstractions فقط)
 └─ Tests/            وحدة، حالات ذهبية، تكامل
 ```
+
+`Estr.Contracts.Abstractions` كتلة بناء تعتمد على `Estr.Kernel` وحده، وفيها المنافذ غير المتزامنة التي تظهر في توقيعات `Contracts` (`IUnitOfWork` مع `AuditEntry` و`StoredResponse`). تبقى `Estr.Kernel` قيمًا ومفردات متزامنة (`ICommandContext` و`IIntegrationEvent`) بلا أي واجهة تُرجع `Task`. وتعتمد `Domain` على `Estr.Kernel` فقط (دالة اللياقة FF-03 تفحصها بقائمة سماح).
 
 ## 5. مسار الطلب
 

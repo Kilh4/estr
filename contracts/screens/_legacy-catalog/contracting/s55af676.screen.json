@@ -1,0 +1,311 @@
+{
+  "id": "legacy.contracting.s55af676",
+  "module": "contracting",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "فحص الخامات عند التوريد",
+    "en": ""
+  },
+  "group": "ضبط جودة المقاولات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تقرير الاستلام"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "PSCA No"
+              },
+              "help": {
+                "ar": "رقم الشراء أو عقد التوريد الذي جاءت التوريدة عليه — مكتوب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "BC No"
+              },
+              "help": {
+                "ar": "رقم الإرسالية أو إذن التسليم — مكتوب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Vendor"
+              },
+              "help": {
+                "ar": "اسم المورد — مكتوب"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "FEIN"
+              },
+              "help": {
+                "ar": "الرقم الضريبي أو التسجيلي للمورد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Location"
+              },
+              "help": {
+                "ar": "أين على الموقع اسُتلمت الخامة — البوابة، المخزن، الساحة. ورغم التسمية المستعارة من شاشات المخازن، فهذا موقع في المشروع لا مخزن"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Receiving Date"
+              },
+              "help": {
+                "ar": "يوم وصول السيارة، وهو غالبًا غير يوم كتابة المستند"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "الوصف"
+              },
+              "help": {
+                "ar": "ما يحتاجه القارئ — الجو، اسم السائق، سبب التحّفظ على سطر ثم جدول Details، سطر لكل نوع خامة على السيارة: العمود ماذا يُكتب فيه"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Quantit y"
+              },
+              "help": {
+                "ar": "الكمية الواردة منها العمود ماذا يُكتب فيه عمود الوحدة وحدة القياس — طن، م³، شيكارة، عدد. وتسمية هذا العمود مستعارة من وحدة أخرى وُتقرأ «وحدة سكنية »؛ وهي هنا وحدة القياس"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Article"
+              },
+              "help": {
+                "ar": "الخامة نفسها، موصوفة بالكلمات: الرتبة والمقاس والدفعة ورقم الشهادة. وهي خانة نص طويل، فاستخدمها كما ينبغي عمود الحالة الحالة المادية لما وصل — «مقبول»، «مقبول بملاحظات »، «مرفوض »، والسبب. والتسمية ُتقرأ «الشرط» بالمعنى التعاقدي؛ وهي هنا حال البضاعة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "السجل"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Outcome Of Activity"
+              },
+              "help": {
+                "ar": "ما عاد به التقرير — «معتمد»، «معتمد بملاحظات »، «مرفوض »"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Sent Date"
+              },
+              "help": {
+                "ar": "يوم خروج التقرير. وهو تاريخ حقيقي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Description"
+              },
+              "help": {
+                "ar": "أي تقرير يخّص ه هذا السطر"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Quantity"
+              },
+              "help": {
+                "ar": "الكمية المشمولة، فيجمع السجل كما يسرد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Receive Date"
+              },
+              "help": {
+                "ar": "يوم عودة النتيجة. وهي خانة نص حر لا حقل تاريخ، فاكتبها بصيغة واحدة ثابتة — فالسجل لا يحسب منها مدة الدورة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Remarks"
+              },
+              "help": {
+                "ar": "كود الاستشاري أو ملاحظاته أو غير ذلك"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s55af676",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

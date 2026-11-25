@@ -1,0 +1,51 @@
+{
+  "id": "legacy.sales.sd0a953b",
+  "module": "sales",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات نقاط المكافأة",
+    "en": "Reward Points Config"
+  },
+  "group": "نقاط المكافأة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "بيانات الشاشة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "المعايير"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "required": true,
+              "label": {
+                "ar": "الأولوية"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sd0a953b",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,64 @@
+{
+  "id": "legacy.accounting.s3b73969",
+  "module": "accounting",
+  "kind": "report",
+  "tier": "A",
+  "title": {
+    "ar": "كشف حساب",
+    "en": "Account Statement"
+  },
+  "group": "التقارير",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "نماذج أخرى"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "حساب عام"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "حساب ذمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "حساب فرعي"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s3b73969",
+    "file": "data.js",
+    "logicFiles": [
+      "server/docs/index.cjs"
+    ]
+  },
+  "extraFields": true
+}

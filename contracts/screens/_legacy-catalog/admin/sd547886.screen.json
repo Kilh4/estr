@@ -1,0 +1,193 @@
+{
+  "id": "legacy.admin.sd547886",
+  "module": "admin",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "مسار كيان",
+    "en": "Entity Flow"
+  },
+  "group": "الأتمتة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "تشغيل المسار في الخلفية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "طابور المهام"
+              },
+              "help": {
+                "ar": "المسار الذي ُيعاَلج فيه المسار المؤجل. المسارات على طوابير مختلفة ُتعاَلج في نفس الوقت، والمسارات التي تتشارك طابوًرا ُتعاَلج واحًدا تلو الآخر بترتيب رفعها. وإذا ُترك فارًغا انضم المسار إلى المسار الافتراضي مع بقية المسارات غير المخصصة. انظر طوابير المهام."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Max Retry Count"
+              },
+              "help": {
+                "ar": "كم مرة ُيعاد تشغيل التشغيل الفاشل قبل أن يستسلم النظام. وإذا ُترك فارًغا فالفشل الأول نهائي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Retry Every Seconds"
+              },
+              "help": {
+                "ar": "كم ينتظر النظام بين المحاولات — وهو الإعداد الذي يجعل المسار يصمد أمام انقطاع مؤقت لنظام خارجي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "انتظار انتهاء معالجة الكميات"
+              },
+              "help": {
+                "ar": "يحجز المسار ما دامت هناك أعمال مخزنية لم تنتِه، حتى لا يقرأ كميات مخزون أو تكاليف على وشك أن تتغير."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sd547886",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

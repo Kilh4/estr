@@ -1,7 +1,8 @@
 """Recompute every golden case that has an independent reference and compare with its `expect`.
 
 Usage:  python tools/reference-calcs/verify_cases.py [golden_dir]
-Exit code 0 only when every computed case matches and every case file is schema-valid.
+Exit code 0 only when every computed case matches, every case file is schema-valid, and at least one case matched
+(zero matches exits 1, so an empty or all-pending golden set cannot look green).
 This is a check of the golden files themselves, not of the product (the product is checked
 by tests/Estr.GoldenTests through the real API).
 """
@@ -240,6 +241,10 @@ def main() -> int:
                 counts["match"] += 1
                 print(f"MATCH          {rel} ({case['id']})")
     print("summary:", json.dumps(counts))
+    if counts["match"] == 0:
+        # An empty directory, or one where every case is pending or has no reference, must not look green.
+        print("FAIL: no golden case matched its independent reference (0 matches); an empty or all-pending set proves nothing", file=sys.stderr)
+        return 1
     return 1 if failed else 0
 
 

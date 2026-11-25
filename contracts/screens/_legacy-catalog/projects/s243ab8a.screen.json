@@ -1,0 +1,59 @@
+{
+  "id": "legacy.projects.s243ab8a",
+  "module": "projects",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "توجيهات مستندات المشاريع",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "توجيه تنفيذ المهام وطلب تنفيذ المهام"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الإعدادات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "مدين"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "دائن"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s243ab8a",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

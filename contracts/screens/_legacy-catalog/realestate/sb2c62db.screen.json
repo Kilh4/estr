@@ -1,0 +1,259 @@
+{
+  "id": "legacy.realestate.sb2c62db",
+  "module": "realestate",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "أنواع الرسوم والعمولات والوسطاء والمصروفات",
+    "en": ""
+  },
+  "group": "تكاليف العقارات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "نوع المصروف"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "النوع",
+                "en": "Type"
+              },
+              "help": {
+                "ar": "إجباري — نوع القسط الذي تحمله السطور الموَّلدة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "يستحق كل",
+                "en": "Paid Every"
+              },
+              "help": {
+                "ar": "إجباري — دورية التكرار"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع قيمة المصروف (Expense Value Type("
+              },
+              "help": {
+                "ar": "نسبة (Percentage) وهو الافتراضي، أو قيمة )Value)"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "نسبة المصروف (Expense Percentage( و قيمة المصروف )Expense Value)"
+              },
+              "help": {
+                "ar": "أّيهما يستدعيه نوع القيمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "percent",
+              "typeGuessed": true,
+              "label": {
+                "ar": "اساس النسبة (Percentage Basis("
+              },
+              "help": {
+                "ar": "قيمة الايجار لأول سنة (First Year Rent) أو قيمة الايجار لنفس السنة The) )Same Year Rent"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "من السنة رقم / الى السنة رقم",
+                "en": "From/To Year Number"
+              },
+              "help": {
+                "ar": "قصر الرسم على سنوات معّينة من العقد"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مدين المصروف / دائن المصروف (Expense Debit/Credit("
+              },
+              "help": {
+                "ar": "الحسابان، مع سياسة ضريبة وجانَبي ضريبة ١ و٢ وعلامة غير خاضع للضريبة )Not Taxable)"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم النسخ مع التمديد",
+                "en": "Do Not Copy With Extension"
+              },
+              "help": {
+                "ar": "إسقاط هذا المصروف عند تجديد العقد"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم إنشاء قسط إذا كان المصروف منسوخ من العقد السابق"
+              },
+              "help": {
+                "ar": "عدم إعادة تحصيله على عقد ُمرَّحل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم ضرب قيمة المصروف في الفترة"
+              },
+              "help": {
+                "ar": "تحصيل القيمة مرة لكل فترة بدل مرة لكل شهر فيها"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sb2c62db",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

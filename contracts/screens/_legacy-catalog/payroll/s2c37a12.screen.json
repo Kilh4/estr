@@ -1,0 +1,233 @@
+{
+  "id": "legacy.payroll.s2c37a12",
+  "module": "payroll",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "بدل أرصده راحات أسبوعية و عطلات رسمية",
+    "en": ""
+  },
+  "group": "الأجازات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "بدل أرصده راحات أسبوعية و عطلات رسمية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "من تاريخ / إلى تاريخ",
+                "en": "From Date / To Date"
+              },
+              "help": {
+                "ar": "فترة الحضور التي سيتم فحصها."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "التفاصيل — الموظف التفاصيل — عدد أيام حضور عطلات رسمية",
+                "en": "Details — Employee Details — Attendance Holidays Count"
+              },
+              "help": {
+                "ar": "الموظفون الذين سيتم فحصهم. َّل عدد الأيام في الفترة الُمع مة كعطلة رسمية والتي لا يزال للموظف حضور/انصراف فعلية — ُتحسب تلقائيًا، ولا ُتدخل يدويًا. فيها بصمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "التفاصيل — عدد أيام حضور راحات أسبوعية",
+                "en": "Details — Attendance Rest Days Count"
+              },
+              "help": {
+                "ar": "نفس الفكرة، لكن لأيام الراحة الأسبوعية (التي ليست عطلة رسمية في الوقت نفسه). إعدادان في توجيه هذا السند يحددان أين ُتقَّيد هذه الأيام المحسوبة:"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إعداد التوجيه",
+                "en": "English"
+              },
+              "help": {
+                "ar": "المعنى"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع أجازة لبدل أيام العطلات الرسمية",
+                "en": "Holidays Compensation Vacation Type"
+              },
+              "help": {
+                "ar": "نوع الأجازة الذي ُيقَّيد له كل يوم عطلة رسمية محسوب."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع أجازة لبدل أيام الراحة",
+                "en": "Rest Days Compensation Vacation Type"
+              },
+              "help": {
+                "ar": "نوع الأجازة الذي ُيقَّيد له كل يوم راحة أسبوعية محسوب."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إعادة حساب الحضور والإنصراف النظامي",
+                "en": "Recalculate Employee Attendance Lines"
+              },
+              "help": {
+                "ar": "يعيد تشغيل حساب الحضور والانصراف لهذه الفترة قبل الإحصاء، بحيث تعكس الأرقام آخر البصمات /التصحيحات."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s2c37a12",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

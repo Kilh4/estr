@@ -1,0 +1,232 @@
+{
+  "id": "legacy.pos.s5e31537",
+  "module": "pos",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إعدادات الشاشة ولوحة المفاتيح والأجهزة",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "تخطيط الشاشة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "required": true,
+              "label": {
+                "ar": "إضافة عمود كود الصنف"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "إضافة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "مقاسات أزرار"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "المفضلات والطاولات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "زرائر سطور المبيعات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الشاشات الأخرى"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "حقول شاشتي الصرف"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الإجراءات المفضلة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "required": true,
+              "label": {
+                "ar": "نافذة العميل"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الإعدادات الافتراضية"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "هاتف النادل"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "required": true,
+              "label": {
+                "ar": "عدم إضافة زر الدفع"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "required": true,
+              "label": {
+                "ar": "عدم إضافة زر الحفظ"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "required": true,
+              "label": {
+                "ar": "عدم إضافة زر الإرسال"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "required": true,
+              "label": {
+                "ar": "عدم إضافة زر الحذف"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "حقول الهيدر"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "جعل الحقول إلزامية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "بدون علاقه"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "required": true,
+              "label": {
+                "ar": "عدم التطبيق مع التعليق"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "أي طرق الدفع تظهر"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "required": true,
+              "label": {
+                "ar": "طريقة الدفع"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "الفاتورة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "سداد مستندات الخادم من الماكينة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "required": true,
+              "label": {
+                "ar": "قائمة الأنواع"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "required": true,
+              "label": {
+                "ar": "الوصف"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s5e31537",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

@@ -1,0 +1,572 @@
+{
+  "id": "legacy.service.sb3a08c2",
+  "module": "service",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "توجيهات مستندات الورشة",
+    "en": ""
+  },
+  "group": "الإعدادات والتوجيهات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "إعدادات عامة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل الوحدة",
+                "en": "Enabled"
+              },
+              "help": {
+                "ar": "تشغيل هذه الإعدادات في المنشأة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "الوضع الافتراضي",
+                "en": "Default Mode"
+              },
+              "help": {
+                "ar": "تلقائي أو يدوي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "حساب",
+              "label": {
+                "ar": "الحساب الافتراضي",
+                "en": "Default Account"
+              },
+              "help": {
+                "ar": "الحساب الذي تُرحَّل إليه مستندات هذه الوحدة ما لم يُحدَّد غيره"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن الافتراضي",
+                "en": "Default Warehouse"
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات الإعداد",
+                "en": "Notes"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الكتلة التي تظهر في كل توجيه ورشة تقريبًا"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الكتلة التي تظهر في كل توجيه ورشة تقريبًا"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "تغيير حالة الصنف إلى",
+                "en": "Change Product Status To"
+              },
+              "help": {
+                "ar": "يكتب عند الاعتماد قيًدا لحالة السيارة ثم يعيد احتساب حالتها الحالية"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "تغيير الحالة فقط عند توافق المعيار",
+                "en": "Change Status Only When Criteria Matches"
+              },
+              "help": {
+                "ar": "يقّيد ما سبق بالمعايير، فلا تتحرك الحالة إلا للمستندات المطابقة"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "تشغيل التنبيه عند تغير الحالة",
+                "en": "Notify On Status Change"
+              },
+              "help": {
+                "ar": "يطلق تنبيًها لكل سيارة تغيرت حالتها فعًلا"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "سلوك قطع الغيار"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "سلوك قطع الغيار"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "المطابقة في السحب",
+                "en": "Restrict In Issuing"
+              },
+              "help": {
+                "ar": "السطور المؤَّشرة فقط تخضع لحد «المصروف يتجاوز المخطط»"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إضافة مهام قطع غيار لأمر الشغل من سندات خارجيه",
+                "en": "Add Tasks And Materials to Job Order From Other Documents"
+              },
+              "help": {
+                "ar": "ُتعاد بناء جداول أمر الشغل من سندات الصرف والإرتجاع، وُتلغى فحوص الكميات المخططة كلها"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "استعمال الكمية المصروفة و ليست المحولة",
+                "en": "Use Issued Qty not Transferred Qty"
+              },
+              "help": {
+                "ar": "أي زوج من الكميات يغذي إعادة البناء تلك"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "فرد كميات الأصناف في السطور",
+                "en": "Spread Items Quantity If It Is Issued In Different Material "
+              },
+              "help": {
+                "ar": "سطر في أمر الشغل لكل سطر صرف بدل سطر مجّمع لكل صنف"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "قيمة العميل وحدها هي التي تصل إلى الأستاذ العام"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "قيمة العميل وحدها هي التي تصل إلى الأستاذ العام"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بإغلاق الأوامر الموقوفة",
+                "en": "Allow Closing Suspended Orders"
+              },
+              "help": {
+                "ar": "يسمح بإغلاق أمر شغل موقوف"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع إغلاق أمر الشغل إذا لم يتم صرف الخامات بالكامل",
+                "en": "Do Not Close Job Order If All Materials Are Not Issued"
+              },
+              "help": {
+                "ar": "يرفض الإغلاق ما دامت هناك قطعة مخططة لم ُتصرف بالكامل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم اعتبار حالة سطور المهمات وقطع الغيار",
+                "en": "Do Not Consider Job Order Operations Lines Status"
+              },
+              "help": {
+                "ar": "يغلق بصرف النظر عن كون سطور المهمات منتهية أم لا"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "توجيه تصريح عبور البوابة"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "توجيه تصريح عبور البوابة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بعمل التصريح بدون أمر شغل",
+                "en": "Allow Gate Pass Without Job Order"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بعمل التصريح بدون فاتورة العميل",
+                "en": "Allow Gate Pass Without Customer Invoice"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بعمل التصريح بدون دفع فاتورة العميل بالكامل",
+                "en": "Allow Gate Pass Without Fully Paying The Customer Invoice"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بعمل التصريح بدون فاتورة التأمين",
+                "en": "Allow Gate Pass Without Insurance Invoice"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بعمل التصريح بدون دفع فاتورة التأمين بالكامل",
+                "en": "Allow Gate Pass Without Fully Paying The Insurance Invoice"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بعمل التصريح بدون فاتورة الضمان",
+                "en": "Allow Gate Pass Without Warranty Invoice"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بعمل التصريح بدون دفع فاتورة الضمان بالكامل",
+                "en": "Allow Gate Pass Without Fully Paying The Warranty Invoice"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "توجيه تنفيذ أمر الشغل"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "توجيه تنفيذ أمر الشغل"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "منع فتح اكثر من مهمة للفنى في نفس اليوم",
+                "en": "Prevent Opening More Than One Unfinished Task"
+              },
+              "help": {
+                "ar": "يرفض حفًظا يترك فنًيا واحًدا بمهمتين غير منتهيتين في نفس التاريخ"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "دفتر وتوجيه الإغلاق",
+                "en": "Close Book / Close Term"
+              },
+              "help": {
+                "ar": "دفتر وتوجيه إغلاق أمر الشغل الذي ينتجه زر إنشاء الإغلاق"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "السماح بتداخل الوقت",
+                "en": "Allow Time Overlap"
+              },
+              "help": {
+                "ar": "يسمح لفني واحد بفترات «من /إلى» متداخلة في سطرين. وإن لم ُيعَّلم ُرفض الحفظ عند تداخل الفترتين"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "توجيه الإصلاح الخارجي"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "توجيه الإصلاح الخارجي"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم إختصار قيود مصروفات طرق الدفع",
+                "en": "Expand Payment Method Effect"
+              },
+              "help": {
+                "ar": "ُتكتب قيود سطور الدفع كاملة — قيمة الدفع ومصروفات طريقة الدفع في سطرين منفصلين — بدل خصم المصروفات من سطر الدفع."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "خاضع للضريبة",
+                "en": "Taxable"
+              },
+              "help": {
+                "ar": "ُينسخ إلى رأس المستند عند كل حفظ؛ ألِغ تعليمه في توجيه لا تحمل إصلاحاته ضريبة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "يمكن تعديل الضريبة",
+                "en": "Modifiable Tax"
+              },
+              "help": {
+                "ar": "ُينسخ إلى الرأس عند كل حفظ؛ يسمح للمستخدم بتعديل الضريبة المحتسبة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سياسة الضريبة",
+                "en": "Tax Plan"
+              },
+              "help": {
+                "ar": "سياسة ضريبة الرأس، ُتنسخ إلى المستند عند كل حفظ — فتغييرها يغّير ما يحتسبه الحفظ التالي لإصلاح خارجي قائم."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بتعديل ضريبة الفاتورة في السطر",
+                "en": "Allow Editing Header Tax In Details"
+              },
+              "help": {
+                "ar": "ُينسخ إلى الرأس عند كل حفظ؛ يسمح لسطر بضريبة مختلفة عن الرأس."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "دفع الأقساط بالترتيب Pay Installments In( )Order"
+              },
+              "help": {
+                "ar": "يجب سداد جدول أقساط الإصلاح بدًءا بأقدم َّل قسط. وإن لم ُيع م أمكن سداد أي قسط في أي وقت."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "خصم مصاريف خدمة … 1 خصم مصاريف خدمة  4",
+                "en": "Service Fees 1–4 Deduction"
+              },
+              "help": {
+                "ar": "ُتعاَمل مصاريف الخدمة تلك خصًما من صافي المستند بدل إضافتها إليه، وُيعكس قيدها تبًعا لذلك."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "للنوع",
+                "en": "For Type"
+              },
+              "help": {
+                "ar": "يقصر السطر على مستندات الدفع من هذا النوع. الفراغ يعني كل الأنواع."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "يطبق عند توافق مستند الدفع مع المعيار"
+              },
+              "help": {
+                "ar": "لا ُيطَّبق السطر إلا على مستندات الدفع المطابقة لهذه المعايير."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "يطبق عند توافق مستند الدفع مع الاستعلام"
+              },
+              "help": {
+                "ar": "الفلتر نفسه مكتوًبا كاستعلام."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "مدين / دائن"
+              },
+              "help": {
+                "ar": "طرفا الزوج المضاف."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "توجيهات مستندات قطع الغيار الثلاثة"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "توجيهات مستندات قطع الغيار الثلاثة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "دفتر المستند / توجيه المستند (الإنشاء)",
+                "en": "Generation Book / Term"
+              },
+              "help": {
+                "ar": "دفتر وتوجيه الصرف المخزني المنشأ (في الصرف ( أو الاستلام المخزني )في الإرتجاع). الفراغ يعني ألا ُينشأ مستند مخزني إطلاًقا، وحذف القائم منه"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تحويل لا صرف",
+                "en": "Transfer Not Issue"
+              },
+              "help": {
+                "ar": "يحّول المستند كله من صرف /استلام إلى تحويل مخزني بين المخزن ومخزن التشغيل الخاص بأمر الشغل"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "دفتر التحويل المخزني / مستند التحويل المخزني",
+                "en": "Transfer Book / Term"
+              },
+              "help": {
+                "ar": "دفتر وتوجيه ذلك التحويل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم نسخ التفاصيل من أمر الشغل",
+                "en": "Do Not Copy Details From Job Order"
+              },
+              "help": {
+                "ar": "يمنع نسخ قطع الغيار المخططة عند اختيار أمر الشغل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "استخدام أمر الشغل لمتابعة الكميات",
+                "en": "Use Job Order For Qty Tracking"
+              },
+              "help": {
+                "ar": "يعّلق كميات المنفذ والمتبقي على أمر الشغل بدل المستند المصدر"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sb3a08c2",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

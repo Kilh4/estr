@@ -1,0 +1,398 @@
+{
+  "id": "legacy.service.scf48015",
+  "module": "service",
+  "kind": "master",
+  "tier": "C",
+  "title": {
+    "ar": "الخدمات ومجموعات العمليات",
+    "en": ""
+  },
+  "group": "إعداد الورشة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الكود، المجموعة، الاسم العربي، الاسم الإنجليزي",
+                "en": "Code, Group, Name1, Name2"
+              },
+              "help": {
+                "ar": "بيانات التعريف name1. عربي و name2 إنجليزي."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الماركة",
+                "en": "Item Brand"
+              },
+              "help": {
+                "ar": "الماركة التي تنتمي إليها الخدمة. وهي أيًضا تحكم جدول أسعار الموديلات — انظر أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الموديل",
+                "en": "Item Model"
+              },
+              "help": {
+                "ar": "الموديل الذي تنتمي إليه الخدمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "سياسه التسعير",
+                "en": "Pricing strategy"
+              },
+              "help": {
+                "ar": "لكل سطر (Per Line( أو  الإجمالي.)Total)  وهي المفترق الذي تدور حوله هذه الصفحة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "صنف الخدمة",
+                "en": "Service Item"
+              },
+              "help": {
+                "ar": "الصنف الذي ُيفوَتر عن الحزمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي السعر",
+                "en": "Total"
+              },
+              "help": {
+                "ar": "سعر الحزمة، وُيستخدم حين تكون السياسة «الإجمالي »."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي سعر المورد",
+                "en": "Manufacturer Suggested Retail Total Price"
+              },
+              "help": {
+                "ar": "سعر المصّنع للحزمة، وُيستخدم بدًلا منه حين يعمل التركيب بسياسة تسعير المورد."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سياسة الضريبة",
+                "en": "Tax Plan"
+              },
+              "help": {
+                "ar": "المعالجة الضريبية المحمولة مع الخدمة."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول المهام"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مهمة عمل",
+              "label": {
+                "ar": "المهمة",
+                "en": "Task"
+              },
+              "help": {
+                "ar": "المهمة العضو. إلزامية في كل سطر — ولا يمكن حفظ خدمة فيها سطر بعمود مهمة فارغ."
+              }
+            },
+            {
+              "name": null,
+              "type": "number",
+              "typeGuessed": true,
+              "label": {
+                "ar": "المدة",
+                "en": "Total Hours"
+              },
+              "help": {
+                "ar": "الساعات التي تسهم بها هذه المهمة في الحزمة."
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "سعر الساعة",
+                "en": "Hour Price"
+              },
+              "help": {
+                "ar": "سعر تلك الساعات."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سعر ساعة المورد",
+                "en": "Manufacturer Suggested Retail Hour Price"
+              },
+              "help": {
+                "ar": "سعر المصّنع للساعة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي السعر",
+                "en": "Total"
+              },
+              "help": {
+                "ar": "الساعات × السعر."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي سعر المورد",
+                "en": "Manufacturer Suggested Retail Total Price"
+              },
+              "help": {
+                "ar": "الحاصل نفسه بسعر المصّنع."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "جدول أسعار الموديلات"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول أسعار الموديلات"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الماركة",
+                "en": "Item Brand"
+              },
+              "help": {
+                "ar": "الماركة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الموديل",
+                "en": "Item Model"
+              },
+              "help": {
+                "ar": "الموديل الذي ينطبق عليه السعر."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي السعر",
+                "en": "Total"
+              },
+              "help": {
+                "ar": "سعر الحزمة لذلك الموديل."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي سعر المورد",
+                "en": "Manufacturer Suggested Retail Total Price"
+              },
+              "help": {
+                "ar": "سعر المصّنع للحزمة لذلك الموديل."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تكرر كل / كم",
+                "en": "Recur Every KM"
+              },
+              "help": {
+                "ar": "كل كم كيلومتًرا تعود هذه الخدمة على ذلك الموديل."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "scf48015",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

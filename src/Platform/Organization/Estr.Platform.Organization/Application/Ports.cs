@@ -1,4 +1,4 @@
-using Estr.Application;
+using Estr.Contracts.Abstractions;
 using Estr.Platform.Organization.Domain;
 
 namespace Estr.Platform.Organization.Application;

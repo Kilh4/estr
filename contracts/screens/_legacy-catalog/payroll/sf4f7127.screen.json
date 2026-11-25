@@ -1,0 +1,279 @@
+{
+  "id": "legacy.payroll.sf4f7127",
+  "module": "payroll",
+  "kind": "settings",
+  "tier": "B",
+  "title": {
+    "ar": "إعدادات ماكينة الحضور",
+    "en": ""
+  },
+  "group": "حضور",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "الصفحة الرئيسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع اتصال الماكينة",
+                "en": "Machine Connection Type"
+              },
+              "help": {
+                "ar": "ZkBioTime أو SQLSERVER أو ACCESS أو .Timetaag اختيار أحدها يحدد أي التبويبات الأربع أدناه ستملؤها."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Cron Expression"
+              },
+              "help": {
+                "ar": "كل كم يجمع التطبيق البيانات. راجع التحذير أدناه — الصيغة تتكون من ستة حقول لا خمسة."
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ بداية سحب الحركات Fetching Transaction( )Start",
+                "en": "Date"
+              },
+              "help": {
+                "ar": "أقدم لحظة يستحق الجمع منها، وُتستخَدم فقط في أول تشغيل على الإطلاق."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "تشغيل يدوي فقط",
+                "en": "Only Work Manually"
+              },
+              "help": {
+                "ar": "ُيوِقف الجدولة تمامًا؛ فلا يجمع التطبيق حينها إلا عندما يضغط شخص ما زرًا في شاشته الخاصة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الإصدار الحالي",
+                "en": "Current Release Version"
+              },
+              "help": {
+                "ar": "للقراءة فقط. إصدار التطبيق الذي أرسل البيانات آخر مرة، حتى تعرف بنظرة واحدة ما إذا كان أحد الفروع يعمل بإصدار قديم."
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "اخر وقت اتصال / اخر عدد حركات Last Connection( )Time",
+                "en": "Last Log Count"
+              },
+              "help": {
+                "ar": "للقراءة فقط. متى سّلم التطبيق البيانات آخر مرة، وكم قراءة كانت في تلك الدفعة."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ZkBioTime"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "رابط الماكينة",
+                "en": "Machine URL"
+              },
+              "help": {
+                "ar": "عنوان تطبيق الويب الخاص بـ ZkBioTime، مثل. http://192.168.1.50:8081"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "اسم المستخدم / كلمة المرور Username /( )Password"
+              },
+              "help": {
+                "ar": "حساب دخول على ZkBioTime لديه صلاحية قراءة الحركات."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "SQLSERVER"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "رابط الماكينة",
+                "en": "Machine URL"
+              },
+              "help": {
+                "ar": "خادم Server SQL، وعادًة يكون localhost عندما يعمل التطبيق على نفس جهاز برنامج الماكينة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Database Port"
+              },
+              "help": {
+                "ar": "عادًة. 1433"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Database Name"
+              },
+              "help": {
+                "ar": "قاعدة بيانات برنامج الماكينة، مثل. TATimeAttendance"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "اسم المستخدم / كلمة المرور Username( )",
+                "en": "Password"
+              },
+              "help": {
+                "ar": "حساب قاعدة بيانات يستطيع قراءة جداول البصمات."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "SQL Query"
+              },
+              "help": {
+                "ar": "الاستعلام الذي يجلب القراءات الجديدة — راجع أدناه."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Read For Period Query"
+              },
+              "help": {
+                "ar": "النسخة المستخَدمة عندما يعيد شخص ما قراءة فترة تاريخ محددة يدويًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "جدول المطابقة",
+                "en": "Mapping grid"
+              },
+              "help": {
+                "ar": "أي عمود من النتيجة يقابل أي معلومة."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "Timetaag"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "رابط خادم Timetaag",
+                "en": "Timetaag Server URL"
+              },
+              "help": {
+                "ar": "عنوان خدمة Timetaag، وهو. https://app.timetaag.com"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مفتاح Timetaag",
+                "en": "Timetaag API Key"
+              },
+              "help": {
+                "ar": "المفتاح الصادر من.Timetaag وتظهر هذه الخانة مرتين في التبويبة — انظر أدناه."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول المطابقة"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Response Field"
+              },
+              "help": {
+                "ar": "المعلومة التي يحملها عمود النتيجة هذا."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Column Index"
+              },
+              "help": {
+                "ar": "موضعه في النتيجة، بالعد من.1 وله الأولوية عند تعبئته."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Column Alias"
+              },
+              "help": {
+                "ar": "اسمه في النتيجة، وُيستخَدم عندما ُيترك Column Index فارغًا."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sf4f7127",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

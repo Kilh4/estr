@@ -3,21 +3,13 @@ using Estr.Kernel;
 
 namespace Estr.Platform.Identity.Domain;
 
-/// <summary>BR-SEC05: length, common passwords, repetition and sequences, the user name, character classes. History is checked by the caller.</summary>
+/// <summary>BR-SEC05: length, common passwords (given as data, never read here), repetition and sequences, the user name, character classes. History is checked by the caller.</summary>
 public static partial class PasswordRules
 {
-    private static readonly Lazy<HashSet<string>> Common = new(() =>
-    {
-        using var stream = typeof(PasswordRules).Assembly.GetManifestResourceStream("common-passwords.txt")
-            ?? throw new InvalidOperationException("common-passwords.txt is not embedded.");
-        using var reader = new StreamReader(stream);
-        return reader.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet(StringComparer.Ordinal);
-    });
-
     private const string Digits = "0123456789012345678901234567890";
     private const string Letters = "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz";
 
-    public static void Validate(string? password, string username, SecurityPolicy policy)
+    public static void Validate(string? password, string username, SecurityPolicy policy, CommonPasswords common)
     {
         if (password is null || password.Length < policy.MinLength || password.Length > SecurityPolicy.MaxPasswordLength || string.IsNullOrWhiteSpace(password))
         {
@@ -25,7 +17,7 @@ public static partial class PasswordRules
         }
 
         var lower = password.ToLowerInvariant();
-        if (Common.Value.Contains(lower))
+        if (common.Contains(lower))
         {
             throw new DomainException("identity.password_common", "كلمة المرور شائعة جدًا وسهلة التخمين. اختر عبارة لا يعرفها غيرك.");
         }

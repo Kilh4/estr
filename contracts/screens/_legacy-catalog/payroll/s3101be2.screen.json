@@ -1,0 +1,261 @@
+{
+  "id": "legacy.payroll.s3101be2",
+  "module": "payroll",
+  "kind": "master",
+  "tier": "A",
+  "title": {
+    "ar": "نوع السلفة",
+    "en": ""
+  },
+  "group": "السلف",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الحقول الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "عدد الأقساط الافتراضي",
+                "en": "Default Installments Count"
+              },
+              "help": {
+                "ar": "إجباري. ُيستخدم لتعبئة طلبات السلف الجديدة من هذا النوع تلقائيًا. القيمة 1 تجعل النوع يتصرف كسلفة ُتصرف دفعة واحدة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "أقل قيمة للسلفة / القيمة الأفتراضية للسلفة / أقصي قيمة للسلفة",
+                "en": "Minimum / Default / Maximum Loan Amount"
+              },
+              "help": {
+                "ar": "الحدود التي يجب أن يلتزم بها أي طلب سلفة من هذا النوع."
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الحد الأدنى لعدد الأقساط / الحد الأقصى لعدد الأقساط",
+                "en": "Minimum / Maximum Installments Count"
+              },
+              "help": {
+                "ar": "نطاق عدد الأقساط المسموح به لهذا النوع."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدرجة الوظيفية / إدارة موظف",
+                "en": "Organization Position / Employee Department"
+              },
+              "help": {
+                "ar": "يضّيق دائرة الموظفين الذين يحق لهم استخدام هذا النوع. عند ترك أي منهما فارغًا يصبح النوع متاحًا لكل الدرجات /الإدارات؛ وقائمة أنواع السلف التي يراها الموظف عند تقديم طلبه ُتصَّفى لتشمل فقط الأنواع المطابقة لإدارته/درجته أو التي ُتركت فارغة."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الصرفية",
+                "en": "Salary Issuance"
+              },
+              "help": {
+                "ar": "يقصر النوع على صرفية واحدة، وهي نفس مصِّنف الصرفيات المستخدم في بقية الوحدة (راجع سنوات وفترات ونظام صرف الرواتب )."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "مفرد راتب",
+                "en": "Salary Component"
+              },
+              "help": {
+                "ar": "إجباري. مفرد الراتب الوحيد — وعادة ما يكون خصمًا مصَّنفًا كـ \"قسط\" — الذي يقوم محرك الرواتب من خلاله بخصم قسط هذه السلفة من الراتب تلقائيًا كل فترة."
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "تخصم من الراتب آليا",
+                "en": "Automatically Deducted From Salary"
+              },
+              "help": {
+                "ar": "عند تفعيلها، ُتسترد أقساط هذا النوع من السلف في كل دورة رواتب تلقائيًا عبر مفرد الراتب أعلاه، دون أي إجراء إضافي."
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم الإظهار فى تطبيق الموبايل",
+                "en": "Do Not Show In Mobile App"
+              },
+              "help": {
+                "ar": "ُيخفي نوع السلفة هذا من قائمة أنواع السلف ة طلبه من هواتفهم. ويظل بإمكان الموارد البشري استخدامه من شاشات النظام. في تطبيق الموبايل، فلا يستطيع الموظفون"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "يدوي",
+                "en": "Manual"
+              },
+              "help": {
+                "ar": "عند تفعيلها، يمكن أيضًا (أو حصرًا) تسديد سلف هذا النوع يدويًا عبر سند سداد سلفة بدلًا من الخصم الآلي من الراتب أو بالإضافة إليه — راجع مستندات وسداد السلف."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s3101be2",
+    "file": "data.js",
+    "logicFiles": [
+      "server/reference-data.cjs",
+      "server/seed.cjs"
+    ]
+  },
+  "extraFields": true
+}

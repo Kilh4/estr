@@ -1,4 +1,4 @@
-using Estr.Application;
+using Estr.Kernel;
 
 namespace Estr.Platform.Diagnostics.Contracts;
 

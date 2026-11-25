@@ -1,0 +1,224 @@
+{
+  "id": "legacy.admin.s178ca16",
+  "module": "admin",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "ملفات OAuth",
+    "en": "OAuth Files"
+  },
+  "group": "الإعدادات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الشاشة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود / الاسم"
+              },
+              "help": {
+                "ar": "مرجعك الخاص. تعثر مسارات الكيان وإعدادات البريد على الملف بكوده."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Used For Checking Backups On Google Drive"
+              },
+              "help": {
+                "ar": "يطلب من Google صلاحية قراءة قائمة الملفات على Drive فقط. يحتاجها فحص النسخ الاحتياطية."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Used For Emptying Trash of Google Drive Account"
+              },
+              "help": {
+                "ar": "يطلب صلاحية كاملة على Drive، وهي ما يتطلبه تفريغ سلة المحذوفات."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Used For Sending Emails From Gmail"
+              },
+              "help": {
+                "ar": "يطلب إذًنا بإرسال البريد من الحساب. يحتاجه حساب إرسال البريد."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Authorized"
+              },
+              "help": {
+                "ar": "يضع النظام عليه علامة بعد أن تمنح Google الصلاحية، ولا تضعها أنت."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "إيميل المستخدم"
+              },
+              "help": {
+                "ar": "يملؤه النظام بحساب Google الذي منح الصلاحية."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Credentials JSON"
+              },
+              "help": {
+                "ar": "اختياري. اتركه فارًغا لاستخدام تطبيق Google الخاص بنما. لا تلصق فيه بيانات عميل OAuth خاص بك على Google Cloud إلا إذا اشترطت مؤسستك ذلك (انظر أدناه). يجب أن تختار واحًدا على الأقل من خيارات Used For الثلاثة، وإلا ُرفض تطلب Google من صاحب الحساب الموافقة عليه. وتحمل الشاشة أيًضا زرين Start OAuth Flow: وAuthentication.Revoke حفظ السجل. اختر ما ستستخدمه فقط، فكل خيار يوّس ع ما"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s178ca16",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

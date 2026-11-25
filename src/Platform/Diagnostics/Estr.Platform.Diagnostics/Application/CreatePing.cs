@@ -1,6 +1,8 @@
+using Estr.Contracts.Abstractions;
 using System.Globalization;
 using System.Text.Json;
 using Estr.Application;
+using Estr.Kernel;
 using Estr.Platform.Diagnostics.Contracts;
 using Estr.Platform.Diagnostics.Domain;
 

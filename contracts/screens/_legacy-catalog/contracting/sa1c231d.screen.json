@@ -1,0 +1,302 @@
+{
+  "id": "legacy.contracting.sa1c231d",
+  "module": "contracting",
+  "kind": "master",
+  "tier": "A",
+  "title": {
+    "ar": "عقد مقاول باطن",
+    "en": ""
+  },
+  "group": "مقاولة مقاول باطن",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الترويسة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مقاول باطن",
+              "label": {
+                "ar": "مقاول باطن"
+              },
+              "help": {
+                "ar": "إجباري — المنشأة التي تدفع لها، والجهة التي سيقف الالتزام ِقبلها"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "عقد مشروع",
+              "label": {
+                "ar": "عقد المشروع"
+              },
+              "help": {
+                "ar": "عقد العميل الذي تقع الحزمة داخله. ُيملأ لك عندما يأتي عقد الباطن من عقد مشروع، وهو مرتكز الفحوص المذكورة أدناه"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إستشاري",
+              "label": {
+                "ar": "الإستشاري"
+              },
+              "help": {
+                "ar": "الاستشاري، حيث ُيشرف على الحزمة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    },
+    {
+      "title": {
+        "ar": "الثانية"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "جدول البنود"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند قياسي",
+              "label": {
+                "ar": "البند القياسي"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "وحدة قياس",
+              "label": {
+                "ar": "الوحدة"
+              }
+            },
+            {
+              "name": null,
+              "type": "quantity",
+              "typeGuessed": true,
+              "label": {
+                "ar": "الكمية"
+              }
+            },
+            {
+              "name": "unitPrice",
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "سعر الوحدة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "إجمالي السعر"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "كود بند المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "جدول الشروط"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الشرط"
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع القيمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "money",
+              "typeGuessed": true,
+              "label": {
+                "ar": "القيمة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الاستقطاع المخطط"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "sa1c231d",
+    "file": "data.js",
+    "logicFiles": [
+      "server/contracting.cjs",
+      "server/costs.cjs",
+      "server/flow.cjs",
+      "server/links.cjs"
+    ]
+  },
+  "extraFields": true
+}

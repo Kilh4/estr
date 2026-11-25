@@ -3,7 +3,7 @@ using NetArchTest.Rules;
 
 namespace Estr.ArchitectureTests;
 
-/// <summary>FF-03: layers depend inward, and a module reaches another module only through its Contracts (constitution 10).</summary>
+/// <summary>FF-03: layers depend inward, and a module reaches another module only through its Contracts (constitution 10). The rules live in <see cref="FitnessRules"/>; FitnessRulesSelfTests proves they fire.</summary>
 public sealed class ModuleBoundaryTests
 {
     public static TheoryData<string> Modules()
@@ -19,68 +19,72 @@ public sealed class ModuleBoundaryTests
 
     [Theory]
     [MemberData(nameof(Modules))]
-    public void FF03_domain_depends_on_nothing_outward(string module)
-    {
-        var result = Types.InAssembly(Load(module)).That().ResideInNamespace($"{module}.Domain")
-            .ShouldNot().HaveDependencyOnAny($"{module}.Application", $"{module}.Infrastructure", $"{module}.Api", "Estr.Persistence", "Estr.Web", "Npgsql", "Microsoft.AspNetCore", "System.Net.Http")
-            .GetResult();
-        Assert.True(result.IsSuccessful, Describe(result));
-    }
+    public void FF03_domain_depends_on_nothing_outward(string module) =>
+        Assert.Empty(FitnessRules.DomainViolations(Types.InAssembly(Load(module)), module));
 
     [Theory]
     [MemberData(nameof(Modules))]
-    public void FF03_application_does_not_depend_on_infrastructure_or_api(string module)
-    {
-        var result = Types.InAssembly(Load(module)).That().ResideInNamespace($"{module}.Application")
-            .ShouldNot().HaveDependencyOnAny($"{module}.Infrastructure", $"{module}.Api", "Estr.Persistence", "Estr.Web", "Npgsql", "Microsoft.AspNetCore")
-            .GetResult();
-        Assert.True(result.IsSuccessful, Describe(result));
-    }
+    public void FF03_application_does_not_depend_on_infrastructure_or_api(string module) =>
+        Assert.Empty(FitnessRules.ApplicationViolations(Types.InAssembly(Load(module)), module));
 
     [Theory]
     [MemberData(nameof(Modules))]
-    public void FF03_infrastructure_does_not_depend_on_api(string module)
+    public void FF03_infrastructure_does_not_depend_on_api(string module) =>
+        Assert.Empty(FitnessRules.InfrastructureViolations(Types.InAssembly(Load(module)), module));
+
+    [Fact]
+    public void FF03_a_module_references_other_modules_only_through_their_contracts() =>
+        Assert.Empty(FitnessRules.ModuleToModule(EstrAssemblies.Nodes));
+
+    [Fact]
+    public void FF03_modules_do_not_reference_hosts_or_clients() =>
+        Assert.Empty(FitnessRules.ModulesToHostsOrClients(EstrAssemblies.Nodes));
+
+    [Fact]
+    public void FF03_building_blocks_do_not_depend_on_modules_hosts_or_clients() =>
+        Assert.Empty(FitnessRules.BuildingBlocksOutward(EstrAssemblies.Nodes));
+
+    [Fact]
+    public void FF03_kernel_depends_on_nothing() =>
+        Assert.Empty(FitnessRules.KernelReferences(EstrAssemblies.Nodes));
+
+    [Fact]
+    public void FF03_kernel_has_no_task_returning_interface() =>
+        Assert.Empty(FitnessRules.KernelPurityViolations(Types.InAssembly(Load("Estr.Kernel"))));
+
+    [Fact]
+    public void FF03_contracts_abstractions_depends_on_the_kernel_only()
     {
-        var result = Types.InAssembly(Load(module)).That().ResideInNamespace($"{module}.Infrastructure")
-            .ShouldNot().HaveDependencyOn($"{module}.Api").GetResult();
-        Assert.True(result.IsSuccessful, Describe(result));
+        Assert.Contains(EstrAssemblies.Nodes, n => n.Name == "Estr.Contracts.Abstractions");
+        Assert.Empty(FitnessRules.AbstractionsReferences(EstrAssemblies.Nodes));
     }
 
     [Fact]
-    public void FF03_a_module_references_other_modules_only_through_their_contracts()
+    public void FF03_every_estr_assembly_is_classified() =>
+        Assert.Empty(FitnessRules.Unclassified(EstrAssemblies.Nodes));
+
+    [Fact]
+    public void FF03_contracts_reference_only_the_kernel_and_the_contracts_abstractions()
     {
-        var modules = EstrAssemblies.Modules.Select(EstrAssemblies.Name).ToHashSet(StringComparer.Ordinal);
+        var nodes = EstrAssemblies.Nodes;
+        Assert.True(nodes.Count(n => n.Kind == AssemblyKind.Contracts) >= 7, "expected every Contracts assembly to be loaded");
+        Assert.Empty(FitnessRules.ContractsReferences(nodes));
+    }
+
+    [Fact]
+    public void FF03_no_native_entry_point_in_any_domain_contracts_abstractions_or_kernel()
+    {
         var violations = new List<string>();
-        foreach (var assembly in EstrAssemblies.All.Where(a => EstrAssemblies.IsModule(a) || EstrAssemblies.IsContracts(a)))
+        foreach (var assembly in EstrAssemblies.All)
         {
-            var self = EstrAssemblies.Name(assembly);
-            violations.AddRange(EstrAssemblies.EstrReferences(assembly).Where(r => modules.Contains(r) && r != self).Select(r => $"{self} -> {r}"));
+            var name = EstrAssemblies.Name(assembly);
+            using var module = Mono.Cecil.ModuleDefinition.ReadModule(assembly.Location);
+            violations.AddRange(FitnessRules.PInvokeViolations(module, FitnessRules.Classify(name), name));
         }
 
         Assert.Empty(violations);
-    }
-
-    [Fact]
-    public void FF03_building_blocks_do_not_depend_on_modules_or_hosts()
-    {
-        var blocks = new[] { "Estr.Kernel", "Estr.Application", "Estr.Persistence", "Estr.Web" };
-        var violations = EstrAssemblies.All.Where(a => blocks.Contains(EstrAssemblies.Name(a)))
-            .SelectMany(a => EstrAssemblies.EstrReferences(a)
-                .Where(r => r.StartsWith("Estr.Platform.", StringComparison.Ordinal) || r.StartsWith("Estr.Modules.", StringComparison.Ordinal) || r is "Estr.Api" or "Estr.Migrator")
-                .Select(r => $"{EstrAssemblies.Name(a)} -> {r}"))
-            .ToList();
-        Assert.Empty(violations);
-    }
-
-    [Fact]
-    public void FF03_kernel_depends_on_nothing()
-    {
-        var kernel = EstrAssemblies.All.Single(a => EstrAssemblies.Name(a) == "Estr.Kernel");
-        Assert.Empty(EstrAssemblies.EstrReferences(kernel));
+        Assert.Contains(EstrAssemblies.All, a => EstrAssemblies.Name(a) == "Estr.Kernel");
     }
 
     private static Assembly Load(string name) => EstrAssemblies.All.Single(a => EstrAssemblies.Name(a) == name);
-
-    private static string Describe(NetArchTest.Rules.TestResult result) =>
-        result.IsSuccessful ? string.Empty : "violations: " + string.Join(", ", result.FailingTypeNames ?? []);
 }

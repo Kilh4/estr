@@ -1,0 +1,237 @@
+{
+  "id": "legacy.basic.sbee13e8",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "منع استعمال سجل",
+    "en": ""
+  },
+  "group": "أدوات يومية",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "إعدادان للعرض يعملان بشكل مختلف"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عرض السجلات الممنوعة من الاستعمال في البحث"
+              },
+              "help": {
+                "ar": "يعيد السجلات المتقاعدة إلى شاشات اختيار المراجع فتصبح قابلة للاختيار مجدًدا"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم عرض السجلات الممنوعة من الاستعمال في القوائم"
+              },
+              "help": {
+                "ar": "يخفي السجلات المتقاعدة من شاشات القوائم أيًضا"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "السماح لبعض المستخدمين رغم المنع"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح باستعمال السجلات الممنوعة من الاستعمال في الادخال"
+              },
+              "help": {
+                "ar": "تسمية سجل متقاعد في مستند لم تتم معالجته من قبل"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح باستعمال السجلات الممنوعة من الاستعمال في التعديل"
+              },
+              "help": {
+                "ar": "تسمية سجل متقاعد أثناء تعديل مستند تمت معالجته بالفعل"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "أين توجد الإعدادات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عرض السجلات الممنوعة من الاستعمال (لكل نوع كيان )"
+              },
+              "help": {
+                "ar": "ملف الصلاحيات ← جدول الصلاحيات الأساسية"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح باستعمال السجلات الممنوعة من الاستعمال (لكل حقل)"
+              },
+              "help": {
+                "ar": "إعدادات الحقول والكيانات ← السماح باستعمال السجلات الممنوعة من الاستعمال"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "تفعيل منع مستند بناءا على من الاستعمال عند حفظ المسودة"
+              },
+              "help": {
+                "ar": "الإعدادات العامة ← المستندات والدفاتر ← سلوك المستندات والمسودات"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "sbee13e8",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

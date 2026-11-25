@@ -1,0 +1,376 @@
+{
+  "id": "legacy.service.s01075fe",
+  "module": "service",
+  "kind": "document",
+  "tier": "C",
+  "title": {
+    "ar": "مستند استلام الفاتورة",
+    "en": ""
+  },
+  "group": "التسليم عبر التطبيق",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الدفتر",
+                "en": "Book"
+              },
+              "help": {
+                "ar": "دفتر المستندات الذي يحدد مسلسل الترقيم"
+              }
+            },
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "رقم المستند من مسلسل الدفتر"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "توجيه المستند",
+                "en": "Document Term"
+              },
+              "help": {
+                "ar": "يحدد الحسابات وقواعد المعالجة لهذا النوع"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "تاريخ التحرير",
+                "en": "Issue Date"
+              }
+            },
+            {
+              "name": null,
+              "type": "date",
+              "label": {
+                "ar": "التاريخ الفعلي",
+                "en": "Value Date"
+              },
+              "help": {
+                "ar": "التاريخ الذي تُسجَّل به الآثار المحاسبية والمخزنية"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "الفترة",
+                "en": "Fiscal Period"
+              },
+              "help": {
+                "ar": "الفترة المالية المحسوبة من التاريخ الفعلي والشركة"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "بناءا على",
+                "en": "From Document"
+              },
+              "help": {
+                "ar": "المستند المصدر الذي نُسخ منه هذا المستند"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الشاشة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "عميل",
+              "label": {
+                "ar": "العميل",
+                "en": "Customer"
+              },
+              "help": {
+                "ar": "من استلمها."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "سند المردودات المنشئ",
+                "en": "Generated Returns Document"
+              },
+              "help": {
+                "ar": "مرجع للقراءة فقط إلى مردود المبيعات الذي أنشأه هذا المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مخزن ومكان تحويل أصناف التعبئة",
+                "en": "Package Item Transfer Warehouse / Locator"
+              },
+              "help": {
+                "ar": "وجهة التحويل المخزني لمواد التعبئة."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مخزن ومكان صرف أصناف التعبئة",
+                "en": "Package Items Issue Warehouse / Locator"
+              },
+              "help": {
+                "ar": "مصدر ذلك التحويل."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "سند تحول مخزنى",
+                "en": "Generated Stock Transfer"
+              },
+              "help": {
+                "ar": "مرجع للقراءة فقط إلى ذلك السند."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن",
+                "en": "Warehouse"
+              },
+              "help": {
+                "ar": "مخزن المستند."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "مخزن الفرق",
+                "en": "Difference Warehouse"
+              },
+              "help": {
+                "ar": "حيث ُتقَّيد البضاعة الناقصة الاستلام."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الحفظ بالرغم من وجود أصناف مفقودة من الفاتورة",
+                "en": "Save Even There Are Missing Items"
+              },
+              "help": {
+                "ar": "يسمح بالحفظ حين يغيب صنف السطور تمامًا. من الفاتورة عن"
+              }
+            },
+            {
+              "name": null,
+              "type": "time",
+              "label": {
+                "ar": "من وقت / إلى وقت",
+                "en": "From Time / To Time"
+              },
+              "help": {
+                "ar": "نافذة التسليم."
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "التعبئة ١ … التعبئة ٧",
+                "en": "Package 1 … 7"
+              },
+              "help": {
+                "ar": "مجاميع محسوبة لكل نوع تعبئة؛ وللقراءة فقط عمليًا."
+              }
+            },
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "صافي القيمة، الوصف، العملة، السعر"
+              },
+              "help": {
+                "ar": "حقول مستند قياسية."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مشروع مقاولات",
+              "label": {
+                "ar": "المشروع",
+                "en": "Project"
+              },
+              "help": {
+                "ar": "المشروع الذي تُحمَّل عليه تكلفة المستند أو إيراده"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "بند تكلفة مقاولات",
+              "label": {
+                "ar": "بند التكلفة",
+                "en": "Cost Code"
+              },
+              "help": {
+                "ar": "بند التكلفة الافتراضي لسطور المستند في موازنة المشروع"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "إعداد تصنيف مواد التعبئة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تصنيف الصنف",
+                "en": "Item Class"
+              },
+              "help": {
+                "ar": "أي تصنيف صنف يجعل الصنف صنف تعبئة. ويمكن استخدام أي من خانات تصنيف الصنف العشر."
+              }
+            },
+            {
+              "name": null,
+              "type": "select",
+              "label": {
+                "ar": "نوع التعبئة",
+                "en": "Package Type"
+              },
+              "help": {
+                "ar": "أي عّداد من عدادات التعبئة السبعة في الرأس يجمع فيه ذلك التصنيف."
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s01075fe",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

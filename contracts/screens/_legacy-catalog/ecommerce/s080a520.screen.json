@@ -1,0 +1,58 @@
+{
+  "id": "legacy.ecommerce.s080a520",
+  "module": "ecommerce",
+  "kind": "settings",
+  "tier": "C",
+  "title": {
+    "ar": "إعدادات تكامل شوبيفاي",
+    "en": "Shopify Integration"
+  },
+  "group": "المنصات",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [],
+      "grids": [
+        {
+          "title": {
+            "ar": "كميات المخزون"
+          },
+          "columns": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مخزن",
+              "label": {
+                "ar": "المخزن"
+              },
+              "help": {
+                "ar": "المخزن في نما."
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "معرف مخزن الموقع"
+              },
+              "help": {
+                "ar": "معّرف الموقع (Location) في شوبيفاي، إما رقًما مثل 71234567890 أو بالصيغة الكاملة ة. gid://shopify/Location/71234567890 الرقم هو الجزء الأخير من عنوان صفحة الموقع في لوح إدارة شوبيفاي."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "id": "s080a520",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

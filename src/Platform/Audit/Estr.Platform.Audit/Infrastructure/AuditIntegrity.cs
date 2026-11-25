@@ -1,5 +1,7 @@
+using Estr.Contracts.Abstractions;
 using System.Text.Json;
 using Estr.Application;
+using Estr.Kernel;
 using Estr.Persistence;
 using Estr.Platform.Audit.Application;
 using Estr.Platform.Audit.Contracts;

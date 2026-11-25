@@ -1,0 +1,352 @@
+{
+  "id": "legacy.basic.s795d673",
+  "module": "basic",
+  "kind": "master",
+  "tier": "B",
+  "title": {
+    "ar": "المرفقات والتخزين",
+    "en": ""
+  },
+  "group": "الإعدادات العامة",
+  "status": "converted-unreviewed",
+  "tabs": [
+    {
+      "title": {
+        "ar": "الرئيسية"
+      },
+      "sections": [
+        {
+          "title": {
+            "ar": "المعلومات الأساسية"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "code",
+              "label": {
+                "ar": "الكود",
+                "en": "Code"
+              },
+              "help": {
+                "ar": "كود السجل، يُرقَّم تلقائيًا إن فُعِّل الترقيم التلقائي للملفات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم العربي",
+                "en": "Arabic Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "الاسم الإنجليزي",
+                "en": "English Name"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "المجموعة",
+                "en": "Group"
+              },
+              "help": {
+                "ar": "مجموعة السجل (Master Group)"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "الإعدادات في هذه الصفحة"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "تخزين المرفقات خارج قاعدة البيانات",
+                "en": "Externalize Attachments"
+              },
+              "help": {
+                "ar": "تخزين المرفقات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مجلد تخزين المرفقات",
+                "en": "External Attachments Folder"
+              },
+              "help": {
+                "ar": "تخزين المرفقات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Attachment Shared Folder Drive Letter",
+                "en": "Attachment Shared Folder Drive Letter"
+              },
+              "help": {
+                "ar": "تخزين المرفقات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Attachment Shared Folder URL",
+                "en": "Attachment Shared Folder URL"
+              },
+              "help": {
+                "ar": "تخزين المرفقات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Attachment Shared Folder User Name",
+                "en": "Attachment Shared Folder User Name"
+              },
+              "help": {
+                "ar": "تخزين المرفقات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Attachment Shared Folder User Password",
+                "en": "Attachment Shared Folder User Password"
+              },
+              "help": {
+                "ar": "تخزين المرفقات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "السماح بتحميل المرفقات دون الحاجة الي التسجيل في نما",
+                "en": "Allow Downloading Attachment Without Authentication"
+              },
+              "help": {
+                "ar": "تخزين المرفقات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إنشاء جدول بيانات المرفقات",
+                "en": "Create Attachment Info Table"
+              },
+              "help": {
+                "ar": "تخزين المرفقات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "إنشاء نسخة مطالعة للمرفقات",
+                "en": "Create Attachment Preview and Thumbnail"
+              },
+              "help": {
+                "ar": "تخزين المرفقات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم استعمال Google Docs لعرض مرفقات الأوفيس",
+                "en": "Do Not Use Google Docs To Preview Office Files"
+              },
+              "help": {
+                "ar": "تخزين المرفقات"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "label": {
+                "ar": "تحذير المستخدمين عندما تصل المساحة المتبقية لأقل من (GB(",
+                "en": "Warn Users When Empty Space Is Less Than )GB)"
+              },
+              "help": {
+                "ar": "مراقبة المساحة الحرة"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مجلد النسخ الاحتياطي",
+                "en": "Backup Folder"
+              },
+              "help": {
+                "ar": "النسخ الاحتياطي لقاعدة البيانات"
+              }
+            },
+            {
+              "name": null,
+              "type": "check",
+              "label": {
+                "ar": "عدم التحقق من وجود نسخة احتياطية",
+                "en": "Do Not Check For Backup Existence"
+              },
+              "help": {
+                "ar": "النسخ الاحتياطي لقاعدة البيانات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Scanner App",
+                "en": "Scanner App"
+              },
+              "help": {
+                "ar": "الماسح الضوئي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "Scanner Profile",
+                "en": "Scanner Profile"
+              },
+              "help": {
+                "ar": "الماسح الضوئي"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "مسار",
+                "en": "Image Magick Path"
+              },
+              "help": {
+                "ar": "محول المستندات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "عنوان خادم",
+                "en": "OpenOffice Server Address"
+              },
+              "help": {
+                "ar": "محول المستندات"
+              }
+            },
+            {
+              "name": null,
+              "type": "text",
+              "label": {
+                "ar": "منفذ",
+                "en": "Open Office Server Port"
+              },
+              "help": {
+                "ar": "محول المستندات"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "المحددات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "شركة",
+              "label": {
+                "ar": "الشركة",
+                "en": "Legal Entity"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "قطاع",
+              "label": {
+                "ar": "القطاع",
+                "en": "Sector"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "فرع",
+              "label": {
+                "ar": "الفرع",
+                "en": "Branch"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "إدارة",
+              "label": {
+                "ar": "الإدارة",
+                "en": "Department"
+              }
+            },
+            {
+              "name": null,
+              "type": "ref",
+              "source": null,
+              "legacySource": "مجموعة تحليلية",
+              "label": {
+                "ar": "المجموعة التحليلية",
+                "en": "Analysis Set"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ar": "ملاحظات"
+          },
+          "fields": [
+            {
+              "name": null,
+              "type": "textarea",
+              "label": {
+                "ar": "ملاحظات",
+                "en": "Remarks"
+              }
+            }
+          ]
+        }
+      ],
+      "grids": []
+    }
+  ],
+  "legacy": {
+    "id": "s795d673",
+    "file": "data.js",
+    "logicFiles": []
+  },
+  "extraFields": true
+}

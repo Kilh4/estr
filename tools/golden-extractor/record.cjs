@@ -2,9 +2,12 @@
 // Preloaded into every legacy test process (NODE_OPTIONS=--require). Records each HTTP call the legacy tests make against the
 // legacy server, with the test that made it, so golden cases are written from what ESTR 5.0 really answered — never from memory.
 // It changes no behaviour: the original fetch runs and its response is returned untouched (cloned for reading).
+// Nothing secret is written: bodies, query strings and text pass through redact.cjs first, and only loopback calls are recorded
+// (anything else is counted in <test>.skipped, never written).
 const fs = require('node:fs');
 const path = require('node:path');
 const Module = require('node:module');
+const { redactValue, redactPath, redactString, isLoopbackHost } = require('./redact.cjs');
 
 const outDir = process.env.ESTR_TRACE_DIR;
 if (outDir) {
@@ -12,6 +15,7 @@ if (outDir) {
   const file = path.join(outDir, testFile.replace(/\.test\.cjs$/, '') + '.jsonl');
   let seq = 0;
   let current = '';
+  let skipped = 0;
   const write = obj => fs.appendFileSync(file, JSON.stringify(obj) + '\n');
 
   // Name of the running test: wrap node:test's test()/t.test() callbacks.
@@ -50,6 +54,8 @@ if (outDir) {
     const url = typeof input === 'string' ? input : input.url;
     const response = await original(input, init);
     try {
+      const u = new URL(url);
+      if (!isLoopbackHost(u.hostname)) { skipped++; fs.writeFileSync(file.replace(/\.jsonl$/, '.skipped'), String(skipped)); return response; }
       const clone = response.clone();
       const type = clone.headers.get('content-type') || '';
       let body;
@@ -58,10 +64,9 @@ if (outDir) {
       let request = init.body;
       if (typeof request === 'string') { try { request = JSON.parse(request); } catch { /* keep text */ } }
       else if (request !== undefined) request = { $nonJson: true };
-      const u = new URL(url);
-      write({ seq: ++seq, test: current, method: (init.method || 'GET').toUpperCase(), path: u.pathname + u.search, request, status: response.status, response: body });
+      write({ seq: ++seq, test: redactString(current), method: (init.method || 'GET').toUpperCase(), path: redactPath(u.pathname + u.search), request: redactValue(request), status: response.status, response: redactValue(body) });
     } catch (e) {
-      write({ seq: ++seq, test: current, error: String(e) });
+      write({ seq: ++seq, test: current, error: redactString(String(e)) });
     }
     return response;
   };
