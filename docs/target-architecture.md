@@ -91,10 +91,12 @@ src/Modules/Procurement/
 
 | النوع | C# | PostgreSQL |
 | --- | --- | --- |
-| مبلغ | `Money` (`decimal` + `Currency`) | `numeric(19,4)` + `char(3)` |
+| مبلغ | `Money` (`decimal` + `Currency`) | النطاق `money_amount` (حتى 4 خانات و15 خانة صحيحة، يرفض ولا يقرّب، ولا NaN) + `currency char(3)` + `CHECK (amount_at_currency_scale(…, currency))` (ADR-039) |
 | كمية، سعر وحدة | `Quantity`، `decimal` | `numeric(19,6)` |
 | نسبة | `Percentage` | `numeric(9,4)` |
 | سعر صرف | `decimal` | `numeric(19,8)` |
+
+**المبلغ من النطاق `money_amount` لا `numeric(p,s)` (ADR-039):** العمود ذو الدقة يقرّب الخانة الزائدة قبل أن يراها أي قيد، فلا يستطيع أن يرفض. كل عمود مبلغ يحمل قيد دقة عملته (`currency_scale`: الريال خانتان)، والصف التابع بعملة أصله بمفتاح أجنبي على `(tenant_id, <parent>_id, currency)`. الكمية وسعر الوحدة `numeric(19,6)` والنسبة `numeric(9,4)` وسعر الصرف `numeric(19,8)` باقية الآن، وهي تقرّب بصمت؛ نطاقات مثلها (`quantity_amount`، `unit_price`، …) متابعات مقترحة في ADR-039 لم تُنفَّذ. دالة اللياقة FF-21 ترفض عمود مبلغ جديد بنوع `numeric`.
 
 إجمالي السطر = الكمية × السعر، يُقرَّب إلى دقة العملة نصف لأعلى؛ الرأس مجموع السطور المقرَّبة. هذا سلوك `legacy/calc.js` وهو المرجع عند أي فرق.
 

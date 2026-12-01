@@ -26,6 +26,14 @@ public sealed class GoldenCase
 
     public Dictionary<string, object?>? Difference { get; set; }
 
+    public string? ApprovedBy { get; set; }
+
+    /// <summary>Where a recorded case came from (trace, lines, expectations); read by tools/reference-calcs/verify_cases.py.</summary>
+    public Dictionary<string, object?>? Evidence { get; set; }
+
+    /// <summary>Open questions and source readings for the accountant; never an expected value.</summary>
+    public List<string> Notes { get; set; } = [];
+
     /// <summary>Path relative to golden/.</summary>
     [YamlIgnore]
     public string File { get; set; } = string.Empty;
@@ -66,6 +74,15 @@ public sealed class GoldenStep
     public string? IdempotencyKey { get; set; }
 
     public int Repeat { get; set; } = 1;
+
+    /// <summary>The step is taken by a declared substitute (BR-WF04, owner decision 2026-11-26): <c>for</c> the recorded actor, <c>rule</c> why.</summary>
+    public Dictionary<string, object?>? Substitute { get; set; }
+
+    /// <summary>Fields the answer to this step must carry, compared as text (a read made in the middle of the sequence).</summary>
+    public Dictionary<string, object?>? Expect { get; set; }
+
+    /// <summary>The step must be refused like this; it keeps its place so state-dependent refusals stay state-dependent.</summary>
+    public Dictionary<string, object?>? ExpectError { get; set; }
 }
 
 public sealed class GoldenCheck

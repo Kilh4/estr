@@ -33,15 +33,20 @@ public sealed class WorkflowMoneyMigrationTests
         Assert.All(await ColumnShapesAsync(db, AmountColumns.Select(c => c.Table).Distinct()), c => Assert.Equal((18, 2), (c.Precision, c.Scale)));
         Assert.DoesNotContain(await CurrencyColumnsAsync(db), _ => true);
 
-        await db.Migrator.ApplyAsync(db.AppRole, TextWriter.Null, Ct);
-        await db.Migrator.ApplyAsync(db.AppRole, TextWriter.Null, Ct);
-
+        // 0012 alone: every amount column is numeric(19,4).
+        await TenantAtVersion.ApplyAsync(db, "before", 12, 12, Ct);
         var shapes = await ColumnShapesAsync(db, AmountColumns.Select(c => c.Table).Distinct());
         foreach (var (table, column) in AmountColumns)
         {
             var shape = shapes.Single(s => s.Table == table && s.Column == column);
             Assert.Equal((19, 4), (shape.Precision, shape.Scale));
         }
+
+        // Then the real migrator, twice, to the latest: 0013 makes the same columns money_amount (refused, never rounded).
+        await db.Migrator.ApplyAsync(db.AppRole, TextWriter.Null, Ct);
+        await db.Migrator.ApplyAsync(db.AppRole, TextWriter.Null, Ct);
+        Assert.Equal(AmountColumns.Select(c => c.Table + "." + c.Column).Order(StringComparer.Ordinal),
+            await ScalarListAsync(db, $"SELECT table_name || '.' || column_name FROM information_schema.columns WHERE table_schema = '{Schema}' AND domain_name = 'money_amount' ORDER BY 1"));
 
         var currencies = await CurrencyColumnsAsync(db);
         Assert.Equal(CurrencyTables.Order(StringComparer.Ordinal), currencies.Select(c => c.Table).Order(StringComparer.Ordinal));
@@ -60,12 +65,12 @@ public sealed class WorkflowMoneyMigrationTests
     }
 
     [Fact]
-    public async Task A_four_decimal_amount_round_trips_and_the_currency_rules_hold()
+    public async Task Under_0012_a_four_decimal_amount_round_trips_and_the_currency_rules_hold_and_0013_then_names_it()
     {
         await using var db = await PostgresFixture.CreateAsync(Ct);
         await InstallTenantThroughAsync(db, "before", 11);
         await SeedBeforeAsync(db);
-        await db.Migrator.ApplyAsync(db.AppRole, TextWriter.Null, Ct);
+        await TenantAtVersion.ApplyAsync(db, "before", 12, 12, Ct);
 
         await ExecuteAsync(db, $"INSERT INTO {Schema}.general_requests (tenant_id, id, unit_id, subject, amount, currency, created_by, created_at) SELECT tenant_id, gen_random_uuid(), id, 'four', 1234.5678, 'SAR', gen_random_uuid(), now() FROM {Schema}.org_units");
         await using (var read = db.Admin.CreateCommand($"SELECT amount FROM {Schema}.general_requests WHERE subject = 'four'"))
@@ -77,6 +82,12 @@ public sealed class WorkflowMoneyMigrationTests
         Assert.Equal("23514", lower.SqlState);
         var missing = await Assert.ThrowsAsync<PostgresException>(() => ExecuteAsync(db, $"INSERT INTO {Schema}.general_requests (tenant_id, id, unit_id, subject, amount, created_by, created_at) SELECT tenant_id, gen_random_uuid(), id, 'none', 1, gen_random_uuid(), now() FROM {Schema}.org_units"));
         Assert.Equal("23502", missing.SqlState);
+
+        // 0013 holds SAR at two decimals, so it does not run over the four-decimal row: its preflight names it and nothing changes.
+        var stopped = await Assert.ThrowsAsync<MigrationFailedException>(() => db.Migrator.ApplyAsync(db.AppRole, TextWriter.Null, Ct));
+        Assert.Equal(("t_before", "0013_workflow_money_currency_scale.sql"), (stopped.Schema, stopped.Migration));
+        Assert.Contains(stopped.Offenders, o => o is { Table: "general_requests", Column: "amount", Value: "1234.5678 SAR" });
+        Assert.Equal(["12"], await ScalarListAsync(db, $"SELECT max(version)::text FROM {Schema}.schema_migrations"));
     }
 
     [Fact]

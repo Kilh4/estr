@@ -17,7 +17,7 @@ description: "PostgreSQL schema, migrations, tenancy, constraints, indexes, conc
 | المعنى | النوع |
 | --- | --- |
 | معرّف | `bigint generated always as identity`؛ معرّف عام للروابط الخارجية `uuid` |
-| مبلغ | `numeric(19,4)` مع عمود عملة `char(3)` |
+| مبلغ | النطاق `money_amount` (لا `numeric(p,s)`: ذاك يقرّب الخانة الزائدة قبل أي قيد) مع عمود `currency char(3)` وقيد `CHECK (amount_at_currency_scale(العمود, currency))`؛ الصف التابع بعملة أصله بمفتاح أجنبي `(tenant_id, parent_id, currency)` (ADR-039، دالة اللياقة FF-21) |
 | كمية، سعر وحدة | `numeric(19,6)` |
 | نسبة | `numeric(9,4)` |
 | سعر صرف | `numeric(19,8)` |
@@ -26,6 +26,8 @@ description: "PostgreSQL schema, migrations, tenancy, constraints, indexes, conc
 | حالة | `text` مع `CHECK` على القيم، أو جدول مرجعي |
 | حقول إضافية بلا منطق | `extra jsonb not null default '{}'` |
 | إصدار للقفل التفاؤلي | `version integer not null` يزيد مع كل تعديل |
+
+الكمية وسعر الوحدة `numeric(19,6)` والنسبة `numeric(9,4)` وسعر الصرف `numeric(19,8)` تبقى كما هي حتى تُقرَّر نطاقاتها (متابعات ADR-039). ترحيل يمس مبالغ قائمة يرافقه فحص قراءة في `database/preflights/` يسمّي السجلات التي لا يقبلها.
 
 ممنوع: `real`، `double precision`، `money`، `float`، نص يحمل مبلغًا، JSON يحمل حقلًا تقرؤه قاعدة عمل.
 

@@ -19,5 +19,6 @@
     <ProjectReference Include="..\..\src\Platform\Audit\Estr.Platform.Audit\Estr.Platform.Audit.csproj" />
     <ProjectReference Include="..\..\src\Platform\Lists\Estr.Platform.Lists\Estr.Platform.Lists.csproj" />
     <ProjectReference Include="..\..\src\Platform\Workflow\Estr.Platform.Workflow\Estr.Platform.Workflow.csproj" />
+    <ProjectReference Include="..\..\src\Hosts\Estr.Worker\Estr.Worker.csproj" />
   </ItemGroup>
 </Project>

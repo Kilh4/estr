@@ -1,0 +1,27 @@
+# Allow list: the images are built from the sources of the hosts, the SQL embedded in Estr.Persistence, and the build rules. Nothing else
+# enters the build context.
+**
+!global.json
+!Directory.Build.props
+!Directory.Packages.props
+!.editorconfig
+!eng/**
+!src/**
+!database/**
+!contracts/screens/workflow.decision.screen.json
+!deploy/docker/*.sh
+**/bin
+**/obj
+# Deny list AFTER the allow list (the last matching rule wins): no secret enters the context even if it sits inside an allowed folder.
+# deploy/smoke.sh proves it by listing every image's files.
+**/appsettings.*.local.json
+**/*.pem
+**/*.pfx
+**/*.key
+**/*.p12
+**/.env
+**/.env.*
+**/secrets
+**/secrets/**
+**/*.password
+**/*.scram

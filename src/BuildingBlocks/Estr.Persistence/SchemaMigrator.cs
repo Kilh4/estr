@@ -16,10 +16,15 @@ public sealed record VerifyFinding(string Area, string Subject, string Problem);
 /// <summary>
 /// Numbered SQL migrations (constitution 7, ADR-017): scope "platform" runs once, scope "tenant" runs in every tenant schema.
 /// An applied migration whose text changed is a failure, never re-run. Runs as the schema owner, never as the application role.
-/// Every run holds one advisory lock so two migrators cannot interleave; each schema is migrated in one transaction.
+/// Every run holds one advisory lock so two migrators cannot interleave; each schema is migrated in one transaction, whose
+/// table-lock waits are bounded by <see cref="MigratorOptions.LockTimeout"/>. A migration with a preflight
+/// (database/preflights) is checked first, and a failure is a <see cref="MigrationFailedException"/>. What was applied is
+/// logged only after its transaction committed.
 /// </summary>
-public sealed class SchemaMigrator(NpgsqlDataSource admin)
+public sealed class SchemaMigrator(NpgsqlDataSource admin, MigratorOptions? options = null)
 {
+    private readonly MigratorOptions settings = options ?? MigratorOptions.Default;
+
     private const long MigratorLock = 0x4553_5452_4D49_4752; // "ESTRMIGR"
     private static readonly Assembly Self = typeof(SchemaMigrator).Assembly;
 
@@ -68,33 +73,39 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
             throw new ArgumentException("The application role password must have at least 16 characters.", nameof(password));
         }
 
-        await using var exists = admin.CreateCommand("SELECT rolsuper OR rolbypassrls OR rolcreaterole FROM pg_roles WHERE rolname = @r");
+        await using var exists = admin.CreateCommand("SELECT rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb OR rolreplication FROM pg_roles WHERE rolname = @r");
         exists.Parameters.AddWithValue("r", role);
         var privileged = await exists.ExecuteScalarAsync(cancellationToken);
         if (privileged is true)
         {
-            throw new InvalidOperationException($"Role '{role}' is privileged (superuser, BYPASSRLS or CREATEROLE). Choose a dedicated application role; the migrator will not demote it.");
+            throw new InvalidOperationException($"Role '{role}' is privileged (superuser, BYPASSRLS, CREATEROLE, CREATEDB or REPLICATION). Choose a dedicated application role; the migrator will not demote it.");
         }
 
-        // The password travels as a literal in DDL (PostgreSQL has no parameter here). TD-010: send a SCRAM verifier instead.
-        var literal = "'" + password.Replace("'", "''", StringComparison.Ordinal) + "'";
-        var verb = privileged is null ? "CREATE" : "ALTER";
-        await using var cmd = admin.CreateCommand(
-            $"{verb} ROLE {quoted} LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT PASSWORD {literal}");
+        // TD-010 closed: only a SCRAM-SHA-256 verifier computed here travels (PostgreSQL stores it as is); the password never reaches the
+        // server or its log. ALTER names no SUPERUSER/BYPASSRLS/CREATEDB/REPLICATION attribute: a non-superuser migrator may not mention them,
+        // and the check above has already refused a role that has any of them.
+        var verifier = ScramVerifier.Create(password);
+        var literal = "'" + verifier + "'";
+        var sql = privileged is null
+            ? $"CREATE ROLE {quoted} LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT PASSWORD {literal}"
+            : $"ALTER ROLE {quoted} LOGIN NOINHERIT PASSWORD {literal}";
+        await using var cmd = admin.CreateCommand(sql);
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
     public async Task ApplyAsync(string applicationRole, TextWriter log, CancellationToken cancellationToken)
     {
         Identifiers.Quote(applicationRole);
+        ArgumentNullException.ThrowIfNull(log);
         await using (var connection = await admin.OpenConnectionAsync(cancellationToken))
         await using (var tx = await connection.BeginTransactionAsync(cancellationToken))
         {
             await LockAsync(connection, tx, cancellationToken);
             await ExecAsync(connection, tx, "CREATE SCHEMA IF NOT EXISTS platform", cancellationToken);
-            await RunScopeAsync(connection, tx, "platform", "platform", log, cancellationToken);
+            var applied = await RunScopeAsync(connection, tx, "platform", "platform", cancellationToken);
             await RunGrantsAsync(connection, tx, "platform", "platform", applicationRole, cancellationToken);
             await tx.CommitAsync(cancellationToken);
+            LogApplied(log, "platform", applied);
         }
 
         foreach (var schema in await TenantSchemasAsync(cancellationToken))
@@ -102,9 +113,65 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
             await using var connection = await admin.OpenConnectionAsync(cancellationToken);
             await using var tx = await connection.BeginTransactionAsync(cancellationToken);
             await LockAsync(connection, tx, cancellationToken);
-            await RunScopeAsync(connection, tx, "tenant", schema, log, cancellationToken);
+            var applied = await RunScopeAsync(connection, tx, "tenant", schema, cancellationToken);
             await RunGrantsAsync(connection, tx, "tenant", schema, applicationRole, cancellationToken);
             await tx.CommitAsync(cancellationToken);
+            LogApplied(log, schema, applied);
+        }
+    }
+
+    /// <summary>
+    /// Read-only: for every tenant schema, runs the preflight of each pending migration whose query is valid on the schema as it
+    /// is now (its <c>-- after:</c> version is applied), in a REPEATABLE READ READ ONLY transaction, and returns the rows the
+    /// migration would refuse. A preflight that needs an earlier pending migration first is reported in <paramref name="log"/>
+    /// and still runs inside <c>apply</c>, just before its migration.
+    /// </summary>
+    public async Task<IReadOnlyList<VerifyFinding>> PreflightAsync(TextWriter log, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(log);
+        var findings = new List<VerifyFinding>();
+        foreach (var schema in await TenantSchemasAsync(cancellationToken))
+        {
+            await using var connection = await admin.OpenConnectionAsync(cancellationToken);
+            await using var tx = await connection.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead, cancellationToken);
+            await ExecAsync(connection, tx, "SET TRANSACTION READ ONLY", cancellationToken);
+            await ExecAsync(connection, tx, $"SET LOCAL search_path TO {Identifiers.Quote(schema)}", cancellationToken);
+            await ActAsTenantAsync(connection, tx, schema, cancellationToken);
+            var applied = (await AppliedAsync(connection, tx, schema, cancellationToken)).Select(a => a.Version).ToHashSet();
+            foreach (var script in Scripts("tenant").Where(s => !applied.Contains(s.Version)))
+            {
+                findings.AddRange(await PreflightOneAsync(connection, tx, schema, script, applied, log, cancellationToken));
+            }
+
+            await tx.RollbackAsync(cancellationToken);
+        }
+
+        return findings;
+    }
+
+    private static async Task<IReadOnlyList<VerifyFinding>> PreflightOneAsync(NpgsqlConnection connection, NpgsqlTransaction tx, string schema, MigrationScript script, HashSet<int> applied, TextWriter log, CancellationToken cancellationToken)
+    {
+        if (MigrationPreflight.For("tenant", script.Version) is not { } check)
+        {
+            return [];
+        }
+
+        if (!Enumerable.Range(1, check.After).All(applied.Contains))
+        {
+            await log.WriteLineAsync($"{schema}: preflight of {script.Name} needs {check.After:D4} applied first; apply runs it just before {script.Name}.");
+            return [];
+        }
+
+        var rows = await MigrationPreflight.RunAsync(connection, tx, check, cancellationToken);
+        await log.WriteLineAsync($"{schema}: preflight of {script.Name}: {(rows.Count == 0 ? "ok" : rows.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) + " row(s) it cannot take")}");
+        return rows.Select(o => new VerifyFinding("preflight", $"{schema}:{script.Name}", $"{o.Table}.{o.Column} {o.Row} = {o.Value}")).ToList();
+    }
+
+    private static void LogApplied(TextWriter log, string schema, IReadOnlyList<string> applied)
+    {
+        foreach (var name in applied)
+        {
+            log.WriteLine($"{schema}: applied {name}");
         }
     }
 
@@ -130,7 +197,7 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
         }
 
         await ExecAsync(connection, tx, $"CREATE SCHEMA {quoted}", cancellationToken);
-        await RunScopeAsync(connection, tx, "tenant", schema, log, cancellationToken);
+        var applied = await RunScopeAsync(connection, tx, "tenant", schema, cancellationToken);
         await RunGrantsAsync(connection, tx, "tenant", schema, applicationRole, cancellationToken);
         await using (var head = new NpgsqlCommand($"INSERT INTO {quoted}.audit_chain_head (tenant_id, last_seq, last_hash) VALUES (@id, 0, @g)", connection, tx))
         {
@@ -140,6 +207,7 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
         }
 
         await tx.CommitAsync(cancellationToken);
+        LogApplied(log, schema, applied);
         log.WriteLine($"tenant {code}: schema {schema}, host {host}");
         return new TenantInfo(new TenantId(id), code, host.ToLowerInvariant(), schema, displayName);
     }
@@ -164,8 +232,20 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
     /// Runs every <c>database/invariants/tenant/*.sql</c> in the schema. A module states its data invariants there as a query
     /// whose rows (subject, problem) are findings, so this building block checks them without knowing the module's tables.
     /// </summary>
+    /// <remarks>
+    /// A schema whose migrations are not all applied (or whose applied ones do not match their scripts) is not checked: the
+    /// queries are written for the latest schema, so the answer is the finding "invariants not run", never "ok" and never a
+    /// crash on a missing column. A query that fails on a migrated schema is a finding too.
+    /// </remarks>
     public async Task<IReadOnlyList<VerifyFinding>> VerifyInvariantsAsync(string schema, CancellationToken cancellationToken)
     {
+        var pending = await VerifyScopeAsync("tenant", schema, cancellationToken);
+        if (pending.Count > 0)
+        {
+            var names = string.Join(", ", pending.Select(p => p.Subject[(schema.Length + 1)..] + " (" + p.Problem + ")"));
+            return [new VerifyFinding("invariant", schema, $"invariants not run: migrations pending or not matching their scripts: {names}. Run apply, then verify again.")];
+        }
+
         var findings = new List<VerifyFinding>();
         var prefix = "invariants/tenant/";
         var scripts = Self.GetManifestResourceNames().Select(n => n.Replace('\\', '/')).Where(n => n.StartsWith(prefix, StringComparison.Ordinal)).Order(StringComparer.Ordinal).ToList();
@@ -182,16 +262,34 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
         foreach (var script in scripts)
         {
             var area = "invariant " + script[prefix.Length..];
-            await using var cmd = new NpgsqlCommand(Normalise(Read(script)), connection, snapshot);
-            await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
-            while (await reader.ReadAsync(cancellationToken))
+            await snapshot.SaveAsync("invariant", cancellationToken);
+            try
             {
-                findings.Add(new VerifyFinding(area, $"{schema}: {reader.GetString(0)}", reader.GetString(1)));
+                findings.AddRange(await InvariantRowsAsync(connection, snapshot, area, schema, Normalise(Read(script)), cancellationToken));
+                await snapshot.ReleaseAsync("invariant", cancellationToken);
+            }
+            catch (PostgresException e)
+            {
+                await snapshot.RollbackAsync("invariant", cancellationToken);
+                findings.Add(new VerifyFinding(area, schema, $"could not run: SQLSTATE {e.SqlState}: {e.MessageText}"));
             }
         }
 
         await snapshot.RollbackAsync(cancellationToken);
         return findings;
+    }
+
+    private static async Task<List<VerifyFinding>> InvariantRowsAsync(NpgsqlConnection connection, NpgsqlTransaction tx, string area, string schema, string sql, CancellationToken cancellationToken)
+    {
+        var rows = new List<VerifyFinding>();
+        await using var cmd = new NpgsqlCommand(sql, connection, tx);
+        await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            rows.Add(new VerifyFinding(area, $"{schema}: {reader.GetString(0)}", reader.GetString(1)));
+        }
+
+        return rows;
     }
 
     /// <summary>
@@ -353,8 +451,10 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
         }
     }
 
-    private static async Task RunScopeAsync(NpgsqlConnection connection, NpgsqlTransaction tx, string scope, string schema, TextWriter log, CancellationToken cancellationToken)
+    /// <summary>Applies the pending scripts of the scope in the caller's transaction and returns their names; logs nothing (not committed yet).</summary>
+    private async Task<IReadOnlyList<string>> RunScopeAsync(NpgsqlConnection connection, NpgsqlTransaction tx, string scope, string schema, CancellationToken cancellationToken)
     {
+        var ran = new List<string>();
         var q = Identifiers.Quote(schema);
         await ExecAsync(connection, tx,
             $"CREATE TABLE IF NOT EXISTS {q}.schema_migrations (version integer PRIMARY KEY, name text NOT NULL, checksum char(64) NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())",
@@ -387,7 +487,7 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
                 await ActAsTenantAsync(connection, tx, schema, cancellationToken);
             }
 
-            await ExecAsync(connection, tx, script.Sql, cancellationToken);
+            await RunScriptAsync(connection, tx, scope, schema, script, cancellationToken);
             await using (var record = new NpgsqlCommand($"INSERT INTO {q}.schema_migrations (version, name, checksum) VALUES (@v, @n, @c)", connection, tx))
             {
                 record.Parameters.AddWithValue("v", script.Version);
@@ -396,7 +496,28 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
                 await record.ExecuteNonQueryAsync(cancellationToken);
             }
 
-            log.WriteLine($"{schema}: applied {script.Name}");
+            ran.Add(script.Name);
+        }
+
+        return ran;
+    }
+
+    /// <summary>The preflight of the script (if any), then the script, with its lock waits bounded; a failure names the schema and script.</summary>
+    private async Task RunScriptAsync(NpgsqlConnection connection, NpgsqlTransaction tx, string scope, string schema, MigrationScript script, CancellationToken cancellationToken)
+    {
+        if (MigrationPreflight.For(scope, script.Version) is { } check
+            && await MigrationPreflight.RunAsync(connection, tx, check, cancellationToken) is { Count: > 0 } offenders)
+        {
+            throw MigrationFailedException.Preflight(schema, script.Name, offenders);
+        }
+
+        try
+        {
+            await ExecAsync(connection, tx, script.Sql, cancellationToken);
+        }
+        catch (PostgresException e)
+        {
+            throw MigrationFailedException.From(schema, script.Name, e, settings);
         }
     }
 
@@ -438,11 +559,21 @@ public sealed class SchemaMigrator(NpgsqlDataSource admin)
         await ExecAsync(connection, tx, sql, cancellationToken);
     }
 
-    private static async Task LockAsync(NpgsqlConnection connection, NpgsqlTransaction tx, CancellationToken cancellationToken)
+    /// <summary>
+    /// Waits for the migrator lock (another migrator finishing is waited for), then bounds every later lock wait of this
+    /// transaction by the lock timeout (set_config local: it ends with the transaction and never leaks into the pool).
+    /// </summary>
+    private async Task LockAsync(NpgsqlConnection connection, NpgsqlTransaction tx, CancellationToken cancellationToken)
     {
-        await using var cmd = new NpgsqlCommand("SELECT pg_advisory_xact_lock(@k)", connection, tx);
-        cmd.Parameters.AddWithValue("k", MigratorLock);
-        await cmd.ExecuteNonQueryAsync(cancellationToken);
+        await using (var cmd = new NpgsqlCommand("SELECT pg_advisory_xact_lock(@k)", connection, tx))
+        {
+            cmd.Parameters.AddWithValue("k", MigratorLock);
+            await cmd.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        await using var timeout = new NpgsqlCommand("SELECT set_config('lock_timeout', @v, true)", connection, tx);
+        timeout.Parameters.AddWithValue("v", settings.Setting);
+        await timeout.ExecuteNonQueryAsync(cancellationToken);
     }
 
     private static async Task ExecAsync(NpgsqlConnection connection, NpgsqlTransaction? tx, string sql, CancellationToken cancellationToken)

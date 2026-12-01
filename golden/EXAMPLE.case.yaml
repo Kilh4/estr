@@ -54,8 +54,8 @@ refusals:
   - as: buyer
     do: workflow.approve
     with: { document: $po }
-    expect_error: { status: 403 }
+    expect_error: { status: 403, reason: self_approval }
   - as: outsider
     do: procurement.purchase_order.get
     with: { document: $po }
-    expect_error: { status: 404 }
+    expect_error: { status: 404, reason: not_found }

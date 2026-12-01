@@ -1,0 +1,145 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/costs4.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-F07
+title: "العهدة: لا يعتمد صاحبها مصروفاته، ولا صرف فوق الرصيد المتاح بعد المعلّق، ولا إغلاق برصيد"
+status: new_behaviour
+source:
+  rule: "docs/business-rules/project-cost.md#BR-F07"
+  test: legacy/test/costs4.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-11-25"
+approved_by: "PENDING: بالمعنى لا بالاسم؛ يراجعها المحاسب أولًا ثم مدير المشروع (awaiting accountant signature, then project manager review)"
+evidence:
+  kind: by-meaning
+  trace: golden/_recorded/traces/costs4.jsonl
+  test: "cash custody: advance, expenses approved by someone else, project cost on the cost code, return and close"
+  lines: [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+  expectations:
+    - { where: "when[0]", line: 37, kind: error }
+    - { where: "when[2]", line: 39, kind: error }
+    - { where: "when[5]", line: 42, kind: error }
+    - { where: "when[10]", line: 46, kind: error }
+    - where: "when[7]"
+      line: 44
+      kind: value
+      project: { balance: balance }
+    - where: "when[8]"
+      line: 45
+      kind: value
+      project: { custody: "lines[code=03-100].custody" }
+    - where: "when[13]"
+      line: 49
+      kind: value
+      project: { status: status }
+    - where: "then[0]"
+      line: 50
+      kind: value
+      project: { visible_custody_count: items.length }
+    - where: "when[6]"
+      line: 43
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: eng1, decided_by: eng1 }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+    - where: "when[9]"
+      line: 46
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: admin, decided_by: admin }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+  difference_lines: [43, 46, 49]
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  eng1: { job: site_engineer, place: "project:P-1" }
+  pm1: { job: project_manager, place: "project:P-1" }
+  admin-2: { job: system_administrator, place: "company:C-1", substitute_for: admin }
+given:
+  - unit_of_measure: { code: EA, name: "عدد" }
+  - warehouse: { code: WH-1, name: "المستودع" }
+  - item: { code: CEM, name: "أسمنت", unit_of_measure: EA }
+  - item: { code: STL, name: "حديد", unit_of_measure: EA }
+  - supplier: { code: SUP-1, name: "مورد", tax_number: "300111222300003" }
+  - cost_code: { code: "03-100", name: "أعمال الخرسانة" }
+  - cost_code: { code: "03-200", name: "حديد التسليح" }
+  - project: { code: P-1, name: "مشروع", start_date: "2026-01-01" }
+when:
+  - as: eng1
+    do: custody.account.open
+    with: { holder_user: eng1, project: P-1, name: "عهدة الموقع", ceiling: "10000.00" }
+    expect_error: { status: 403, reason: custody_open_forbidden }
+  - as: admin
+    do: custody.account.open
+    with: { holder_user: eng1, project: P-1, name: "عهدة الموقع", ceiling: "10000.00" }
+    save_as: custody_1
+  - as: admin
+    do: custody.move.create
+    with: { custody: "$custody_1", type: advance, amount: "12000.00" }
+    expect_error: { status: 409, reason: over_custody_ceiling }
+  - as: admin
+    do: custody.move.create
+    with: { custody: "$custody_1", type: advance, amount: "5000.00" }
+  - as: eng1
+    do: custody.move.create
+    with:
+      custody: "$custody_1"
+      type: expense
+      amount: "1200.00"
+      vat: "0.00"
+      cost_code: "03-100"
+      description: "نقل خرسانة"
+      receipt_no: R-77
+      vendor: "مؤسسة النقل"
+    save_as: move_2
+  - as: eng1
+    do: custody.move.create
+    with: { custody: "$custody_1", type: expense, amount: "4000.00", description: "كبير" }
+    expect_error: { status: 409, reason: over_custody_available }
+  - as: eng1
+    do: custody.move.decide
+    with: { move: "$move_2", decision: approve }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: pm1
+    do: custody.move.decide
+    with: { move: "$move_2", decision: approve }
+    expect: { balance: "3800.00" }
+  - as: admin
+    do: project_control.project_cost.get
+    with: { project: P-1 }
+    expect: { custody: "1200.00" }
+  - as: admin
+    do: custody.account.close
+    with: { custody: "$custody_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: admin-2
+    do: custody.account.close
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { custody: "$custody_1" }
+    expect_error: { status: 409, reason: custody_has_balance }
+  - as: eng1
+    do: custody.move.create
+    with: { custody: "$custody_1", type: return, amount: "3800.00", description: "رد الرصيد" }
+    save_as: move_3
+  - as: pm1
+    do: custody.move.decide
+    with: { move: "$move_3", decision: approve }
+  - as: admin-2
+    do: custody.account.close
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { custody: "$custody_1" }
+    expect: { status: closed }
+then:
+  - as: eng1
+    query: custody.account.list
+    expect: { visible_custody_count: 1 }
+difference:
+  legacy_actual:
+    self_decisions:
+      - { line: 43, by: eng1, do: custody.move.decide, http_status: 403, reason: not_custody_approver }
+      - { line: 46, by: admin, do: custody.account.close, http_status: 409, reason: custody_has_balance }
+      - { line: 49, by: admin, do: custody.account.close, http_status: 200, document_status: closed }
+  expected_new:
+    creator_decision: { status: 422, code: workflow.self_approval }
+    substitutes: { admin: admin-2 }
+  reason: "قرار المالك 2026-11-26 (مُلزِم): BR-WF04 «لا يقرر صاحب الطلب في طلبه، ولا مسؤول النظام» يسري على كل اعتماد، ومنه القيود وأوامر الشراء والاستلام وفواتير المشتريات والمصروف المقدم وإغلاق العهدة. في إستر 5.0 قرر منشئ المستند فيه (self_decisions، السطور 43، 46، 49). في إستر الجديد تُرفض محاولته (workflow.self_approval، من estr_ref.py)، ويقرر بدله معتمد ثانٍ معلَن (substitute_for) بوظيفته ومكانه، فتبقى نتيجة القرار كما سُجّلت"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

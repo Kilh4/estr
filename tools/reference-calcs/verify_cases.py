@@ -17,6 +17,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 import estr_ref as ref
+import verify_recorded as rec
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -185,6 +186,22 @@ def check_amountless_routing(case: dict) -> list[str]:
     return errors
 
 
+def check_money_column(case: dict) -> list[str]:
+    """BR-MNY05: what a money_amount column of a currency accepts (read back at currency scale) and refuses (never rounds)."""
+    saved, errors = _saved(case), []
+    for c in case["then"]:
+        w = saved[c["with"]["amount"].lstrip("$")]
+        if ref.money_column_refusal(w["amount"], w["currency"]) is not None:
+            errors.append(f"{w['amount']} {w['currency']}: given as accepted but the reference refuses it")
+        else:
+            errors += _diff({"amount": ref.money_column_stored(w["amount"], w["currency"])}, c["expect"])
+    for r in case.get("refusals", []):
+        code = ref.money_column_refusal(r["with"]["amount"], r["with"]["currency"])
+        if code != r["expect_error"].get("code") or r["expect_error"].get("status") != 422:
+            errors.append(f"refusal {r['with']['amount']!r} {r['with']['currency']}: computed {code}, case {r['expect_error']}")
+    return errors
+
+
 def _diff(computed: dict, expected: dict) -> list[str]:
     errors = [f"{k}: computed {computed.get(k)}, case {v}" for k, v in expected.items() if computed.get(k) != v]
     errors += [f"{k}: computed but missing from case" for k in computed if k not in expected]
@@ -200,16 +217,43 @@ CHECKS = {
     "BR-MNY02": check_quantity,
     "BR-MNY03": check_unit_price,
     "BR-MNY04": check_line_total,
+    "BR-MNY05": check_money_column,
     "BR-WF17": check_amountless_routing,
 }
 
 
+def verify_recorded_case(case: dict, rel, status: str, counts: dict) -> int:
+    """A case written by emit-cases.cjs: layer 1 (expectations re-read from the cited trace lines), layer 3 (separation of duties on
+    estr_ref.py) and layer 2 (the sequence replayed on estr_ref.py) where the rule has a replay."""
+    errors = rec.check_evidence(case) + rec.check_duties(case)
+    replay = rec.REFERENCE_CHECKS.get(case["id"])
+    if replay:
+        errors += replay(case)
+    counts["trace_checked"] += 1
+    counts["reference_replayed"] += 1 if replay else 0
+    layers = "trace+duties+reference" if replay else "trace+duties"
+    if errors:
+        counts["mismatch"] += 1
+        print(f"MISMATCH       {rel} ({case['id']}) [{layers}]")
+        for e in errors:
+            print(f"    {e}")
+        return 1
+    if status == "needs_example":
+        counts["needs_example"] += 1
+        print(f"NEEDS-EXAMPLE  {rel} ({case['id']}) [{layers}] evidence kind={case['evidence']['kind']}: {case['difference']['reason'][:110]}...")
+    else:
+        counts["match"] += 1
+        print(f"MATCH          {rel} ({case['id']}) [{layers}] status={status}")
+    return 0
+
+
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")  # case titles and reasons are Arabic
     golden = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "golden"
     schema = json.loads((golden / "schema" / "case.schema.json").read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
     failed = 0
-    counts = {"match": 0, "mismatch": 0, "needs_example": 0, "no_reference": 0, "schema_invalid": 0}
+    counts = {"match": 0, "mismatch": 0, "needs_example": 0, "no_reference": 0, "schema_invalid": 0, "trace_checked": 0, "reference_replayed": 0}
     for path in sorted(golden.rglob("*.case.yaml")):
         case = yaml.safe_load(path.read_text(encoding="utf-8"))
         rel = path.relative_to(golden)
@@ -222,6 +266,9 @@ def main() -> int:
                 print(f"    {e}")
             continue
         status = case.get("status", "recorded")
+        if "evidence" in case:
+            failed += verify_recorded_case(case, rel, status, counts)
+            continue
         check = CHECKS.get(case["id"])
         if status == "needs_example":
             counts["needs_example"] += 1

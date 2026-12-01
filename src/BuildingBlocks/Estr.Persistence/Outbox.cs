@@ -95,36 +95,57 @@ public sealed class OutboxDispatcher(NpgsqlDataSource dataSource, IOutboxSink si
     }
 }
 
-public sealed class OutboxWorker(OutboxDispatcher dispatcher, TenantDirectory tenants, ILogger<OutboxWorker> logger) : BackgroundService
+/// <summary>
+/// Dispatches every tenant's outbox every <see cref="Period"/>. Each cycle is reported to the pulse: a cycle where the tenant list
+/// failed or every tenant failed does not count as alive (W7), and the failing tenants are named in the health output.
+/// </summary>
+public sealed class OutboxWorker(OutboxDispatcher dispatcher, TenantDirectory tenants, IWorkerPulse pulse, TimeProvider clock, ILogger<OutboxWorker> logger) : BackgroundService
 {
+    public const string LoopName = "outbox";
+
+    public static readonly TimeSpan Period = TimeSpan.FromSeconds(2);
+
+    /// <summary>Alive for one minute after the last successful cycle: period plus 58 s of grace.</summary>
+    public static readonly TimeSpan HealthyFor = TimeSpan.FromMinutes(1);
+
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(2));
+        pulse.Started(LoopName, HealthyFor);
+        using var timer = new PeriodicTimer(Period, clock);
         while (await timer.WaitForNextTickAsync(stoppingToken))
         {
-            IReadOnlyList<TenantInfo> list;
+            pulse.Report(await CycleAsync(stoppingToken));
+        }
+    }
+
+    /// <summary>One pass over every tenant; one broken tenant never stops dispatch for the others.</summary>
+    public async Task<LoopCycle> CycleAsync(CancellationToken cancellationToken)
+    {
+        IReadOnlyList<TenantInfo> list;
+        try
+        {
+            list = await tenants.ListAsync(cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogError(ex, "Outbox: tenant list unavailable; will retry");
+            return new LoopCycle(LoopName, clock.GetUtcNow(), false, 0, [new TenantFailure("*", ex.GetType().Name)], HealthyFor);
+        }
+
+        var failures = new List<TenantFailure>();
+        foreach (var tenant in list)
+        {
             try
             {
-                list = await tenants.ListAsync(stoppingToken);
+                await dispatcher.DispatchOnceAsync(tenant, 100, cancellationToken);
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                logger.LogError(ex, "Outbox: tenant list unavailable; will retry");
-                continue;
-            }
-
-            foreach (var tenant in list)
-            {
-                // One broken tenant must not stop dispatch for the others.
-                try
-                {
-                    await dispatcher.DispatchOnceAsync(tenant, 100, stoppingToken);
-                }
-                catch (Exception ex) when (ex is not OperationCanceledException)
-                {
-                    logger.LogError(ex, "Outbox dispatch failed for tenant {Tenant}; will retry", tenant.Code);
-                }
+                logger.LogError(ex, "Outbox dispatch failed for tenant {Tenant}; will retry", tenant.Code);
+                failures.Add(new TenantFailure(tenant.Code, ex.GetType().Name));
             }
         }
+
+        return new LoopCycle(LoopName, clock.GetUtcNow(), LoopCycle.AnyServed(list.Count, failures.Count), list.Count, failures, HealthyFor);
     }
 }

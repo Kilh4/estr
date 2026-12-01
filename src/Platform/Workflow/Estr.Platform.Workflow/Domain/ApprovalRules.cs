@@ -20,7 +20,6 @@ public enum StepStatus
     NotReached,
 }
 
-/// <summary>A step of a request, frozen from the route version when it was sent.</summary>
 /// <summary>A step of a request, frozen from the route version when it was sent. <c>ApprovedAmount</c>: what an approval let through.</summary>
 public sealed record PlannedStep(RouteStep Step, StepStatus Status, Guid? ActedBy, DateTimeOffset? ActedAt, string Comment, Money? ApprovedAmount)
 {
@@ -221,8 +220,9 @@ public static partial class ApprovalRules
     /// <summary>A new version starts now or later, after the version before it (target-architecture §17.1.8).</summary>
     public static DateTimeOffset EffectiveFrom(DateTimeOffset? requested, DateTimeOffset now, DateTimeOffset? previous)
     {
-        // Any offset the client sent is the same instant; it is kept as UTC.
-        var from = requested?.ToUniversalTime() ?? now;
+        // Any offset the client sent is the same instant; it is kept as UTC, at PostgreSQL's microsecond precision (as
+        // Clock.Now is), so the version reads back equal and the order test below judges what is stored.
+        var from = requested is { } r ? Microseconds(r) : now;
         if (from < now.AddMinutes(-1))
         {
             throw new DomainException("workflow.effective_in_past", "لا تبدأ نسخة مسار في وقت مضى، فالطلبات المرسلة سابقًا تبقى على نسختها. اختر الآن أو وقتًا قادمًا.");
@@ -235,6 +235,9 @@ public static partial class ApprovalRules
 
         return from < now ? now : from;
     }
+
+    /// <summary>The same instant at offset zero, truncated to the microsecond that timestamptz keeps.</summary>
+    public static DateTimeOffset Microseconds(DateTimeOffset value) => new(value.UtcTicks - (value.UtcTicks % 10), TimeSpan.Zero);
 
     /// <summary>The readable difference between two versions, one Arabic sentence per change (target-architecture §17.1.8).</summary>
     public static IReadOnlyList<string> Diff(IReadOnlyList<RouteStep> before, IReadOnlyList<RouteStep> after)

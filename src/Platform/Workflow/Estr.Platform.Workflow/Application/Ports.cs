@@ -29,6 +29,62 @@ public sealed record RequestRow(
     }
 }
 
+/// <summary>
+/// The keyset position of an inbox page: the (requested_at, id) of the last request returned. The next page starts strictly
+/// after it, in the same order, so a request sent meanwhile is neither skipped nor repeated. On the wire it is an opaque token.
+/// </summary>
+public sealed record InboxCursor(DateTimeOffset RequestedAt, Guid Id)
+{
+    private const string Prefix = "v1:";
+
+    public static InboxCursor After(RequestRow last)
+    {
+        ArgumentNullException.ThrowIfNull(last);
+        return new InboxCursor(last.RequestedAt, last.Id);
+    }
+
+    /// <summary>"v1:{microseconds since the Unix epoch}:{id}" in base64url. timestamptz keeps microseconds, so this is exact.</summary>
+    public string ToToken()
+    {
+        var micros = (RequestedAt.UtcTicks - DateTimeOffset.UnixEpoch.UtcTicks) / 10;
+        var text = Prefix + micros.ToString(System.Globalization.CultureInfo.InvariantCulture) + ":" + Id.ToString("N");
+        return Convert.ToBase64String(System.Text.Encoding.ASCII.GetBytes(text)).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+    }
+
+    /// <summary>Null for the first page; a token this API did not issue is refused (workflow.cursor_invalid), never guessed at.</summary>
+    public static InboxCursor? Parse(string? token)
+    {
+        if (string.IsNullOrEmpty(token))
+        {
+            return null;
+        }
+
+        var parts = Decode(token)?.Split(':');
+        if (parts is not ["v1", var micros, var id]
+            || !long.TryParse(micros, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var m)
+            || m > (DateTimeOffset.MaxValue.UtcTicks - DateTimeOffset.UnixEpoch.UtcTicks) / 10
+            || !Guid.TryParseExact(id, "N", out var g))
+        {
+            throw new DomainException("workflow.cursor_invalid", "رابط الصفحة التالية من صندوق الطلبات غير صالح. افتح الصندوق من أوله ثم انتقل بين صفحاته.");
+        }
+
+        return new InboxCursor(new DateTimeOffset(DateTimeOffset.UnixEpoch.UtcTicks + (m * 10), TimeSpan.Zero), g);
+    }
+
+    private static string? Decode(string token)
+    {
+        if (token.Length > 96 || token.Any(c => !(char.IsAsciiLetterOrDigit(c) || c is '-' or '_')))
+        {
+            return null;
+        }
+
+        var base64 = token.Replace('-', '+').Replace('_', '/');
+        var padded = base64.PadRight(base64.Length + ((4 - (base64.Length % 4)) % 4), '=');
+        var bytes = new byte[padded.Length];
+        return Convert.TryFromBase64String(padded, bytes, out var n) ? System.Text.Encoding.ASCII.GetString(bytes, 0, n) : null;
+    }
+}
+
 /// <summary>A return or a response in a request's conversation.</summary>
 public sealed record NoteRow(int Seq, int StepNo, string Kind, Guid Actor, DateTimeOffset At, string Text);
 
@@ -89,8 +145,9 @@ public interface IWorkflowStore
     /// <summary>
     /// Open requests the caller can see (RLS) and may decide now, with their pending step, oldest first. The role and place test is in
     /// the query: the pending step's role must be one of <paramref name="grants"/>, held at the request's unit or above it.
+    /// Ordered by (requested_at, id); <paramref name="after"/> starts strictly after that key.
     /// </summary>
-    Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, Guid actor, IReadOnlyList<RoleGrant> grants, RequestRow? after, int limit, CancellationToken cancellationToken);
+    Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, Guid actor, IReadOnlyList<RoleGrant> grants, InboxCursor? after, int limit, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<RequestRow>> RequestsByAsync(IUnitOfWork unit, Guid requestedBy, int limit, CancellationToken cancellationToken);
 

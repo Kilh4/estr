@@ -1,0 +1,219 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/matching5.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-M02
+title: "سعر كل سطر يُقارن بسعر أمر الشراء ضمن نسبة سماح؛ ما يتجاوزها يُعلَّق ويُرفض اعتماده بالسطر والسعرين"
+status: new_behaviour
+source:
+  rule: "docs/business-rules/matching.md#BR-M02"
+  test: legacy/test/matching5.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-11-25"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/matching5.jsonl
+  test: "BR-M02 price: above the order beyond the tolerance is held with the line and both prices; within passes"
+  lines: [23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 37, 38, 39, 40, 42, 43, 44, 45]
+  expectations:
+    - { where: "when[14]", line: 40, kind: error }
+    - where: "when[11]"
+      line: 38
+      kind: value
+      project:
+        line_status: "lines[*].status"
+        price: "lines[*].price"
+        order_price: "lines[*].orderPrice"
+        limit_price: "lines[*].limitPrice"
+        held: held
+    - where: "when[16]"
+      line: 43
+      kind: value
+      project: { line_status: "lines[*].status", price: "lines[*].price", held: held }
+    - where: "when[18]"
+      line: 45
+      kind: value
+      project: { status: status }
+    - where: "when[4]"
+      line: 31
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: admin, decided_by: admin }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+    - where: "when[8]"
+      line: 35
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: admin, decided_by: admin }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+    - where: "when[13]"
+      line: 40
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: admin, decided_by: admin }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+  legacy_only_fields_not_carried:
+    - "الإجمالي (field)"
+    - "السعر الكلي (column)"
+    - "الصافي (column)"
+    - "الصافي (field)"
+    - "بعد ضريبة الفاتورة (field)"
+    - "صافي بعد الخصم (field)"
+  difference_lines: [30, 31, 34, 35, 39, 40, 44, 45]
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  admin-2: { job: system_administrator, place: "company:C-1", substitute_for: admin }
+given:
+  - supplier: { code: SUP-1, name: "مورد", tax_number: "300111222300003" }
+  - unit_of_measure: { code: EA, name: "عدد" }
+  - warehouse: { code: WH-1, name: "المستودع" }
+  - item: { code: CEM, name: "أسمنت", unit_of_measure: EA }
+  - approval_route:
+      document_type: purchase_order
+      name: "أمر شراء"
+      steps:
+        - name: "أمر شراء"
+          jobs: [system_administrator]
+      declared_for: BR-WF03
+  - approval_route:
+      document_type: goods_receipt
+      name: "مستند استلام"
+      steps:
+        - name: "مستند استلام"
+          jobs: [system_administrator]
+      declared_for: BR-WF03
+  - approval_route:
+      document_type: purchase_invoice
+      name: "فاتورة مشتريات"
+      steps:
+        - name: "فاتورة مشتريات"
+          jobs: [system_administrator]
+      declared_for: BR-WF03
+when:
+  - as: admin
+    do: procurement.setting.update
+    with: { tolerance_percent: 0, receipt_required: true }
+  - as: admin
+    do: procurement.matching_setting.update
+    with: { price_tolerance: 2 }
+  - as: admin
+    do: procurement.purchase_order.create
+    with:
+      supplier: SUP-1
+      warehouse: WH-1
+      date: "2026-11-01"
+      lines:
+        - { item: CEM, quantity: "100.000000", unit_price: "100.000000" }
+    save_as: purchase_order_1
+  - as: admin
+    do: procurement.purchase_order.submit
+    with: { document: "$purchase_order_1" }
+  - as: admin
+    do: procurement.purchase_order.approve
+    with: { document: "$purchase_order_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: admin-2
+    do: procurement.purchase_order.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$purchase_order_1" }
+  - as: admin
+    do: procurement.goods_receipt.create
+    with:
+      supplier: SUP-1
+      warehouse: WH-1
+      based_on: "$purchase_order_1"
+      date: "2026-11-03"
+      lines:
+        - { item: CEM, quantity: "60.000000", unit_price: "100.000000" }
+    save_as: goods_receipt_1
+  - as: admin
+    do: procurement.goods_receipt.submit
+    with: { document: "$goods_receipt_1" }
+  - as: admin
+    do: procurement.goods_receipt.approve
+    with: { document: "$goods_receipt_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: admin-2
+    do: procurement.goods_receipt.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$goods_receipt_1" }
+  - as: admin
+    do: procurement.purchase_invoice.create
+    with:
+      supplier: SUP-1
+      warehouse: WH-1
+      based_on: "$purchase_order_1"
+      date: "2026-11-05"
+      lines:
+        - { item: CEM, quantity: "30.000000", unit_price: "104.000000" }
+    save_as: purchase_invoice_1
+  - as: admin
+    do: procurement.invoice_match.get
+    with: { invoice: "$purchase_invoice_1" }
+    expect:
+      line_status: [price_over]
+      price: ["104.00"]
+      order_price: ["100.00"]
+      limit_price: ["102.00"]
+      held: true
+  - as: admin
+    do: procurement.purchase_invoice.submit
+    with: { document: "$purchase_invoice_1" }
+  - as: admin
+    do: procurement.purchase_invoice.approve
+    with: { document: "$purchase_invoice_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: admin-2
+    do: procurement.purchase_invoice.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$purchase_invoice_1" }
+    expect_error: { status: 409, reason: price_mismatch }
+  - as: admin
+    do: procurement.purchase_invoice.create
+    with:
+      supplier: SUP-1
+      warehouse: WH-1
+      based_on: "$goods_receipt_1"
+      date: "2026-11-05"
+      lines:
+        - { item: CEM, quantity: "30.000000", unit_price: "101.000000" }
+    save_as: purchase_invoice_2
+  - as: admin
+    do: procurement.invoice_match.get
+    with: { invoice: "$purchase_invoice_2" }
+    expect:
+      line_status: [ok]
+      price: ["101.00"]
+      held: false
+  - as: admin
+    do: procurement.purchase_invoice.submit
+    with: { document: "$purchase_invoice_2" }
+  - as: admin-2
+    do: procurement.purchase_invoice.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$purchase_invoice_2" }
+    expect: { status: approved }
+then: []
+difference:
+  legacy_actual:
+    self_decisions:
+      - { line: 31, by: admin, do: procurement.purchase_order.approve, http_status: 200, document_status: approved }
+      - { line: 35, by: admin, do: procurement.goods_receipt.approve, http_status: 200, document_status: approved }
+      - { line: 40, by: admin, do: procurement.purchase_invoice.approve, http_status: 409, reason: price_mismatch }
+      - line: 45
+        by: admin
+        do: procurement.purchase_invoice.approve
+        http_status: 200
+        document_status: approved
+    submits_without_a_route:
+      - { line: 30, by: admin, http_status: 200, document_status: pending }
+      - { line: 34, by: admin, http_status: 200, document_status: pending }
+      - { line: 39, by: admin, http_status: 200, document_status: pending }
+      - { line: 44, by: admin, http_status: 200, document_status: pending }
+  expected_new:
+    creator_decision: { status: 422, code: workflow.self_approval }
+    substitutes: { admin: admin-2 }
+    declared_routes: [purchase_order, goods_receipt, purchase_invoice]
+  reason: "قرار المالك 2026-11-26 (مُلزِم): BR-WF04 «لا يقرر صاحب الطلب في طلبه، ولا مسؤول النظام» يسري على كل اعتماد، ومنه القيود وأوامر الشراء والاستلام وفواتير المشتريات والمصروف المقدم وإغلاق العهدة. في إستر 5.0 قرر منشئ المستند فيه (self_decisions، السطور 31، 35، 40، 45). في إستر الجديد تُرفض محاولته (workflow.self_approval، من estr_ref.py)، ويقرر بدله معتمد ثانٍ معلَن (substitute_for) بوظيفته ومكانه، فتبقى نتيجة القرار كما سُجّلت | BR-WF03: لا اعتماد بلا مسار. في إستر 5.0 أُرسل المستند بلا مسار فاعتُمد اعتمادًا واحدًا بصلاحية الشاشة (submits_without_a_route)؛ في إستر الجديد تعلن الحالة في given مسارًا بخطوة واحدة بوظيفة من قرر في التسجيل (approval_route، declared_for: BR-WF03)"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

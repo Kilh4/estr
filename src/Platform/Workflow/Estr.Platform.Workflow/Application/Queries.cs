@@ -213,6 +213,9 @@ public sealed class WorkflowViews(IWorkflowStore store, IRoleDirectory roles, IU
 
 public sealed record DocumentTypeView(string Code, string Name);
 
+/// <summary>A page of the inbox and the token of the next one (null when this page ends the list).</summary>
+public sealed record InboxPage(IReadOnlyList<RequestSummaryView> Requests, string? NextCursor);
+
 /// <summary>Reads. Routes are configuration every signed-in user may read; requests follow RLS (requester, deciders, viewers).</summary>
 public sealed class WorkflowQueries(IUnitOfWorkFactory units, IWorkflowStore store, WorkflowViews views, IAccessGuard access, IRoleDirectory roles)
 {
@@ -236,32 +239,41 @@ public sealed class WorkflowQueries(IUnitOfWorkFactory units, IWorkflowStore sto
         return await views.RouteAsync(unit, routeId, cancellationToken);
     }
 
-    /// <summary>The steps waiting for the caller: open requests they can see whose pending step they may decide.</summary>
-    public async Task<IReadOnlyList<RequestSummaryView>> InboxAsync(ICommandContext context, CancellationToken cancellationToken)
+    /// <summary>Requests in one inbox page; a page is never longer than this.</summary>
+    public const int InboxPageSize = 200;
+
+    /// <summary>
+    /// The steps waiting for the caller: open requests they can see whose pending step they may decide, oldest first, one page
+    /// at a time. <paramref name="cursor"/> is the <c>nextCursor</c> of the page before (null for the first); a page that ends
+    /// the list has no <c>nextCursor</c>.
+    /// </summary>
+    public async Task<InboxPage> InboxAsync(ICommandContext context, string? cursor, CancellationToken cancellationToken)
     {
+        var after = InboxCursor.Parse(cursor);
         var me = Actors.UserId(context.Actor);
         await using var unit = await units.BeginAsync(context, cancellationToken);
-        var list = new List<RequestSummaryView>();
         if (me is not { } user)
         {
-            return list;
+            return new InboxPage([], null);
         }
 
         // The role and place test runs in SQL (grants of the caller against each request's unit), so a user who holds the role on
         // none of N open requests reads none of them, and every row of a page is an answer: no C# filtering, no skipped page.
-        const int limit = 200;
         var grants = await roles.HeldAsync(unit, user, cancellationToken);
         if (grants.Count == 0)
         {
-            return list;
+            return new InboxPage([], null);
         }
 
-        foreach (var (request, pending) in await store.OpenRequestsAsync(unit, user, grants, null, limit, cancellationToken))
+        // One row more than a page tells whether another page exists, without a count.
+        var rows = await store.OpenRequestsAsync(unit, user, grants, after, InboxPageSize + 1, cancellationToken);
+        var list = new List<RequestSummaryView>();
+        foreach (var (request, pending) in rows.Take(InboxPageSize))
         {
             list.Add(await views.RequestSummaryAsync(unit, request, pending, cancellationToken));
         }
 
-        return list;
+        return new InboxPage(list, rows.Count > InboxPageSize ? InboxCursor.After(rows[InboxPageSize - 1].Request).ToToken() : null);
     }
 
     public async Task<IReadOnlyList<RequestSummaryView>> MineAsync(ICommandContext context, CancellationToken cancellationToken)

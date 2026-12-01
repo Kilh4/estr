@@ -41,6 +41,19 @@ public sealed class ModuleBoundaryTests
         Assert.Empty(FitnessRules.ModulesToHostsOrClients(EstrAssemblies.Nodes));
 
     [Fact]
+    public void FF03_hosts_do_not_reference_other_hosts() =>
+        Assert.Empty(FitnessRules.HostToHost(EstrAssemblies.Nodes));
+
+    [Fact]
+    public void FF03_the_worker_host_is_built_and_is_a_host()
+    {
+        var worker = Assert.Single(EstrAssemblies.Nodes, n => n.Name == "Estr.Worker");
+        Assert.Equal(AssemblyKind.Host, worker.Kind);
+        Assert.DoesNotContain("Estr.Api", worker.References);
+        Assert.DoesNotContain("Estr.ApiClient", worker.References);
+    }
+
+    [Fact]
     public void FF03_building_blocks_do_not_depend_on_modules_hosts_or_clients() =>
         Assert.Empty(FitnessRules.BuildingBlocksOutward(EstrAssemblies.Nodes));
 

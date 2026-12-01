@@ -536,7 +536,7 @@ sd8861d3,assets,document,"سند استلام أصل مبدئي","",A,"document/
 s078d0c6,assets,document,"مستند أستلام أصل","",A,"document/transaction in an in-scope business module",19,0,14,0
 s9604f85,assets,document,"أفتتاح أصل ثابت","",A,"document/transaction in an in-scope business module",35,0,15,11
 s2d357c8,assets,document,"تعديل أفتتاح أصل ثابت","",A,"document/transaction in an in-scope business module",15,0,11,0
-sef03c13,assets,document,"سند استلام وتسليم عهد","",A,"document/transaction in an in-scope business module",23,0,13,1
+sef03c13,assets,document,"سند استلام وتسليم عهد","",A,"document/transaction in an in-scope business module",23,1,13,1
 s34f7daa,assets,document,"سند إهلاك","",A,"document/transaction in an in-scope business module",15,0,11,0
 sd9c4a34,assets,document,"سند إهلاك مجمع","",A,"document/transaction in an in-scope business module",15,0,11,0
 s5a4b728,assets,document,"مستند منع اهلاك اصول","",A,"document/transaction in an in-scope business module",15,0,11,0
@@ -551,7 +551,7 @@ s11ee4cc,assets,document,"سند تخلص جزئي من أصل","",A,"document/t
 s18101dc,assets,document,"سند تخلص مجمع","",A,"document/transaction in an in-scope business module",19,0,13,2
 s53fe569,assets,master,"نوع العهدة","Custody Type",A,"used by legacy logic (server/reference-data.cjs)",11,0,6,1
 s03ac51c,assets,master,"عهدة","Custody",B,"simple master without legacy logic",28,0,10,4
-s8b78b57,assets,document,"شراء عهدة","Custody purchase document",A,"document/transaction in an in-scope business module",21,0,11,4
+s8b78b57,assets,document,"شراء عهدة","Custody purchase document",A,"document/transaction in an in-scope business module",21,1,11,4
 s557a07f,assets,document,"تخلص من العهدة","Custody Disposal",A,"document/transaction in an in-scope business module",22,0,12,1
 sc76eec7,assets,master,"نوع الصيانة","",A,"used by legacy logic (server/reference-data.cjs)",14,0,6,0
 sce02333,assets,master,"نقاط اختبار صيانة","",B,"simple master without legacy logic",13,0,6,0
@@ -922,7 +922,7 @@ s90178b1,assets,master,"مصروفات الاعتماد وتوزيعها","",B,"
 s74601f2,assets,document,"سند تكليف الاعتماد","",A,"document/transaction in an in-scope business module",22,0,14,0
 sf5e7b01,assets,document,"إعادة تقييم الأصول","",A,"document/transaction in an in-scope business module",15,0,11,0
 sa7c143c,assets,master,"النقل بين الشركات","",B,"simple master without legacy logic",12,0,8,0
-s40bc760,assets,document,"تسليم العهد ونقلها","",A,"document/transaction in an in-scope business module",22,0,12,2
+s40bc760,assets,document,"تسليم العهد ونقلها","",A,"document/transaction in an in-scope business module",22,1,12,2
 s922fc73,assets,settings,"توجيهات اقتناء الأصول","",B,"module settings: definition only",11,0,2,4
 s2c2e0b8,assets,settings,"توجيهات العهد وإعتمادات الأصول","",B,"module settings: definition only",7,0,1,5
 scd38f3b,assets,report,"تقارير الأصول الثابتة","",B,"report: definition only",28,0,2,8

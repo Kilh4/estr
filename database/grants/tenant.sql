@@ -40,3 +40,6 @@ GRANT UPDATE (status, resolved_at, resolved_by, resolution) ON exception_items T
 GRANT UPDATE (approved_amount) ON approval_requests TO {{app_role}};
 GRANT UPDATE (approved_amount) ON approval_request_steps TO {{app_role}};
 GRANT SELECT, INSERT ON approval_request_notes TO {{app_role}};
+-- Money at the database (0013): the amount domain and the currency-scale checks the CHECK constraints call as the writer.
+GRANT USAGE ON TYPE money_amount TO {{app_role}};
+GRANT EXECUTE ON FUNCTION currency_scale(char), amount_at_currency_scale(numeric, char) TO {{app_role}};

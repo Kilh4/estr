@@ -187,6 +187,39 @@ public sealed class ApprovalRulesTests
     }
 
     [Fact]
+    public void An_effective_time_is_kept_to_the_microsecond_postgresql_stores_as_clock_now_is()
+    {
+        var now = new DateTimeOffset(2026, 11, 18, 8, 0, 0, TimeSpan.Zero);
+        var sent = new DateTimeOffset(2026, 11, 20, 11, 30, 0, TimeSpan.FromHours(3)).AddTicks(1_234_567);
+        var from = ApprovalRules.EffectiveFrom(sent, now, null);
+        Assert.Equal(0L, from.UtcTicks % 10);
+        Assert.Equal(sent.UtcTicks - 7, from.UtcTicks);
+        Assert.Equal(TimeSpan.Zero, from.Offset);
+
+        // The order test judges the stored instant: less than a microsecond after the version before is the same instant.
+        var previous = ApprovalRules.Microseconds(now.AddDays(3));
+        Assert.Equal("workflow.effective_order", Assert.Throws<DomainException>(() => ApprovalRules.EffectiveFrom(previous.AddTicks(9), now, previous)).Code);
+        Assert.Equal(previous.AddTicks(10), ApprovalRules.EffectiveFrom(previous.AddTicks(19), now, previous));
+    }
+
+    [Fact]
+    public void The_inbox_cursor_round_trips_exactly_and_a_foreign_token_is_refused()
+    {
+        var at = ApprovalRules.Microseconds(new DateTimeOffset(2026, 11, 25, 9, 15, 30, TimeSpan.Zero).AddTicks(1_234_560));
+        var cursor = new Estr.Platform.Workflow.Application.InboxCursor(at, Guid.NewGuid());
+        var token = cursor.ToToken();
+        Assert.Matches("^[A-Za-z0-9_-]+$", token);
+        Assert.Equal(cursor, Estr.Platform.Workflow.Application.InboxCursor.Parse(token));
+        Assert.Null(Estr.Platform.Workflow.Application.InboxCursor.Parse(null));
+        Assert.Null(Estr.Platform.Workflow.Application.InboxCursor.Parse(string.Empty));
+        foreach (var bad in new[] { "x", "!!!", token + "A", Convert.ToBase64String("v2:1:00000000000000000000000000000000"u8.ToArray()), new string('A', 200),
+                                    Convert.ToBase64String("v1:-5:00000000000000000000000000000000"u8.ToArray()).TrimEnd('=') })
+        {
+            Assert.Equal("workflow.cursor_invalid", Assert.Throws<DomainException>(() => Estr.Platform.Workflow.Application.InboxCursor.Parse(bad)).Code);
+        }
+    }
+
+    [Fact]
     public void A_revision_reads_as_a_list_of_changes()
     {
         var after = new[] { Manager with { Name = "مدير الموقع" }, Director with { MinAmount = Sar(25_000m) }, Small with { RoleCode = "auditor" } };

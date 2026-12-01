@@ -1,0 +1,112 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/gl9.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-GL09
+title: "مراجعة الحسابات لا تُوقَّع وفيها ملاحظة مفتوحة، وبعد التوقيع تُغلق ولا تقبل ملاحظة"
+status: new_behaviour
+source:
+  rule: "docs/business-rules/ledger-controls.md#BR-GL09"
+  test: legacy/test/gl9.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-11-25"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/gl9.jsonl
+  test: "BR-GL09 a ledger review is signed only when its notes are resolved, and then it is closed"
+  lines: [185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204]
+  expectations:
+    - { where: "when[6]", line: 201, kind: error }
+    - { where: "when[9]", line: 204, kind: error }
+    - where: "when[4]"
+      line: 199
+      kind: value
+      project: { documents: documents }
+    - where: "when[8]"
+      line: 203
+      kind: value
+      project: { status: status }
+    - where: "when[2]"
+      line: 198
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: admin, decided_by: admin }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+  difference_lines: [197, 198]
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  admin-2: { job: system_administrator, place: "company:C-1", substitute_for: admin }
+given:
+  - account: { code: "1101", name: "الصندوق" }
+  - account: { code: "1102", name: "البنك" }
+  - account: { code: "1107", name: "مصروفات مدفوعة مقدمًا" }
+  - account: { code: "1110", name: "محتجزات لدى العملاء" }
+  - account: { code: "2101", name: "الموردون" }
+  - account: { code: "3101", name: "رأس المال" }
+  - account: { code: "3103", name: "الأرباح المبقاة" }
+  - account: { code: "3104", name: "جاري الشركاء" }
+  - account: { code: "6104", name: "الإيجارات" }
+  - account: { code: "6105", name: "الكهرباء والمياه" }
+  - account: { code: "6117", name: "التأمين" }
+  - approval_route:
+      document_type: journal_entry
+      name: "سند قيد"
+      steps:
+        - name: "سند قيد"
+          jobs: [system_administrator]
+      declared_for: BR-WF03
+when:
+  - as: admin
+    do: ledger.journal_entry.create
+    with:
+      date: "2026-03-05"
+      lines:
+        - { account: "6104", debit: "700.00" }
+        - { account: "1101", credit: "700.00" }
+    save_as: journal_entry_1
+  - as: admin
+    do: ledger.journal_entry.submit
+    with: { document: "$journal_entry_1" }
+  - as: admin
+    do: ledger.journal_entry.approve
+    with: { document: "$journal_entry_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: admin-2
+    do: ledger.journal_entry.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$journal_entry_1" }
+  - as: admin
+    do: ledger.ledger_review.create
+    with: { from: "2026-03-01", to: "2026-03-31", accountant: "محاسب المشاريع" }
+    save_as: review_1
+    expect: { documents: 1 }
+  - as: admin
+    do: ledger.ledger_review.update
+    with: { review: "$review_1", code: JV-1, note: "إيجار بلا عقد مرفق" }
+  - as: admin
+    do: ledger.ledger_review.update
+    with: { review: "$review_1", sign: true }
+    expect_error: { status: 409, reason: open_notes }
+  - as: admin
+    do: ledger.ledger_review.update
+    with: { review: "$review_1", resolve: 0, resolution: "أُرفق العقد" }
+  - as: admin
+    do: ledger.ledger_review.update
+    with: { review: "$review_1", sign: true }
+    expect: { status: signed }
+  - as: admin
+    do: ledger.ledger_review.update
+    with: { review: "$review_1", code: X, note: "ملاحظة متأخرة" }
+    expect_error: { status: 409, reason: review_signed }
+then: []
+difference:
+  legacy_actual:
+    self_decisions:
+      - { line: 198, by: admin, do: ledger.journal_entry.approve, http_status: 200, document_status: approved }
+    submits_without_a_route:
+      - { line: 197, by: admin, http_status: 200, document_status: pending }
+  expected_new:
+    creator_decision: { status: 422, code: workflow.self_approval }
+    substitutes: { admin: admin-2 }
+    declared_routes: [journal_entry]
+  reason: "قرار المالك 2026-11-26 (مُلزِم): BR-WF04 «لا يقرر صاحب الطلب في طلبه، ولا مسؤول النظام» يسري على كل اعتماد، ومنه القيود وأوامر الشراء والاستلام وفواتير المشتريات والمصروف المقدم وإغلاق العهدة. في إستر 5.0 قرر منشئ المستند فيه (self_decisions، السطور 198). في إستر الجديد تُرفض محاولته (workflow.self_approval، من estr_ref.py)، ويقرر بدله معتمد ثانٍ معلَن (substitute_for) بوظيفته ومكانه، فتبقى نتيجة القرار كما سُجّلت | BR-WF03: لا اعتماد بلا مسار. في إستر 5.0 أُرسل المستند بلا مسار فاعتُمد اعتمادًا واحدًا بصلاحية الشاشة (submits_without_a_route)؛ في إستر الجديد تعلن الحالة في given مسارًا بخطوة واحدة بوظيفة من قرر في التسجيل (approval_route، declared_for: BR-WF03)"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

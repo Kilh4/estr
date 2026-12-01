@@ -12,7 +12,7 @@ internal static class EstrAssemblies
             .Select(Path.GetFileNameWithoutExtension)
             .Where(n => n is not null && !n.EndsWith("Tests", StringComparison.Ordinal) && !string.Equals(n, "Estr.Testing", StringComparison.Ordinal) && !string.Equals(n, "Estr.Analyzers", StringComparison.Ordinal))
             .Select(n => Assembly.Load(n!))
-            .Concat([typeof(Program).Assembly])
+            .Concat([Assembly.Load("Estr.Api"), Assembly.Load("Estr.Worker")])
             .DistinctBy(a => a.GetName().Name)
             .OrderBy(a => a.GetName().Name, StringComparer.Ordinal)
             .ToList());

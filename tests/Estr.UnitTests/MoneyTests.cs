@@ -156,4 +156,74 @@ public sealed class MoneyTests
         Assert.True(a.Negate().IsNegative);
         Assert.Equal(1, a.CompareTo(null));
     }
+
+    [Theory]
+    [InlineData("1e5")]
+    [InlineData("1E5")]
+    [InlineData("1.5e-2")]
+    [InlineData(" 1.50")]
+    [InlineData("1.50 ")]
+    [InlineData("\t1.50")]
+    [InlineData("1.50\0")]
+    [InlineData("\0")]
+    [InlineData("")]
+    [InlineData("-")]
+    [InlineData("1.")]
+    [InlineData(".5")]
+    [InlineData("1,500.00")]
+    [InlineData("1 500")]
+    [InlineData("١٥٠٠")]
+    [InlineData("0x10")]
+    [InlineData("--1")]
+    [InlineData("NaN")]
+    [InlineData("Infinity")]
+    public void Parse_refuses_every_non_plain_form_as_money_format_never_a_format_exception(string text)
+    {
+        var ex = Refusal(() => Money.Parse(text, Currency.Sar));
+        Assert.Equal("money.format", ex.Code);
+        Assert.Contains("أرقامًا إنجليزية", ex.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("\0", ex.Message, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("1000000000000000")]
+    [InlineData("-1000000000000000.00")]
+    [InlineData("99999999999999999999999999999999")]
+    [InlineData("79228162514264337593543950336")]
+    public void Parse_refuses_overlong_digits_as_money_range_never_an_overflow_exception(string text) =>
+        Assert.Equal("money.range", Refusal(() => Money.Parse(text, Currency.Sar)).Code);
+
+    [Fact]
+    public void Parse_refuses_text_longer_than_its_limit_before_reading_it() =>
+        Assert.Equal("money.format", Refusal(() => Money.Parse("1." + new string('0', Money.MaxTextLength), Currency.Sar)).Code);
+
+    [Theory]
+    [InlineData("999999999999999.9999", "999999999999999.9999")]
+    [InlineData("000000000000000000001.25", "1.25")]
+    [InlineData("+7", "7")]
+    [InlineData("-0.0001", "-0.0001")]
+    public void Parse_accepts_the_plain_form_up_to_the_limits(string text, string expected) =>
+        Assert.Equal(decimal.Parse(expected, CultureInfo.InvariantCulture), Money.Parse(text, Currency.Sar).Amount);
+
+    [Fact]
+    public void Every_ordering_operator_refuses_a_missing_amount_on_either_side_and_equality_stays_null_safe()
+    {
+        var one = Money.Parse("1.00", Currency.Sar);
+        Money? none = null;
+        Money? missing = null;
+        var cases = new Func<bool>[]
+        {
+            () => one < none, () => one > none, () => one <= none, () => one >= none,
+            () => none < one, () => none > one, () => none <= one, () => none >= one,
+            () => none < missing, () => none >= missing,
+        };
+        foreach (var compare in cases)
+        {
+            Assert.Equal("money.missing", Refusal(() => compare()).Code);
+        }
+
+        Assert.False(one == none);
+        Assert.True(one != none);
+        Assert.Equal(1, one.CompareTo(null));
+    }
 }

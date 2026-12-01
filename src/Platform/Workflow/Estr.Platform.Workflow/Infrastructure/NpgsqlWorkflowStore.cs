@@ -300,7 +300,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         cmd.Parameters.Add(new NpgsqlParameter("by", NpgsqlDbType.Uuid) { Value = actedBy is { } b ? b : DBNull.Value });
         cmd.Parameters.Add(new NpgsqlParameter("at", NpgsqlDbType.TimestampTz) { Value = actedAt is { } a ? Z(a) : DBNull.Value });
         cmd.Parameters.AddWithValue("comment", comment);
-        EnsureWritten(await cmd.ExecuteNonQueryAsync(cancellationToken), approvedAmount);
+        await EnsureWrittenAsync(s, await cmd.ExecuteNonQueryAsync(cancellationToken), StepCurrencySql, requestId, stepNo, approvedAmount, cancellationToken);
     }
 
     public async Task CloseRequestAsync(IUnitOfWork unit, Guid requestId, string status, DateTimeOffset decidedAt, Money? approvedAmount, CancellationToken cancellationToken)
@@ -313,7 +313,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         cmd.Parameters.AddWithValue("id", requestId);
         cmd.Parameters.AddWithValue("status", status);
         cmd.Parameters.AddWithValue("at", Z(decidedAt));
-        EnsureWritten(await cmd.ExecuteNonQueryAsync(cancellationToken), approvedAmount);
+        await EnsureWrittenAsync(s, await cmd.ExecuteNonQueryAsync(cancellationToken), RequestCurrencySql, requestId, null, approvedAmount, cancellationToken);
     }
 
     public async Task SetOpenStatusAsync(IUnitOfWork unit, Guid requestId, string status, CancellationToken cancellationToken)
@@ -323,7 +323,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("id", requestId);
         cmd.Parameters.AddWithValue("status", status);
-        await cmd.ExecuteNonQueryAsync(cancellationToken);
+        await EnsureWrittenAsync(s, await cmd.ExecuteNonQueryAsync(cancellationToken), RequestCurrencySql, requestId, null, null, cancellationToken);
     }
 
     public async Task AddNoteAsync(IUnitOfWork unit, Guid requestId, int stepNo, string kind, Guid actor, DateTimeOffset at, string text, CancellationToken cancellationToken)
@@ -360,7 +360,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
         return list;
     }
 
-    public async Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, Guid actor, IReadOnlyList<RoleGrant> grants, RequestRow? after, int limit, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<(RequestRow Request, PlannedStep Pending)>> OpenRequestsAsync(IUnitOfWork unit, Guid actor, IReadOnlyList<RoleGrant> grants, InboxCursor? after, int limit, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
         await using var cmd = s.Command(
@@ -604,16 +604,54 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
 
     private static Money? ReadNullableMoney(NpgsqlDataReader r, int ordinal, Currency currency) => r.IsDBNull(ordinal) ? null : ReadMoney(r, ordinal, currency);
 
-    /// <summary>The amount as the column holds it (numeric(19,4)): Money already has at most four decimals, so nothing is rounded here.</summary>
-    private static NpgsqlParameter AmountParameter(string name, Money? value) => new(name, NpgsqlDbType.Numeric) { Value = value is null ? DBNull.Value : value.Amount };
+    private const string StepCurrencySql = "SELECT currency FROM approval_request_steps WHERE tenant_id = @t AND request_id = @r AND step_no = @no";
 
-    /// <summary>An approved amount is written only into a row of its own currency; a row of another currency is refused, not overwritten.</summary>
-    private static void EnsureWritten(int rows, Money? approvedAmount)
+    private const string RequestCurrencySql = "SELECT currency FROM approval_requests WHERE tenant_id = @t AND id = @r";
+
+    /// <summary>
+    /// The amount as the column holds it (money_amount, 0013): at most the decimals of its currency, never rounded here. An amount
+    /// with more decimals than its currency is refused before the database sees it (the CHECK of 0013 is the wall behind this).
+    /// </summary>
+    private static NpgsqlParameter AmountParameter(string name, Money? value) =>
+        value is null || value.IsAtCurrencyPrecision
+            ? new(name, NpgsqlDbType.Numeric) { Value = value is null ? DBNull.Value : value.Amount }
+            : throw new DomainException("money.not_rounded", $"المبلغ {value} فيه خانات أكثر من عملته {value.Currency.Code}، فلا يُحفظ. قرّبه بسياسة التقريب ثم أعد المحاولة.");
+
+    /// <summary>
+    /// An update of a request or a step writes exactly one row. When it does not, the reason is told apart, never guessed:
+    /// the row is missing (an engine fault: the caller read it under lock, so this is not a user's mistake), or an approved
+    /// amount was in another currency than the row (refused, not overwritten). An update that approves nothing (no amount)
+    /// has no currency filter, so for it zero rows can only mean the row is missing.
+    /// </summary>
+    private static async Task EnsureWrittenAsync(INpgsqlTransactionScope s, int rows, string currencySql, Guid requestId, int? stepNo, Money? approvedAmount, CancellationToken cancellationToken)
     {
-        if (approvedAmount is not null && rows != 1)
+        if (rows == 1)
         {
-            throw new DomainException("money.currency_mismatch", $"المبلغ المعتمد بعملة {approvedAmount.Currency.Code} والطلب بعملة أخرى. لا يُحفظ مبلغ بعملة غير عملة الطلب.");
+            return;
         }
+
+        var what = stepNo is { } no ? $"approval step {requestId}/{no}" : $"approval request {requestId}";
+        var currency = await RowCurrencyAsync(s, currencySql, requestId, stepNo, cancellationToken)
+            ?? throw new InvalidOperationException($"{what} does not exist in tenant {s.Tenant.Id}; nothing was written.");
+        if (approvedAmount is not null && !string.Equals(currency, approvedAmount.Currency.Code, StringComparison.Ordinal))
+        {
+            throw new DomainException("money.currency_mismatch", $"المبلغ المعتمد بعملة {approvedAmount.Currency.Code} والطلب بعملة {currency}. لا يُحفظ مبلغ بعملة غير عملة الطلب؛ أعد إدخاله بعملة الطلب.");
+        }
+
+        throw new InvalidOperationException($"{what} exists in {currency}, yet the update wrote {rows} rows.");
+    }
+
+    private static async Task<string?> RowCurrencyAsync(INpgsqlTransactionScope s, string sql, Guid requestId, int? stepNo, CancellationToken cancellationToken)
+    {
+        await using var cmd = s.Command(sql);
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("r", requestId);
+        if (stepNo is { } no)
+        {
+            cmd.Parameters.AddWithValue("no", no);
+        }
+
+        return await cmd.ExecuteScalarAsync(cancellationToken) is string c ? c.Trim() : null;
     }
 
     /// <summary>Npgsql writes a timestamptz only from an offset-0 value, and every instant is stored as UTC: normalise at the edge, whatever offset the caller sent.</summary>

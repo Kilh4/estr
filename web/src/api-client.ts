@@ -60,7 +60,18 @@ export class WorkflowClient {
     localStorage.removeItem(sessionKey);
   }
 
-  inbox() { return this.request<{requests: Summary[]}>('/v1/workflow/inbox'); }
+  /** The whole inbox: every keyset page, followed through nextCursor until the server returns none. */
+  async inbox(): Promise<{requests: Summary[]}> {
+    const requests: Summary[] = [];
+    let cursor: string | null = null;
+    do {
+      const path: string = '/v1/workflow/inbox' + (cursor === null ? '' : '?cursor=' + encodeURIComponent(cursor));
+      const page: {requests: Summary[]; nextCursor?: string | null} = await this.request<{requests: Summary[]; nextCursor?: string | null}>(path);
+      requests.push(...page.requests);
+      cursor = page.nextCursor ?? null;
+    } while (cursor !== null);
+    return {requests};
+  }
   detail(id: string) { return this.request<Detail>('/v1/workflow/requests/' + encodeURIComponent(id)); }
   screen() { return this.request<ScreenDefinition>('/v1/screens/workflow.decision'); }
 

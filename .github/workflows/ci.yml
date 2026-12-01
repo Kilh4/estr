@@ -26,8 +26,11 @@ jobs:
         run: dotnet test --no-build --project tests/Estr.ArchitectureTests
       - name: Integration tests (real PostgreSQL 18 in a Testcontainers container)
         run: dotnet test --no-build --project tests/Estr.IntegrationTests --output Detailed
-      - name: Golden cases (expected to fail until their slices are built)
-        run: dotnet test --no-build --project tests/Estr.GoldenTests
+      - name: Golden coverage and case schema (blocking)
+        # Every rule in scope has a case file, every case file is valid against golden/schema/case.schema.json, scope = recorded index.
+        run: dotnet test --no-build --project tests/Estr.GoldenTests --output Detailed -- --filter-class Estr.GoldenTests.GoldenCoverageTests
+      - name: Golden cases against the system (expected to fail until their slices are built)
+        run: dotnet test --no-build --project tests/Estr.GoldenTests -- --filter-class Estr.GoldenTests.GoldenSuite
         continue-on-error: true
 
   windows:
@@ -90,9 +93,42 @@ jobs:
           python tools/screens/verify.py
           python tools/screens/verify_legacy.py
           python tools/reference-calcs/verify_cases.py
+      - name: Golden cases are what the generators write from the recordings (no hand-typed value)
+        run: |
+          node --test tools/golden-extractor/*.test.cjs
+          node tools/golden-extractor/scope-sync.cjs --check
+          node tools/golden-extractor/emit-cases.cjs --check
+          node tools/golden-extractor/emit-docs.cjs --check
+          python tools/reference-calcs/gen_mny05.py --check
       - name: No secret in the recorded legacy traces
         run: |
-          node --test tools/golden-extractor/redact.test.cjs
           node tools/golden-extractor/scrub.cjs golden/_recorded --check
           python tools/secrets/test_scan_recorded.py
           python tools/secrets/scan_recorded.py golden/_recorded
+
+  compose:
+    name: compose (images, full stack smoke on Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # Owner rule: the deployment is the full Docker Compose stack (API, Worker, Migrator, PostgreSQL). This job builds the three images and runs
+    # deploy/smoke.sh: secrets are files (absent from compose config and docker inspect), no secret in the build context or the images,
+    # roles without superuser (estr_owner / estr_migrator / estr_app), sign in, ping, outbox delivered by the worker container, audit
+    # integrity with a signed anchor, worker health of both loops, restart, tear down.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }   # make-secrets.sh makes the audit anchor key and the SCRAM verifier with the Migrator
+      - name: Secrets as files (0700 folder, 0640 files owned by the container groups 999/1654) and no secret in the repository
+        run: |
+          bash deploy/compose/make-secrets.sh
+          docker compose -f deploy/compose/compose.yaml config -q
+          ! git ls-files deploy | grep -E '(^|/)\.env$|secrets/|\.password$|\.scram$|\.pem$' || { echo "a secret file is tracked"; exit 1; }
+      - name: Build context keeps planted decoy secrets out
+        run: bash deploy/check-build-context.sh context
+      - name: Build the images and run the smoke test
+        run: bash deploy/smoke.sh
+      - name: Image sizes, digests and users
+        if: always()
+        run: |
+          docker image ls 'estr/*'
+          for i in api worker migrator; do docker image inspect "estr/$i:local" --format "$i: user={{.Config.User}} id={{.Id}}" || true; done

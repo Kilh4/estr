@@ -463,6 +463,19 @@ public sealed class FitnessRulesSelfTests
         Assert.Contains("Estr.Contracts.Abstractions.IUnitOfWork", FitnessRules.KernelPurityViolations(abstractions));
     }
 
+    [Fact]
+    public void FF03_host_to_host_rule_fires_when_the_worker_references_the_api()
+    {
+        var graph = new List<AssemblyNode>
+        {
+            new("Estr.Worker", ["Estr.Api", "Estr.Persistence"]),
+            new("Estr.Api", ["Estr.Persistence"]),
+            new("Estr.Persistence", []),
+        };
+        Assert.Equal(["Estr.Worker -> Estr.Api"], FitnessRules.HostToHost(graph));
+        Assert.Empty(FitnessRules.HostToHost(SoundGraph()));
+    }
+
     // ---- the registry (one line classifies a new assembly) ----
 
     [Theory]

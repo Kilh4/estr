@@ -49,9 +49,24 @@ if (outDir) {
     return exported;
   };
 
+  // Who made the call. The tests keep one client per user; a client is told apart by the session cookie (or bearer token) it sends.
+  // Only the login name is written, never the cookie or the token: the map lives in memory and is discarded with the process.
+  const sessionOwner = new Map();
+  const headerOf = (init, name) => {
+    const h = init.headers || {};
+    const key = Object.keys(h).find(k => k.toLowerCase() === name);
+    return key ? String(h[key]) : '';
+  };
+  const callerOf = init => {
+    const cookie = headerOf(init, 'cookie');
+    if (cookie) return sessionOwner.get(cookie) || 'unknown-session';
+    return headerOf(init, 'authorization') ? 'bearer-token' : 'anonymous';
+  };
+
   const original = globalThis.fetch;
   globalThis.fetch = async function (input, init = {}) {
     const url = typeof input === 'string' ? input : input.url;
+    const actor = callerOf(init);
     const response = await original(input, init);
     try {
       const u = new URL(url);
@@ -64,7 +79,10 @@ if (outDir) {
       let request = init.body;
       if (typeof request === 'string') { try { request = JSON.parse(request); } catch { /* keep text */ } }
       else if (request !== undefined) request = { $nonJson: true };
-      write({ seq: ++seq, test: redactString(current), method: (init.method || 'GET').toUpperCase(), path: redactPath(u.pathname + u.search), request: redactValue(request), status: response.status, response: redactValue(body) });
+      const setCookie = response.headers.get('set-cookie');
+      const isLogin = u.pathname === '/api/login' && request && typeof request === 'object' && typeof request.username === 'string';
+      if (isLogin && setCookie && response.status === 200) sessionOwner.set(setCookie.split(';')[0], request.username);
+      write({ seq: ++seq, test: redactString(current), actor: redactString(isLogin ? request.username : actor), method: (init.method || 'GET').toUpperCase(), path: redactPath(u.pathname + u.search), request: redactValue(request), status: response.status, response: redactValue(body) });
     } catch (e) {
       write({ seq: ++seq, test: current, error: redactString(String(e)) });
     }

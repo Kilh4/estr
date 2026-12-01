@@ -30,8 +30,12 @@ public static class WorkflowEndpoints
         read.MapGet("/routes/{id:guid}", async (HttpContext http, Guid id, WorkflowQueries queries, CancellationToken cancellationToken) =>
             Results.Ok(await queries.RouteAsync(http.CommandContext(), id, cancellationToken)));
 
-        read.MapGet("/inbox", async (HttpContext http, WorkflowQueries queries, CancellationToken cancellationToken) =>
-            Results.Ok(new { requests = await queries.InboxAsync(http.CommandContext(), cancellationToken) }));
+        // Keyset pages of WorkflowQueries.InboxPageSize, oldest first; pass nextCursor back as ?cursor= for the next page.
+        read.MapGet("/inbox", async (HttpContext http, string? cursor, WorkflowQueries queries, CancellationToken cancellationToken) =>
+        {
+            var page = await queries.InboxAsync(http.CommandContext(), cursor, cancellationToken);
+            return Results.Ok(new { requests = page.Requests, nextCursor = page.NextCursor });
+        });
 
         read.MapGet("/requests/mine", async (HttpContext http, WorkflowQueries queries, CancellationToken cancellationToken) =>
             Results.Ok(new { requests = await queries.MineAsync(http.CommandContext(), cancellationToken) }));

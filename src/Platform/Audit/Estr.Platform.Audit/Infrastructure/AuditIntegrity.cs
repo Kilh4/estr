@@ -5,6 +5,7 @@ using Estr.Kernel;
 using Estr.Persistence;
 using Estr.Platform.Audit.Application;
 using Estr.Platform.Audit.Contracts;
+using Npgsql;
 
 namespace Estr.Platform.Audit.Infrastructure;
 
@@ -28,8 +29,12 @@ public sealed record IntegrityReport(
 /// database, and, for the daily run, anchor the current head only when everything agreed. Each run is recorded in
 /// integrity_runs and in the audit log itself.
 /// </summary>
-public sealed class AuditIntegrity(IUnitOfWorkFactory units, TenantDirectory tenants, IAuditStore store, IAccessGuard access, AuditIntegrityOptions options, TimeProvider clock)
+public sealed class AuditIntegrity(
+    IUnitOfWorkFactory units, TenantDirectory tenants, IAuditStore store, IAccessGuard access, AuditIntegrityOptions options, TimeProvider clock, AuditRunLock runLock)
 {
+    /// <summary>The refusal code when another process (a second worker, or the API and the worker) is running the check of this tenant now.</summary>
+    public const string BusyCode = "audit.integrity.busy";
+
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     /// <summary>A person's check: needs «audit.integrity.verify» over the company. Never writes an anchor.</summary>
@@ -54,6 +59,14 @@ public sealed class AuditIntegrity(IUnitOfWorkFactory units, TenantDirectory ten
     {
         var tenant = await tenants.FindByIdAsync(context.Tenant, cancellationToken)
             ?? throw new InvalidOperationException($"Unknown tenant {context.Tenant}.");
+        // One run per tenant at a time across every process: two runs could both see the head unanchored and write two anchors.
+        await using var held = await runLock.TryAcquireAsync(tenant, cancellationToken)
+            ?? throw new DomainException(BusyCode, "فحص سلامة سجل التدقيق لهذه المنشأة يعمل الآن في عملية أخرى. انتظر دقيقة ثم أعد الفحص، أو راجع نتيجته في قائمة الفحوص.");
+        return await RunLockedAsync(context, tenant, anchor, demand, cancellationToken);
+    }
+
+    private async Task<IntegrityReport> RunLockedAsync(ICommandContext context, TenantInfo tenant, bool anchor, bool demand, CancellationToken cancellationToken)
+    {
         var findings = new List<VerifyFinding>();
         List<AuditLine> lines;
         AuditHead? head;
@@ -130,6 +143,59 @@ public sealed class AuditIntegrity(IUnitOfWorkFactory units, TenantDirectory ten
         {
             findings.Add(new VerifyFinding("anchor", "key", $"the anchor key file cannot be read: {ex.GetType().Name}"));
             return null;
+        }
+    }
+}
+
+/// <summary>
+/// A PostgreSQL session advisory lock per tenant around an integrity run, so that two workers, or the API and the worker, never run the
+/// check of one tenant at the same time (two-int key space: class "AUDI", object hashtext(tenant id); never collides with the bigint locks).
+/// The lock lives on its own pooled connection for the run and is released explicitly (and by the server if the process dies).
+/// </summary>
+public sealed class AuditRunLock(NpgsqlDataSource dataSource)
+{
+    public const int LockClass = 0x41554449; // "AUDI"
+
+    /// <summary>The held lock, or null when another session holds it.</summary>
+    public async Task<IAsyncDisposable?> TryAcquireAsync(TenantInfo tenant, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(tenant);
+        var connection = await dataSource.OpenConnectionAsync(cancellationToken);
+        try
+        {
+            await using var cmd = new NpgsqlCommand("SELECT pg_try_advisory_lock(@c, hashtext(@t))", connection);
+            cmd.Parameters.AddWithValue("c", LockClass);
+            cmd.Parameters.AddWithValue("t", tenant.Id.ToString());
+            if (await cmd.ExecuteScalarAsync(cancellationToken) is true)
+            {
+                return new Held(connection, tenant.Id.ToString());
+            }
+        }
+        catch
+        {
+            await connection.DisposeAsync();
+            throw;
+        }
+
+        await connection.DisposeAsync();
+        return null;
+    }
+
+    private sealed class Held(NpgsqlConnection connection, string tenant) : IAsyncDisposable
+    {
+        public async ValueTask DisposeAsync()
+        {
+            try
+            {
+                await using var cmd = new NpgsqlCommand("SELECT pg_advisory_unlock(@c, hashtext(@t))", connection);
+                cmd.Parameters.AddWithValue("c", LockClass);
+                cmd.Parameters.AddWithValue("t", tenant);
+                await cmd.ExecuteNonQueryAsync(CancellationToken.None);
+            }
+            finally
+            {
+                await connection.DisposeAsync();
+            }
         }
     }
 }

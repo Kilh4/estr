@@ -1,62 +1,106 @@
 {
  "legacyVersion": "5.0.0",
- "node": "v22.23.4",
+ "node": "v26.13.0",
+ "recordedAt": "2026-11-26",
  "files": [
   {
    "file": "accounts5.test.cjs",
    "exit": 0,
    "pass": 4,
    "fail": 0,
-   "seconds": 2
+   "seconds": 3,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-11-25"
   },
   {
    "file": "approvals5.test.cjs",
    "exit": 0,
    "pass": 7,
    "fail": 0,
-   "seconds": 4
+   "seconds": 6,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-11-25"
+  },
+  {
+   "file": "bank5.test.cjs",
+   "exit": 0,
+   "pass": 4,
+   "fail": 0,
+   "seconds": 4,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-11-26"
+  },
+  {
+   "file": "bankops8.test.cjs",
+   "exit": 0,
+   "pass": 6,
+   "fail": 0,
+   "seconds": 6,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-11-26"
   },
   {
    "file": "books.test.cjs",
    "exit": 0,
    "pass": 8,
    "fail": 0,
-   "seconds": 0
+   "seconds": 0,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-11-25"
   },
   {
    "file": "close5.test.cjs",
    "exit": 0,
    "pass": 3,
    "fail": 0,
-   "seconds": 2
+   "seconds": 2,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-11-25"
   },
   {
    "file": "costs4.test.cjs",
    "exit": 0,
    "pass": 2,
    "fail": 0,
-   "seconds": 1
+   "seconds": 1,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-11-25"
   },
   {
    "file": "flow3.test.cjs",
    "exit": 0,
    "pass": 3,
    "fail": 0,
-   "seconds": 2
+   "seconds": 2,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-11-25"
   },
   {
    "file": "gl9.test.cjs",
    "exit": 0,
    "pass": 10,
    "fail": 0,
-   "seconds": 3
+   "seconds": 4,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-11-25"
   },
   {
    "file": "matching5.test.cjs",
    "exit": 0,
    "pass": 3,
    "fail": 0,
-   "seconds": 2
+   "seconds": 2,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-11-25"
+  },
+  {
+   "file": "retention5.test.cjs",
+   "exit": 0,
+   "pass": 6,
+   "fail": 0,
+   "seconds": 4,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-11-26"
   }
  ],
  "rules": [
@@ -65,6 +109,7 @@
    "legacyTests": [
     "control5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -74,6 +119,7 @@
    "legacyTests": [
     "control5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -83,6 +129,7 @@
    "legacyTests": [
     "control5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -92,6 +139,7 @@
    "legacyTests": [
     "control5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -101,6 +149,7 @@
    "legacyTests": [
     "control5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -108,6 +157,9 @@
   {
    "id": "BR-F06",
    "legacyTests": [
+    "costs4"
+   ],
+   "recordedTests": [
     "costs4"
    ],
    "recorded": true,
@@ -119,6 +171,9 @@
    "legacyTests": [
     "costs4"
    ],
+   "recordedTests": [
+    "costs4"
+   ],
    "recorded": true,
    "testsNamingTheRule": [],
    "calls": 0
@@ -128,6 +183,7 @@
    "legacyTests": [
     "control5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -137,6 +193,7 @@
    "legacyTests": [
     "control5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -146,6 +203,7 @@
    "legacyTests": [
     "control5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -155,6 +213,7 @@
    "legacyTests": [
     "control5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -164,6 +223,7 @@
    "legacyTests": [
     "control5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -171,6 +231,9 @@
   {
    "id": "BR-P01",
    "legacyTests": [
+    "approvals5"
+   ],
+   "recordedTests": [
     "approvals5"
    ],
    "recorded": true,
@@ -184,6 +247,9 @@
    "legacyTests": [
     "approvals5"
    ],
+   "recordedTests": [
+    "approvals5"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "approvals5: BR-P01/P02 a chain opens the steps that cover the amount, in order, and the last approval posts"
@@ -193,6 +259,9 @@
   {
    "id": "BR-P03",
    "legacyTests": [
+    "approvals5"
+   ],
+   "recordedTests": [
     "approvals5"
    ],
    "recorded": true,
@@ -206,6 +275,9 @@
    "legacyTests": [
     "approvals5"
    ],
+   "recordedTests": [
+    "approvals5"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "approvals5: BR-P04 one person does not approve two steps of the same document"
@@ -215,6 +287,9 @@
   {
    "id": "BR-P05",
    "legacyTests": [
+    "approvals5"
+   ],
+   "recordedTests": [
     "approvals5"
    ],
    "recorded": true,
@@ -228,6 +303,9 @@
    "legacyTests": [
     "approvals5"
    ],
+   "recordedTests": [
+    "approvals5"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "approvals5: BR-P06 with the policy on, nobody approves a document they created"
@@ -237,6 +315,9 @@
   {
    "id": "BR-P07",
    "legacyTests": [
+    "approvals5"
+   ],
+   "recordedTests": [
     "approvals5"
    ],
    "recorded": true,
@@ -250,6 +331,9 @@
    "legacyTests": [
     "approvals5"
    ],
+   "recordedTests": [
+    "approvals5"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "approvals5: BR-P08 a route edited mid-chain does not change the chain in progress; routes are validated"
@@ -259,6 +343,7 @@
   {
    "id": "BR-R01",
    "legacyTests": [],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -268,6 +353,7 @@
    "legacyTests": [
     "ageing5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -277,6 +363,7 @@
    "legacyTests": [
     "equipment5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -286,6 +373,7 @@
    "legacyTests": [
     "equipment5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -295,6 +383,7 @@
    "legacyTests": [
     "equipment5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -304,6 +393,7 @@
    "legacyTests": [
     "equipment5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -311,6 +401,7 @@
   {
    "id": "BR-S01",
    "legacyTests": [],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -318,6 +409,9 @@
   {
    "id": "BR-AC01",
    "legacyTests": [
+    "accounts5"
+   ],
+   "recordedTests": [
     "accounts5"
    ],
    "recorded": true,
@@ -331,6 +425,9 @@
    "legacyTests": [
     "accounts5"
    ],
+   "recordedTests": [
+    "accounts5"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "accounts5: BR-AC01/AC02 income statement and balance sheet come from the ledger, rolled up by the chart"
@@ -340,6 +437,9 @@
   {
    "id": "BR-AC03",
    "legacyTests": [
+    "accounts5"
+   ],
+   "recordedTests": [
     "accounts5"
    ],
    "recorded": true,
@@ -353,6 +453,9 @@
    "legacyTests": [
     "accounts5"
    ],
+   "recordedTests": [
+    "accounts5"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "accounts5: BR-AC04 the year-end entry closes revenue and expenses to retained earnings once, and the year keeps its result"
@@ -362,6 +465,9 @@
   {
    "id": "BR-AC05",
    "legacyTests": [
+    "accounts5"
+   ],
+   "recordedTests": [
     "accounts5"
    ],
    "recorded": true,
@@ -375,58 +481,91 @@
    "legacyTests": [
     "retention5"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "retention5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "retention5: BR-RT01 a certificate is valued once at approval: cumulative, previous, period, retention, recovery, net"
+   ],
+   "calls": 31
   },
   {
    "id": "BR-RT02",
    "legacyTests": [
     "retention5"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "retention5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "retention5: BR-RT02 release in part with a reason; never above the balance; the ledger follows"
+   ],
+   "calls": 29
   },
   {
    "id": "BR-RT03",
    "legacyTests": [
     "retention5"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "retention5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "retention5: BR-RT03 supplier invoice: 6,000 accepted with 5% retention → payable 5,700 and retention payable 300"
+   ],
+   "calls": 27
   },
   {
    "id": "BR-RT04",
    "legacyTests": [
     "retention5"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "retention5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "retention5: BR-RT04 nothing is guessed: no terms → no retention with the reason; a missing account → needs mapping, then posted once mapped"
+   ],
+   "calls": 31
   },
   {
    "id": "BR-RT05",
    "legacyTests": [
     "retention5"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "retention5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "retention5: BR-RT05 cancelling a valued certificate reverses it; not while part of its retention was released"
+   ],
+   "calls": 30
   },
   {
    "id": "BR-RT06",
    "legacyTests": [
     "retention5"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "retention5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "retention5: BR-RT06 no reclassification of a document that never reached the ledger"
+   ],
+   "calls": 26
   },
   {
    "id": "BR-M01",
    "legacyTests": [
+    "matching5"
+   ],
+   "recordedTests": [
     "matching5"
    ],
    "recorded": true,
@@ -440,6 +579,9 @@
    "legacyTests": [
     "matching5"
    ],
+   "recordedTests": [
+    "matching5"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "matching5: BR-M02 price: above the order beyond the tolerance is held with the line and both prices; within passes"
@@ -449,6 +591,9 @@
   {
    "id": "BR-M03",
    "legacyTests": [
+    "matching5"
+   ],
+   "recordedTests": [
     "matching5"
    ],
    "recorded": true,
@@ -462,6 +607,9 @@
    "legacyTests": [
     "close5"
    ],
+   "recordedTests": [
+    "close5"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "close5: BR-CL01/CL02 a pending document blocks; the preparer does not close; a second person closes and the month is locked"
@@ -473,6 +621,9 @@
    "legacyTests": [
     "close5"
    ],
+   "recordedTests": [
+    "close5"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "close5: BR-CL01/CL02 a pending document blocks; the preparer does not close; a second person closes and the month is locked"
@@ -482,6 +633,9 @@
   {
    "id": "BR-CL03",
    "legacyTests": [
+    "close5"
+   ],
+   "recordedTests": [
     "close5"
    ],
    "recorded": true,
@@ -496,6 +650,10 @@
     "close5",
     "retention5"
    ],
+   "recordedTests": [
+    "close5",
+    "retention5"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "close5: BR-CL04 parties and retention reconcile to the ledger; a blocking difference is accepted only with a reason"
@@ -507,6 +665,7 @@
    "legacyTests": [
     "cashflow5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -516,6 +675,7 @@
    "legacyTests": [
     "cashflow5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -525,36 +685,64 @@
    "legacyTests": [
     "bank5"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "bank5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "bank5: BR-BK01/BK02 import, certain matches only, and the reconciliation in the standard format"
+   ],
+   "calls": 25,
+   "duplicateId": true,
+   "legacyRule": "الكشف يُستورد لحساب بنكي تفصيلي (لا رئيسي) بملف CSV (التاريخ، البيان، المرجع، المبلغ بإشارته) أو بسطور: الختامي = الافتتاحي + مجموع السطور وإلا يُرفض، والافتتاحي = ختامي الكشف السابق لنفس الحساب، والسطر المستورد سابقًا يُتخطى. محتوى الكشف نص يُخزَّن ولا يُنفَّذ."
   },
   {
    "id": "BR-BK02",
    "legacyTests": [
     "bank5"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "bank5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "bank5: BR-BK01/BK02 import, certain matches only, and the reconciliation in the standard format"
+   ],
+   "calls": 25,
+   "duplicateId": true,
+   "legacyRule": "المطابقة الآلية عند اليقين فقط: المرجع = رقم المستند بمرشح واحد، أو المبلغ نفسه خلال ±3 أيام وفريد من الطرفين. التقرير بالصيغة المعيارية مع عمر البنود (0–30/31–60/61–90/90+). مثال نوفمبر: البنك 106,955 − دفعات لم تُصرف 3,500 = 103,455؛ الأستاذ 103,500 − رسوم 45 = 103,455؛ الفرق 0.00."
   },
   {
    "id": "BR-BK03",
    "legacyTests": [
     "bank5"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "bank5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "bank5: BR-BK03 two equal candidates are never guessed; manual matches need equal sums"
+   ],
+   "calls": 32,
+   "duplicateId": true,
+   "legacyRule": "مرشحان متساويان لا يُختار بينهما آليًا. المطابقة اليدوية بمجموعين متساويين، وكل سطر يُطابَق مرة، ولا تُفك مطابقة داخل تسوية نهائية."
   },
   {
    "id": "BR-BK04",
    "legacyTests": [
     "bank5"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "bank5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "bank5: BR-BK04/BK05 the fee is booked and matched; finalised only at zero difference; the close checks it"
+   ],
+   "calls": 33,
+   "duplicateId": true,
+   "legacyRule": "سطر في البنك فقط (رسوم، فوائد) يُقيَّد بقيد تسوية يُرحَّل عبر خط المستندات ويُطابَق به — لمن يعتمد في الحسابات أو البنوك فقط."
   },
   {
    "id": "BR-BK05",
@@ -562,15 +750,25 @@
     "bank5",
     "close5"
    ],
+   "recordedTests": [
+    "bank5",
+    "close5"
+   ],
    "recorded": true,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "testsNamingTheRule": [
+    "bank5: BR-BK04/BK05 the fee is booked and matched; finalised only at zero difference; the close checks it",
+    "bank5: BR-BK05 an unexplained difference is never finalised"
+   ],
+   "calls": 46,
+   "duplicateId": true,
+   "legacyRule": "تُعتمد التسوية فقط حين الفرق غير المفسَّر صفر (`unexplained_difference`). فحص «التسوية البنكية» في الإقفال: حساب له كشف دون تسوية نهائية في آخر الشهر يمنع؛ حساب نقدية بحركة بلا كشف تنبيه."
   },
   {
    "id": "BR-DP01",
    "legacyTests": [
     "depreciation5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -580,6 +778,7 @@
    "legacyTests": [
     "depreciation5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -589,6 +788,7 @@
    "legacyTests": [
     "depreciation5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -598,6 +798,7 @@
    "legacyTests": [
     "depreciation5"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -605,6 +806,7 @@
   {
    "id": "BR-A01",
    "legacyTests": [],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -612,6 +814,7 @@
   {
    "id": "BR-A02",
    "legacyTests": [],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -619,6 +822,7 @@
   {
    "id": "BR-L01",
    "legacyTests": [],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -626,6 +830,7 @@
   {
    "id": "BR-L02",
    "legacyTests": [],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -633,6 +838,7 @@
   {
    "id": "BR-H01",
    "legacyTests": [],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -642,6 +848,7 @@
    "legacyTests": [
     "site6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -651,6 +858,7 @@
    "legacyTests": [
     "site6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -660,6 +868,7 @@
    "legacyTests": [
     "site6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -669,6 +878,7 @@
    "legacyTests": [
     "site6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -678,6 +888,7 @@
    "legacyTests": [
     "site6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -688,6 +899,7 @@
     "fleet6",
     "site6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -697,6 +909,7 @@
    "legacyTests": [
     "site6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -706,6 +919,7 @@
    "legacyTests": [
     "site6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -715,6 +929,7 @@
    "legacyTests": [
     "site6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -724,6 +939,7 @@
    "legacyTests": [
     "site6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -733,6 +949,7 @@
    "legacyTests": [
     "fleet6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -742,6 +959,7 @@
    "legacyTests": [
     "fleet6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -751,6 +969,7 @@
    "legacyTests": [
     "fleet6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -760,6 +979,7 @@
    "legacyTests": [
     "fleet6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -769,6 +989,7 @@
    "legacyTests": [
     "fleet6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -778,6 +999,7 @@
    "legacyTests": [
     "fleet6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -787,6 +1009,7 @@
    "legacyTests": [
     "fleet6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -796,6 +1019,7 @@
    "legacyTests": [
     "fleet6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -805,6 +1029,7 @@
    "legacyTests": [
     "treasury6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -814,6 +1039,7 @@
    "legacyTests": [
     "treasury6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -823,6 +1049,7 @@
    "legacyTests": [
     "treasury6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -832,6 +1059,7 @@
    "legacyTests": [
     "treasury6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -841,6 +1069,7 @@
    "legacyTests": [
     "treasury6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -850,6 +1079,7 @@
    "legacyTests": [
     "treasury6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -859,6 +1089,7 @@
    "legacyTests": [
     "treasury6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -868,6 +1099,7 @@
    "legacyTests": [
     "treasury6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -877,6 +1109,7 @@
    "legacyTests": [
     "treasury6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -886,6 +1119,7 @@
    "legacyTests": [
     "treasury6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -895,6 +1129,7 @@
    "legacyTests": [
     "treasury6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -904,6 +1139,7 @@
    "legacyTests": [
     "insights6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -913,6 +1149,7 @@
    "legacyTests": [
     "insights6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -922,6 +1159,7 @@
    "legacyTests": [
     "insights6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -931,6 +1169,7 @@
    "legacyTests": [
     "insights6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -940,6 +1179,7 @@
    "legacyTests": [
     "insights6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -949,6 +1189,7 @@
    "legacyTests": [
     "insights6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -958,6 +1199,7 @@
    "legacyTests": [
     "insights6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -967,6 +1209,7 @@
    "legacyTests": [
     "insights6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -976,6 +1219,7 @@
    "legacyTests": [
     "insights6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -985,6 +1229,7 @@
    "legacyTests": [
     "fi6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -994,6 +1239,7 @@
    "legacyTests": [
     "fi6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1003,6 +1249,7 @@
    "legacyTests": [
     "fi6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1012,6 +1259,7 @@
    "legacyTests": [
     "fi6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1021,6 +1269,7 @@
    "legacyTests": [
     "fi6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1030,6 +1279,7 @@
    "legacyTests": [
     "fi6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1039,6 +1289,7 @@
    "legacyTests": [
     "fi6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1048,6 +1299,7 @@
    "legacyTests": [
     "control6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1057,6 +1309,7 @@
    "legacyTests": [
     "control6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1066,6 +1319,7 @@
    "legacyTests": [
     "control6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1075,6 +1329,7 @@
    "legacyTests": [
     "control6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1084,6 +1339,7 @@
    "legacyTests": [
     "control6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1093,6 +1349,7 @@
    "legacyTests": [
     "control6"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1102,6 +1359,7 @@
    "legacyTests": [
     "contracting7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1111,6 +1369,7 @@
    "legacyTests": [
     "contracting7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1120,6 +1379,7 @@
    "legacyTests": [
     "contracting7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1129,6 +1389,7 @@
    "legacyTests": [
     "contracting7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1138,6 +1399,7 @@
    "legacyTests": [
     "contracting7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1147,6 +1409,7 @@
    "legacyTests": [
     "contracting7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1156,6 +1419,7 @@
    "legacyTests": [
     "contracting7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1165,6 +1429,7 @@
    "legacyTests": [
     "contracting7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1174,6 +1439,7 @@
    "legacyTests": [
     "contracting7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1183,6 +1449,7 @@
    "legacyTests": [
     "contracting7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1192,6 +1459,7 @@
    "legacyTests": [
     "contracting7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1201,6 +1469,7 @@
    "legacyTests": [
     "money7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1210,6 +1479,7 @@
    "legacyTests": [
     "money7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1219,6 +1489,7 @@
    "legacyTests": [
     "money7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1228,6 +1499,7 @@
    "legacyTests": [
     "money7"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1237,58 +1509,101 @@
    "legacyTests": [
     "bankops8"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "bankops8"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "bankops8: BR-BK01 an incoming cheque lives its life: received, deposited, bounced back on the customer, deposited again, collected"
+   ],
+   "calls": 36,
+   "duplicateId": true,
+   "legacyRule": "الورقة التجارية تتحرك بحالاتها فقط (استلام، حافظة، تحصيل، ارتداد مؤقت ثم نهائي، أجيو، تظهير، سداد جزئي، إلغاء)؛ المرتد يعود دينًا على العميل، وإعادة إيداعه تخصم من العميل."
   },
   {
    "id": "BR-BK02",
    "legacyTests": [
     "bankops8"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "bankops8"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "bankops8: BR-BK02 discount (agio), endorsement, and our own cheques from a numbered book"
+   ],
+   "calls": 37,
+   "duplicateId": true,
+   "legacyRule": "الشيك الصادر من دفتر برقم داخل نطاقه؛ لا يودَع؛ يُحصّل من البنك."
   },
   {
    "id": "BR-BK03",
    "legacyTests": [
     "bankops8"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "bankops8"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "bankops8: BR-BK03 one facility limit shared by guarantees and loans: reserved, refused above it, released when the guarantee closes"
+   ],
+   "calls": 45,
+   "duplicateId": true,
+   "legacyRule": "حد التسهيلات تحجزه الخطابات (القيمة ناقص الغطاء) والاعتمادات والقروض (الأصل القائم)؛ الإصدار فوقه يُرفض؛ الإقفال يحرره. خطاب الضمان: من طلبه لا يصدره؛ التعديل يبقي قيم الإصدار مرجعًا؛ التسييل يحمّل القيمة كلها."
   },
   {
    "id": "BR-BK04",
    "legacyTests": [
     "bankops8"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "bankops8"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "bankops8: BR-BK04 a loan: 120,000 over 12 months at 6% declining → interest 600 then 550; late payment penalty; accrual; rescheduling the rest"
+   ],
+   "calls": 29,
+   "duplicateId": true,
+   "legacyRule": "القرض: جدول أقساط بفائدة بسيطة أو متناقصة أو يدوية؛ غرامة تأخير بعد أيام السماح؛ إثبات الفوائد؛ لا يُسدَّد القسط مرتين؛ إعادة جدولة المتبقي. مثال: 120,000 على 12 شهرًا بـ 6% متناقصة → 600 ثم 550."
   },
   {
    "id": "BR-BK05",
    "legacyTests": [
     "bankops8"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "bankops8"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "bankops8: BR-BK05 a deposit: 100,000 at 5% simple for a year → 5,000 expected; a 31-day profit; matured back to the bank; rights"
+   ],
+   "calls": 31,
+   "duplicateId": true,
+   "legacyRule": "الوديعة: أرباح بسيطة أو مركبة بالأيام؛ 100,000 بـ 5% لسنة → 5,000."
   },
   {
    "id": "BR-BK06",
    "legacyTests": [
     "bankops8"
    ],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "bankops8"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "bankops8: BR-BK06 the treasury picture: due papers and instalments reach the cash forecast; an expired guarantee warns the month close"
+   ],
+   "calls": 26
   },
   {
    "id": "BR-GL01",
    "legacyTests": [
+    "gl9"
+   ],
+   "recordedTests": [
     "gl9"
    ],
    "recorded": true,
@@ -1302,6 +1617,9 @@
    "legacyTests": [
     "gl9"
    ],
+   "recordedTests": [
+    "gl9"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "gl9: BR-GL02 a frozen account takes nothing in its window, from any document"
@@ -1311,6 +1629,9 @@
   {
    "id": "BR-GL03",
    "legacyTests": [
+    "gl9"
+   ],
+   "recordedTests": [
     "gl9"
    ],
    "recorded": true,
@@ -1324,6 +1645,9 @@
    "legacyTests": [
     "gl9"
    ],
+   "recordedTests": [
+    "gl9"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "gl9: BR-GL04 prepaid rent 36,500 for 2026: January 3,100, February 2,800 by days; quarterly payments 9,125; charged to the project"
@@ -1333,6 +1657,9 @@
   {
    "id": "BR-GL05",
    "legacyTests": [
+    "gl9"
+   ],
+   "recordedTests": [
     "gl9"
    ],
    "recorded": true,
@@ -1346,6 +1673,9 @@
    "legacyTests": [
     "gl9"
    ],
+   "recordedTests": [
+    "gl9"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "gl9: BR-GL06 a budget that blocks: rent 10,000 for 2026 — 8,000 passes, 3,000 more is refused; warn mode lets it pass with the note"
@@ -1355,6 +1685,9 @@
   {
    "id": "BR-GL07",
    "legacyTests": [
+    "gl9"
+   ],
+   "recordedTests": [
     "gl9"
    ],
    "recorded": true,
@@ -1368,6 +1701,9 @@
    "legacyTests": [
     "gl9"
    ],
+   "recordedTests": [
+    "gl9"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "gl9: BR-GL08 dividends split by shares that add up to 100%, never above retained earnings"
@@ -1377,6 +1713,9 @@
   {
    "id": "BR-GL09",
    "legacyTests": [
+    "gl9"
+   ],
+   "recordedTests": [
     "gl9"
    ],
    "recorded": true,
@@ -1390,6 +1729,9 @@
    "legacyTests": [
     "gl9"
    ],
+   "recordedTests": [
+    "gl9"
+   ],
    "recorded": true,
    "testsNamingTheRule": [
     "gl9: BR-GL10 dividends the Nama way: shares 60/30/10, 10% to management from the first two, the first partner manages; 15,000 − 3,000 − 2,000 = 10,000"
@@ -1401,6 +1743,7 @@
    "legacyTests": [
     "parties9"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1410,6 +1753,7 @@
    "legacyTests": [
     "parties9"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1419,6 +1763,7 @@
    "legacyTests": [
     "security10"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1428,6 +1773,7 @@
    "legacyTests": [
     "security10"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1437,6 +1783,7 @@
    "legacyTests": [
     "security10"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1446,6 +1793,7 @@
    "legacyTests": [
     "security10"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1455,6 +1803,7 @@
    "legacyTests": [
     "security10"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1464,6 +1813,7 @@
    "legacyTests": [
     "security10"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1473,6 +1823,7 @@
    "legacyTests": [
     "security10"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1482,6 +1833,7 @@
    "legacyTests": [
     "security10"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1491,6 +1843,7 @@
    "legacyTests": [
     "security10"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1500,6 +1853,7 @@
    "legacyTests": [
     "security10"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1509,6 +1863,7 @@
    "legacyTests": [
     "sales11"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1518,6 +1873,7 @@
    "legacyTests": [
     "sales11"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1527,6 +1883,7 @@
    "legacyTests": [
     "sales11"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1536,6 +1893,7 @@
    "legacyTests": [
     "sales11"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1545,6 +1903,7 @@
    "legacyTests": [
     "sales11"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1554,6 +1913,7 @@
    "legacyTests": [
     "sales11"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1563,6 +1923,7 @@
    "legacyTests": [
     "sales11"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1572,6 +1933,7 @@
    "legacyTests": [
     "brand12"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1581,6 +1943,7 @@
    "legacyTests": [
     "brand12"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1590,6 +1953,7 @@
    "legacyTests": [
     "brand12"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1599,6 +1963,7 @@
    "legacyTests": [
     "brand12"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1608,6 +1973,7 @@
    "legacyTests": [
     "brand12"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1617,6 +1983,7 @@
    "legacyTests": [
     "ops13"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1626,6 +1993,7 @@
    "legacyTests": [
     "ops13"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1635,6 +2003,7 @@
    "legacyTests": [
     "ops13"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1644,6 +2013,7 @@
    "legacyTests": [
     "ops13"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1653,6 +2023,7 @@
    "legacyTests": [
     "audit14"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0
@@ -1662,6 +2033,7 @@
    "legacyTests": [
     "audit14"
    ],
+   "recordedTests": [],
    "recorded": false,
    "testsNamingTheRule": [],
    "calls": 0

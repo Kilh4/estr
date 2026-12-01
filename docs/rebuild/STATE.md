@@ -146,6 +146,70 @@
   - `redact.test.cjs` ← `pass 17 fail 0` · `scrub --check` ← `changed 0` · `test_scan_recorded.py` ← `Ran 5 tests OK` · `scan_recorded.py` ← `0 findings`.
   - web ← `pass 3 fail 0`.
 
+- **CI لـ`530fc5e`**، التشغيل `45585145992`: contracts وwindows وweb وlinux كلها `success`.
+
+### إكمال بوابة المرحلة 0 (أمر المالك 2026-11-25)
+- **قرارات المالك:**
+  - حزم الويب والجوال: مولّد OpenAPI لـTS وC#، وCapacitor مع التخزين الآمن، و`@axe-core/playwright`.
+  - `applicationId` = `com.estr.erp`.
+  - خادم الفرع: «الأقوى والأذكى والأكثر ميزات». فُسِّر بـ**Linux Ubuntu LTS + Docker Engine** لأنه الأقوى للخوادم، ويُكتب في ADR-branch-server-os.
+  - المحاكي الآن.
+- **Windows Hypervisor Platform:** `Enable-WindowsOptionalFeature -FeatureName HypervisorPlatform` بصلاحية المسؤول ← `RestartNeeded: True`. ينتظر إعادة تشغيل الجهاز.
+- **الموجة 1 تعمل:**
+  - P0-2: Worker وCompose.
+  - P0-7: تجربة المزامنة وADR.
+  - P0-8: حالات ذهبية لـ33 قاعدة.
+  - P0-1: Android SDK.
+- **P0-1، أدوات أندرويد** (`p0-1-android-sdk`، على Sonnet؛ والنموذج صار Opus بعد سؤال المالك):
+  - **Capacitor:** النسخة المستقرة 8.6.2، تتطلب minSdk 24 وcompileSdk 36 وtargetSdk 36، وAGP 8.13.0 وGradle 8.14.3، وJDK 21.
+  - **Command-line tools:** `commandlinetools-win-15859902_latest.zip`. بصمة SHA-256 المنشورة تطابق المحسوبة: `90ae805d…fb04a`.
+  - **`sdkmanager --list_installed`:** `build-tools;36.1.0` · `emulator 37.3.10` · `platform-tools 37.0.3` · `platforms;android-36` · `system-images;android-36;google_apis;x86_64`.
+  - **التحقق:** `adb version` ← `1.0.41 (37.0.3)` · `emulator -list-avds` ← `estr_api36` · `emulator -accel-check` ← `WHPX(10.0.26300) is installed and usable`. لم يُشغَّل المحاكي بعد.
+  - **متغيرات المستخدم:** `ANDROID_HOME` و`ANDROID_SDK_ROOT` = `%LOCALAPPDATA%\Android\Sdk`، وأضيفت ثلاثة مسارات إلى PATH.
+  - **تنبيه:** الوكيل قبِل تراخيص SDK الثمانية كلها، لا الترخيص القياسي وحده. وحزم TV وXR وGDK وMIPS والمعاينة غير مثبتة.
+- **المالك (2026-11-25):** «سوِّ كل شيء أنت»: دمج PR #2 بعد CI أخضر، ثم تطبيق 0011/0012 على estr_dev.
+  - **حماية `main`:** `gh api …/branches/main/protection` ← `403 Upgrade to GitHub Pro or make this repository public`. لم يُغيَّر شيء. القائد لا يدمج إلا بـCI أخضر.
+- **مراجعة Opus لعمل 2026-11-24** (aa8de8d و1f14157 وb3f2bb6) ← **آمن للدمج وتطبيق 0012**، بشرط فحص مسبق.
+  - **التجربة على نسخة:** postgres:18.7، Migrator من `71db5e3` ثم HEAD. كل القيم محفوظة بالضبط (`EXCEPT ALL` = 0 في 9 جداول)، والعملة SAR، والسياسات وRLS والصلاحيات لم تتغير، و`verify: ok`.
+  - **W1:** 0012 يفشل بـ`22003` على مبلغ ≥ 10^15، ويتراجع كاملًا.
+    - **الفحص المسبق على estr_dev** (قراءة فقط، بـ`psql` مع `default_transaction_read_only=on`) ← الصفر في الجداول الأربعة: `route_steps 0 · requests 0 · request_steps 0 · general 0`.
+  - **W2:** `verify` بالبناء الجديد يتعطل على قاعدة لم تطبّق 0012.
+  - **W3:** التطبيق يحتاج إيقاف الخادم.
+  - **I1–I11** ملاحظات، كلها عند `money-workflow-hardening` (Opus)، ومعها ترحيل 0013 لقيود القاعدة.
+- **مراجعات Opus للموجة 1:** P0-2 «طلب تعديل» (C1: الأسرار في متغيرات البيئة؛ C2: كلمة المرور نصًا عند إنشاء الدور، TD-010؛ W1–W7). P0-7 «طلب تعديل» (W1 خطر deadlock؛ W2 وW3 سباقات في إعادة الحكم والإيقاظ؛ W5 رفض لا يصل للموقع؛ W6 حماية المال بالسجل فقط؛ W7–W9 أمانة الـADR). P0-8 «طلب تعديل» (C1 حالات new_behaviour تؤكد السلوك القديم؛ C2: 24 حالة يعتمد فيها المدير ما أنشأه؛ C3 BR-BK05؛ W1 نسخ سطري من legacy في estr_ref). الإصلاحات عند وكلاء Opus: `p0-2-fix-opus` و`p0-7-fix-opus` و`p0-8-fix-opus` و`money-workflow-hardening`.
+- **قرار المالك (2026-11-26):** BR-WF04 (لا أحد يقرر في طلبه، ولا حتى مدير النظام) يسري على **كل** الاعتمادات، ومنها المحاسبة والمشتريات.
+- **حد الاستخدام** أوقف الوكلاء ليلة 2026-11-25 واستؤنفوا بعده.
+- **money-workflow-hardening انتهى (2026-11-27):** ترحيل 0013 يحوّل أعمدة المبالغ الثمانية إلى نطاق `money_amount` (يرفض الخانة الخامسة وما فوق 15 خانة صحيحة وNaN وInfinity)، مع قيد على مقياس العملة وFK لتطابق عملة الخطوة مع طلبها.
+  - **أداة الترحيل:** فحوص مسبقة `database/preflights/tenant/*.sql` وأمر `preflight`، ومهلة أقفال `--lock-timeout`. سطر «applied» لا يُطبع إلا بعد الحفظ، و`verify` يقول «invariants not run: migrations pending» بدل التعطل.
+  - **`Money.Parse`:** صارمة ولا ترمي استثناءات .NET الخام.
+  - **صندوق الوارد:** صفحات بمؤشر (cursor).
+  - **الأرقام:** الوحدة 266 · المعمارية 322 · التكامل 187/188 في الشجرة (الفاشل اختبار لـp0-2-fix قيد التعديل) و150/150 في نسخة معزولة · 19 اختبارًا جديدًا ناجحة.
+  - **Migrator حقيقي على حاوية:** `preflight: ok` · `verify: ok` · `max(version)=13`.
+  - **قرار المالك (2026-11-27):** `money_amount` معيار لكل أعمدة المبالغ، يُكتب في ADR-039 ويُحدَّث المرجع، مع فحص لياقة.
+- **مراجعة Opus لـ0013 وADR-039 (2026-12-01): موافقة.** التجربة جرت على حاوية واحدة عبر القفل: Migrator من `dd3b128^` (حتى 0010)، ثم بذر بيانات بكل الحالات، ثم Migrator الحالي.
+  - **الفحص المسبق والتطبيق:** `preflight: ok` · `apply: done` (0011–0013).
+  - **القيم:** فروق رقمية 0، وفروق الصفوف 0/74.
+  - **الأعمدة:** الثمانية كلها `money_amount`.
+  - **الرفض بالاسم:** `money_amount_scale` و`money_amount_range` و`*_amount_scale`، وFK للعملة.
+  - **النسخ والاستعادة:** `pg_dump`/`pg_restore` ← `restore-exit 0`، والقيود الأحد عشر `convalidated = t`، والرفض قائم بعد الاستعادة.
+  - **لم يكتمل (الذاكرة):** إعادة التجربة مع مستخدم مدير ومقارنة md5، والاختبارات.
+  - **ملاحظات:** FF-21 فيه ثغرات W1–W6، وADR-039 W7 (منع خفض مقياس العملة). كلها عند `money-workflow-hardening` (Opus).
+- **مراجعة Opus لـP0-2 (2026-12-01):** لم تكتمل، فالذاكرة الفارغة نزلت تحت 2 جيجا أثناء بناء الصور.
+  - **ما ثبت مباشرة:** الخدمات الثلاث `healthy`، والـMigrator `Exited (0)`، والـWorker أرسل الـoutbox (`t_smoke: 2/2`) والـAPI `InProcess=false`.
+  - **باقٍ:** SMOKE OK، وفحوص رفع الصلاحيات وRLS (السكربت جاهز `scratchpad\p02-probes.sh`)، وإعادة 8 اختبارات. يحتاج ≥ 3.5 جيجا فارغة.
+- **مراجعة Opus لـP0-2، مكتملة (2026-12-01): موافقة.**
+  - **التشغيل الكامل:** `bash deploy/smoke.sh` عبر القفل ← `SMOKE OK` · `outbox dispatched by worker: 1` · `outbox lines in the API log: 0` · `outbox: alive` و`audit-integrity: alive` · `verify: ok`.
+  - **محاولات رفع الصلاحيات:** 28 كلها رُفضت (18 كـ`estr_app` و10 كـ`estr_migrator`).
+  - **RLS:** صفر صفوف بلا شركة أو بشركة أخرى، وإدراج لشركة أخرى مرفوض.
+  - **التنظيف:** 0 حاويات و0 أحجام.
+  - **ملاحظة معلوماتية:** `platform.tenants` بلا RLS عمدًا (سجل المضيفين).
+  - **إعادة تشغيل القائد للاختبارات الثمانية عبر القفل (بعد `wsl --shutdown` وإيقاف خادم التطوير القديم PID 15524/19084):** `DeploymentRolesTests` ← `total: 5 failed: 0` · SyncSpike L2 وL5c وO1 ← `total: 3 failed: 0`.
+- **تنتظر:** P0-3 وP0-4 (بعد P0-2)، وP0-5 (بعد P0-1 وP0-4 وإعادة التشغيل)، وP0-6، وP0-9 (بعد P0-8)، وP0-10.
+- **تنتظر المالك:**
+  - P0-11: SDK زاتكا 3.4.8.
+  - P0-12: ملفات أونكس.
+  - P0-13: محاسب ومدير مشروع لمراجعة المسرد.
+
 ### سجل الجلسة نفسها قبل الحفظ
 - **طلبات المالك:** لا نسخة أضعف ولا ميزة أقل (محفوظ في الذاكرة). يُستعاد كتالوج الشاشات القديمة كاملًا. تُكمل بوابة المرحلة 0 وتقوَّى نواة المنصة، ويُبنى نظام بيانات ERP عالمي.
 - **الكتالوج** (`catalog-restorer`، وراجعه `catalog-reviewer` ووافق):

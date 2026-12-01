@@ -192,8 +192,22 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
     public Task<ChoiceListDetail> GetListAsync(string code, bool all, CancellationToken cancellationToken) =>
         GetAsync<ChoiceListDetail>("v1/lists/" + Uri.EscapeDataString(code) + (all ? "?all=true" : string.Empty), cancellationToken);
 
-    public async Task<IReadOnlyList<ApprovalSummary>> GetInboxAsync(CancellationToken cancellationToken) =>
-        (await GetAsync<ApprovalsBody>("v1/workflow/inbox", cancellationToken).ConfigureAwait(false)).Requests;
+    /// <summary>The whole inbox: every keyset page the server returns, followed through <c>nextCursor</c> until the last one.</summary>
+    public async Task<IReadOnlyList<ApprovalSummary>> GetInboxAsync(CancellationToken cancellationToken)
+    {
+        var all = new List<ApprovalSummary>();
+        string? cursor = null;
+        do
+        {
+            var path = "v1/workflow/inbox" + (cursor is null ? string.Empty : "?cursor=" + Uri.EscapeDataString(cursor));
+            var page = await GetAsync<InboxBody>(path, cancellationToken).ConfigureAwait(false);
+            all.AddRange(page.Requests);
+            cursor = page.NextCursor;
+        }
+        while (cursor is not null);
+
+        return all;
+    }
 
     public async Task<IReadOnlyList<ApprovalSummary>> GetMyRequestsAsync(CancellationToken cancellationToken) =>
         (await GetAsync<ApprovalsBody>("v1/workflow/requests/mine", cancellationToken).ConfigureAwait(false)).Requests;
@@ -279,6 +293,8 @@ public sealed class EstrApiClient(HttpClient http, string? tenantHost = null, st
     private sealed record ExceptionsBody(IReadOnlyList<ExceptionInfo> Exceptions);
 
     private sealed record ApprovalsBody(IReadOnlyList<ApprovalSummary> Requests);
+
+    private sealed record InboxBody(IReadOnlyList<ApprovalSummary> Requests, string? NextCursor);
 
     private sealed record ListsBody(IReadOnlyList<ChoiceListSummary> Lists);
 

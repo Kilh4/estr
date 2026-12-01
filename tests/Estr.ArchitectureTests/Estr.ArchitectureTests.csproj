@@ -26,5 +26,6 @@
     <ProjectReference Include="..\..\src\Platform\Diagnostics\Estr.Platform.Diagnostics.Contracts\Estr.Platform.Diagnostics.Contracts.csproj" />
     <ProjectReference Include="..\..\src\Clients\Estr.ApiClient\Estr.ApiClient.csproj" />
     <ProjectReference Include="..\..\src\Hosts\Estr.Api\Estr.Api.csproj" />
+    <ProjectReference Include="..\..\src\Hosts\Estr.Worker\Estr.Worker.csproj" />
   </ItemGroup>
 </Project>

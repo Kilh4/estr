@@ -52,18 +52,34 @@ public sealed class Money : IEquatable<Money>, IComparable<Money>
 
     public static Money Zero(Currency currency) => Of(0m, currency);
 
-    /// <summary>Parses the text form used in contracts and golden cases ("1500.00"). Never a JSON number. More than <see cref="Scale"/> decimals is refused.</summary>
+    /// <summary>Longest text <see cref="Parse"/> reads; anything longer is refused before it is looked at.</summary>
+    public const int MaxTextLength = 64;
+
+    /// <summary>
+    /// Parses the text form used in contracts and golden cases ("1500.00"). Never a JSON number. The text is an optional sign,
+    /// ASCII digits, and optionally a point followed by digits: no spaces, no exponent, no group separators, no other character.
+    /// Every refusal is a <see cref="DomainException"/> (<c>money.format</c>, <c>money.range</c>, <c>money.precision</c>), never
+    /// a <see cref="FormatException"/> or an <see cref="OverflowException"/>.
+    /// </summary>
     public static Money Parse(string amount, Currency currency)
     {
         ArgumentNullException.ThrowIfNull(amount);
-        // decimal.Parse rounds beyond 28 decimals before any remainder test could see them, so refuse on the text itself.
-        var point = amount.IndexOf('.', StringComparison.Ordinal);
-        if (point >= 0 && amount.Length - point - 1 > Scale && amount[(point + 1 + Scale)..].Any(c => c != '0'))
+        ArgumentNullException.ThrowIfNull(currency);
+        var (negative, whole, fraction) = SplitAmountText(amount);
+        if (whole.Length > 15)
         {
-            throw new DomainException("money.precision", $"المبلغ «{amount}» فيه أكثر من {Scale} خانات عشرية. قرّبه بسياسة التقريب ثم أعد المحاولة.");
+            throw new DomainException("money.range", $"المبلغ «{Shown(amount)}» أكبر من الحد الذي يقبله النظام (15 خانة قبل الفاصلة). راجع الرقم المدخل.");
         }
 
-        return Of(decimal.Parse(amount, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture), currency);
+        // Refused on the text itself: decimal.Parse would round digits beyond 28 decimals before any remainder test saw them.
+        if (fraction.Length > Scale && fraction[Scale..].Any(c => c != '0'))
+        {
+            throw new DomainException("money.precision", $"المبلغ «{Shown(amount)}» فيه أكثر من {Scale} خانات عشرية. قرّبه بسياسة التقريب ثم أعد المحاولة.");
+        }
+
+        var kept = fraction.Length > Scale ? fraction[..Scale] : fraction;
+        var text = (negative ? "-" : string.Empty) + whole + (kept.Length > 0 ? "." + kept : string.Empty);
+        return Of(decimal.Parse(text, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture), currency);
     }
 
     /// <summary>Half up, ties away from zero, to the decimals of the currency (constitution 2).</summary>
@@ -104,13 +120,45 @@ public sealed class Money : IEquatable<Money>, IComparable<Money>
 
     public static bool operator !=(Money? left, Money? right) => !(left == right);
 
-    public static bool operator <(Money left, Money right) => left.CompareTo(right) < 0;
+    // Ordering with a missing amount has no answer: every ordering operator refuses null on either side (money.missing), so
+    // "x < null" is never quietly false and "null < x" never a NullReferenceException. Equality stays null-safe (== above), and
+    // CompareTo keeps the IComparable contract (anything is greater than null) for sorting.
+    public static bool operator <(Money? left, Money? right) => Compare(left, right) < 0;
 
-    public static bool operator >(Money left, Money right) => left.CompareTo(right) > 0;
+    public static bool operator >(Money? left, Money? right) => Compare(left, right) > 0;
 
-    public static bool operator <=(Money left, Money right) => left.CompareTo(right) <= 0;
+    public static bool operator <=(Money? left, Money? right) => Compare(left, right) <= 0;
 
-    public static bool operator >=(Money left, Money right) => left.CompareTo(right) >= 0;
+    public static bool operator >=(Money? left, Money? right) => Compare(left, right) >= 0;
+
+    private static int Compare(Money? left, Money? right) =>
+        left is null || right is null
+            ? throw new DomainException("money.missing", "لا يُقارن مبلغ بمبلغ غير مذكور. أدخل المبلغين ثم أعد المحاولة.")
+            : left.CompareTo(right);
+
+    /// <summary>Splits "-1234.50" into its sign, whole digits without leading zeros, and fraction digits; anything else is money.format.</summary>
+    private static (bool Negative, string Whole, string Fraction) SplitAmountText(string amount)
+    {
+        if (amount.Length is 0 or > MaxTextLength)
+        {
+            throw new DomainException("money.format", $"اكتب المبلغ أرقامًا إنجليزية بفاصلة عشرية نقطة (مثل 1500.00)، حتى {MaxTextLength} حرفًا.");
+        }
+
+        var sign = amount[0] is '-' or '+' ? 1 : 0;
+        var point = amount.IndexOf('.', StringComparison.Ordinal);
+        var whole = point < 0 ? amount[sign..] : amount[sign..point];
+        var fraction = point < 0 ? string.Empty : amount[(point + 1)..];
+        if (whole.Length == 0 || !whole.All(char.IsAsciiDigit) || (point >= 0 && (fraction.Length == 0 || !fraction.All(char.IsAsciiDigit))))
+        {
+            throw new DomainException("money.format", $"المبلغ «{Shown(amount)}» ليس رقمًا مقبولًا. اكتبه أرقامًا إنجليزية بلا مسافات ولا أس ولا فواصل آلاف، بفاصلة عشرية نقطة (مثل 1500.00).");
+        }
+
+        var trimmed = whole.TrimStart('0');
+        return (amount[0] == '-', trimmed.Length == 0 ? "0" : trimmed, fraction);
+    }
+
+    /// <summary>The text as it may be echoed in a message: control characters (NUL included) shown as '?'.</summary>
+    private static string Shown(string amount) => new(amount.Select(c => char.IsControl(c) ? '?' : c).ToArray());
 
     private static decimal CurrencyUnit(Currency currency) => new(1, 0, 0, false, (byte)currency.MinorUnits);
 

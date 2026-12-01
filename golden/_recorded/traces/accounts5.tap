@@ -1,31 +1,31 @@
 TAP version 13
-# 2026-11-17T06:18:52.148Z 400 GET /api/accounts/income 1.1ms admin
+# 2026-11-25T09:40:31.739Z 400 GET /api/accounts/income 1.7ms admin
 # Subtest: BR-AC01/AC02 income statement and balance sheet come from the ledger, rolled up by the chart
 ok 1 - BR-AC01/AC02 income statement and balance sheet come from the ledger, rolled up by the chart
   ---
-  duration_ms: 667.944057
+  duration_ms: 864.1163
   type: 'test'
   ...
-# 2026-11-17T06:18:52.442Z 409 POST /api/screens/s8f9c19f/records/23/action 1.1ms admin
-# 2026-11-17T06:18:52.445Z 409 POST /api/ledger/rules 1.3ms admin
+# 2026-11-25T09:40:32.201Z 409 POST /api/screens/s8f9c19f/records/23/action 1.7ms admin
+# 2026-11-25T09:40:32.205Z 409 POST /api/ledger/rules 2ms admin
 # Subtest: BR-AC03 postings go to detail accounts only, in journals and in posting rules
 ok 2 - BR-AC03 postings go to detail accounts only, in journals and in posting rules
   ---
-  duration_ms: 319.655721
+  duration_ms: 489.1826
   type: 'test'
   ...
-# 2026-11-17T06:18:52.935Z 403 POST /api/accounts/year-end/2026 11.2ms acc-clerk
-# 2026-11-17T06:18:52.961Z 409 POST /api/accounts/year-end/2026 1ms admin
+# 2026-11-25T09:40:32.815Z 403 POST /api/accounts/year-end/2026 10.5ms acc-clerk
+# 2026-11-25T09:40:32.841Z 409 POST /api/accounts/year-end/2026 1.1ms admin
 # Subtest: BR-AC04 the year-end entry closes revenue and expenses to retained earnings once, and the year keeps its result
 ok 3 - BR-AC04 the year-end entry closes revenue and expenses to retained earnings once, and the year keeps its result
   ---
-  duration_ms: 507.016366
+  duration_ms: 619.2162
   type: 'test'
   ...
 # Subtest: BR-AC05 VAT summary: output minus input for the period
 ok 4 - BR-AC05 VAT summary: output minus input for the period
   ---
-  duration_ms: 360.77358
+  duration_ms: 466.3789
   type: 'test'
   ...
 1..4
@@ -36,4 +36,4 @@ ok 4 - BR-AC05 VAT summary: output minus input for the period
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1975.827221
+# duration_ms 2628.6105

@@ -28,9 +28,17 @@ builder.Services.AddAccessModule();
 builder.Services.AddAuditModule(builder.Configuration);
 builder.Services.AddListsModule();
 builder.Services.AddWorkflowModule();
-if (builder.Configuration.GetValue("Estr:Outbox:Worker", defaultValue: true))
+
+// The background loops belong to Estr.Worker. They run inside the API only when Estr:Workers:InProcess is true (default, one-process development);
+// the Compose stack sets it to false so that only the Worker container dispatches the outbox and runs the daily audit check.
+if (WorkerSettings.OutboxEnabledInProcess(builder.Configuration))
 {
-    builder.Services.AddHostedService<OutboxWorker>();
+    builder.Services.AddOutboxWorker();
+}
+
+if (AuditModule.EnabledInProcess(builder.Configuration))
+{
+    builder.Services.AddAuditIntegrityWorker(builder.Configuration);
 }
 
 var app = builder.Build();

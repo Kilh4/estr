@@ -1,0 +1,136 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/gl9.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-GL04
+title: "المصروف المقدم يُرحَّل أصلًا ثم يُستحق شهريًا بالأيام ويُحمَّل على المشروع، وخطة السداد بالدورية"
+status: new_behaviour
+source:
+  rule: "docs/business-rules/ledger-controls.md#BR-GL04"
+  test: legacy/test/gl9.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-11-25"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/gl9.jsonl
+  test: "BR-GL04 prepaid rent 36,500 for 2026: January 3,100, February 2,800 by days; quarterly payments 9,125; charged to the project"
+  lines: [71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93]
+  expectations:
+    - { where: "when[8]", line: 92, kind: error }
+    - where: "when[1]"
+      line: 86
+      kind: value
+      project:
+        first_month_amount: "schedule[0].amount"
+        second_month_amount: "schedule[1].amount"
+        payment_amounts: "payments[*].amount"
+    - where: "when[4]"
+      line: 88
+      kind: value
+      project: { closing: closing }
+    - where: "when[5]"
+      line: 89
+      kind: value
+      project: { recognised: recognised, remaining: remaining }
+    - where: "when[6]"
+      line: 90
+      kind: value
+      project: { closing: closing }
+    - where: "when[7]"
+      line: 91
+      kind: value
+      project: { closing: closing }
+    - where: "then[0]"
+      line: 93
+      kind: value
+      project: { actual: "lines[code=01-100].actual" }
+    - where: "when[2]"
+      line: 87
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: admin, decided_by: admin }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+  difference_lines: [87]
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  admin-2: { job: system_administrator, place: "company:C-1", substitute_for: admin }
+given:
+  - account: { code: "1101", name: "الصندوق" }
+  - account: { code: "1102", name: "البنك" }
+  - account: { code: "1107", name: "مصروفات مدفوعة مقدمًا" }
+  - account: { code: "1110", name: "محتجزات لدى العملاء" }
+  - account: { code: "2101", name: "الموردون" }
+  - account: { code: "3101", name: "رأس المال" }
+  - account: { code: "3103", name: "الأرباح المبقاة" }
+  - account: { code: "3104", name: "جاري الشركاء" }
+  - account: { code: "6104", name: "الإيجارات" }
+  - account: { code: "6105", name: "الكهرباء والمياه" }
+  - account: { code: "6117", name: "التأمين" }
+  - supplier: { code: LL-1, name: "مؤسسة العقار", tax_number: "300111222300003" }
+  - project: { code: P-1, name: "مشروع الطريق" }
+  - cost_code: { code: "01-100", name: "تجهيز الموقع" }
+when:
+  - as: admin
+    do: ledger.prepaid_item.define
+    with: { code: RENT, name: "إيجار سكن العمال", asset_account: "1107", expense_account: "6104" }
+  - as: admin
+    do: ledger.prepaid_expense.create
+    with:
+      item: RENT
+      title: "سكن عمال مشروع الطريق 2026"
+      party: LL-1
+      project: P-1
+      cost_code: "01-100"
+      amount: "36500.00"
+      from: "2026-01-01"
+      to: "2026-12-31"
+      periodicity: quarterly
+    save_as: prepaid_1
+    expect:
+      first_month_amount: "3100.00"
+      second_month_amount: "2800.00"
+      payment_amounts: ["9125.00", "9125.00", "9125.00", "9125.00"]
+  - as: admin
+    do: ledger.prepaid_expense.approve
+    with: { prepaid: "$prepaid_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: admin-2
+    do: ledger.prepaid_expense.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { prepaid: "$prepaid_1" }
+  - as: admin
+    do: ledger.account_statement.get
+    with: { account: "1107" }
+    expect: { closing: "36500.00" }
+  - as: admin
+    do: ledger.prepaid_expense.recognise
+    with: { prepaid: "$prepaid_1", date: "2026-02-28" }
+    expect: { recognised: "5900.00", remaining: "30600.00" }
+  - as: admin
+    do: ledger.account_statement.get
+    with: { account: "6104" }
+    expect: { closing: "5900.00" }
+  - as: admin
+    do: ledger.account_statement.get
+    with: { account: "1107" }
+    expect: { closing: "30600.00" }
+  - as: admin
+    do: ledger.prepaid_expense.recognise
+    with: { prepaid: "$prepaid_1", date: "2026-02-28" }
+    expect_error: { status: 409, reason: nothing_to_recognise }
+then:
+  - as: admin
+    query: project_control.project_cost.get
+    with: { project: P-1 }
+    expect: { actual: "5900.00" }
+difference:
+  legacy_actual:
+    self_decisions:
+      - { line: 87, by: admin, do: ledger.prepaid_expense.approve, http_status: 200, document_status: active }
+  expected_new:
+    creator_decision: { status: 422, code: workflow.self_approval }
+    substitutes: { admin: admin-2 }
+  reason: "قرار المالك 2026-11-26 (مُلزِم): BR-WF04 «لا يقرر صاحب الطلب في طلبه، ولا مسؤول النظام» يسري على كل اعتماد، ومنه القيود وأوامر الشراء والاستلام وفواتير المشتريات والمصروف المقدم وإغلاق العهدة. في إستر 5.0 قرر منشئ المستند فيه (self_decisions، السطور 87). في إستر الجديد تُرفض محاولته (workflow.self_approval، من estr_ref.py)، ويقرر بدله معتمد ثانٍ معلَن (substitute_for) بوظيفته ومكانه، فتبقى نتيجة القرار كما سُجّلت"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+notes:
+  - "سؤال للمحاسب (خطة السداد): إستر 5.0 (server/gl.cjs createPrepaid) يعدّ أشهر الفترة round(الأيام ÷ 30.4) لا الأشهر التقويمية، فيقسم المبلغ على هذا العدد. المرجع estr_ref.py يعدّ الأشهر التقويمية التي تمسها الفترة. المثال المسجَّل (2026-01-01 إلى 2026-12-31، ربع سنوي) يعطي 12 شهرًا بالطريقتين، لكنهما تختلفان في فترات أخرى (مثلًا 2026-01-31 إلى 2026-03-01: 30 يومًا = شهر واحد في القديم، وثلاثة أشهر تقويمية). أي العدّين هو القاعدة؟ لم يُعتمد 30.4 في إستر الجديد حتى تجيب."
+  - "سؤال للمحاسب (التقريب): القديم يقرّب حصة كل شهر وكل دفعة ويعطي الباقي للأخيرة؛ المرجع يقسم بالتقريب التراكمي (حصة كل شهر = المتراكم المقرَّب حتى نهايته ناقص المتراكم المقرَّب قبله). يتفقان في المثال (100 ريال لليوم بالضبط)، ويختلفان بهللة في مبالغ لا تقبل القسمة. أيهما المعتمد؟"

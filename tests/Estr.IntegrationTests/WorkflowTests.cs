@@ -340,7 +340,7 @@ public sealed class WorkflowTests(DatabaseFixture fx)
         var units = fx.Api.Services.GetRequiredService<IUnitOfWorkFactory>();
         await using var unit = await units.BeginAsync(new HttpCommandContext(w.Tenant.Id, "system:test", null, "corr-inbox"), Ct);
         var seen = new List<Guid>();
-        RequestRow? after = null;
+        InboxCursor? after = null;
         var pages = 0;
         while (true)
         {
@@ -352,7 +352,7 @@ public sealed class WorkflowTests(DatabaseFixture fx)
                 break;
             }
 
-            after = page[^1].Request;
+            after = InboxCursor.After(page[^1].Request);
         }
 
         Assert.Equal(mine, seen);

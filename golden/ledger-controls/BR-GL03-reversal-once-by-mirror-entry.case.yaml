@@ -1,0 +1,111 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/gl9.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-GL03
+title: "القيد المرحَّل يُعكس مرة واحدة بقيد مرآة وبسبب، ولا يُعكس القيد العكسي"
+status: new_behaviour
+source:
+  rule: "docs/business-rules/ledger-controls.md#BR-GL03"
+  test: legacy/test/gl9.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-11-25"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/gl9.jsonl
+  test: "BR-GL03 a posted entry is reversed once by its mirror; the reversal is not reversed"
+  lines: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 69]
+  expectations:
+    - { where: "when[4]", line: 64, kind: error }
+    - { where: "when[7]", line: 67, kind: error }
+    - { where: "when[8]", line: 69, kind: error }
+    - where: "when[5]"
+      line: 65
+      kind: value
+      project: { status: status }
+    - where: "when[6]"
+      line: 66
+      kind: value
+      project: { closing: closing }
+    - where: "when[2]"
+      line: 63
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: admin, decided_by: admin }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+  difference_lines: [62, 63]
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  admin-2: { job: system_administrator, place: "company:C-1", substitute_for: admin }
+given:
+  - account: { code: "1101", name: "الصندوق" }
+  - account: { code: "1102", name: "البنك" }
+  - account: { code: "1107", name: "مصروفات مدفوعة مقدمًا" }
+  - account: { code: "1110", name: "محتجزات لدى العملاء" }
+  - account: { code: "2101", name: "الموردون" }
+  - account: { code: "3101", name: "رأس المال" }
+  - account: { code: "3103", name: "الأرباح المبقاة" }
+  - account: { code: "3104", name: "جاري الشركاء" }
+  - account: { code: "6104", name: "الإيجارات" }
+  - account: { code: "6105", name: "الكهرباء والمياه" }
+  - account: { code: "6117", name: "التأمين" }
+  - approval_route:
+      document_type: journal_entry
+      name: "سند قيد"
+      steps:
+        - name: "سند قيد"
+          jobs: [system_administrator]
+      declared_for: BR-WF03
+when:
+  - as: admin
+    do: ledger.journal_entry.create
+    with:
+      date: "2026-05-01"
+      lines:
+        - { account: "6104", debit: "1500.00" }
+        - { account: "1101", credit: "1500.00" }
+    save_as: journal_entry_1
+  - as: admin
+    do: ledger.journal_entry.submit
+    with: { document: "$journal_entry_1" }
+  - as: admin
+    do: ledger.journal_entry.approve
+    with: { document: "$journal_entry_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: admin-2
+    do: ledger.journal_entry.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$journal_entry_1" }
+  - as: admin
+    do: ledger.journal_entry.reverse
+    with: { journal_entry: "$journal_entry_1", date: "2026-05-02" }
+    expect_error: { status: 400, reason: text_length }
+  - as: admin
+    do: ledger.journal_entry.reverse
+    with: { journal_entry: "$journal_entry_1", date: "2026-05-02", reason: "قُيّد على الحساب الخطأ" }
+    save_as: reversal_entry
+    expect: { status: posted }
+  - as: admin
+    do: ledger.account_statement.get
+    with: { account: "6104" }
+    expect: { closing: "0.00" }
+  - as: admin
+    do: ledger.journal_entry.reverse
+    with: { journal_entry: "$journal_entry_1", reason: "مرة أخرى للتجربة" }
+    expect_error: { status: 409, reason: already_reversed }
+  - as: admin
+    do: ledger.journal_entry.reverse
+    with: { journal_entry: "$reversal_entry", reason: "عكس العكس للتجربة" }
+    expect_error: { status: 409, reason: reversal_of_reversal }
+then: []
+difference:
+  legacy_actual:
+    self_decisions:
+      - { line: 63, by: admin, do: ledger.journal_entry.approve, http_status: 200, document_status: approved }
+    submits_without_a_route:
+      - { line: 62, by: admin, http_status: 200, document_status: pending }
+  expected_new:
+    creator_decision: { status: 422, code: workflow.self_approval }
+    substitutes: { admin: admin-2 }
+    declared_routes: [journal_entry]
+  reason: "قرار المالك 2026-11-26 (مُلزِم): BR-WF04 «لا يقرر صاحب الطلب في طلبه، ولا مسؤول النظام» يسري على كل اعتماد، ومنه القيود وأوامر الشراء والاستلام وفواتير المشتريات والمصروف المقدم وإغلاق العهدة. في إستر 5.0 قرر منشئ المستند فيه (self_decisions، السطور 63). في إستر الجديد تُرفض محاولته (workflow.self_approval، من estr_ref.py)، ويقرر بدله معتمد ثانٍ معلَن (substitute_for) بوظيفته ومكانه، فتبقى نتيجة القرار كما سُجّلت | BR-WF03: لا اعتماد بلا مسار. في إستر 5.0 أُرسل المستند بلا مسار فاعتُمد اعتمادًا واحدًا بصلاحية الشاشة (submits_without_a_route)؛ في إستر الجديد تعلن الحالة في given مسارًا بخطوة واحدة بوظيفة من قرر في التسجيل (approval_route، declared_for: BR-WF03)"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

@@ -11,8 +11,8 @@ namespace Estr.Platform.Audit;
 public static class AuditModule
 {
     /// <summary>
-    /// Configuration: Estr:Audit:AnchorDirectory and Estr:Audit:AnchorKeyFile (ADR-020); Estr:Audit:Worker (default true) and
-    /// Estr:Audit:IntegrityEveryHours (default 24) for the daily run.
+    /// Configuration: Estr:Audit:AnchorDirectory and Estr:Audit:AnchorKeyFile (ADR-020). This registers the check and the queries only;
+    /// the daily loop is added by <see cref="AddAuditIntegrityWorker"/> in the host that runs background work.
     /// </summary>
     public static IServiceCollection AddAuditModule(this IServiceCollection services, IConfiguration configuration)
     {
@@ -20,15 +20,45 @@ public static class AuditModule
         services.AddSingleton(new AuditIntegrityOptions(configuration["Estr:Audit:AnchorDirectory"], configuration["Estr:Audit:AnchorKeyFile"]));
         services.AddSingleton<IAuditStore, NpgsqlAuditStore>();
         services.AddSingleton<AuditQueries>();
+        services.AddSingleton<AuditRunLock>();
         services.AddSingleton<AuditIntegrity>();
-        if (configuration.GetValue("Estr:Audit:Worker", defaultValue: true))
-        {
-            var every = IntegrityInterval(configuration);
-            services.AddHostedService(sp => new AuditIntegrityWorker(
-                sp.GetRequiredService<AuditIntegrity>(), sp.GetRequiredService<TenantDirectory>(), every, sp.GetRequiredService<ILogger<AuditIntegrityWorker>>()));
-        }
-
         return services;
+    }
+
+    /// <summary>The daily-run switch inside the API process (default true); with <c>Estr:Workers:InProcess=false</c> the API never runs it.</summary>
+    public const string WorkerSetting = "Estr:Audit:Worker";
+
+    public static bool EnabledInProcess(IConfiguration configuration)
+    {
+        ArgumentNullException.ThrowIfNull(configuration);
+        return WorkerSettings.InProcess(configuration) && configuration.GetValue(WorkerSetting, defaultValue: true);
+    }
+
+    /// <summary>
+    /// Registers the daily integrity loop (Estr:Audit:IntegrityEveryHours, default 24). The schedule is validated here, so a bad value stops the host at startup.
+    /// Needs <see cref="AddAuditModule"/> and the Access module registered first.
+    /// </summary>
+    public static IServiceCollection AddAuditIntegrityWorker(this IServiceCollection services, IConfiguration configuration)
+    {
+        ArgumentNullException.ThrowIfNull(configuration);
+        var schedule = Schedule(configuration);
+        services.AddHostedService(sp => new AuditIntegrityWorker(
+            sp.GetRequiredService<AuditIntegrity>(), sp.GetRequiredService<TenantDirectory>(), schedule, sp.GetRequiredService<IWorkerPulse>(),
+            sp.GetRequiredService<TimeProvider>(), sp.GetRequiredService<ILogger<AuditIntegrityWorker>>()));
+        return services;
+    }
+
+    /// <summary>Retry delay after a failed run (default 5 minutes, never more than the period).</summary>
+    public static readonly TimeSpan DefaultRetryAfter = TimeSpan.FromMinutes(5);
+
+    /// <summary>Grace added to the period before the worker counts as stale (default 30 minutes: covers several retries and a long run).</summary>
+    public static readonly TimeSpan DefaultGrace = TimeSpan.FromMinutes(30);
+
+    /// <summary>The period, the retry delay and the liveness grace of the integrity loop.</summary>
+    public static AuditSchedule Schedule(IConfiguration configuration)
+    {
+        var every = IntegrityInterval(configuration);
+        return new AuditSchedule(every, every < DefaultRetryAfter ? every : DefaultRetryAfter, DefaultGrace);
     }
 
     /// <summary>The setting that sets the period between integrity runs, in hours.</summary>

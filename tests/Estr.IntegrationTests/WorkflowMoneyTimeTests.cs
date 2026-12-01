@@ -106,15 +106,24 @@ public sealed class WorkflowMoneyTimeTests(DatabaseFixture fx)
     }
 
     [Fact]
-    public async Task The_store_keeps_four_decimals_and_the_currency_of_a_route_step_and_reads_them_back()
+    public async Task A_sar_amount_with_four_decimals_is_refused_by_the_store_and_by_the_database_and_two_decimals_read_back()
     {
+        // Until 0013 the store kept four decimals of SAR. 0013 holds every workflow amount at its currency's scale (BR-MNY05):
+        // the store refuses first (money.not_rounded), and the database refuses a raw write (amount_at_currency_scale).
         var w = await WorldAsync();
         var store = fx.Api.Services.GetRequiredService<IWorkflowStore>();
         var units = fx.Api.Services.GetRequiredService<IUnitOfWorkFactory>();
         var context = new HttpCommandContext(w.Tenant.Id, "user:test", null, "corr-money");
         var now = new DateTime(2026, 11, 24, 8, 0, 0, DateTimeKind.Utc);
-        var route = new RouteRow(Guid.NewGuid(), General, w.Root, "حد بأربع خانات", now, "user:test", null);
-        var step = new RouteStep(1, "دقيق", "approver", Money.Of(0.0001m, Currency.Sar), Money.Of(1234.5678m, Currency.Sar));
+        var route = new RouteRow(Guid.NewGuid(), General, w.Root, "حد بخانتين", now, "user:test", null);
+        var four = new RouteStep(1, "دقيق", "approver", Money.Of(0.0001m, Currency.Sar), Money.Of(1234.5678m, Currency.Sar));
+        await using (var unit = await units.BeginAsync(context, Ct))
+        {
+            await store.InsertRouteAsync(unit, route, Ct);
+            Assert.Equal("money.not_rounded", (await Assert.ThrowsAsync<DomainException>(() => store.InsertVersionAsync(unit, new RouteVersionRow(route.Id, 1, now, string.Empty, now, "user:test", [four]), Ct))).Code);
+        }
+
+        var step = new RouteStep(1, "دقيق", "approver", Money.Of(0.01m, Currency.Sar), Money.Of(1234.56m, Currency.Sar));
         await using (var unit = await units.BeginAsync(context, Ct))
         {
             await store.InsertRouteAsync(unit, route, Ct);
@@ -126,14 +135,21 @@ public sealed class WorkflowMoneyTimeTests(DatabaseFixture fx)
         {
             var read = Assert.Single(Assert.Single(await store.VersionsAsync(unit, route.Id, Ct)).Steps);
             Assert.Equal(step, read);
-            Assert.Equal("1234.5678 SAR", read.MaxAmount!.ToString());
-            Assert.True(read.AppliesTo(Money.Of(1234.5678m, Currency.Sar)));
-            Assert.False(read.AppliesTo(Money.Of(1234.5679m, Currency.Sar)));
+            Assert.Equal("1234.56 SAR", read.MaxAmount!.ToString());
+            Assert.True(read.AppliesTo(Money.Of(1234.56m, Currency.Sar)));
+            Assert.False(read.AppliesTo(Money.Of(1234.57m, Currency.Sar)));
             Assert.False(read.AppliesTo(Money.Zero(Currency.Sar)));
         }
 
-        await using var raw = fx.Pg.Admin.CreateCommand($"SELECT min_amount::text || '|' || max_amount::text || '|' || currency FROM {w.Tenant.Schema}.approval_route_steps");
-        Assert.Equal("0.0001|1234.5678|SAR", await raw.ExecuteScalarAsync(Ct));
+        await using (var raw = fx.Pg.Admin.CreateCommand($"SELECT min_amount::text || '|' || max_amount::text || '|' || currency FROM {w.Tenant.Schema}.approval_route_steps"))
+        {
+            Assert.Equal("0.01|1234.56|SAR", await raw.ExecuteScalarAsync(Ct));
+        }
+
+        await using var direct = fx.Pg.Admin.CreateCommand(
+            $"INSERT INTO {w.Tenant.Schema}.general_requests (tenant_id, id, unit_id, subject, amount, currency, created_by, created_at) SELECT tenant_id, gen_random_uuid(), id, 'four', 1234.5678, 'SAR', gen_random_uuid(), now() FROM {w.Tenant.Schema}.org_units WHERE id = '{w.Root}'");
+        var refused = await Assert.ThrowsAsync<Npgsql.PostgresException>(() => direct.ExecuteNonQueryAsync(Ct));
+        Assert.Equal(("23514", "general_requests_amount_scale"), (refused.SqlState, refused.ConstraintName));
     }
 
     private static DateTimeOffset Microseconds(DateTimeOffset value) => new(value.UtcTicks - (value.UtcTicks % 10), TimeSpan.Zero);
@@ -209,7 +225,7 @@ public sealed class WorkflowMoneyTimeTests(DatabaseFixture fx)
         var units = fx.Api.Services.GetRequiredService<IUnitOfWorkFactory>();
         await using var unit = await units.BeginAsync(new HttpCommandContext(w.Tenant.Id, "system:test", null, "corr-cursor"), Ct);
         var seen = new List<Guid>();
-        RequestRow? after = null;
+        InboxCursor? after = null;
         for (var page = 0; page < 5; page++)
         {
             var rows = await store.OpenRequestsAsync(unit, Guid.NewGuid(), [new RoleGrant("approver", w.Root)], after, 2, Ct);
@@ -219,7 +235,7 @@ public sealed class WorkflowMoneyTimeTests(DatabaseFixture fx)
                 break;
             }
 
-            after = rows[^1].Request;
+            after = InboxCursor.After(rows[^1].Request);
         }
 
         Assert.Equal(ids.Order().ToList(), seen.Order().ToList());

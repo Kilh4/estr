@@ -480,9 +480,5 @@ public sealed class ExceptionCommands(IUnitOfWorkFactory units, IWorkflowStore s
 internal static class Clock
 {
     /// <summary>UTC now at PostgreSQL's microsecond precision, so what is written reads back equal.</summary>
-    public static DateTimeOffset Now(TimeProvider clock)
-    {
-        var now = clock.GetUtcNow();
-        return new DateTimeOffset(now.UtcTicks - (now.UtcTicks % 10), TimeSpan.Zero);
-    }
+    public static DateTimeOffset Now(TimeProvider clock) => ApprovalRules.Microseconds(clock.GetUtcNow());
 }

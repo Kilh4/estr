@@ -89,6 +89,10 @@ internal static class FitnessRules
     public static IReadOnlyList<string> ModulesToHostsOrClients(IReadOnlyList<AssemblyNode> nodes) =>
         Edges(nodes, IsModuleLike, (_, to) => to.Kind is AssemblyKind.Host or AssemblyKind.Client);
 
+    /// <summary>A host that references another host: hosts compose modules and share nothing with each other (the Worker must not need the API, nor the API the Worker).</summary>
+    public static IReadOnlyList<string> HostToHost(IReadOnlyList<AssemblyNode> nodes) =>
+        Edges(nodes, n => n.Kind == AssemblyKind.Host, (from, to) => to.Kind == AssemblyKind.Host && from.Name != to.Name);
+
     /// <summary>A building block that references anything that is not a building block (a module, host or client).</summary>
     public static IReadOnlyList<string> BuildingBlocksOutward(IReadOnlyList<AssemblyNode> nodes) =>
         Edges(nodes, n => n.Kind == AssemblyKind.BuildingBlock, (_, to) => to.Kind != AssemblyKind.BuildingBlock);

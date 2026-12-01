@@ -1,0 +1,155 @@
+# ESTR full stack for DEVELOPMENT and STAGING (not production; see deploy/README.md): PostgreSQL 18, Migrator (one-shot), API and Worker.
+# Run from the repository root:
+#   sh deploy/compose/make-secrets.sh      (or: pwsh deploy/compose/make-secrets.ps1)   once: writes the secret files and the audit anchor key
+#   docker compose -f deploy/compose/compose.yaml up -d --build --wait
+# Every secret is a file under deploy/compose/secrets/ (git-ignored), mounted at /run/secrets/<name> in the services that need it. No secret is
+# an environment variable, so none appears in `docker compose config` or `docker inspect`; none is in an image layer or in this file.
+# Database roles (TD-040): the cluster superuser `postgres` is used ONCE, by the official init step (initdb/10-estr-roles.sh); the migrator
+# signs in as estr_migrator (no attribute; acts as the NOLOGIN owner estr_owner), the API and the worker as estr_app (RLS applies).
+# Restart policy: Compose restarts a container that EXITS (restart: unless-stopped). It does NOT restart one that is running but unhealthy;
+# the health status is for `up --wait`, `ps` and monitoring. Production needs an orchestrator that acts on health (deploy/README.md).
+name: estr
+
+x-hardened: &hardened
+  read_only: true
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 512
+  tmpfs: ["/tmp:rw,noexec,nosuid,size=64m"]
+
+services:
+  postgres:
+    image: postgres:18@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b
+    restart: unless-stopped
+    # Runs as the image's postgres user (uid 999) from the first instruction, so it needs no capability at all (cap_add is empty on purpose:
+    # the root entrypoint would need CHOWN, DAC_OVERRIDE, FOWNER, SETUID and SETGID only to chown the data directory and drop to uid 999).
+    user: "999:999"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    init: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+      - /var/run/postgresql:rw,noexec,nosuid,size=8m,uid=999,gid=999,mode=2775
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_superuser_password
+      POSTGRES_DB: ${POSTGRES_DB:-estr}
+      POSTGRES_INITDB_ARGS: "--data-checksums --auth-host=scram-sha-256"
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    secrets: [postgres_superuser_password, estr_migrator_scram]
+    volumes:
+      # PostgreSQL 18 images keep PGDATA under /var/lib/postgresql/18/docker; mount the parent so major upgrades keep working.
+      - pgdata:/var/lib/postgresql
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # TCP, not the socket: during the init step the temporary server listens on the socket only, so this turns healthy after the roles exist.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    networks: [backend]
+    shm_size: 256mb
+    mem_limit: 1g
+    cpus: 2.0
+
+  migrator:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Migrator.Dockerfile
+    image: estr/migrator:${ESTR_IMAGE_TAG:-local}
+    restart: "no"
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      ESTR_MIGRATOR_CONNECTION: Host=postgres;Port=5432;Database=${POSTGRES_DB:-estr};Username=estr_migrator;GSS Encryption Mode=Disable
+      ESTR_MIGRATOR_PASSWORD_FILE: /run/secrets/estr_migrator_password
+      ESTR_APP_DB_PASSWORD_FILE: /run/secrets/estr_app_db_password
+      ESTR_APP_DB_ROLE: ${ESTR_APP_DB_ROLE:-estr_app}
+      Estr__Audit__AnchorDirectory: /var/lib/estr/anchors
+      Estr__Audit__AnchorKeyFile: /run/secrets/audit_anchor_public_key
+    secrets: [estr_migrator_password, estr_app_db_password, audit_anchor_public_key]
+    volumes:
+      - audit-anchors:/var/lib/estr/anchors:ro
+    networks: [backend]
+    mem_limit: 512m
+    cpus: 1.0
+    <<: *hardened
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Api.Dockerfile
+    image: estr/api:${ESTR_IMAGE_TAG:-local}
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      migrator: { condition: service_completed_successfully }
+    environment:
+      ConnectionStrings__App: Host=postgres;Port=5432;Database=${POSTGRES_DB:-estr};Username=${ESTR_APP_DB_ROLE:-estr_app};Application Name=estr-api;GSS Encryption Mode=Disable
+      Estr__Database__PasswordFile: /run/secrets/estr_app_db_password
+      # The background loops run in the worker container only (P0-2). The API never dispatches the outbox nor runs the daily audit check.
+      Estr__Workers__InProcess: "false"
+      # The API only verifies anchors (public key); the signing key is mounted in the worker alone.
+      Estr__Audit__AnchorDirectory: /var/lib/estr/anchors
+      Estr__Audit__AnchorKeyFile: /run/secrets/audit_anchor_public_key
+    secrets: [estr_app_db_password, audit_anchor_public_key]
+    volumes:
+      - audit-anchors:/var/lib/estr/anchors:ro
+    ports:
+      - "${ESTR_API_BIND:-127.0.0.1}:${ESTR_API_PORT:-8080}:8080"
+    networks: [backend, edge]
+    mem_limit: 768m
+    cpus: 2.0
+    <<: *hardened
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Worker.Dockerfile
+    image: estr/worker:${ESTR_IMAGE_TAG:-local}
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      migrator: { condition: service_completed_successfully }
+    environment:
+      ConnectionStrings__App: Host=postgres;Port=5432;Database=${POSTGRES_DB:-estr};Username=${ESTR_APP_DB_ROLE:-estr_app};Application Name=estr-worker;GSS Encryption Mode=Disable
+      Estr__Database__PasswordFile: /run/secrets/estr_app_db_password
+      Estr__Audit__AnchorDirectory: /var/lib/estr/anchors
+      Estr__Audit__AnchorKeyFile: /run/secrets/audit_anchor_key
+      Estr__Audit__IntegrityEveryHours: ${ESTR_AUDIT_INTEGRITY_HOURS:-24}
+    secrets: [estr_app_db_password, audit_anchor_key]
+    volumes:
+      - audit-anchors:/var/lib/estr/anchors
+    networks: [backend]
+    mem_limit: 512m
+    cpus: 1.0
+    <<: *hardened
+
+# Files written by make-secrets (Linux: directory 0700; files 0640 with group 1654 = the dotnet images' `app` user, or 999 = postgres).
+secrets:
+  postgres_superuser_password:
+    file: ./secrets/postgres-superuser.password
+  estr_migrator_scram:
+    file: ./secrets/estr-migrator.scram
+  estr_migrator_password:
+    file: ./secrets/estr-migrator.password
+  estr_app_db_password:
+    file: ./secrets/estr-app-db.password
+  audit_anchor_key:
+    file: ${ESTR_AUDIT_KEY_FILE:-./secrets/audit-anchor-key.pem}
+  audit_anchor_public_key:
+    file: ${ESTR_AUDIT_PUBLIC_KEY_FILE:-./secrets/audit-anchor-key.pub.pem}
+
+networks:
+  # No route out of the stack: PostgreSQL, the worker and the migrator cannot reach the internet nor be reached from the host.
+  backend:
+    internal: true
+  edge: {}
+
+volumes:
+  pgdata: {}
+  audit-anchors: {}

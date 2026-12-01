@@ -33,6 +33,8 @@ ALLOWED_BUSINESS = {
     "key": frozenset({
         "1.1", "1.2", "CEM", "STL", "bank", "bankops", "code", "collected", "committed", "contract", "cost", "costs", "custody",
         "depreciation", "draws", "margin", "name", "parties", "pending", "progress", "retention", "revenue", "timesheets", "trial",
+        # bankops8 (recorded 2026-11-26): the kinds of a cheque / commercial paper move, response.moves[*].key
+        "agio", "bounce", "cancel", "collect", "deposit", "endorse", "partial", "reject",
     }),
 }
 SUSPICIOUS_WORDS = ("pass", "secret", "token", "key", "auth", "cookie", "session", "pin", "otp", "salt")
