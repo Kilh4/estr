@@ -199,3 +199,11 @@
 - `.work/cal-0/run-round2.log`: `cal-1r2` Astra ← `rc=0` (618 ث، commit `fb08a98`، 9 ملفات، 0 مخالفات)؛ `cal-2r2` Sol ← `rc=75` «quota exhausted for codex» عند 23:13، فتوقفت الجولة.
 - تقييم Astra في نسخة بالاختبارات المخفية من `aa8de8d`: `dotnet build Estr.sln -warnaserror` ← `0 Warning(s) 0 Error(s)` · الوحدة `total: 147 failed: 3 succeeded: 144` (`Not found: "قرّب"/"قرّبها"/"قرّبه"`) · المعمارية `total: 38 failed: 0` · `Multiply` محذوف، `Money` صنف، لا تقريب في التحقق، حد 15 خانة. تعديلات `RoundingPolicyTests` مواضع نداء و`.Rounded()` فقط، كما عند Sol.
 - الاختبارات المخفية لـCAL-2 جاهزة ومجرَّبة على `b3f2bb6` نفسه ← `total: 2 failed: 0` (`.work/cal-0/EVAL.md`).
+- 2026-12-03 01:44:04 وردية 104 · القائد claude (claude (session default, --continue)) · حد الاستخدام حتى 02:14 · السجل `C:\Users\bdalm\AppData\Local\Temp\claude\9051345d5a0e7ce1\26d902f5-8c79-4554-9234-48eb287caa0e\scratchpad\night\logs\20261203-014000-claude.jsonl`
+- 2026-12-03 01:44:18 وردية 105 · القائد agy-neon (gemini-4-neon high) · حد الاستخدام حتى 02:14 · السجل `C:\Users\bdalm\estr-workspace\estr\.work\night\shifts\20261203-014405-agy-gemini-4-neon\log.txt`
+
+## وردية Claude 2026-12-03 02:03
+
+- مراجعة Opus النهائية لـFIX-SQL1 (`9121725`): قراءة الفرق كاملًا (`git show 9121725`)؛ `grep -n "Admit\|Classify(" SyncSpikeEffects.cs` ← `WriteAsync` و`WriteScalarAsync` تستدعيان `Admit` (السطر 111 `Classify(sql)`)، و`ReadAsync` يستدعي `OneStatement` قبل أي تشغيل. **موافقة.**
+- `gh run list --branch merge/local-into-github --limit 4` ← `909b12b pull_request completed success` · `909b12b push completed success` · `67998d0 … success` ×2.
+- `.work/cal-0/run-round3.log` ← `2026-12-03T01:45:06+03:00 codex still limited (try 1)`؛ المشغّل حي (pid 34568).
