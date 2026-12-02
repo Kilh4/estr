@@ -50,6 +50,7 @@ public sealed partial class EffectWriter(
     /// <summary>A read (SELECT only; FOR UPDATE allowed). Reads have no shape.</summary>
     public async Task<object?> ReadAsync(string sql, params (string Name, object? Value)[] args)
     {
+        OneStatement(sql);
         if (!sql.TrimStart().StartsWith("SELECT ", StringComparison.OrdinalIgnoreCase))
         {
             throw new InvalidOperationException($"effect '{kind}': ReadAsync accepts only a SELECT: {sql}");
@@ -60,7 +61,7 @@ public sealed partial class EffectWriter(
 
     public static EffectShape Classify(string sql)
     {
-        var s = Spaces().Replace(sql.Trim(), " ");
+        var s = Spaces().Replace(OneStatement(sql), " ");
         if (Upsert().IsMatch(s) || s.StartsWith("DELETE ", StringComparison.OrdinalIgnoreCase) || s.StartsWith("MERGE ", StringComparison.OrdinalIgnoreCase))
         {
             return EffectShape.AbsoluteSet;
@@ -82,6 +83,27 @@ public sealed partial class EffectWriter(
         }
 
         throw new InvalidOperationException($"not a write statement: {sql}");
+    }
+
+    /// <summary>
+    /// The statement without one optional trailing ';'. A further ';' would let a second statement run under the first one's shape, and a
+    /// comment could hide one, so both are refused. Effects pass values as parameters, so no literal needs a ';' or a comment marker.
+    /// </summary>
+    private static string OneStatement(string sql)
+    {
+        ArgumentNullException.ThrowIfNull(sql);
+        var s = sql.Trim();
+        if (s.EndsWith(';'))
+        {
+            s = s[..^1].TrimEnd();
+        }
+
+        if (s.Contains(';', StringComparison.Ordinal) || s.Contains("--", StringComparison.Ordinal) || s.Contains("/*", StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException($"effect SQL must be one statement, without ';' inside or comments: {sql}");
+        }
+
+        return s;
     }
 
     private void Admit(string sql)

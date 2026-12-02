@@ -68,6 +68,47 @@ public sealed class SyncSpikeRegistryTests
         Assert.Equal(expected, EffectWriter.Classify(sql));
     }
 
+    /// <summary>
+    /// One statement per call. A second statement after ';' (or hidden behind a comment) would run with the first statement's shape,
+    /// so the classifier and the read path refuse it before anything runs. A single trailing ';' is allowed.
+    /// </summary>
+    [Theory]
+    [InlineData("INSERT INTO payment VALUES (@o); DELETE FROM commitment WHERE operation_id = @o")]
+    [InlineData("INSERT INTO payment VALUES (@o);UPDATE budget_line SET committed = @a WHERE record_id = @r")]
+    [InlineData("UPDATE budget_line SET committed = committed + @a WHERE record_id = @r; DELETE FROM payment")]
+    [InlineData("UPDATE budget_line SET committed = committed + @a WHERE record_id = @r -- ; DELETE FROM payment")]
+    [InlineData("INSERT INTO payment VALUES (@o) /* ; */")]
+    [InlineData("INSERT INTO payment VALUES (@o);;")]
+    public void A_second_statement_or_a_comment_is_refused_by_the_classifier(string sql)
+    {
+        var thrown = Assert.Throws<InvalidOperationException>(() => EffectWriter.Classify(sql));
+        Assert.Contains("one statement", thrown.Message, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("SELECT 1; DELETE FROM payment")]
+    [InlineData("SELECT committed FROM budget_line WHERE record_id = @r FOR UPDATE; UPDATE budget_line SET committed = 0")]
+    [InlineData("SELECT 1 -- ; DELETE FROM payment")]
+    public async Task A_read_with_a_second_statement_or_a_comment_is_refused_before_it_runs(string sql)
+    {
+        var ran = new List<string>();
+        var writer = new EffectWriter("payment.fake", new HashSet<EffectShape> { EffectShape.AppendFact }, (s, _) => { ran.Add(s); return Task.FromResult(1); },
+            (s, _) => { ran.Add(s); return Task.FromResult<object?>(null); });
+
+        var thrown = await Assert.ThrowsAsync<InvalidOperationException>(() => writer.ReadAsync(sql));
+
+        Assert.Contains("one statement", thrown.Message, StringComparison.Ordinal);
+        Assert.Empty(ran);
+    }
+
+    [Theory]
+    [InlineData("INSERT INTO payment VALUES (@o);", EffectShape.AppendFact)]
+    [InlineData("UPDATE budget_line SET committed = committed + @a WHERE record_id = @r ;", EffectShape.AdditiveDelta)]
+    public void A_single_trailing_semicolon_is_still_one_statement(string sql, EffectShape expected)
+    {
+        Assert.Equal(expected, EffectWriter.Classify(sql));
+    }
+
     [Fact]
     public async Task A_write_of_a_shape_the_effect_did_not_declare_is_refused_before_it_runs()
     {
