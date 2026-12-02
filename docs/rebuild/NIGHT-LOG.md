@@ -163,3 +163,6 @@
 - `dcffb2a` مراجعة مسودة P0-10(ب): وجد **أربع ثغرات صحيحة** في فحوصي — تغيير المدخلات لا يُكشف: حذف محاولات المساعد المرفوضة (BR-REQ-10)، تغيير أساس السعر من ساعة إلى يوم (11)، مخالفة لسيارة أخرى (12)، أمر تغيير لأمر شراء آخر (12B). **مقبولة وأُصلحت**: `check_req_10` يشترط وجود المحاولات الثلاث مرفوضة، و`check_req_11` يشترط أساسًا بالساعة يطابق العداد، و`check_req_12` يشترط تطابق اللوحة، و`check_req_12b` يجمع أوامر تغيير ذلك الأمر وحده.
 - إعادة الطفرات الأربع على نسخة ← `mismatch: 4` (كُشفت كلها)؛ والحالات الحقيقية ← `match 83, mismatch 0`.
 - لا يُدمج من فرع الليل شيء آخر: التزاماته وثائق BOARD/HANDOFF قديمة تجاوزتها النسخة الرئيسية؛ ونتائجه نُقلت هنا.
+- 2026-12-02 20:51:43 وردية 73 · القائد claude (claude (session default, --continue)) · حد الاستخدام حتى 21:21 · السجل `C:\Users\bdalm\AppData\Local\Temp\claude\9051345d5a0e7ce1\26d902f5-8c79-4554-9234-48eb287caa0e\scratchpad\night\logs\20261202-204000-claude.jsonl`
+- 2026-12-02 20:51:58 وردية 74 · القائد agy-carbon (gemini-4-carbon high) · حد الاستخدام حتى 21:21 · السجل `C:\Users\bdalm\estr-workspace\estr\.work\night\shifts\20261202-205143-agy-gemini-4-carbon\log.txt`
+- 2026-12-02 20:52:11 وردية 75 · القائد agy-neon (gemini-4-neon high) · حد الاستخدام حتى 21:22 · السجل `C:\Users\bdalm\estr-workspace\estr\.work\night\shifts\20261202-205200-agy-gemini-4-neon\log.txt`
