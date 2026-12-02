@@ -2349,3 +2349,116 @@ f64915b CI-WIN1: refused sign-ins survive a Windows socket reset in DeploymentRo
 cba727a Phase 0 wave 1 and hardening: Compose, sync spike, golden cases, 0013, FF-21
 530fc5e Restore legacy catalog strictly; harden fitness functions, analyzers, secrets; master plan
 ```
+
+### تسليم المشغّل الليلي — 2026-12-02 15:46:34
+- **من:** claude (claude (session default, --continue)) · **إلى:** agy-carbon · **السبب:** حد الاستخدام حتى 16:16 · **رمز الخروج:** 
+- **آخر مهمة وحالتها والخطوة التالية:** كما كتبها القائد أعلاه في هذا الملف (أو في HANDOFF.md داخل .work/night-lead إن كان بديلًا).
+- **سجل الوردية:** `C:\Users\bdalm\AppData\Local\Temp\claude\9051345d5a0e7ce1\26d902f5-8c79-4554-9234-48eb287caa0e\scratchpad\night\logs\20261202-153959-claude.jsonl`
+- **آخر الأسطر الفعلية:**
+```text
+{"type":"system","subtype":"thinking_tokens","estimated_tokens":450,"estimated_tokens_delta":100,"session_id":"26d902f5-8c79-4554-9234-48eb287caa0e","uuid":"c4c4145f-8ae8-47ef-8b32-f2aed1eee7b4"}
+{"type":"system","subtype":"ui_invalidate","event":"ui.render","prompts_screened":true,"uuid":"e2b52b79-2271-425e-8957-6cbdf5aeebbe","session_id":"26d902f5-8c79-4554-9234-48eb287caa0e"}
+{"type":"system","subtype":"ui_invalidate","event":"ui.render","prompts_screened":true,"uuid":"cb8f17f6-f459-42c6-aad5-4a859e969fa9","session_id":"26d902f5-8c79-4554-9234-48eb287caa0e"}
+{"type":"system","subtype":"thinking_tokens","estimated_tokens":522,"estimated_tokens_delta":72,"session_id":"26d902f5-8c79-4554-9234-48eb287caa0e","uuid":"6fdb195b-6456-448f-9ab7-b434bf3f70ab"}
+{"type":"assistant","message":{"model":"claude-opus-5-5","id":"msg_011ChcvUGgCi1749gY9qYwYZ","type":"message","role":"assistant","content":[{"type":"thinking","thinking":"","signature":"CAQSnhAKEAgUGAI4AUIIdGhpbmtpbmcSDMBHiyMYFNuDIydz0RoMW2z5PwJenFdan1QTIjCF/CSOT4wWQjbtNh3jL/y0ab+6DfXkllDZ2IR5quwB+7QONWsdOm5lNYMNOj19ZT4quw+qLziLGfWJZtEYu+Ow/9DO5dWTUCZY3tT0az+qz7V0j7Er+XW9QEu1wVSc7LlDcOxWNDx6tVX+h3x80Hzg8aFjAosuNPB2cBCbPb9vFkiX9fJn6uU9UH2hdR44RYVmL8iVklTpbeBpjFPimJrg5DF32zQFKaRkTJF8adtb7FUY+fuN//iknHds9htf8TpKEnlyP+UEIwwA/QSILV+d+MYw+33eCj4sxfrH4sZsBBx06JipwwUnZym8opNKWPp1V/tMe2yGbQOFfVtphIntkBg6VYP8hGtScH8hXgROFk82SkUklOOd1Un9PRRZp4Fw+PezFSKK2JXh4NIrOjTDFn/l43eT8eSyXqPZV5j9AVtRWDqERK1pA6f4dUSY23rGm/kPJfaVctSu3Dla+G55pO7vI28UYv38ForJe7mDPykvVMDywG6x3Ve8CxRS0OYUYl9yIoN+ijVwp60P+UM6evlx1q7zPd1F5Kv9HuAVXEn7mZtl/wBjVpWfuWt8onWIdYbnyYlGFjuxFhOG0qoxkv35lFhHXkG7/Ox1tTKkokwpp2+shZ9RiCgiS+9CukY2Mt/qjnu4w3w+M6R7LW+i3+pZ+7gjVx2Uik/Iaqs1UNkYQ1sp5lKrPcUMu5TuaRxF38pdCm4Z4N+Q9Ij0EmTa0u3UOepp/0btV5a6Nr1bYOwv8GqObjBxNCk3BpElZfgrYM08Fk0sTTGztm0MWMXyZ3O8kKPetv8N8da129Yg2zuS690dwqSMirByUiWEpneOf2Chbu0UtZvb5LRkkQFZrqG6/TLePjTt9kxxSPzT2WfBo6ZjJnIWH8WCgJLdeou+miRcgv0xhI5b2Bcvb1Q51pEijWvk/6b+t+uV1XTyLaeHLkmpdgy+l3ti2NQDqIRnJCybYREAXapJW1WKFDageUTo7cngFcgscYuuuTU8+Ks7h/3rYxBhQ8ImRPze4Jem6c+5uTIdeqWczOYEX6yOJAsTuuMtbypEQ2ItZTANAGMKVl33IiVEzBincYz2OAGYUO1kicflHV98drlZE6nJk9uT3Ok7DmMLcoIbz6IMgMSu9x0eWiRa82+X3i+BbF9TV621oqJGpkLgBfTsu4njvCM2RxRGPQ1isGMH1R/6tGUVwiyQEyj83JSWxMw8R9S5rPKD+Tr5Gsl0iJO7EUh1KO3X7nnvioJfe0wniwIhgs8tGTnlhFpl9j9E55J1W7uXuMab2hBc2P0BwFHJoO+Mj3SbheB4ZgsVpR3dhYl8h34nITiJwR+ckeCzdr93Hdhnx4tyE213l5ANyUD+soO41m/AWdAlz5Z7i3Z/msqBLCp2XLS4AuZd9aAW5Pb21A7h4h9ExLMXndYtAbzyekeYjHnmGfI6ygib00ygh6UnuhgxKFuEVFfzGIZY5armhghkwuJw3mSxgxQlsOx/TTZ5HKQNhEaJ8VgF9I+8Eojt09i8bBQtlGxLHYwm1C8OtNkTnSWjseke8PBgw64eu2Jy1Hb89jDeMQ9LWx+5YNWW3ymHNR92RHM840gLJjw+oMlqbScFTJKwabHpQRZ6dLP7cjE3Tw7pk9vTXS/Wrl+vs1ZZGk7x9IWDHB4dhP5Gg7NE9xE7yaAZ49qWX7jzXDOUijnfxhWa6WEdAuHNdBdeqU0WfKp5QZG8NARq2pcemy7MFgggtuHkOZBnhv3VZ13vV+C4wo0e009UiipKVlgHr34hAcZ2Dx+aLImP3iUi0vsJsXRy2PH9N1+Zt0n/DeYAapRtkQgy6NLQbok/WclaTwFZacQTFLK7G3LBVDp7pi87QxbXoLiHdm6V1XHCAAVXeN2glXHXUZLm6ZW10PNJUvecBIpFLH14yCSdAiuDGiRkTGWUc4s9ZkkzDuJZeUM9LEJixogjtE9uiFL1xvwH/U8zJLXIaasQNuVW51cv44UVvy/rrVir+smuKGHhCmXWFTUfex1WzRUJImTLxTmJ0/LGYouLfDLNk1vVpxuDPkssir4Fb4LnOCyWO9bm/qOUfJ3BlUn/gJogbRs407xER1z/NisfYxRd/s5Fin0GINJPVAh1jqWFAsoorsNQZygJKFD/cn+mfFpP8QPHHM7mMe1XkJ4QM5CMrPbSIVRM9ITBWcmI3H1DwE5FFxmDeknBGzij7eFaBY7n66ruI/YAKR5Y1NK6q/CSvi70Hyxfpe3zulcHozWnjS0rEwcvhZ6SykVwfvk9wKExm24enIE21OpSTvsY23hXsTFRgc8BzThDiD1+fpLwpslbzoHIiE3m/KER+Aq4Ia68kki9ysz3j/3y0SJFK7yRobo8vv7MZpm4sRQNxhPGLBAnjxtJdu8ebcRmVJ3Qyia1PcCdM/H0NpQYFr3V/1uR2ZXmBJgbBlOgZlwJ6lDiYUaOW5cbYoxyCU1sjKu1V1k2vwIp/AhVycDI/EpHCeUAidXsHEKG7++Ww4aNbbXuYxjLDuJxKgqPf17yHtgAVhbruLRZbtvSwxQv9X+CZ36NACEVilQuh8xKHYvdQLUiIXq8NuuF8BByJ8hJpwAbGnyB9dIcwi/+VQd5uzT6McHTmAd8fPhX0Izg0ZZ3y1B8LfTxvlF0RJ05fCR/6jbucs9+K28BqE4pKmeI8jA4oWiw3jlCz0SyE3xB4/6qAiQbOlZhYA0tfxgB"}],"container":null,"stop_reason":null,"stop_sequence":null,"stop_details":null,"usage":{"input_tokens":2,"cache_creation_input_tokens":2647,"cache_read_input_tokens":695713,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":2647},"output_tokens":7,"service_tier":"standard","inference_geo":"global","speed":"standard"},"input_transformations":[],"diagnostics":null,"context_management":null},"parent_tool_use_id":null,"session_id":"26d902f5-8c79-4554-9234-48eb287caa0e","uuid":"037547a6-92ca-4ea4-a979-c78ebefe3a71","timestamp":"2026-12-02T12:46:31.526Z","request_id":"req_011ChcvUGR59k3FE9noYPyJJ","thinking_duration_ms":10929,"thinking_display":"updates"}
+{"type":"assistant","message":{"model":"claude-opus-5-5","id":"msg_011ChcvUGgCi1749gY9qYwYZ","type":"message","role":"assistant","content":[{"type":"text","text":"## End of shift (Claude, 15:40)\n\n**Done and pushed to PR #2 (`adfb54d`):**\n- **P0-9:** recorded the six legacy files, and generated golden cases for 21 more rules, bringing coverage to 54 of 55.\n  - The one missing rule is BR-AU02. Its legacy test plants the faults through SQL, so no recorded step shows the result. It's classified as waiting with the reason written down, not marked broken.\n  - All generator checks are clean: `verify_cases` shows `mismatch 0` and the scanner `0 findings`.\n- **Opus review of the substitute's work:** `f0ebd4a` rejected. `2b996bb` sent back for changes, because it declares response codes with no code path behind them. The accountant's review pack is accepted as a draft.\n\n**Incident, now fixed:**\n- **What happened:** a failed attempt to move the substitute's copy left it without its `.git` file. Its git commands then reached the main repo: they changed the git identity and created a branch there, but made no commit.\n- **Fix:** the identity is restored, the stray branch is deleted, and the missing files are back in the copy.\n- **Guard:** `night-lead.sh` now refuses to run in any folder without its own `.git`.\n\n**Left for the owner** (recorded in HANDOFF.md):\n- Delete the duplicates in `wt/night-lead/`.\n- Remove the stale `CodexSandboxUsers` grants on the `estr` folder.\n- Move `.work/night-lead` out of the repo. That's why the FF02 check fails locally only.\n- Top up the agy credits.\n- Approve the P0-3 packages.\n\n**Next task:** P0-10, slice (a). Difficulty: `hard`."}],"container":null,"stop_reason":null,"stop_sequence":null,"stop_details":null,"usage":{"input_tokens":2,"cache_creation_input_tokens":2647,"cache_read_input_tokens":695713,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":2647},"output_tokens":7,"service_tier":"standard","inference_geo":"global","speed":"standard"},"input_transformations":[],"diagnostics":null,"context_management":null},"parent_tool_use_id":null,"session_id":"26d902f5-8c79-4554-9234-48eb287caa0e","uuid":"02710657-0454-4437-9108-713f0c2ddf39","timestamp":"2026-12-02T12:46:31.534Z","request_id":"req_011ChcvUGR59k3FE9noYPyJJ"}
+{"type":"rate_limit_event","rate_limit_info":{"status":"allowed_warning","resetsAt":1796742000,"rateLimitType":"seven_day","utilization":0.53,"overageStatus":"rejected","overageDisabledReason":"org_level_disabled","isUsingOverage":false,"unifiedWindows":{"five_hour":{"utilization":0.38,"resetsAt":1796233200,"status":"allowed"},"seven_day":{"utilization":0.53,"resetsAt":1796742000,"status":"allowed"}},"overageEnabled":false},"uuid":"6a86f29e-7ee2-4f51-a1b5-68f9c4038f93","session_id":"26d902f5-8c79-4554-9234-48eb287caa0e"}
+{"type":"system","subtype":"ui_invalidate","event":"ui.render","prompts_screened":true,"uuid":"2d25cdc4-4946-4a1e-a1f3-57886e4993c7","session_id":"26d902f5-8c79-4554-9234-48eb287caa0e"}
+{"duration_api_ms":1535830,"stop_reason":"end_turn","session_id":"26d902f5-8c79-4554-9234-48eb287caa0e","total_cost_usd":39.327027200000025,"usage":{"input_tokens":40,"cache_creation_input_tokens":698360,"cache_read_input_tokens":12984452,"output_tokens":16594,"output_tokens_details":{"thinking_tokens":4977},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":698360,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":1082,"cache_read_input_tokens":695713,"cache_creation_input_tokens":2647,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":2647},"type":"message"}],"speed":"standard","fallback_credit":null},"modelUsage":{"claude-opus-5-5":{"inputTokens":440,"outputTokens":147801,"thinkingTokens":39668,"cacheReadInputTokens":114557487,"cacheCreationInputTokens":1682179,"cacheCreationEphemeral5mInputTokens":0,"cacheCreationEphemeral1hInputTokens":1682179,"webSearchRequests":0,"costUSD":39.32670940000003,"contextWindow":1000000,"maxOutputTokens":128000,"canonicalModel":"claude-opus-5-5","provider":"firstParty","costBasis":"list"},"claude-haiku-5-5":{"inputTokens":1298,"outputTokens":376,"thinkingTokens":351,"cacheReadInputTokens":0,"cacheCreationInputTokens":0,"cacheCreationEphemeral5mInputTokens":0,"cacheCreationEphemeral1hInputTokens":0,"webSearchRequests":0,"costUSD":0.00031779999999999997,"contextWindow":1000000,"maxOutputTokens":128000}},"permission_denials":[],"terminal_reason":"completed","fast_mode_state":"off","fast_mode_disabled_reason":"sdk_opt_in_required","subagent_stats":{"spawned":0,"requested":{"background":0,"foreground":0,"unset":0},"started_in_background":0,"max_depth":0,"spawned_by_subagents":0,"completed":0,"failed":0,"killed":{"parent":0,"user":0,"system":0},"refused":{"depth_limit":0,"concurrency_limit":0,"budget":0},"by_type":{}},"safety_stops":0,"is_error":false,"num_turns":20,"subtype":"success","api_error_status":null,"result":"## End of shift (Claude, 15:40)\n\n**Done and pushed to PR #2 (`adfb54d`):**\n- **P0-9:** recorded the six legacy files, and generated golden cases for 21 more rules, bringing coverage to 54 of 55.\n  - The one missing rule is BR-AU02. Its legacy test plants the faults through SQL, so no recorded step shows the result. It's classified as waiting with the reason written down, not marked broken.\n  - All generator checks are clean: `verify_cases` shows `mismatch 0` and the scanner `0 findings`.\n- **Opus review of the substitute's work:** `f0ebd4a` rejected. `2b996bb` sent back for changes, because it declares response codes with no code path behind them. The accountant's review pack is accepted as a draft.\n\n**Incident, now fixed:**\n- **What happened:** a failed attempt to move the substitute's copy left it without its `.git` file. Its git commands then reached the main repo: they changed the git identity and created a branch there, but made no commit.\n- **Fix:** the identity is restored, the stray branch is deleted, and the missing files are back in the copy.\n- **Guard:** `night-lead.sh` now refuses to run in any folder without its own `.git`.\n\n**Left for the owner** (recorded in HANDOFF.md):\n- Delete the duplicates in `wt/night-lead/`.\n- Remove the stale `CodexSandboxUsers` grants on the `estr` folder.\n- Move `.work/night-lead` out of the repo. That's why the FF02 check fails locally only.\n- Top up the agy credits.\n- Approve the P0-3 packages.\n\n**Next task:** P0-10, slice (a). Difficulty: `hard`.","ttft_ms":4916,"type":"result","duration_ms":372758,"uuid":"3ed430dd-16bc-4622-8f18-fc052235079e","ttft_stream_ms":3885,"time_to_request_ms":938,"first_content_frame_ms":3885,"queued_turn_count":0,"result_index":0,"model_usage_since_last_result":{"claude-opus-5-5":{"inputTokens":40,"outputTokens":16594,"cacheReadInputTokens":12984452,"cacheCreationInputTokens":698360,"webSearchRequests":0,"costUSD":8.515810400000003,"contextWindow":1000000,"maxOutputTokens":128000,"thinkingTokens":4977,"cacheCreationEphemeral5mInputTokens":0,"cacheCreationEphemeral1hInputTokens":698360,"canonicalModel":"claude-opus-5-5","provider":"firstParty","costBasis":"list"}},"credential_expires_at":"2026-12-24T11:26:08.580Z"}
+{"type":"system","subtype":"ui_invalidate","event":"ui.render","prompts_screened":true,"uuid":"1c79f996-3d58-4f9d-a685-1ed6af0d6c73","session_id":"26d902f5-8c79-4554-9234-48eb287caa0e"}
+{"type":"system","subtype":"ui_status","plugin":"ruflo-mods","text":null,"uuid":"3c7abf10-712d-452a-8eea-038432514344","session_id":"26d902f5-8c79-4554-9234-48eb287caa0e"}
+
+```
+- **الملفات المتغيرة:**
+```text
+main repo (git status):
+ M docs/rebuild/NIGHT-LOG.md
+?? .agents/
+?? .claude-flow/
+?? .swarm/
+night branch (last commits):
+2b996bb Describe diagnostics ping responses for API Explorer and record shift verification
+f0ebd4a Resolve test fixtures from the nearest ESTR solution
+9121725 FIX-SQL1: the sync spike's effect writer refuses a second statement or a comment
+f64915b CI-WIN1: refused sign-ins survive a Windows socket reset in DeploymentRolesTests
+6da3c1f STATE: CI for 8dce453, Windows integration flake in DeploymentRolesTests (CI-WIN1)
+54ba5b9 BOARD and HANDOFF as shared memory, calibration choice, CI and agy results, night runner record
+8dce453 Multi-model routing rule and the estr-multi-model delegation skill
+cba727a Phase 0 wave 1 and hardening: Compose, sync spike, golden cases, 0013, FF-21
+530fc5e Restore legacy catalog strictly; harden fitness functions, analyzers, secrets; master plan
+66d1308 STATE: step 7, PR #2 opened, CI run 45504733660 green on linux, windows, web, contracts
+```
+
+### تسليم المشغّل الليلي — 2026-12-02 15:47:11
+- **من:** agy-carbon (gemini-4-carbon high) · **إلى:** agy-neon · **السبب:** حد الاستخدام حتى 16:17 · **رمز الخروج:** 
+- **آخر مهمة وحالتها والخطوة التالية:** كما كتبها القائد أعلاه في هذا الملف (أو في HANDOFF.md داخل .work/night-lead إن كان بديلًا).
+- **سجل الوردية:** `C:\Users\bdalm\estr-workspace\estr\.work\night\shifts\20261202-154634-agy-gemini-4-carbon\log.txt`
+- **آخر الأسطر الفعلية:**
+```text
+{"event":"step_update","step_update":{"conversation_id":"d1488a52-0c23-4ed1-90b2-37ffcae11c97","step_index":5,"state":"ACTIVE","step_type":"tool","tool_name":"read_file","tool_info":{"name":"read_file","parameters":{"Path":"C:\\Users\\bdalm\\estr-workspace\\estr\\docs\\rebuild\\MASTER-PROMPT.md"}}}}
+{"event":"step_update","step_update":{"conversation_id":"d1488a52-0c23-4ed1-90b2-37ffcae11c97","step_index":5,"state":"DONE","step_type":"tool","tool_name":"read_file","duration_seconds":1.1783318,"tool_info":{"name":"read_file","parameters":{"Path":"C:\\Users\\bdalm\\estr-workspace\\estr\\docs\\rebuild\\MASTER-PROMPT.md"},"output":"160 lines, 23554 bytes"}}}
+{"event":"step_update","step_update":{"conversation_id":"d1488a52-0c23-4ed1-90b2-37ffcae11c97","step_index":6,"state":"ACTIVE","step_type":"tool","tool_name":"read_file","tool_info":{"name":"read_file","parameters":{"Path":"C:\\Users\\bdalm\\estr-workspace\\estr\\docs\\engineering\\model-routing.md"}}}}
+{"event":"step_update","step_update":{"conversation_id":"d1488a52-0c23-4ed1-90b2-37ffcae11c97","step_index":6,"state":"DONE","step_type":"tool","tool_name":"read_file","duration_seconds":0.9558977,"tool_info":{"name":"read_file","parameters":{"Path":"C:\\Users\\bdalm\\estr-workspace\\estr\\docs\\engineering\\model-routing.md"},"output":"241 lines, 32166 bytes"}}}
+{"event":"step_update","step_update":{"conversation_id":"d1488a52-0c23-4ed1-90b2-37ffcae11c97","step_index":7,"state":"ACTIVE","step_type":"tool","tool_name":"read_file","tool_info":{"name":"read_file","parameters":{"Path":"C:\\Users\\bdalm\\estr-workspace\\estr\\AGENTS.md"}}}}
+{"event":"step_update","step_update":{"conversation_id":"d1488a52-0c23-4ed1-90b2-37ffcae11c97","step_index":7,"state":"DONE","step_type":"tool","tool_name":"read_file","duration_seconds":0.475325,"tool_info":{"name":"read_file","parameters":{"Path":"C:\\Users\\bdalm\\estr-workspace\\estr\\AGENTS.md"},"output":"66 lines, 5954 bytes"}}}
+{"event":"step_update","step_update":{"conversation_id":"d1488a52-0c23-4ed1-90b2-37ffcae11c97","step_index":8,"state":"ACTIVE","step_type":"tool","tool_name":"read_file","tool_info":{"name":"read_file","parameters":{"Path":"C:\\Users\\bdalm\\estr-workspace\\estr\\docs\\constitution.md"}}}}
+{"event":"step_update","step_update":{"conversation_id":"d1488a52-0c23-4ed1-90b2-37ffcae11c97","step_index":8,"state":"DONE","step_type":"tool","tool_name":"read_file","duration_seconds":0.322546,"tool_info":{"name":"read_file","parameters":{"Path":"C:\\Users\\bdalm\\estr-workspace\\estr\\docs\\constitution.md"},"output":"73 lines, 10538 bytes"}}}
+{"event":"step_update","step_update":{"conversation_id":"d1488a52-0c23-4ed1-90b2-37ffcae11c97","step_index":9,"state":"DONE","step_type":"error_message"}}
+error: Your AI credits balance is too low to continue.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Resource has been exhausted (e.g. check quota).","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":false,"error_id":"55f97197-e1b8-4e37-95dc-8d49cabd9451-9-2008"}
+{"event":"result","result":{"conversation_id":"d1488a52-0c23-4ed1-90b2-37ffcae11c97","status":"ERROR","response":"","error":"Your AI credits balance is too low to continue.","duration_seconds":18.0491235,"num_turns":1,"usage":{"input_tokens":21416,"output_tokens":708,"thinking_tokens":446,"cache_read_tokens":0,"total_tokens":22124},"finished_reason":"error"}}
+```
+- **الملفات المتغيرة:**
+```text
+main repo (git status):
+ M docs/rebuild/HANDOFF.md
+ M docs/rebuild/NIGHT-LOG.md
+?? .agents/
+?? .claude-flow/
+?? .swarm/
+night branch (last commits):
+2b996bb Describe diagnostics ping responses for API Explorer and record shift verification
+f0ebd4a Resolve test fixtures from the nearest ESTR solution
+9121725 FIX-SQL1: the sync spike's effect writer refuses a second statement or a comment
+f64915b CI-WIN1: refused sign-ins survive a Windows socket reset in DeploymentRolesTests
+6da3c1f STATE: CI for 8dce453, Windows integration flake in DeploymentRolesTests (CI-WIN1)
+54ba5b9 BOARD and HANDOFF as shared memory, calibration choice, CI and agy results, night runner record
+8dce453 Multi-model routing rule and the estr-multi-model delegation skill
+cba727a Phase 0 wave 1 and hardening: Compose, sync spike, golden cases, 0013, FF-21
+530fc5e Restore legacy catalog strictly; harden fitness functions, analyzers, secrets; master plan
+66d1308 STATE: step 7, PR #2 opened, CI run 45504733660 green on linux, windows, web, contracts
+```
+
+### تسليم المشغّل الليلي — 2026-12-02 15:47:23
+- **من:** agy-neon (gemini-4-neon high) · **إلى:** انتظار · **السبب:** حد الاستخدام حتى 16:17 · **رمز الخروج:** 
+- **آخر مهمة وحالتها والخطوة التالية:** كما كتبها القائد أعلاه في هذا الملف (أو في HANDOFF.md داخل .work/night-lead إن كان بديلًا).
+- **سجل الوردية:** `C:\Users\bdalm\estr-workspace\estr\.work\night\shifts\20261202-154712-agy-gemini-4-neon\log.txt`
+- **آخر الأسطر الفعلية:**
+```text
+{"event":"init","conversation_id":"5aef2bfa-f76c-4e4e-b895-3d4de4b61654","init":{"model":"gemini-4-neon-high","cwd":"C:\\Users\\bdalm\\estr-workspace\\estr\\.work\\night-lead","tools":["ask_custom_permission","ask_permission","ask_question","browser_click_element","browser_drag_pixel_to_pixel","browser_get_dom","browser_get_network_request","browser_input","browser_list_network_requests","browser_mouse_down","browser_mouse_up","browser_move_mouse","browser_press_key","browser_refresh_page","browser_resize_window","browser_scroll","browser_scroll_dom","browser_select_option","browser_subagent","call_mcp_tool","capture_browser_console_logs","capture_browser_screenshot","click_browser_pixel","command_status","define_subagent","delete_knowledge","execute_browser_javascript","find_by_name","finish","generate_image","grep_search","invoke_subagent","list_browser_pages","list_dir","list_permissions","list_plugin_accounts","list_resources","manage_inbox","manage_subagents","manage_task","multi_replace_file_content","notebook_edit","notebook_execution","open_browser_url","read_browser_page","read_resource","read_url_content","replace_file_content","run_command","run_workflow","schedule","search_marketplace","search_web","sed_file","send_command_input","send_message","view_file","wait","wait_5_seconds","write_to_file"],"permission_mode":"always-proceed"}}
+{"event":"step_update","step_update":{"conversation_id":"5aef2bfa-f76c-4e4e-b895-3d4de4b61654","step_index":0,"state":"DONE","step_type":"user_input"}}
+{"event":"step_update","step_update":{"conversation_id":"5aef2bfa-f76c-4e4e-b895-3d4de4b61654","step_index":1,"state":"DONE","step_type":"error_message"}}
+error: Your AI credits balance is too low to continue.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Resource has been exhausted (e.g. check quota).","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":false,"error_id":"d171e17c-e8de-4f86-a9bd-dcf5d7e96a4c-1-2008"}
+{"event":"result","result":{"conversation_id":"5aef2bfa-f76c-4e4e-b895-3d4de4b61654","status":"ERROR","response":"","error":"Your AI credits balance is too low to continue.","duration_seconds":0,"num_turns":1,"usage":{"input_tokens":0,"output_tokens":0,"thinking_tokens":0,"cache_read_tokens":0,"total_tokens":0},"finished_reason":"error"}}
+```
+- **الملفات المتغيرة:**
+```text
+main repo (git status):
+ M docs/rebuild/HANDOFF.md
+ M docs/rebuild/NIGHT-LOG.md
+?? .agents/
+?? .claude-flow/
+?? .swarm/
+night branch (last commits):
+2b996bb Describe diagnostics ping responses for API Explorer and record shift verification
+f0ebd4a Resolve test fixtures from the nearest ESTR solution
+9121725 FIX-SQL1: the sync spike's effect writer refuses a second statement or a comment
+f64915b CI-WIN1: refused sign-ins survive a Windows socket reset in DeploymentRolesTests
+6da3c1f STATE: CI for 8dce453, Windows integration flake in DeploymentRolesTests (CI-WIN1)
+54ba5b9 BOARD and HANDOFF as shared memory, calibration choice, CI and agy results, night runner record
+8dce453 Multi-model routing rule and the estr-multi-model delegation skill
+cba727a Phase 0 wave 1 and hardening: Compose, sync spike, golden cases, 0013, FF-21
+530fc5e Restore legacy catalog strictly; harden fitness functions, analyzers, secrets; master plan
+66d1308 STATE: step 7, PR #2 opened, CI run 45504733660 green on linux, windows, web, contracts
+```

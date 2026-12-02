@@ -40,7 +40,7 @@ public sealed class DeploymentRolesTests(DatabaseFixture fx)
         return await cmd.ExecuteScalarAsync(Ct);
     }
 
-    private const int SignInAttempts = 5;
+    private const int SignInAttempts = 10;
 
     /// <summary>
     /// A refused sign-in, as the server's own error. On a Windows PostgreSQL server the client sometimes sees the socket reset
@@ -59,6 +59,9 @@ public sealed class DeploymentRolesTests(DatabaseFixture fx)
 
             Assert.True(IsTransportReset(thrown), $"a refused sign-in failed with something other than a server error or a reset: {thrown}");
             Assert.True(attempt < SignInAttempts, $"{SignInAttempts} sign-in attempts were all reset before the server's error was read");
+
+            // Five immediate retries were all reset once on a Windows runner (CI run 46884210638): retry later, not at the same instant.
+            await Task.Delay(TimeSpan.FromMilliseconds(100 * attempt), Ct);
         }
     }
 
@@ -291,6 +294,10 @@ public sealed class DeploymentRolesTests(DatabaseFixture fx)
             var shabeel = Assert.Single(cycle.Failures, f => f.Tenant == "shabeel");
             Assert.Contains(shabeel.Reason, new[] { nameof(PostgresException), nameof(NpgsqlException) });
             serverRefusalSeen = shabeel.Reason == nameof(PostgresException);
+            if (!serverRefusalSeen)
+            {
+                await Task.Delay(TimeSpan.FromMilliseconds(100 * (round + 1)), Ct);
+            }
         }
 
         Assert.True(serverRefusalSeen, $"in {SignInAttempts} cycles the wrong password was never seen as the server's refusal for shabeel");
