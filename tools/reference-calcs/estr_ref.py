@@ -503,3 +503,64 @@ def unclassified_spend(payments: list[dict]) -> list[str]:
     withdrawal is not on it: its counterparty is the partner (it goes to the partner current account, drawing_posting)."""
     return [p["ref"] for p in payments
             if not p.get("party") and not p.get("classified") and drawing_posting(p.get("kind", "")) != "partner_current_account"]
+
+
+# ---------- Owner requirements, chapters 7 to 13 and 12-B (BR-REQ-07 .. 13, 12B; P0-10b) ----------
+
+def settlement_net(entitlements: D, leave: D, advances: D, deductions: D) -> dict:
+    """BR-REQ-07: an old employee's settlement: what is owed (entitlements + leave) less advances and deductions. How the
+    entitlement itself is computed (labour law, policy, waiver) is chapter 19's question, not this rule's."""
+    gross = entitlements + leave
+    return {"gross": str(q2(gross)), "net": str(q2(gross - advances - deductions))}
+
+
+def part_path(tree: dict[str, str | None], part: str) -> list[str]:
+    """BR-REQ-08: the path of a spare part in the equipment's part tree, from the top assembly down to the part."""
+    path, node = [], part
+    while node is not None:
+        path.append(node)
+        node = tree[node]
+    return list(reversed(path))
+
+
+def choice_valid(options: dict[str, list[str]], choice: str | None, fields: dict) -> list[str]:
+    """BR-REQ-09: a scenario starts from a list; free text is optional at the end. Returns the problems (empty = accepted)."""
+    if choice is None or choice not in options:
+        return ["choice_required"]
+    return [f"missing:{f}" for f in options[choice] if not fields.get(f)]
+
+
+def ai_may(action: str) -> bool:
+    """BR-REQ-10: the assistant drafts, summarises and proposes; it never approves, pays or closes a period."""
+    return action in {"draft", "summarise", "propose_order"}
+
+
+def rent_out_result(rate: D, unit: str, used: D, minimum: D, our_costs: dict[str, D], ours: list[str]) -> dict:
+    """BR-REQ-11: revenue = rate x max(used, minimum); our costs are only the matrix items marked «on us»; profit of the unit."""
+    billable = max(used, minimum)
+    revenue = rate * billable
+    cost = sum((v for k, v in our_costs.items() if k in ours), D("0"))
+    return {"billable": str(billable), "revenue": str(q2(revenue)), "our_cost": str(q2(cost)), "profit": str(q2(revenue - cost))}
+
+
+def holder_at(custody: list[dict], when: str) -> str | None:
+    """BR-REQ-12: who held the vehicle at the moment of a violation (custody periods [from, to), ISO times, to = None open)."""
+    for c in custody:
+        if c["from"] <= when and (c["to"] is None or when < c["to"]):
+            return c["holder"]
+    return None
+
+
+def po_position(original: D, changes: list[D], cost_plan: D, actual: D, committed: D) -> dict:
+    """BR-REQ-12B: a client PO: current value = original + approved changes; expected profit against its cost plan;
+    actual profit so far is not invoiced revenue here, so it is the margin of current value over actual + committed."""
+    current = original + sum(changes, D("0"))
+    return {"current_value": str(q2(current)), "expected_profit": str(q2(current - cost_plan)),
+            "exposure": str(q2(actual + committed)), "headroom": str(q2(cost_plan - actual - committed))}
+
+
+def daily_watch(vehicles: list[dict], today: str, max_days_without_check: int) -> list[str]:
+    """BR-REQ-13: the daily watch raises an exception for every vehicle whose last monthly check is older than the limit."""
+    from datetime import date
+    t = date.fromisoformat(today)
+    return sorted(v["plate"] for v in vehicles if (t - date.fromisoformat(v["last_check"])).days > max_days_without_check)

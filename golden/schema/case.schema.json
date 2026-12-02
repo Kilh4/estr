@@ -14,7 +14,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^BR-[A-Z]+[0-9]*(-[0-9]+)?$"
+      "pattern": "^BR-[A-Z]+[0-9]*(-[0-9]+[A-Z]?)?$"
     },
     "title": {
       "type": "string"

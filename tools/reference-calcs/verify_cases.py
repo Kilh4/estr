@@ -245,6 +245,66 @@ def check_req_drawings(case: dict) -> list[str]:
     return errors
 
 
+# ---------- Owner requirements, chapters 7 to 13 and 12-B (P0-10b): recompute each expect from the case's inputs ----------
+def _w(case, op):
+    return next(s["with"] for s in case["when"] if s["do"] == op)
+
+
+def check_req_07(case):
+    w = _w(case, "workforce.settlement.prepare")
+    computed = {**ref.settlement_net(*(D(w[k]) for k in ("entitlements", "leave", "advances", "deductions"))), "project_cost_line": _given(case)["employee"]["project"]}
+    return _diff(computed, case["then"][0]["expect"])
+
+
+def check_req_08(case):
+    tree, part = _given(case)["part_tree"]["tree"], _w(case, "maintenance.fault_report.create")["part"]
+    return _diff({"part_path": ref.part_path(tree, part), "work_order_created": True}, case["then"][0]["expect"]) + \
+        _diff({"status": _given(case)["equipment"]["status"], "history_kept": True}, case["then"][1]["expect"])
+
+
+def check_req_09(case):
+    opts, errors = _given(case)["choice_list"]["options"], []
+    for step in case["when"]:
+        w = {k: v for k, v in step["with"].items() if k not in ("unit", "reason", "free_text")}
+        problems = ref.choice_valid(opts, step["with"].get("reason"), w)
+        if "expect_error" in step and step["expect_error"]["code"] != "choices." + problems[0].replace(":", "."):
+            errors.append(f"refusal {step['expect_error']['code']} vs reference {problems}")
+    ok = next(s["with"] for s in case["when"] if s.get("save_as") == "ok")
+    return errors + _diff({"reason": ok["reason"], "problems": ref.choice_valid(opts, ok["reason"], {"photo": ok.get("photo")})}, case["then"][0]["expect"])
+
+
+def check_req_10(case):
+    errors = [f"{s['do']} must be refused" for s in case["when"] if s["as"] == "assistant" and s["do"].split(".")[-1] in ("approve", "record", "close") and "expect_error" not in s]
+    return errors + _diff({"may_approve": ref.ai_may("approve"), "may_pay": ref.ai_may("pay"), "may_close_period": ref.ai_may("close_period")}, case["then"][0]["expect"])
+
+
+def check_req_11(case):
+    c, w = _given(case)["rent_out_contract"], _w(case, "fleet.rent_out.close_month")
+    ours = [k for k, v in c["matrix"].items() if v == "us"]
+    computed = ref.rent_out_result(D(c["rate"]), c["per"], D(w["meter_hours"]), D(c["minimum_hours"]), {k: D(v) for k, v in w["costs"].items()}, ours)
+    return _diff(computed, case["then"][0]["expect"])
+
+
+def check_req_12(case):
+    custody, saved, errors = _given(case)["vehicle"]["custody"], _saved(case), []
+    for c in case["then"]:
+        at = saved[c["with"]["violation"].lstrip("$")]["at"]
+        errors += _diff({"holder": ref.holder_at(custody, at), "awaiting_decision": True}, c["expect"])
+    return errors
+
+
+def check_req_12b(case):
+    po = _given(case)["client_po"]
+    changes = [D(s["with"]["amount"]) for s in case["when"] if s["do"] == "contracting.change_order.approve"]
+    computed = ref.po_position(D(po["original"]), changes, D(po["cost_plan"]), D(po["actual"]), D(po["committed"]))
+    return _diff(computed, case["then"][0]["expect"])
+
+
+def check_req_13(case):
+    g = _given(case)
+    return _diff({"plates": ref.daily_watch(g["vehicles"], _w(case, "watch.daily.run")["date"], g["monthly_check_limit_days"])}, case["then"][0]["expect"])
+
+
 CHECKS = {
     "BR-SCH01": check_cpm,
     "BR-EVM01": check_evm,
@@ -260,6 +320,14 @@ CHECKS = {
     "BR-REQ-02": check_req_cost_plan,
     "BR-REQ-04": check_req_downtime,
     "BR-REQ-06": check_req_drawings,
+    "BR-REQ-07": check_req_07,
+    "BR-REQ-08": check_req_08,
+    "BR-REQ-09": check_req_09,
+    "BR-REQ-10": check_req_10,
+    "BR-REQ-11": check_req_11,
+    "BR-REQ-12": check_req_12,
+    "BR-REQ-12B": check_req_12b,
+    "BR-REQ-13": check_req_13,
 }
 
 
