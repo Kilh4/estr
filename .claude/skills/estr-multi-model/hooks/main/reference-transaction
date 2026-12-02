@@ -1,0 +1,9 @@
+#!/bin/sh
+# Main repository. A delegated tool (ESTR_EXT_AGENT=1) may not move any ref here.
+[ "$1" = prepared ] || exit 0
+if [ "${ESTR_EXT_AGENT:-}" = 1 ]; then
+  cat >/dev/null
+  echo "estr: delegated tools may not change refs in the main repository." >&2; exit 1
+fi
+cat >/dev/null
+exit 0

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Installed by estr-multi-model in every delegated worktree. Pushing is Claude's job after review.
+echo "estr: git push is forbidden in a delegated worktree (ext/*). Claude merges and pushes after review." >&2
+exit 1

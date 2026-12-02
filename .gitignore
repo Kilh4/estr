@@ -28,3 +28,6 @@ __pycache__/
 # copied from assets/brand by tools/design-tokens/build.mjs --web-assets
 web/public/fonts/
 web/public/brand/
+
+# delegated-task specs, reports and outputs (estr-multi-model)
+.work/
