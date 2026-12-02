@@ -40,6 +40,41 @@ public sealed class DeploymentRolesTests(DatabaseFixture fx)
         return await cmd.ExecuteScalarAsync(Ct);
     }
 
+    private const int SignInAttempts = 5;
+
+    /// <summary>
+    /// A refused sign-in, as the server's own error. On a Windows PostgreSQL server the client sometimes sees the socket reset
+    /// ("An existing connection was forcibly closed") before it reads the FATAL the server sent (CI run 46814029464), so a reset
+    /// attempt is retried. Every attempt must fail; no attempt may sign in; and the server's error must be seen at least once.
+    /// </summary>
+    private static async Task<PostgresException> RefusedAsync(string connectionString)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            var thrown = await Assert.ThrowsAnyAsync<NpgsqlException>(() => ScalarAsync(connectionString, "SELECT 1"));
+            if (thrown is PostgresException server)
+            {
+                return server;
+            }
+
+            Assert.True(IsTransportReset(thrown), $"a refused sign-in failed with something other than a server error or a reset: {thrown}");
+            Assert.True(attempt < SignInAttempts, $"{SignInAttempts} sign-in attempts were all reset before the server's error was read");
+        }
+    }
+
+    private static bool IsTransportReset(Exception e)
+    {
+        for (var inner = e.InnerException; inner is not null; inner = inner.InnerException)
+        {
+            if (inner is IOException or System.Net.Sockets.SocketException)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     [Fact]
     public async Task The_application_role_is_stored_as_a_scram_verifier_and_signs_in_with_the_password_only()
     {
@@ -56,7 +91,7 @@ public sealed class DeploymentRolesTests(DatabaseFixture fx)
             var login = new NpgsqlConnectionStringBuilder(Server("postgres").ConnectionString) { Username = role, Password = password };
             Assert.Equal(role, await ScalarAsync(login.ConnectionString, "SELECT current_user"));
             login.Password = password + "x";
-            var refused = await Assert.ThrowsAsync<PostgresException>(() => ScalarAsync(login.ConnectionString, "SELECT 1"));
+            var refused = await RefusedAsync(login.ConnectionString);
             Assert.Equal("28P01", refused.SqlState);   // invalid_password
 
             // Re-keying (the ALTER path of a second `apply`) replaces the verifier with a new salt and the new password works.
@@ -244,11 +279,21 @@ public sealed class DeploymentRolesTests(DatabaseFixture fx)
         var sink = new RecordingSink([], 0);
 
         var everyTenantFails = new OutboxWorker(new OutboxDispatcher(brokenSource, sink, TimeProvider.System), new TenantDirectory(fx.Pg.App), new NullWorkerPulse(), TimeProvider.System, NullLogger<OutboxWorker>.Instance);
-        var cycle = await everyTenantFails.CycleAsync(Ct);
-        Assert.False(cycle.Succeeded);
-        Assert.True(cycle.Tenants >= 2);
-        Assert.Equal(cycle.Tenants, cycle.Failures.Count);
-        Assert.Contains(cycle.Failures, f => f.Tenant == "shabeel" && f.Reason == nameof(PostgresException));
+        // Every cycle must fail for every tenant. The wrong password must be seen as the server's refusal for "shabeel" in at least one
+        // cycle: on a Windows server a refused sign-in can surface as a socket reset instead (see RefusedAsync), so a cycle may be repeated.
+        var serverRefusalSeen = false;
+        for (var round = 0; round < SignInAttempts && !serverRefusalSeen; round++)
+        {
+            var cycle = await everyTenantFails.CycleAsync(Ct);
+            Assert.False(cycle.Succeeded);
+            Assert.True(cycle.Tenants >= 2);
+            Assert.Equal(cycle.Tenants, cycle.Failures.Count);
+            var shabeel = Assert.Single(cycle.Failures, f => f.Tenant == "shabeel");
+            Assert.Contains(shabeel.Reason, new[] { nameof(PostgresException), nameof(NpgsqlException) });
+            serverRefusalSeen = shabeel.Reason == nameof(PostgresException);
+        }
+
+        Assert.True(serverRefusalSeen, $"in {SignInAttempts} cycles the wrong password was never seen as the server's refusal for shabeel");
 
         var listFails = new OutboxWorker(new OutboxDispatcher(fx.Pg.App, sink, TimeProvider.System), new TenantDirectory(brokenSource), new NullWorkerPulse(), TimeProvider.System, NullLogger<OutboxWorker>.Instance);
         var none = await listFails.CycleAsync(Ct);
