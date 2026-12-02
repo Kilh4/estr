@@ -210,6 +210,24 @@
   - P0-12: ملفات أونكس.
   - P0-13: محاسب ومدير مشروع لمراجعة المسرد.
 
+### 2026-12-02: توزيع النماذج، والرفع، والمشغّل الليلي
+- **قاعدة المالك لتوزيع العمل** على Claude وCodex وagy محفوظة في `docs/engineering/model-routing.md`، والمهارة في `.claude/skills/estr-multi-model/`، والذاكرة المشتركة `BOARD.md` و`HANDOFF.md`. الأدلة كاملة (الأدوات، الدخان، الصلاحيات وأقفالها) في تلك الوثيقة.
+- **الالتزامات:** `cba727a` (موجة المرحلة 0) و`8dce453` (القاعدة والمهارة). `git push origin merge/local-into-github` ← `530fc5e..8dce453`. لم يُدمج شيء في main.
+- **CI لـ`8dce453`:**
+  - التشغيل `46814019279` (pull_request): linux ✓ · web ✓ · compose ✓ · contracts ✓ · **windows ✗**: التكامل `total: 202 failed: 1`. الفاشل `DeploymentRolesTests.An_outbox_cycle_where_every_tenant_failed_or_the_list_failed_is_not_alive` (`DeploymentRolesTests.cs:251`): `Assert.Contains() Failure: Filter not matched`؛ أول الإخفاقات `Tenant = dispbe58f41f, Reason = NpgsqlException` ثم `PostgresException`. في وضع الخادم المشترك (`PostgreSQL mode: external`) يمر الاختبار على مشتركي الاختبارات الأخرى أيضًا، وسبب «shabeel» لم يكن `PostgresException`. على لينكس (حاوية) نجح. → المهمة CI-WIN1 في BOARD.md.
+  - التشغيل `46814029464` (push): linux ✓ · web ✓ · compose ✓ · contracts ✓ · windows: كان ما يزال يعمل عند الكتابة؛ نتيجته في السطر التالي حين تكتمل.
+- **agy، إعادة اختبار التكامل بعد بناء كامل** (`perm-probe-2`): `dotnet build Estr.sln -warnaserror --no-restore -m:1 -nodeReuse:false -p:UseSharedCompilation=false` في عزله ← `0 Warning(s) 0 Error(s)` · عبر الوسيط والقفل: `DatabaseModeTests` ← `total: 1 failed: 0` · التكامل كاملًا ← `total: 202 failed: 0 succeeded: 202` · `[estr-tests] PostgreSQL mode: container; server_version 18.7 (Debian 18.7-1.pgdg13+5)`.
+- **المشغّل الليلي** (`scratchpad\night\estr-night.ps1`، بأمر المالك): يبقي الجهاز صاحيًا بـ`SetThreadExecutionState`، ويقود Claude أولًا (`claude -p --continue --permission-mode auto`)، ثم Codex (Astra للصعب وSol للعادي)، ثم agy (Carbon ثم Neon)، بقفل `lead.lock`، ويكتب كل تبديل في `HANDOFF.md` و`NIGHT-LOG.md` وملف القائد الذي تعرضه `estr_control.py` (تبويبات «القائد الليلي» و«سجل الليل» و«تقرير الليل»).
+  - **اختبار المحاكاة** (`-Simulate "claude=limit,ok;codex=limit;agy-carbon=ok" -MaxShifts 4`):
+    ```text
+    08:12:00 shift 1: claude        → حد الاستخدام حتى 08:12
+    08:12:10 shift 2: codex         → حد الاستخدام حتى 08:13
+    08:12:20 shift 3: agy-carbon    → انتهت الوردية
+    08:12:31 shift 4: claude        → انتهت الوردية
+    ```
+  - **الحصص كلها نافدة** (`-Simulate "claude=limit90,limit90,ok;codex=limit;agy-carbon=limit;agy-neon=limit"`): بعد agy-neon ← `all exhausted; waiting 30 s` ← `shift 5: claude` أولًا ← حدّ ← `shift 6: codex` ← `انتهت الوردية`.
+  - **Claude بلا واجهة بوضع auto:** `claude -p --permission-mode auto` ← `NIGHT-OK False success`.
+
 ### سجل الجلسة نفسها قبل الحفظ
 - **طلبات المالك:** لا نسخة أضعف ولا ميزة أقل (محفوظ في الذاكرة). يُستعاد كتالوج الشاشات القديمة كاملًا. تُكمل بوابة المرحلة 0 وتقوَّى نواة المنصة، ويُبنى نظام بيانات ERP عالمي.
 - **الكتالوج** (`catalog-restorer`، وراجعه `catalog-reviewer` ووافق):

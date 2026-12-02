@@ -1,5 +1,7 @@
 # ESTR ERP — rules for coding agents
 
+Shared memory for every agent (Claude, Codex, Antigravity): `docs/rebuild/HANDOFF.md` (where we are, what's next), `docs/rebuild/BOARD.md` (tasks, who does what, quota state), `docs/rebuild/STATE.md` (official record). Routing and delegation rules: `docs/engineering/model-routing.md`.
+
 Read `docs/constitution.md` and `docs/rebuild/STATE.md` before any change. Method and skills: `.claude/skills/estr-*/SKILL.md`. Domain method: `.claude/skills/systems-builder/`.
 
 ## Stack (decided; change only through an ADR)
