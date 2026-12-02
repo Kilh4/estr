@@ -45,6 +45,9 @@ public sealed class GoldenSuite(ITestOutputHelper output)
             case GoldenVerdict.NotBuilt:
                 Assert.Fail($"{golden.Id}: لم يُبنَ بعد — {string.Join("; ", result.Problems)}");
                 break;
+            case GoldenVerdict.Decision:
+                Assert.Skip($"{golden.Id}: حالة قرار (kind: decision) — لا سلوك يُشغَّل ({golden.File})");
+                break;
             case GoldenVerdict.NeedsExample:
                 Assert.Fail($"{golden.Id}: بحاجة إلى مثال محسوب قبل البناء ({golden.File})");
                 break;

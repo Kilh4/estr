@@ -253,7 +253,7 @@ def main() -> int:
     schema = json.loads((golden / "schema" / "case.schema.json").read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
     failed = 0
-    counts = {"match": 0, "mismatch": 0, "needs_example": 0, "no_reference": 0, "schema_invalid": 0, "trace_checked": 0, "reference_replayed": 0}
+    counts = {"match": 0, "mismatch": 0, "needs_example": 0, "no_reference": 0, "decision": 0, "schema_invalid": 0, "trace_checked": 0, "reference_replayed": 0}
     for path in sorted(golden.rglob("*.case.yaml")):
         case = yaml.safe_load(path.read_text(encoding="utf-8"))
         rel = path.relative_to(golden)
@@ -266,6 +266,12 @@ def main() -> int:
                 print(f"    {e}")
             continue
         status = case.get("status", "recorded")
+        if case.get("kind") == "decision":
+            # A decision-register case (P0-10): no numbers to compute; the schema already required its decisions and their sources.
+            counts["decision"] += 1
+            open_items = sum(1 for i in case["decision"]["items"] if i["status"] == "open")
+            print(f"DECISION       {rel} ({case['id']}, {len(case['decision']['items'])} items, {open_items} open)")
+            continue
         if "evidence" in case:
             failed += verify_recorded_case(case, rel, status, counts)
             continue

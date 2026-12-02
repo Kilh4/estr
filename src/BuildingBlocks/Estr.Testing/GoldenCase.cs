@@ -12,6 +12,12 @@ public sealed class GoldenCase
 
     public string Status { get; set; } = "recorded";
 
+    /// <summary>behaviour (steps and expected results) or decision (a decision-register case for a requirements chapter, P0-10).</summary>
+    public string Kind { get; set; } = "behaviour";
+
+    /// <summary>Only for kind: decision: the decisions and open questions, each with where it is written.</summary>
+    public Dictionary<string, object?>? Decision { get; set; }
+
     public Dictionary<string, object?> Source { get; set; } = [];
 
     public Dictionary<string, Dictionary<string, object?>> Actors { get; set; } = [];

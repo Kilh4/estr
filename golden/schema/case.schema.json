@@ -8,9 +8,7 @@
     "id",
     "title",
     "source",
-    "actors",
-    "when",
-    "then"
+    "actors"
   ],
   "additionalProperties": false,
   "properties": {
@@ -28,6 +26,59 @@
         "new_behaviour"
       ],
       "default": "recorded"
+    },
+    "kind": {
+      "enum": [
+        "behaviour",
+        "decision"
+      ],
+      "default": "behaviour",
+      "description": "behaviour: steps and expected results (when/then). decision: a decision-register case for a requirements chapter that holds decisions or open questions, no numbers (P0-10, MASTER-PLAN A3)."
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "items"
+      ],
+      "description": "Only for kind: decision. What the owner decided or still has to decide, each with where it is written.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "The requirements chapter, e.g. docs/requirements-v2.md#14"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "topic",
+              "status"
+            ],
+            "properties": {
+              "topic": {
+                "type": "string"
+              },
+              "answer": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "decided",
+                  "open"
+                ]
+              },
+              "where": {
+                "type": "string",
+                "description": "file#anchor or ADR that holds the answer"
+              }
+            }
+          }
+        }
+      }
     },
     "source": {
       "type": "object",
@@ -490,35 +541,65 @@
       }
     }
   },
-  "anyOf": [
+  "allOf": [
     {
-      "required": [
-        "then"
-      ],
-      "properties": {
-        "then": {
-          "minItems": 1
-        }
-      }
-    },
-    {
-      "properties": {
-        "when": {
-          "contains": {
-            "required": [
-              "expect"
-            ]
+      "if": {
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "const": "decision"
           }
         }
-      }
-    },
-    {
-      "properties": {
-        "when": {
-          "contains": {
+      },
+      "then": {
+        "required": [
+          "decision"
+        ]
+      },
+      "else": {
+        "required": [
+          "when",
+          "then"
+        ],
+        "anyOf": [
+          {
             "required": [
-              "expect_error"
-            ]
+              "then"
+            ],
+            "properties": {
+              "then": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "properties": {
+              "when": {
+                "contains": {
+                  "required": [
+                    "expect"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "when": {
+                "contains": {
+                  "required": [
+                    "expect_error"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "decision": {
+            "const": null
           }
         }
       }

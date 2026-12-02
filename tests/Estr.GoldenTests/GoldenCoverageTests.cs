@@ -88,6 +88,27 @@ public sealed class GoldenCoverageTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void A_decision_case_needs_its_decisions_and_a_behaviour_case_cannot_carry_them()
+    {
+        var validator = new CaseSchemaValidator(File.ReadAllText(Path.Combine(GoldenDir, "schema", "case.schema.json")));
+        const string Head = """
+            id: BR-REQ-14
+            title: t
+            source: { rule: r }
+            actors: {}
+
+            """;
+        var nl = Environment.NewLine;
+        var decided = Head + "kind: decision" + nl + "decision:" + nl + "  source: docs/requirements-v2.md#14" + nl
+            + "  items:" + nl + "    - { topic: t, answer: a, status: decided, where: docs/adr/ADR-018.md }" + nl;
+        Assert.Empty(validator.Validate(decided));
+        Assert.NotEmpty(validator.Validate(Head + "kind: decision" + nl));                                            // no decision block
+        Assert.NotEmpty(validator.Validate(decided.Replace("status: decided", "status: maybe", StringComparison.Ordinal))); // status outside the enum
+        Assert.NotEmpty(validator.Validate(Head + "when: []" + nl + "then: []" + nl + "decision: { source: s, items: [ { topic: t, status: open } ] }" + nl)); // a behaviour case may not carry one
+        Assert.NotEmpty(validator.Validate(Head));                                                                          // a behaviour case needs when and then
+    }
+
+    [Fact]
     public void The_scope_names_a_plan_that_exists()
     {
         using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(GoldenDir, "scope", "phase-2-3.json")));

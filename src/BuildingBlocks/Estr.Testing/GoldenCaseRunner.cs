@@ -8,6 +8,9 @@ public enum GoldenVerdict
     Failed,
     NotBuilt,
     NeedsExample,
+
+    /// <summary>A decision-register case (kind: decision): no behaviour to run; it records what the owner decided or still has to decide.</summary>
+    Decision,
 }
 
 public sealed record GoldenResult(GoldenCase Case, GoldenVerdict Verdict, IReadOnlyList<string> Problems);
@@ -33,6 +36,11 @@ public sealed class GoldenCaseRunner(IEnumerable<IGoldenDriver> drivers)
 
     public async Task<GoldenResult> RunAsync(GoldenCase golden, CancellationToken cancellationToken)
     {
+        if (string.Equals(golden.Kind, "decision", StringComparison.Ordinal))
+        {
+            return new GoldenResult(golden, GoldenVerdict.Decision, ["kind: decision — a decision-register case; nothing to run"]);
+        }
+
         if (string.Equals(golden.Status, "needs_example", StringComparison.Ordinal))
         {
             return new GoldenResult(golden, GoldenVerdict.NeedsExample, ["status: needs_example — the rule has no worked example yet"]);

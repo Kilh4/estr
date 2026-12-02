@@ -101,3 +101,10 @@
 - CI لـ`adfb54d`: التشغيلان `46884478579` و`46884468866` ← الوظائف الخمس ✓. ولـ`e079abf` (pull_request `46884210638`): windows ✗ — `DeploymentRolesTests.The_application_role_is_stored_as_a_scram_verifier_and_signs_in_with_the_password_only`: `5 sign-in attempts were all reset before the server's error was read`. إعادة التعيين تتكرر فورًا أحيانًا على ويندوز.
 - CI-WIN1b: إعادة المحاولة بتأخير متزايد (100 مللي ثانية × رقم المحاولة) حتى 10 محاولات، والشرط كما هو (رفض الخادم `28P01` يُرى مرة على الأقل، ولا دخول).
 - `dotnet build Estr.sln -warnaserror --artifacts-path artifacts/night` ← `0 Warning(s) 0 Error(s)` · عبر القفل `--filter-class '*DeploymentRolesTests*'` ← `total: 5 failed: 0 succeeded: 5` · الوحدة `total: 266 failed: 0`.
+
+### P0-10(أ)، الخطوة 1: نوع الحالة `kind: decision`
+- `golden/schema/case.schema.json`: الخاصية `kind` (`behaviour` افتراضيًا، أو `decision`) وكتلة `decision` (المصدر والبنود، ولكل بند `decided|open` ومكانه). حالة القرار تتطلب `decision` ولا تتطلب `when/then`؛ حالة السلوك تتطلب `when/then` كما كانت (نُقل `anyOf` القديم إلى فرع `else` بلا تغيير) ولا تحمل `decision` (`const: null`، لأن المدقق الذي في C# لا يطبّق `not`).
+- `GoldenCase.Kind/Decision`، و`GoldenVerdict.Decision` في المشغّل، و`GoldenSuite` يتخطاها بـ`Assert.Skip` (لا «نجاح» لسلوك)، و`verify_cases.py` يعدّها `decision`.
+- اختبار جديد `A_decision_case_needs_its_decisions_and_a_behaviour_case_cannot_carry_them`: يقبل حالة قرار صحيحة ويرفض أربعًا خاطئة.
+- `python tools/reference-calcs/verify_cases.py` ← `match 64, mismatch 0, needs_example 1, no_reference 1, decision 0, schema_invalid 0`؛ وعلى مجلد تجربة فيه حالة قرار ← `DECISION … (BR-REQ-14, 1 items, 1 open)` و`decision: 1`.
+- `dotnet build Estr.sln -warnaserror` ← `0 Warning(s) 0 Error(s)` · `GoldenCoverageTests` ← `total: 7 failed: 0` · الذهبية كلها `total: 73 failed: 65 succeeded: 8` (الـ65 «لم يُبنَ بعد»، كما قبل) · الوحدة `266/266` · المعمارية `488/489` (FF02 بيئي: `.work/night-lead`).
