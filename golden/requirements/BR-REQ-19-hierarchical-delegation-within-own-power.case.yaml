@@ -1,0 +1,48 @@
+# §19 إدارة النظام والصلاحيات. محسوبة بـ estr_ref.py (grant_allowed).
+id: BR-REQ-19
+title: 'كل شخص يدير صلاحيات من تحته: لا يمنح ما لا يملك، ولا فوق حده، ولا خارج نطاقه، وكل منح يُسجَّل'
+status: new_behaviour
+source: {rule: docs/business-rules/requirements.md#BR-REQ-19, test: docs/requirements-v2.md#19}
+approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-3)'
+actors:
+  project_manager: {job: project_manager, place: 'project:P-SAFTI'}
+given:
+- granter:
+    permissions: [purchase.approve, site.view]
+    limits: {purchase.approve: '50000.00'}
+    scopes: [P-SAFTI]
+when:
+- as: project_manager
+  do: access.assignment.grant
+  with: {to: eng1, permission: site.view, scope: P-SAFTI}
+- as: project_manager
+  do: access.assignment.grant
+  with: {to: eng1, permission: purchase.approve, limit: '20000.00', scope: P-SAFTI}
+- as: project_manager
+  do: access.assignment.grant
+  with: {to: eng1, permission: purchase.approve, limit: '80000.00', scope: P-SAFTI}
+  expect_error: {status: 403, code: access.above_own_limit}
+- as: project_manager
+  do: access.assignment.grant
+  with: {to: eng1, permission: purchase.approve, limit: '10000.00', scope: P-OLA}
+  expect_error: {status: 403, code: access.outside_scope}
+- as: project_manager
+  do: access.assignment.grant
+  with: {to: eng1, permission: payroll.approve, scope: P-SAFTI}
+  expect_error: {status: 403, code: access.not_held}
+then:
+- as: project_manager
+  query: access.assignment.list
+  with: {user: eng1}
+  expect:
+    granted: [site.view@P-SAFTI, purchase.approve@P-SAFTI]
+    audit_lines: 5
+difference:
+  reason: '§19: «لا يمنح الشخص أحدًا صلاحية أكبر مما يملكه هو، ولا يمنح خارج نطاقه (مشروعه أو إدارته)، وكل منح أو سحب صلاحية يُسجَّل في سجل تدقيق لا يُحذف».'
+  legacy_actual: {note: لا مقابل في إستر 5.0 (متطلب جديد من المالك)}
+  expected_new:
+    then[0]:
+      granted: [site.view@P-SAFTI, purchase.approve@P-SAFTI]
+      audit_lines: 5
+  approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-3)'
+notes: ['هل تُسجَّل محاولة المنح المرفوضة في سجل التدقيق أيضًا (كما في الحالة: 5 أسطر، اثنان منح وثلاثة رفض)؟']

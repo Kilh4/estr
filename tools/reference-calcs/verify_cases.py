@@ -305,6 +305,37 @@ def check_req_13(case):
     return _diff({"plates": ref.daily_watch(g["vehicles"], _w(case, "watch.daily.run")["date"], g["monthly_check_limit_days"])}, case["then"][0]["expect"])
 
 
+# ---------- Owner requirements, chapters 16 to 19 (P0-10c) ----------
+def check_req_16(case):
+    g = _given(case)
+    return _diff(ref.tender_outcome(g["tender"]["lines"], True, None), case["then"][0]["expect"]) + \
+        _diff(ref.tender_outcome(g["tender_lost"]["lines"], False, _w(case, "tendering.tender.mark_lost")["reason"]), case["then"][1]["expect"])
+
+
+def check_req_17(case):
+    sc, w = _given(case)["subcontract"], _w(case, "subcontracting.certificate.prepare")
+    computed = ref.subcontract_certificate(D(w["gross"]), D(sc["retention_rate"]), D(sc["advance_recovery_rate"]), D(sc["advance_balance"]), D(w["penalty"]))
+    return _diff(computed, case["then"][0]["expect"])
+
+
+def check_req_18(case):
+    g, opened = _given(case), [s["as"] for s in case["when"] if s["do"] == "documents.document.open"]
+    visible = [d["ref"] for d in g["documents"] if ref.document_visible(g["user_access"], d)]
+    return _diff({"visible": visible}, case["then"][0]["expect"]) + _diff({"opened_by": opened}, case["then"][1]["expect"])
+
+
+def check_req_19(case):
+    granter, errors, granted = _given(case)["granter"], [], []
+    for s in case["when"]:
+        reason = ref.grant_allowed(granter, s["with"])
+        got = s.get("expect_error", {}).get("code")
+        if (reason and got != f"access.{reason}") or (not reason and got):
+            errors.append(f"grant {s['with']}: reference {reason}, case {got}")
+        if not reason:
+            granted.append(f"{s['with']['permission']}@{s['with']['scope']}")
+    return errors + _diff({"granted": granted, "audit_lines": len(case["when"])}, case["then"][0]["expect"])
+
+
 CHECKS = {
     "BR-SCH01": check_cpm,
     "BR-EVM01": check_evm,
@@ -328,6 +359,10 @@ CHECKS = {
     "BR-REQ-12": check_req_12,
     "BR-REQ-12B": check_req_12b,
     "BR-REQ-13": check_req_13,
+    "BR-REQ-16": check_req_16,
+    "BR-REQ-17": check_req_17,
+    "BR-REQ-18": check_req_18,
+    "BR-REQ-19": check_req_19,
 }
 
 

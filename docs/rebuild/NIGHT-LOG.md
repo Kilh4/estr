@@ -146,3 +146,9 @@
 - نمط المعرّف في المخطط صار يقبل حرفًا بعد الرقم (`BR-REQ-12B`): `^BR-[A-Z]+[0-9]*(-[0-9]+[A-Z]?)?$`.
 - اختبار حساسية: أربع قيم متوقعة غُيّرت في نسخة ← `mismatch: 4` (كُشفت كلها).
 - `verify_cases.py` ← `match 76, mismatch 0, needs_example 3, schema_invalid 0` · `GoldenCoverageTests` ← `total: 8 failed: 0`، `requirements: 14/24`، `schema: 80/80` · البناء `0 Warning(s) 0 Error(s)` · الوحدة `266/266`.
+
+### P0-10(ج): الفصول 16–19 (وردية 20:40)
+- أربع حالات محسوبة بدوال جديدة في `estr_ref.py` (`tender_outcome`، `subcontract_certificate` مع سقف الاسترداد بباقي الدفعة المقدمة، `document_visible`، `grant_allowed`) وفحوصها في `verify_cases.py`؛ من كل فصل الموضوع الأوضح قاعدة، والأسئلة في `notes`. حزمة المالك 3.
+- أول تشغيل: BR-REQ-18 مرفوض من المخطط لأن الحالة وضعت الإدارة والمستوى على الممثل (`actors` لا تقبلهما)؛ نُقلا إلى `given.user_access` وحده.
+- `verify_cases.py` ← `match 80, mismatch 0, needs_example 3, schema_invalid 0`.
+- `GoldenCoverageTests`: requirements: 18/24 chapters have a case; missing: 14, 15, 20, 21, 22, 23

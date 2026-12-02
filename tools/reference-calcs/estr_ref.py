@@ -564,3 +564,45 @@ def daily_watch(vehicles: list[dict], today: str, max_days_without_check: int) -
     from datetime import date
     t = date.fromisoformat(today)
     return sorted(v["plate"] for v in vehicles if (t - date.fromisoformat(v["last_check"])).days > max_days_without_check)
+
+
+
+# ---------- Owner requirements, chapters 16 to 19 (BR-REQ-16 .. 19; P0-10c) ----------
+
+def tender_outcome(lines: list[dict], won: bool, loss_reason: str | None) -> dict:
+    """BR-REQ-16: «رسا علينا» turns the tender into a contract and a project with the same lines, whose cost plan is the tender's
+    estimated cost (quantity x unit cost per line); a lost tender is kept with its loss reason for later analysis."""
+    if not won:
+        return {"status": "lost", "loss_reason": loss_reason, "project_created": False}
+    plan = sum((D(l["quantity"]) * D(l["unit_cost"]) for l in lines), D("0"))
+    return {"status": "awarded", "project_created": True, "project_lines": [l["item"] for l in lines], "cost_plan_total": str(q2(plan))}
+
+
+def subcontract_certificate(gross: D, retention_rate: D, advance_recovery_rate: D, advance_balance: D, penalty: D) -> dict:
+    """BR-REQ-17: a subcontractor's certificate deducts the retention, the advance recovery (never more than what is left of the
+    advance) and the penalty from the gross value of the work done in the period."""
+    retention = q2(gross * retention_rate / 100)
+    recovery = min(q2(gross * advance_recovery_rate / 100), advance_balance)
+    return {"retention": str(retention), "advance_recovery": str(q2(recovery)), "penalty": str(q2(penalty)),
+            "net": str(q2(gross - retention - recovery - penalty)), "advance_left": str(q2(advance_balance - recovery))}
+
+
+LEVELS = ["normal", "secret", "top_secret"]
+
+
+def document_visible(user: dict, doc: dict) -> bool:
+    """BR-REQ-18: a document shows only when the user covers its project AND its department AND has at least its level."""
+    return doc["project"] in user["projects"] and doc["department"] in user["departments"] and \
+        LEVELS.index(user["clearance"]) >= LEVELS.index(doc["level"])
+
+
+def grant_allowed(granter: dict, grant: dict) -> str | None:
+    """BR-REQ-19: nobody grants a permission he does not hold, above his own limit, or outside his scope. None = allowed,
+    otherwise the reason of the refusal."""
+    if grant["permission"] not in granter["permissions"]:
+        return "not_held"
+    if D(grant.get("limit", "0")) > D(granter["limits"].get(grant["permission"], "0")):
+        return "above_own_limit"
+    if grant["scope"] not in granter["scopes"]:
+        return "outside_scope"
+    return None

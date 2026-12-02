@@ -1,0 +1,42 @@
+# §18 إدارة المستندات. محسوبة بـ estr_ref.py (document_visible).
+id: BR-REQ-18
+title: المستند يُعرض لمن يغطي مشروعه وإدارته ومستوى سريته معًا؛ ولا يُحذف بل يُؤرشف، ويُسجَّل من اطلع على السري
+status: new_behaviour
+source: {rule: docs/business-rules/requirements.md#BR-REQ-18, test: docs/requirements-v2.md#18}
+approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-3)'
+actors:
+  accountant: {job: accountant, place: 'project:P-SAFTI'}
+given:
+- user_access:
+    projects: [P-SAFTI]
+    departments: [accounting]
+    clearance: secret
+- documents:
+  - {ref: D-1, project: P-SAFTI, department: accounting, level: secret}
+  - {ref: D-2, project: P-SAFTI, department: accounting, level: top_secret}
+  - {ref: D-3, project: P-SAFTI, department: hr, level: normal}
+  - {ref: D-4, project: P-OLA, department: accounting, level: normal}
+when:
+- as: accountant
+  do: documents.document.open
+  with: {document: D-1}
+then:
+- as: accountant
+  query: documents.document.list
+  with: {}
+  expect:
+    visible: [D-1]
+- as: accountant
+  query: documents.access_log.get
+  with: {document: D-1}
+  expect:
+    opened_by: [accountant]
+difference:
+  reason: '§18: «الصلاحيات الاثنتان معًا: حسب المشروع والإدارة، ومستويات سرية (عادي، سري، سري جدًا)… والعرض يتطلب الثلاثة»، و«لا يُحذف مستند، بل يُؤرشف بنسخة وتاريخ، ويُسجَّل من اطلع عليه إن كان سريًا».'
+  legacy_actual: {note: لا مقابل في إستر 5.0 (متطلب جديد من المالك)}
+  expected_new:
+    then[0]:
+      visible: [D-1]
+    then[1]:
+      opened_by: [accountant]
+  approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-3)'

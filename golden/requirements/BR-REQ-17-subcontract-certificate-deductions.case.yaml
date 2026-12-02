@@ -1,0 +1,27 @@
+# §17 المقاول الباطن. محسوبة بـ estr_ref.py (subcontract_certificate). النسب من عقد الباطن (مدخلات الحالة).
+id: BR-REQ-17
+title: مستخلص المقاول الباطن يخصم المحتجز واسترداد الدفعة المقدمة (لا أكثر من باقيها) والغرامة
+status: new_behaviour
+source: {rule: docs/business-rules/requirements.md#BR-REQ-17, test: docs/requirements-v2.md#17}
+approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-3)'
+actors:
+  quantity_surveyor: {job: quantity_surveyor, place: 'project:P-SAFTI'}
+given:
+- subcontract: {number: SC-1, payment_way: advance_then_certificates, retention_rate: '10', advance_recovery_rate: '20', advance_balance: '30000'}
+when:
+- as: quantity_surveyor
+  do: subcontracting.certificate.prepare
+  with: {subcontract: SC-1, gross: '200000', penalty: '5000'}
+  save_as: cert
+then:
+- as: quantity_surveyor
+  query: subcontracting.certificate.get
+  with: {certificate: $cert}
+  expect: {retention: '20000.00', advance_recovery: '30000.00', penalty: '5000.00', net: '145000.00', advance_left: '0.00'}
+difference:
+  reason: '§17: «أربع طرق دفع تُختار في عقد الباطن … المستخلص يخصم الدفعة المقدمة والمحتجز والغرامة». §12-ب: «تُخصم منه الدفعات المقدمة والمحتجزات والغرامات».'
+  legacy_actual: {note: لا مقابل في إستر 5.0 (متطلب جديد من المالك)}
+  expected_new:
+    then[0]: {retention: '20000.00', advance_recovery: '30000.00', penalty: '5000.00', net: '145000.00', advance_left: '0.00'}
+  approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-3)'
+notes: [هل يُحسب المحتجز على الإجمالي قبل الغرامة (كما في الحالة) أم بعدها؟ وهل استرداد الدفعة المقدمة نسبة من كل مستخلص (كما في الحالة) أم مبلغ ثابت؟]
