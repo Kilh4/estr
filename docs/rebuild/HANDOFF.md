@@ -20,6 +20,12 @@
 - **التالي بالضبط:** مدخلات `ageing5` (BR-R02، وBR-R01 «to_record» بلا اختبار)، ثم `audit14` (AU01، AU02)، ثم `control5` (F01..F05)، ثم `control6` (PC01..03، PT01..03)؛ وتحقق أن مدخلات BR-F06/F07 القديمة ما زالت تشير لأسطر صحيحة لأن `costs4` أُعيد تسجيله. بعدها: `emit-cases.cjs` كاملًا ثم `--check`، `emit-docs.cjs`، `node --test tools/golden-extractor/*.test.cjs`، `verify_cases.py`، `GoldenTests`، ثم commit واحد.
 - **ممنوع ليلًا ومؤجل:** P0-3 (تثبيت حزم)، DELEGATE-WORDING (ملف محمي).
 
+## وردية Claude الليلية الرابعة (من 16:16) — آخر تحديث
+
+- **منجز ومدفوع:** CI-WIN1b (`0b6426d`، إعادة محاولة بتأخير)؛ P0-10(أ) خطوة 1 `kind: decision` (`a4b911c`)؛ P0-10(أ) الفصول 1–6 وحزمة المالك 1 (`b34d5f3`).
+- **CI:** `adfb54d` أخضر كاملًا؛ النتائج للالتزامات بعده تُراجع في الوردية التالية (`gh run list --branch merge/local-into-github`).
+- **التالي بالضبط:** P0-10(ب) الفصول 7–13 و12-ب: لكل فصل حالة في `golden/requirements/BR-REQ-NN-*.case.yaml` بنفس نمط 01–06 (المدخلات إعداد تختاره الحالة، والقاعدة من نص الفصل، والحساب بدالة في `estr_ref.py` وفحص في `verify_cases.py`، وما ينقصه معطًى `needs_example` بسؤال في `notes`)، ثم صفوفها في `docs/business-rules/requirements.md`، ثم `owner-review/br-req-pack-2.md`. أعد `verify_cases.py` و`GoldenCoverageTests`.
+
 ## وردية Claude الليلية الثالثة (من 15:40) — آخر تحديث
 
 - **منجز ومدفوع:** P0-9 (`e079abf`، 54/55)، ومراجعة فرع البديل (STATE.md).
