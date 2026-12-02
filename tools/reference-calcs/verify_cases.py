@@ -336,6 +336,24 @@ def check_req_19(case):
     return errors + _diff({"granted": granted, "audit_lines": len(case["when"])}, case["then"][0]["expect"])
 
 
+# ---------- Owner requirements, chapters 20 to 22 (P0-10d) ----------
+def check_req_20(case):
+    return _diff(ref.surplus_at_close(_w(case, "project_control.project.close")["surplus_decisions"]), case["then"][0]["expect"])
+
+
+def check_req_21(case):
+    g, saved, errors = _given(case), _saved(case), []
+    for c in case["then"]:
+        basis = saved[c["with"]["allocation"].lstrip("$")]["basis"]
+        errors += _diff({"shares": ref.allocate_indirect(D(g["indirect_cost"]["total"]), g[basis])}, c["expect"])
+    return errors
+
+
+def check_req_22(case):
+    moves = [s["with"] for s in case["when"] if s["do"] == "site.gate.log"]
+    return _diff({"outside": ref.outside_the_gate(moves)}, case["then"][0]["expect"])
+
+
 CHECKS = {
     "BR-SCH01": check_cpm,
     "BR-EVM01": check_evm,
@@ -363,6 +381,9 @@ CHECKS = {
     "BR-REQ-17": check_req_17,
     "BR-REQ-18": check_req_18,
     "BR-REQ-19": check_req_19,
+    "BR-REQ-20": check_req_20,
+    "BR-REQ-21": check_req_21,
+    "BR-REQ-22": check_req_22,
 }
 
 

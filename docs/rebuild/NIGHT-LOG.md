@@ -152,3 +152,8 @@
 - أول تشغيل: BR-REQ-18 مرفوض من المخطط لأن الحالة وضعت الإدارة والمستوى على الممثل (`actors` لا تقبلهما)؛ نُقلا إلى `given.user_access` وحده.
 - `verify_cases.py` ← `match 80, mismatch 0, needs_example 3, schema_invalid 0`.
 - `GoldenCoverageTests`: requirements: 18/24 chapters have a case; missing: 14, 15, 20, 21, 22, 23
+
+### P0-10(د): الفصول 20–23 و14 و15 — اكتملت حزمة BR-REQ (24/24)
+- ثلاث حالات قرار (`kind: decision`): 14 (3 قرارات محسومة)، 15 (ترتيب البناء محسوم في MASTER-PROMPT؛ «مراحل أم دفعة واحدة» **مفتوح** بنص الوثيقة فلم يُحسم ليلًا)، 23 (WPF أصلي، ADR-ui-stack-review).
+- ثلاث محسوبة بدوال جديدة (`surplus_at_close`، `allocate_indirect`، `outside_the_gate`) وفحوصها. حزمة المالك 4.
+- `verify_cases.py` ← `match 83, mismatch 0, needs_example 3, no_reference 1, decision 3, schema_invalid 0` · الذهبية كلها `total: 98 failed: 86 succeeded: 9 skipped: 3` (الـ86 «لم يُبنَ» أو «بحاجة لمثال»، والثلاث المتخطاة حالات القرار) · `requirements: 24/24 chapters have a case` · `schema: 90/90`.

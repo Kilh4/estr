@@ -2,7 +2,7 @@
 
 المصدر: `docs/requirements-v2.md` (كلام المالك وإجاباته). لكل فصل قاعدة وحالة ذهبية في `golden/requirements/`. ما لا يوجد في إستر 5.0 لا مرجع له إلا هذه الحالات، فتُعرض على المالك قبل البناء (MASTER-PROMPT 3-ب). الأرقام تُحسب بالمرجع المستقل `tools/reference-calcs/estr_ref.py`؛ وما يحتاج معطًى لا تذكره الوثائق يُكتب `needs_example` مع السؤال بعينه، ولا يُخترع رقم. حالات الفصول التي فيها قرارات بلا أرقام (14 و15 و23) من نوع `kind: decision`.
 
-حزم مراجعة المالك: `docs/rebuild/owner-review/br-req-pack-1.md` (الفصول 1–6) و`br-req-pack-2.md` (الفصول 7–13 و12-ب) و`br-req-pack-3.md` (الفصول 16–19).
+حزم مراجعة المالك: `docs/rebuild/owner-review/br-req-pack-1.md` (الفصول 1–6) و`br-req-pack-2.md` (الفصول 7–13 و12-ب) و`br-req-pack-3.md` (الفصول 16–19) و`br-req-pack-4.md` (الفصول 20–23 و14 و15).
 
 | المعرّف | الفصل | القاعدة | الحالة الذهبية | الحالة |
 | --- | --- | --- | --- | --- |
@@ -24,3 +24,9 @@
 | BR-REQ-17 | 17 الجولتان 7 و8 (المقاول الباطن) | مستخلص الباطن يخصم المحتجز واسترداد الدفعة المقدمة (لا أكثر من باقيها) والغرامة | `golden/requirements/BR-REQ-17-subcontract-certificate-deductions.case.yaml` | محسوبة؛ سؤال: أساس المحتجز وطريقة الاسترداد |
 | BR-REQ-18 | 18 الجولتان 9 و10 (المستندات) | المستند يُعرض لمن يغطي مشروعه وإدارته ومستواه معًا؛ لا يُحذف بل يُؤرشف؛ ويُسجَّل من اطلع على السري | `golden/requirements/BR-REQ-18-document-needs-project-department-and-level.case.yaml` | محسوبة؛ بانتظار المالك |
 | BR-REQ-19 | 19 الجولتان 11 و12 (الصلاحيات) | كل شخص يدير صلاحيات من تحته: لا يمنح ما لا يملك ولا فوق حده ولا خارج نطاقه، وكل منح يُسجَّل | `golden/requirements/BR-REQ-19-hierarchical-delegation-within-own-power.case.yaml` | محسوبة؛ سؤال: هل تُسجَّل المحاولة المرفوضة |
+| BR-REQ-14 | 14 قرارات المالك (16 نوفمبر) | ثلاثة قرارات: عدة مديريات إقليمية، وتسويات القدامى حسب سياسة الشركة أو نظام العمل لكل موظف، وأقساط التمويل استيرادًا أو إدخالًا يدويًا | `golden/requirements/BR-REQ-14-owner-decisions-16-november.case.yaml` | حالة قرار؛ 3 محسومة |
+| BR-REQ-15 | 15 قرارات مفتوحة | ترتيب البناء (حُسم في MASTER-PROMPT)، والبناء على مراحل (مفتوح بنص الوثيقة) | `golden/requirements/BR-REQ-15-decisions-still-open.case.yaml` | حالة قرار؛ 1 مفتوح |
+| BR-REQ-20 | 20 المخزون والقانون والتأمين | كل فائض عند الإغلاق بقرار (نقل يحمّل التكلفة على المستلم، بيع، إرجاع)، وما بلا قرار استثناء | `golden/requirements/BR-REQ-20-surplus-at-close-needs-a-decision.case.yaml` | محسوبة؛ سؤال: البيع إيراد أم تخفيض تكلفة |
+| BR-REQ-21 | 21 المحاسبة | التكاليف غير المباشرة تُوزَّع شهريًا بالاستهلاك الفعلي (المدة أو عدد العمال)، لا بنسبة ثابتة | `golden/requirements/BR-REQ-21-indirect-cost-by-actual-use.case.yaml` | محسوبة؛ سؤال: الأساس الافتراضي |
+| BR-REQ-22 | 22 الأمن والمكتب ومصادر البيانات | سجل البوابة يُظهر ما خرج من معدات ومواد ولم يعد | `golden/requirements/BR-REQ-22-gate-log-shows-what-is-outside.case.yaml` | محسوبة؛ بانتظار المالك |
+| BR-REQ-23 | 23 قرار الواجهات | برنامج ويندوز مثبّت أصلي (WPF)، لا صفحة ويب داخل نافذة | `golden/requirements/BR-REQ-23-windows-client-is-native.case.yaml` | حالة قرار؛ محسوم (ADR-ui-stack-review) |

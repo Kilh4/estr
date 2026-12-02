@@ -606,3 +606,39 @@ def grant_allowed(granter: dict, grant: dict) -> str | None:
     if grant["scope"] not in granter["scopes"]:
         return "outside_scope"
     return None
+
+
+
+# ---------- Owner requirements, chapters 20 to 22 (BR-REQ-20 .. 22; P0-10d) ----------
+
+def surplus_at_close(items: list[dict]) -> dict:
+    """BR-REQ-20: at project close every surplus item gets a decision (transfer, sell, return to supplier); a transfer moves its
+    cost to the receiving project; an item without a decision goes to the exception list."""
+    moved = {}
+    for i in items:
+        if i.get("decision") == "transfer":
+            moved[i["to"]] = str(q2(D(moved.get(i["to"], "0")) + D(i["cost"])))
+    return {"exceptions": sorted(i["item"] for i in items if not i.get("decision")),
+            "cost_moved_to": moved,
+            "sold_value": str(q2(sum((D(i["price"]) for i in items if i.get("decision") == "sell"), D("0"))))}
+
+
+def allocate_indirect(total: D, basis: dict[str, int]) -> dict[str, str]:
+    """BR-REQ-21: a month's indirect cost is shared by the projects' actual use (active days or headcount), never by a fixed
+    share of value; the last project takes the rounding remainder so the shares add up to the total."""
+    keys = sorted(basis)
+    whole = sum(basis.values())
+    shares, given = {}, D("0")
+    for k in keys[:-1]:
+        shares[k] = q2(total * basis[k] / whole)
+        given += shares[k]
+    shares[keys[-1]] = q2(total - given)
+    return {k: str(v) for k, v in shares.items()}
+
+
+def outside_the_gate(moves: list[dict]) -> list[str]:
+    """BR-REQ-22: the gate log; an item that went out and has not come back is still outside."""
+    state: dict[str, str] = {}
+    for m in sorted(moves, key=lambda m: m["at"]):
+        state[m["item"]] = m["direction"]
+    return sorted(k for k, v in state.items() if v == "out")
