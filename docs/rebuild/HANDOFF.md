@@ -20,6 +20,13 @@
 - **التالي بالضبط:** مدخلات `ageing5` (BR-R02، وBR-R01 «to_record» بلا اختبار)، ثم `audit14` (AU01، AU02)، ثم `control5` (F01..F05)، ثم `control6` (PC01..03، PT01..03)؛ وتحقق أن مدخلات BR-F06/F07 القديمة ما زالت تشير لأسطر صحيحة لأن `costs4` أُعيد تسجيله. بعدها: `emit-cases.cjs` كاملًا ثم `--check`، `emit-docs.cjs`، `node --test tools/golden-extractor/*.test.cjs`، `verify_cases.py`، `GoldenTests`، ثم commit واحد.
 - **ممنوع ليلًا ومؤجل:** P0-3 (تثبيت حزم)، DELEGATE-WORDING (ملف محمي).
 
+## وردية Claude (من 01:40، 3 ديسمبر) — آخر تحديث
+
+- **منجز ومدفوع (`67998d0`):** تقييم الجولة 2 من المعايرة: Astra في CAL-1 ممتاز ومطابق لـSol (144/147، والثلاثة صياغة رسالة)؛ في `model-routing.md` §1-ج.
+- **جارٍ في الخلفية:** `.work/cal-0/run-round3.sh` (pid 34568): يجرّب Codex كل 30 دقيقة (حتى 6 ساعات)، ثم يشغّل CAL-2 (`cal-2r3`) لـSol ثم Astra. السجل `.work/cal-0/run-round3.log`، والمخرجات `.work/cal-2r3/`.
+- **التالي بالضبط:** تقييم `cal-2r3` بطريقة `.work/cal-0/EVAL.md`: انسخ `.work/cal-0/CalibrationHiddenWorkflowTests.cs` إلى `tests/Estr.IntegrationTests/` في نسخة تقييم من كل worktree، وابنِ بـ`-warnaserror`، وشغّل `--filter-class '*CalibrationHiddenWorkflowTests*'` عبر القفل، ثم lint/test/build للويب، واقرأ SQL الصندوق والنصوص؛ وسجّل في §1-ج، ثم قرر البند 3.
+- **كل ما سواه ينتظر المالك:** حزم BR-REQ الأربع، وP0-3 (حزم)، وP0-6/11/12/13، وDELEGATE-WORDING، وتنظيف `wt/` وصلاحيات `CodexSandboxUsers`، وشحن رصيد agy.
+
 ## وردية Claude (من 20:40) — آخر تحديث
 
 - **منجز ومدفوع:** P0-10 كاملًا (ب `f22d8bd`، ج `8569ec7`، د `ec29037`): 24/24 فصلًا، وأربع حزم للمالك في `docs/rebuild/owner-review/br-req-pack-1..4.md` (بوابة بشرية: قرار المالك لكل فصل). إصلاح أربع ثغرات فحص وجدها البديل (`4cefe99`).
