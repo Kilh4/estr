@@ -7,7 +7,7 @@
 
 | المعرّف | المهمة | الفئة | الصعوبة | المنفّذ | النموذج | التفكير | الفرع | الحالة | آخر تحديث | الخطوة التالية |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| CI-WIN1 | اختبار `DeploymentRolesTests.An_outbox_cycle_where_every_tenant_failed_or_the_list_failed_is_not_alive` يفشل على ويندوز بوضع الخادم المشترك (CI `46814019279`): سبب إخفاق «shabeel» ليس `PostgresException`. جد السبب الجذري؛ لا تُضعف التأكيد | أ2 | hard | Claude | Opus 5.5 | high | — | todo | 2026-12-02 | أعد إنتاجه بـ`ESTR_TEST_PG_EXTERNAL=1` عبر القفل |
+| CI-WIN1 | اختبار `DeploymentRolesTests.An_outbox_cycle_where_every_tenant_failed_or_the_list_failed_is_not_alive` يفشل على ويندوز بوضع الخادم المشترك (CI `46814019279`): سبب إخفاق «shabeel» ليس `PostgresException`؛ وفي التشغيل `46814029464` فشل بدلًا منه `The_application_role_is_stored_as_a_scram_verifier_and_signs_in_with_the_password_only`. على الأرجح تداخل اختبارات متوازية على حالة دور التطبيق في الخادم المشترك. جد السبب الجذري؛ لا تُضعف التأكيد | أ2 | hard | Claude | Opus 5.5 | high | — | todo | 2026-12-02 | أعد إنتاجه بـ`ESTR_TEST_PG_EXTERNAL=1` عبر القفل |
 | CAL-0 | مواصفات المعايرة الثلاث (`.work/cal-1..3/SPEC.md`) والاختبارات المخفية لكل منها | أ1 | hard | Claude | Opus 5.5 | high | — | todo | 2026-12-02 | اكتب المواصفات كما في `model-routing.md` §1-ج |
 | CAL-1 | معايرة المال: نواة المال 5a+5b على `aa8de8d^` | أ2 | hard | Codex/agy | Astra xhigh، Sol high، Carbon high، Neon high، Hydrogen high | — | `ext/<agent>-<model>/cal-1` | todo | 2026-12-02 | بعد CAL-0: `delegate.sh` لكل نموذج، تشغيل ثقيل واحد بكل مرة |
 | CAL-2 | معايرة الواجهات والاختبارات: F6+F7 على `b3f2bb6^` | ب | normal | Codex/agy | كما سبق | — | `ext/<agent>-<model>/cal-2` | todo | 2026-12-02 | بعد CAL-0 |
