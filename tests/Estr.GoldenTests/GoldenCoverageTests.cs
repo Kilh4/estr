@@ -87,6 +87,31 @@ public sealed class GoldenCoverageTests(ITestOutputHelper output)
             "evidence: { kind: recorded, trace: t, test: t, lines: [1], expectations: [ { where: \"when[0]\", line: 1, kind: value } ] }")));
     }
 
+    /// <summary>
+    /// P0-10: one BR-REQ case per chapter of docs/requirements-v2.md ("## N." or "## N-ب."). Reports the coverage; with
+    /// ESTR_GOLDEN_COVERAGE_STRICT=1 every chapter must have its case (the gate at the end of P0-10). A case must name an existing chapter.
+    /// </summary>
+    [Fact]
+    public void Every_requirements_chapter_has_a_case()
+    {
+        var chapters = File.ReadAllLines(Path.Combine(RepoPaths.Root, "docs", "requirements-v2.md"))
+            .Select(l => System.Text.RegularExpressions.Regex.Match(l, @"^## (\d+)(-ب)?\. "))
+            .Where(m => m.Success)
+            .Select(m => m.Groups[1].Value.PadLeft(2, '0') + (m.Groups[2].Success ? "B" : string.Empty))
+            .ToList();
+        var cases = GoldenCase.LoadAll(GoldenDir).Where(c => c.Id.StartsWith("BR-REQ-", StringComparison.Ordinal))
+            .Select(c => c.Id["BR-REQ-".Length..]).ToHashSet(StringComparer.Ordinal);
+        var missing = chapters.Where(c => !cases.Contains(c)).ToList();
+        var unknown = cases.Where(c => !chapters.Contains(c)).ToList();
+
+        Say($"requirements: {chapters.Count - missing.Count}/{chapters.Count} chapters have a case; missing: {string.Join(", ", missing)}");
+        Assert.True(unknown.Count == 0, $"BR-REQ cases for chapters that do not exist: {string.Join(", ", unknown)}");
+        if (Environment.GetEnvironmentVariable("ESTR_GOLDEN_COVERAGE_STRICT") == "1")
+        {
+            Assert.True(missing.Count == 0, $"chapters without a case: {string.Join(", ", missing)}");
+        }
+    }
+
     [Fact]
     public void A_decision_case_needs_its_decisions_and_a_behaviour_case_cannot_carry_them()
     {

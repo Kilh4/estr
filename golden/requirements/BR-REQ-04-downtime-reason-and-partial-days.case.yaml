@@ -1,0 +1,34 @@
+# حالة من متطلبات المالك (§4). محسوبة بـ estr_ref.py (downtime_review). السبب من قائمة لا نص حر.
+id: BR-REQ-04
+title: توقف المعدة بسبب من قائمة؛ أكثر من يوم يحتاج تبريرًا، وتأخر المؤجر يفتح مطالبة خصم بالأيام المعتمدة
+status: new_behaviour
+source: {rule: docs/business-rules/requirements.md#BR-REQ-04, test: docs/requirements-v2.md#4}
+approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-1)'
+actors:
+  supervisor: {job: site_supervisor, place: 'project:P-SAFTI'}
+  project_manager: {job: project_manager, place: 'project:P-SAFTI'}
+  procurement: {job: procurement_officer, place: 'project:P-SAFTI'}
+given:
+- downtime_reasons: [breakdown, waiting_parts, no_work, lessor_delay, weather_permit_force_majeure]
+when:
+- as: supervisor
+  do: fleet.downtime.record
+  with: {unit: EX-RENT-1, started_at: '2026-11-10T07:00:00+03:00', duration_hours: 72, reason: lessor_delay}
+  save_as: stop
+- as: project_manager
+  do: fleet.downtime.justify
+  with: {downtime: $stop, justification: المؤجر لم يرسل المشغّل}
+- as: procurement
+  do: fleet.downtime.decide
+  with: {downtime: $stop, decision: partial, approved_days: 2, reason: اليوم الأول عطلة رسمية}
+then:
+- as: procurement
+  query: fleet.downtime.get
+  with: {downtime: $stop}
+  expect: {justification_required: true, deduction_claim: true, claim_days: 2}
+difference:
+  legacy_actual: {note: لا مقابل في إستر 5.0}
+  reason: '§4: «إن تجاوز يومًا يُطلب تبرير»، «إن كان التوقف بسبب المؤجِّر يُنشأ مطالبة خصم»، «موافقة جزئية بعدد أيام محدد مع سبب مكتوب». مبلغ الخصم يحتاج سعر الإيجار (BR-REQ-03).'
+  expected_new:
+    then[0]: {justification_required: true, deduction_claim: true, claim_days: 2}
+  approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-1)'

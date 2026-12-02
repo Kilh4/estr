@@ -1,0 +1,24 @@
+# حالة من متطلبات المالك (§5). بحاجة إلى مثال: الترتيب «حسب المبلغ والمدة ومدى الحاجة» بلا أوزان.
+id: BR-REQ-05
+title: ترتيب مقترح لسداد المستحقات المتأخرة عند نقص السيولة؛ توصية يراجعها ويقررها المسؤول
+status: needs_example
+source: {rule: docs/business-rules/requirements.md#BR-REQ-05, test: docs/requirements-v2.md#5}
+approved_by: 'PENDING: بانتظار الأوزان من المالك'
+actors:
+  finance: {job: finance_manager, place: 'company:C-1'}
+when:
+- as: finance
+  do: treasury.payment_order.propose
+  with: {available_cash: '100000.00'}
+then:
+- as: finance
+  query: treasury.payment_order.get
+  with: {}
+  expect: {order: needs an example}
+difference:
+  legacy_actual: {note: لا مقابل في إستر 5.0}
+  reason: '§5: «الأهم (حسب المبلغ، والمدة، ومدى الحاجة له)، ثم الأطول، ثم الباقي»، والقرار للمالية أو المدير ويُسجَّل.'
+  expected_new: {status: needs_example, question: see notes}
+  approved_by: 'PENDING: بانتظار الأوزان من المالك'
+notes: ['كيف تُوزن الأهمية؟ مثال للاعتماد: ثلاثة موردين (أ: 40,000 متأخر 90 يومًا حاجته عالية؛ ب: 70,000 متأخر 30 يومًا حاجته متوسطة؛ ج: 10,000 متأخر 120 يومًا حاجته منخفضة) والسيولة 100,000: ما الترتيب
+    الصحيح، ومن يُدفع له كاملًا ومن جزئيًا؟ وهل «مدى الحاجة» قائمة ثابتة (عالية/متوسطة/منخفضة)؟']

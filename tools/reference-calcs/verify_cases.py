@@ -208,6 +208,43 @@ def _diff(computed: dict, expected: dict) -> list[str]:
     return errors
 
 
+# ---------- Owner requirements, chapters 1, 2, 4, 6 (P0-10a). Inputs come from the case's given and steps; the rule from estr_ref.py ----------
+def check_req_org(case: dict) -> list[str]:
+    g, saved, errors = _given(case), _saved(case), []
+    limit = D(g["project_manager_limit"])
+    for c in case["then"]:
+        if c["query"] == "project_control.project.list":
+            errors += _diff({"visible": ref.visible_projects(g["tree"], c["with"]["unit"])}, c["expect"])
+        else:
+            amount = D(saved[c["with"]["request"].lstrip("$")]["amount"])
+            errors += _diff({"decided_by": ref.deciding_level(amount, limit)}, c["expect"])
+    return errors
+
+
+def check_req_cost_plan(case: dict) -> list[str]:
+    line, step = _given(case)["cost_plan_line"], case["when"][0]["with"]
+    computed = ref.cost_plan_position(D(line["estimate"]), D(line["committed"]), D(line["actual"]), D(step["amount"]))
+    return _diff(computed, case["then"][0]["expect"])
+
+
+def check_req_downtime(case: dict) -> list[str]:
+    record = next(s["with"] for s in case["when"] if s["do"] == "fleet.downtime.record")
+    decision = next(s["with"] for s in case["when"] if s["do"] == "fleet.downtime.decide")
+    errors = [] if record["reason"] in _given(case)["downtime_reasons"] else [f"reason {record['reason']} is not in the list"]
+    computed = ref.downtime_review(record["duration_hours"], record["reason"], decision.get("approved_days"))
+    return errors + _diff(computed, case["then"][0]["expect"])
+
+
+def check_req_drawings(case: dict) -> list[str]:
+    saved, payments, errors = _saved(case), [s["with"] for s in case["when"] if s["do"] == "treasury.payment.record"], []
+    for c in case["then"]:
+        if c["query"] == "treasury.payment.get":
+            errors += _diff({"posted_to": ref.drawing_posting(saved[c["with"]["payment"].lstrip("$")]["kind"])}, c["expect"])
+        else:
+            errors += _diff({"payments": ref.unclassified_spend(payments)}, c["expect"])
+    return errors
+
+
 CHECKS = {
     "BR-SCH01": check_cpm,
     "BR-EVM01": check_evm,
@@ -219,6 +256,10 @@ CHECKS = {
     "BR-MNY04": check_line_total,
     "BR-MNY05": check_money_column,
     "BR-WF17": check_amountless_routing,
+    "BR-REQ-01": check_req_org,
+    "BR-REQ-02": check_req_cost_plan,
+    "BR-REQ-04": check_req_downtime,
+    "BR-REQ-06": check_req_drawings,
 }
 
 

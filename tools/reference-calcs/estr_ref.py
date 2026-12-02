@@ -458,3 +458,48 @@ if __name__ == "__main__":
     print(hourly_rate(D("650000"), D("130000"), D("12000"), D("2000"), D("0.12"), D("18"),
                       D("1.66"), D("0.10"), D("35"), D("8"), D("25")))
     print(pih_candidates())
+
+
+# ---------- Owner requirements, chapters 1, 2, 4, 6 (BR-REQ-01, 02, 04, 06; P0-10a) ----------
+# Inputs a case gives (limits, thresholds, the tree) are configuration chosen by the case; only the rule is the owner's.
+
+def visible_projects(tree: dict[str, str | None], unit: str) -> list[str]:
+    """BR-REQ-01: a unit sees itself and everything under it in the company tree (child -> parent). Projects are tree leaves named P-*."""
+    def under(u: str) -> bool:
+        while u is not None:
+            if u == unit:
+                return True
+            u = tree.get(u)
+        return False
+    return sorted(u for u in tree if u.startswith("P-") and under(u))
+
+
+def deciding_level(amount: D, project_manager_limit: D) -> str:
+    """BR-REQ-01: the project manager decides up to the limit; above it the regional management decides."""
+    return "project_manager" if amount <= project_manager_limit else "regional_management"
+
+
+def cost_plan_position(estimate: D, committed: D, actual: D, request: D) -> dict:
+    """BR-REQ-02: a cost plan line after a new request is counted against it (committed + actual + request vs the estimate)."""
+    used = committed + actual + request
+    over = max(D("0"), used - estimate)
+    return {"used_after": str(q2(used)), "remaining_after": str(q2(estimate - used)), "overrun": str(q2(over)),
+            "overrun_percent": str(q2(over * 100 / estimate)) if estimate else None, "alert_at_submission": over > 0}
+
+
+def downtime_review(duration_hours: int, reason: str, approved_days: int | None) -> dict:
+    """BR-REQ-04: longer than a day needs a justification; a lessor delay opens a deduction claim for the approved days."""
+    return {"justification_required": duration_hours > 24, "deduction_claim": reason == "lessor_delay",
+            "claim_days": approved_days if reason == "lessor_delay" else None}
+
+
+def drawing_posting(kind: str) -> str:
+    """BR-REQ-06: an owner's or manager's personal withdrawal goes to the partner current account, never to an expense."""
+    return "partner_current_account" if kind == "personal_withdrawal" else "expense"
+
+
+def unclassified_spend(payments: list[dict]) -> list[str]:
+    """BR-REQ-06: a payment with no counterparty stays on the «spend without classification» report until classified. A personal
+    withdrawal is not on it: its counterparty is the partner (it goes to the partner current account, drawing_posting)."""
+    return [p["ref"] for p in payments
+            if not p.get("party") and not p.get("classified") and drawing_posting(p.get("kind", "")) != "partner_current_account"]

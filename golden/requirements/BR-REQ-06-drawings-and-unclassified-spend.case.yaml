@@ -1,0 +1,37 @@
+# حالة من متطلبات المالك (§6). محسوبة بـ estr_ref.py (drawing_posting, unclassified_spend).
+id: BR-REQ-06
+title: سحب الشريك جارٍ لا مصروف، والصرف بلا جهة يظهر في «صرف بلا تصنيف» حتى يُصنَّف
+status: new_behaviour
+source: {rule: docs/business-rules/requirements.md#BR-REQ-06, test: docs/requirements-v2.md#6}
+approved_by: 'PENDING: بانتظار مراجعة المالك والمحاسب (owner review, br-req-pack-1)'
+actors:
+  accountant: {job: accountant, place: 'company:C-1'}
+when:
+- as: accountant
+  do: treasury.payment.record
+  with: {ref: PAY-1, kind: personal_withdrawal, by: owner, amount: '5000.00', reason: سحب شخصي}
+  save_as: drawing
+- as: accountant
+  do: treasury.payment.record
+  with: {ref: PAY-2, kind: expense, amount: '1200.00', party: null}
+- as: accountant
+  do: treasury.payment.record
+  with: {ref: PAY-3, kind: expense, amount: '800.00', party: SUP-1}
+then:
+- as: accountant
+  query: treasury.payment.get
+  with: {payment: $drawing}
+  expect: {posted_to: partner_current_account}
+- as: accountant
+  query: treasury.unclassified_spend.report
+  with: {}
+  expect:
+    payments: [PAY-2]
+difference:
+  legacy_actual: {note: لا مقابل في إستر 5.0}
+  reason: '§6: «السحوبات الشخصية للمالك (أو أي مدير) تُسجَّل بصفة جارية شريك لا كمصروف»، و«أي مبلغ صُرف بلا جهة واضحة يظهر في تقرير صرف بلا تصنيف حتى يُصنَّف».'
+  expected_new:
+    then[0]: {posted_to: partner_current_account}
+    then[1]:
+      payments: [PAY-2]
+  approved_by: 'PENDING: بانتظار مراجعة المالك والمحاسب (owner review, br-req-pack-1)'

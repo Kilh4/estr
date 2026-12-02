@@ -108,3 +108,9 @@
 - اختبار جديد `A_decision_case_needs_its_decisions_and_a_behaviour_case_cannot_carry_them`: يقبل حالة قرار صحيحة ويرفض أربعًا خاطئة.
 - `python tools/reference-calcs/verify_cases.py` ← `match 64, mismatch 0, needs_example 1, no_reference 1, decision 0, schema_invalid 0`؛ وعلى مجلد تجربة فيه حالة قرار ← `DECISION … (BR-REQ-14, 1 items, 1 open)` و`decision: 1`.
 - `dotnet build Estr.sln -warnaserror` ← `0 Warning(s) 0 Error(s)` · `GoldenCoverageTests` ← `total: 7 failed: 0` · الذهبية كلها `total: 73 failed: 65 succeeded: 8` (الـ65 «لم يُبنَ بعد»، كما قبل) · الوحدة `266/266` · المعمارية `488/489` (FF02 بيئي: `.work/night-lead`).
+
+### P0-10(أ)، الخطوة 2: حالات الفصول 1–6
+- `golden/requirements/BR-REQ-01..06`: أربع محسوبة (01 الهيكل والحد، 02 خطة التكلفة عند الإرسال، 04 التوقف والأيام الجزئية، 06 السحب والصرف بلا تصنيف) واثنتان `needs_example` بسؤال بعينه (03 أرقام الملكيات الثلاث، 05 أوزان ترتيب السداد). سؤال مفتوح في 02 عمّا بين العتبتين ومن يُنبَّه.
+- `estr_ref.py`: `visible_projects` و`deciding_level` و`cost_plan_position` و`downtime_review` و`drawing_posting` و`unclassified_spend`؛ و`verify_cases.py` يفحص الأربع. أول تشغيل كشف خطأً في المرجع لا في الحالة (عدّ سحب الشريك صرفًا بلا تصنيف) فصُحح المرجع إلى نص القاعدة.
+- `docs/business-rules/requirements.md` وحزمة المالك `docs/rebuild/owner-review/br-req-pack-1.md`، واختبار `Every_requirements_chapter_has_a_case` (يطبع التغطية، ويُلزم بها مع `ESTR_GOLDEN_COVERAGE_STRICT=1`).
+- `verify_cases.py` ← `match 68, mismatch 0, needs_example 3, no_reference 1, decision 0, schema_invalid 0` · `GoldenCoverageTests` ← `total: 8 failed: 0`، `requirements: 6/24 chapters have a case`، `schema: 72/72` · الذهبية `total: 80 failed: 71 succeeded: 9` (الفاشل كله «لم يُبنَ» أو «بحاجة لمثال») · البناء `0 Warning(s) 0 Error(s)` · الوحدة `266/266`.
