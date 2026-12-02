@@ -19,7 +19,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const REASONS = JSON.parse(fs.readFileSync(path.join(__dirname, 'reasons.json'), 'utf8')).reasons.map(r => ({ ...r, re: new RegExp(r.message) }));
-const DOC_KEYS = ['document', 'prepaid', 'custody', 'move'];
+const DOC_KEYS = ['document', 'prepaid', 'custody', 'move', 'timesheet'];   // timesheet: control6 (P0-9)
 
 /** Why legacy refused a recorded call: its details.code, else the reasons.json key its message matches. Throws when nothing matches. */
 function reasonOf(call) {
@@ -36,7 +36,7 @@ function reasonOf(call) {
 function decisionDoc(step) {
   const op = step.do || '';
   if (op.startsWith('approvals.')) return null;
-  if (!(/\.(approve|reject)$/.test(op) || op === 'custody.account.close' || op === 'custody.move.decide')) return null;
+  if (!(/\.(approve|reject)$/.test(op) || op === 'custody.account.close' || op === 'custody.move.decide' || op === 'site.timesheet.decide')) return null;
   const w = step.with || {};
   const key = DOC_KEYS.find(k => typeof w[k] === 'string' && w[k].startsWith('$'));
   return key ? w[key].slice(1) : null;

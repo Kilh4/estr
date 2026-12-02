@@ -1,0 +1,210 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/control5.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-F05
+title: "العهدة تُرحَّل مرة واحدة بقيد متوازن عبر سند قيد؛ الحساب الناقص يُعلَّم «بحاجة لربط» ولا يُخمَّن"
+status: recorded
+source:
+  rule: "docs/business-rules/project-cost.md#BR-F05"
+  test: legacy/test/control5.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-12-02"
+approved_by: "PENDING: بالمعنى لا بالاسم؛ يراجعها المحاسب أولًا ثم مدير المشروع (awaiting accountant signature, then project manager review)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/control5.jsonl
+  test: "BR-F05: custody is posted to the ledger once, balanced, through a journal voucher; missing accounts are flagged, not guessed"
+  lines:
+    - 99
+    - 100
+    - 101
+    - 102
+    - 103
+    - 104
+    - 105
+    - 106
+    - 107
+    - 108
+    - 109
+    - 110
+    - 111
+    - 112
+    - 113
+    - 115
+    - 116
+    - 117
+    - 118
+    - 119
+    - 121
+    - 122
+    - 123
+    - 124
+    - 125
+    - 126
+    - 127
+    - 128
+    - 129
+    - 130
+    - 131
+    - 132
+    - 133
+    - 134
+    - 135
+    - 136
+  expectations:
+    - { where: "when[4]", line: 109, kind: error }
+    - { where: "when[10]", line: 117, kind: error }
+    - { where: "when[14]", line: 132, kind: error }
+    - where: "when[1]"
+      line: 105
+      kind: value
+      project: { concrete_cost_code_name: "items[code=03-100].name" }
+    - where: "when[2]"
+      line: 106
+      kind: value
+      project: { rebar_cost_code_name: "items[code=03-200].name" }
+    - where: "when[7]"
+      line: 113
+      kind: value
+      project: { posting: posting.status }
+    - where: "when[9]"
+      line: 116
+      kind: value
+      project: { posting: posting.status }
+    - where: "when[11]"
+      line: 118
+      kind: value
+      project: { journals: "moves[*].journal.code" }
+    - where: "when[12]"
+      line: 119
+      kind: value
+      project: { accounts: "items[*].account", debit: "items[*].debit", credit: "items[*].credit" }
+    - where: "when[17]"
+      line: 135
+      kind: value
+      project: { posting: posting.status }
+    - where: "then[0]"
+      line: 136
+      kind: value
+      project: { journal_note: "moves[0].journalNote" }
+  legacy_only_fields_not_carried: ["البند القياسي (column)", "العميل (field)", "الكمية (column)", "الكود (column)", "الوحدة (column)"]
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  eng9: { job: site_engineer, place: "project:P-7" }
+given:
+  - warehouse: { code: WH-1, name: "المستودع" }
+  - item: { code: RMC, name: "خرسانة", unit_of_measure: EA }
+  - supplier: { code: SUP-1, name: "مورد", tax_number: "300111222300003" }
+  - client: { code: C-1, name: "المالك" }
+  - standard_item: { code: EXC, name: "حفر" }
+  - project: { code: P-7, name: "مشروع المثال", start_date: "2026-01-01" }
+  - unit_of_measure: { code: M3, name: "متر مكعب" }
+  - unit_of_measure: { code: EA, name: "عدد" }
+  - warehouse: { code: WH-1, name: "المستودع" }
+  - item: { code: RMC, name: "خرسانة", unit_of_measure: EA }
+  - supplier: { code: SUP-1, name: "مورد", tax_number: "300111222300003" }
+  - client: { code: C-1, name: "المالك" }
+  - standard_item: { code: EXC, name: "حفر" }
+  - cost_code: { code: "03-100", name: "الخرسانة" }
+  - cost_code: { code: "03-200", name: "الحديد" }
+  - project: { code: P-7, name: "مشروع المثال", start_date: "2026-01-01" }
+when:
+  - as: admin
+    do: setup.chart_of_accounts_pack.apply
+    with: { pack: contracting }
+  - as: admin
+    do: project_control.cost_code.list
+    save_as: concrete_cost_code
+    expect: { concrete_cost_code_name: "الخرسانة الجاهزة" }
+  - as: admin
+    do: project_control.cost_code.list
+    save_as: rebar_cost_code
+    expect: { rebar_cost_code_name: "حديد التسليح" }
+  - as: admin
+    do: contracting.project_contract.create
+    with:
+      code: CT-7
+      name: "عقد المثال"
+      project: P-7
+      lines:
+        - { unit_price: "1000.000000" }
+    save_as: project_contract_1
+  - as: admin
+    do: contracting.project_contract.activate
+    with: { document: "$project_contract_1" }
+    expect_error: { status: 409, reason: invalid_state }
+  - as: admin
+    do: project_control.cost_budget.set
+    with:
+      project: P-7
+      lines:
+        - { cost_code: "$concrete_cost_code", amount: "400000.00" }
+        - { cost_code: "$rebar_cost_code", amount: "220000.00" }
+  - as: admin
+    do: custody.account.open
+    with: { holder_user: eng9, project: P-7, name: "عهدة" }
+    save_as: custody_1
+  - as: admin
+    do: custody.move.create
+    with: { custody: "$custody_1", type: advance, amount: "5000.00" }
+    expect: { posting: posted }
+  - as: eng9
+    do: custody.move.create
+    with:
+      custody: "$custody_1"
+      type: expense
+      amount: "1000.00"
+      vat: "150.00"
+      cost_code: "$concrete_cost_code"
+      description: "نقل"
+    save_as: move_2
+  - as: admin
+    do: custody.move.decide
+    with: { move: "$move_2", decision: approve }
+    expect: { posting: posted }
+  - as: admin
+    do: custody.move.decide
+    with: { move: "$move_2", decision: approve }
+    expect_error: { status: 409, reason: move_not_pending }
+  - as: admin
+    do: custody.account.get
+    with: { custody: "$custody_1" }
+    expect:
+      journals: [JE-2026-0002, JE-2026-0001]
+  - as: admin
+    do: ledger.trial_balance.get
+    expect:
+      accounts: ["1101", "1106", "1108", "5106"]
+      debit: ["0.00", "150.00", "5000.00", "1000.00"]
+      credit: ["5000.00", "0.00", "1150.00", "0.00"]
+  - as: admin
+    do: contracting.project_contract.create
+    with:
+      code: CT-7
+      name: "عقد المثال"
+      project: P-7
+      lines:
+        - { unit_price: "1000.000000" }
+    save_as: project_contract_2
+  - as: admin
+    do: contracting.project_contract.activate
+    with: { document: "$project_contract_2" }
+    expect_error: { status: 409, reason: invalid_state }
+  - as: admin
+    do: project_control.cost_budget.set
+    with:
+      project: P-7
+      lines:
+        - { cost_code: "03-100", amount: "400000.00" }
+        - { cost_code: "03-200", amount: "220000.00" }
+  - as: admin
+    do: custody.account.open
+    with: { holder_user: admin, project: P-7, name: "عهدة" }
+    save_as: custody_2
+  - as: admin
+    do: custody.move.create
+    with: { custody: "$custody_2", type: advance, amount: "1000.00" }
+    expect: { posting: needs_mapping }
+then:
+  - as: admin
+    query: custody.account.get
+    with: { custody: "$custody_2" }
+    expect: { journal_note: "حسابات غير موجودة في الدليل: 1108، 1101" }

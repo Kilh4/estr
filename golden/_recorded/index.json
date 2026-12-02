@@ -1,7 +1,7 @@
 {
  "legacyVersion": "5.0.0",
  "node": "v26.13.0",
- "recordedAt": "2026-11-26",
+ "recordedAt": "2026-12-02",
  "files": [
   {
    "file": "accounts5.test.cjs",
@@ -13,6 +13,15 @@
    "recordedAt": "2026-11-25"
   },
   {
+   "file": "ageing5.test.cjs",
+   "exit": 0,
+   "pass": 1,
+   "fail": 0,
+   "seconds": 1,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-12-02"
+  },
+  {
    "file": "approvals5.test.cjs",
    "exit": 0,
    "pass": 7,
@@ -20,6 +29,15 @@
    "seconds": 6,
    "nonLoopbackSkipped": 0,
    "recordedAt": "2026-11-25"
+  },
+  {
+   "file": "audit14.test.cjs",
+   "exit": 0,
+   "pass": 2,
+   "fail": 0,
+   "seconds": 1,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-12-02"
   },
   {
    "file": "bank5.test.cjs",
@@ -58,13 +76,40 @@
    "recordedAt": "2026-11-25"
   },
   {
+   "file": "control5.test.cjs",
+   "exit": 0,
+   "pass": 5,
+   "fail": 0,
+   "seconds": 3,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-12-02"
+  },
+  {
+   "file": "control6.test.cjs",
+   "exit": 0,
+   "pass": 2,
+   "fail": 0,
+   "seconds": 1,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-12-02"
+  },
+  {
    "file": "costs4.test.cjs",
    "exit": 0,
    "pass": 2,
    "fail": 0,
    "seconds": 1,
    "nonLoopbackSkipped": 0,
-   "recordedAt": "2026-11-25"
+   "recordedAt": "2026-12-02"
+  },
+  {
+   "file": "fi6.test.cjs",
+   "exit": 0,
+   "pass": 4,
+   "fail": 0,
+   "seconds": 3,
+   "nonLoopbackSkipped": 0,
+   "recordedAt": "2026-12-02"
   },
   {
    "file": "flow3.test.cjs",
@@ -109,18 +154,24 @@
    "legacyTests": [
     "control5"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "control5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "control5: BR-F01..F03: forecast to completion and WIP reproduce the method's worked example"
+   ],
+   "calls": 29
   },
   {
    "id": "BR-F02",
    "legacyTests": [
     "control5"
    ],
-   "recordedTests": [],
-   "recorded": false,
+   "recordedTests": [
+    "control5"
+   ],
+   "recorded": true,
    "testsNamingTheRule": [],
    "calls": 0
   },
@@ -129,30 +180,42 @@
    "legacyTests": [
     "control5"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "control5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "control5: BR-F01..F03: forecast to completion and WIP reproduce the method's worked example"
+   ],
+   "calls": 29
   },
   {
    "id": "BR-F04",
    "legacyTests": [
     "control5"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "control5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "control5: BR-F04: budget changes are numbered versions with a reason; the original stays visible"
+   ],
+   "calls": 17
   },
   {
    "id": "BR-F05",
    "legacyTests": [
     "control5"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "control5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "control5: BR-F05: custody is posted to the ledger once, balanced, through a journal voucher; missing accounts are flagged, not guessed"
+   ],
+   "calls": 39
   },
   {
    "id": "BR-F06",
@@ -183,18 +246,24 @@
    "legacyTests": [
     "control5"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "control5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "control5: BR-C01..C04: a change order is decided by someone else, time and money separately, once; it moves the contract and the budget"
+   ],
+   "calls": 32
   },
   {
    "id": "BR-C02",
    "legacyTests": [
     "control5"
    ],
-   "recordedTests": [],
-   "recorded": false,
+   "recordedTests": [
+    "control5"
+   ],
+   "recorded": true,
    "testsNamingTheRule": [],
    "calls": 0
   },
@@ -203,8 +272,10 @@
    "legacyTests": [
     "control5"
    ],
-   "recordedTests": [],
-   "recorded": false,
+   "recordedTests": [
+    "control5"
+   ],
+   "recorded": true,
    "testsNamingTheRule": [],
    "calls": 0
   },
@@ -213,20 +284,28 @@
    "legacyTests": [
     "control5"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "control5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "control5: BR-C01..C04: a change order is decided by someone else, time and money separately, once; it moves the contract and the budget"
+   ],
+   "calls": 32
   },
   {
    "id": "BR-C05",
    "legacyTests": [
     "control5"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "control5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "control5: BR-C05: a notice deadline comes from a complete rule, otherwise it waits for verification"
+   ],
+   "calls": 19
   },
   {
    "id": "BR-P01",
@@ -342,21 +421,31 @@
   },
   {
    "id": "BR-R01",
-   "legacyTests": [],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "legacyTests": [
+    "ageing5"
+   ],
+   "recordedTests": [
+    "ageing5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "ageing5: BR-R01/R02 open balances are aged oldest-settled-first, per side, with totals"
+   ],
+   "calls": 34
   },
   {
    "id": "BR-R02",
    "legacyTests": [
     "ageing5"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "ageing5"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "ageing5: BR-R01/R02 open balances are aged oldest-settled-first, per side, with totals"
+   ],
+   "calls": 34
   },
   {
    "id": "BR-K01",
@@ -1229,88 +1318,122 @@
    "legacyTests": [
     "fi6"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "fi6"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "fi6: BR-FI01/FI02 terms of payment give the due date, the discount and the instalments; items stay open until cleared, in full or in part"
+   ],
+   "calls": 36
   },
   {
    "id": "BR-FI02",
    "legacyTests": [
     "fi6"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "fi6"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "fi6: BR-FI01/FI02 terms of payment give the due date, the discount and the instalments; items stay open until cleared, in full or in part"
+   ],
+   "calls": 36
   },
   {
    "id": "BR-FI03",
    "legacyTests": [
     "fi6"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "fi6"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "fi6: BR-FI03 a payment difference inside the tolerance group is written off; beyond it the clearing is refused"
+   ],
+   "calls": 34
   },
   {
    "id": "BR-FI04",
    "legacyTests": [
     "fi6"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "fi6"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "fi6: BR-FI04/FI05 dunning raises an overdue item one level per run and never twice inside the interval; blocks hold items back"
+   ],
+   "calls": 26
   },
   {
    "id": "BR-FI05",
    "legacyTests": [
     "fi6"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "fi6"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "fi6: BR-FI04/FI05 dunning raises an overdue item one level per run and never twice inside the interval; blocks hold items back"
+   ],
+   "calls": 26
   },
   {
    "id": "BR-FI06",
    "legacyTests": [
     "fi6"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "fi6"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "fi6: BR-FI06/FI07 the payment proposal takes what falls due before the next run, the cash discount still open, and leaves blocked items; another person approves"
+   ],
+   "calls": 36
   },
   {
    "id": "BR-FI07",
    "legacyTests": [
     "fi6"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "fi6"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "fi6: BR-FI06/FI07 the payment proposal takes what falls due before the next run, the cash discount still open, and leaves blocked items; another person approves"
+   ],
+   "calls": 36
   },
   {
    "id": "BR-PC01",
    "legacyTests": [
     "control6"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "control6"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "control6: BR-PC01..PC03 the project centre gathers contract, cost, orders, site, custody and insights; lights only where there is data; outsiders get 404"
+   ],
+   "calls": 35
   },
   {
    "id": "BR-PC02",
    "legacyTests": [
     "control6"
    ],
-   "recordedTests": [],
-   "recorded": false,
+   "recordedTests": [
+    "control6"
+   ],
+   "recorded": true,
    "testsNamingTheRule": [],
    "calls": 0
   },
@@ -1319,28 +1442,38 @@
    "legacyTests": [
     "control6"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "control6"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "control6: BR-PC01..PC03 the project centre gathers contract, cost, orders, site, custody and insights; lights only where there is data; outsiders get 404"
+   ],
+   "calls": 35
   },
   {
    "id": "BR-PT01",
    "legacyTests": [
     "control6"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "control6"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "control6: BR-PT01..PT03 an order is followed from order to receipt, suppliers are rated on what they delivered, and an item shows its price history"
+   ],
+   "calls": 28
   },
   {
    "id": "BR-PT02",
    "legacyTests": [
     "control6"
    ],
-   "recordedTests": [],
-   "recorded": false,
+   "recordedTests": [
+    "control6"
+   ],
+   "recorded": true,
    "testsNamingTheRule": [],
    "calls": 0
   },
@@ -1349,10 +1482,14 @@
    "legacyTests": [
     "control6"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "control6"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "control6: BR-PT01..PT03 an order is followed from order to receipt, suppliers are rated on what they delivered, and an item shows its price history"
+   ],
+   "calls": 28
   },
   {
    "id": "BR-CT01",
@@ -2023,20 +2160,28 @@
    "legacyTests": [
     "audit14"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "audit14"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "audit14: BR-AU01 a clean database passes; the report is for administrators only"
+   ],
+   "calls": 5
   },
   {
    "id": "BR-AU02",
    "legacyTests": [
     "audit14"
    ],
-   "recordedTests": [],
-   "recorded": false,
-   "testsNamingTheRule": [],
-   "calls": 0
+   "recordedTests": [
+    "audit14"
+   ],
+   "recorded": true,
+   "testsNamingTheRule": [
+    "audit14: BR-AU02 every planted fault is found and named"
+   ],
+   "calls": 2
   }
  ]
 }

@@ -1,0 +1,134 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/fi6.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-FI05
+title: "حظر الإنذار على الطرف يُبقي بنوده خارج التشغيل"
+status: new_behaviour
+source:
+  rule: "docs/business-rules/accounting.md#BR-FI05"
+  test: legacy/test/fi6.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-12-02"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/fi6.jsonl
+  test: "BR-FI04/FI05 dunning raises an overdue item one level per run and never twice inside the interval; blocks hold items back"
+  lines: [72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96]
+  expectations:
+    - { where: "when[14]", line: 96, kind: error }
+    - where: "when[12]"
+      line: 94
+      kind: value
+      project: { dunning_block: dunningBlock }
+    - where: "when[13]"
+      line: 95
+      kind: value
+      project: { notices: total }
+    - where: "when[4]"
+      line: 87
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: admin, decided_by: admin }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+  difference_lines: [86, 87, 89, 90]
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  accountant: { job: accountant, place: "company:C-1" }
+  admin-2: { job: system_administrator, place: "company:C-1", substitute_for: admin }
+given:
+  - clock: { today: "2026-12-02" }
+  - account: { code: "1102", name: "البنك" }
+  - account: { code: "1103", name: "العملاء" }
+  - account: { code: "2101", name: "الموردون" }
+  - account: { code: "4102", name: "إيرادات المشاريع" }
+  - account: { code: "5102", name: "مواد" }
+  - account: { code: "6112", name: "فروق ومصروفات بنكية" }
+  - client: { code: CUS-1, name: "شركة الإعمار" }
+  - supplier: { code: SUP-1, name: "مورد الحديد", tax_number: "300111222300003" }
+  - supplier: { code: SUP-2, name: "مورد الأسمنت", tax_number: "300111222300011" }
+  - approval_route:
+      document_type: journal_entry
+      name: "سند قيد"
+      steps:
+        - name: "سند قيد"
+          jobs: [system_administrator]
+      declared_for: BR-WF03
+when:
+  - as: admin
+    do: open_items.payment_terms.set
+    with: { key: N30, name: "صافي 30", net_days: 30 }
+  - as: accountant
+    do: open_items.party_setting.update
+    with: { document: CUS-1, terms_key: N30 }
+  - as: admin
+    do: ledger.journal_entry.create
+    with:
+      date: "2026-10-03"
+      lines:
+        - { account: "1103", party: CUS-1, debit: "8000.00", credit: "0.00" }
+        - { account: "4102", debit: "0.00", credit: "8000.00" }
+    save_as: journal_entry_1
+  - as: admin
+    do: ledger.journal_entry.submit
+    with: { document: "$journal_entry_1" }
+  - as: admin
+    do: ledger.journal_entry.approve
+    with: { document: "$journal_entry_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: admin-2
+    do: ledger.journal_entry.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$journal_entry_1" }
+  - as: admin
+    do: ledger.journal_entry.create
+    with:
+      date: "2026-10-31"
+      lines:
+        - { account: "1103", party: CUS-1, debit: "500.00", credit: "0.00" }
+        - { account: "4102", debit: "0.00", credit: "500.00" }
+    save_as: journal_entry_2
+  - as: admin
+    do: ledger.journal_entry.submit
+    with: { document: "$journal_entry_2" }
+  - as: admin-2
+    do: ledger.journal_entry.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$journal_entry_2" }
+  - { as: accountant, do: open_items.dunning.run }
+  - as: accountant
+    do: open_items.dunning.run
+    with: { date: "2026-12-03" }
+  - as: accountant
+    do: open_items.dunning.run
+    with: { date: "2026-12-17" }
+  - as: accountant
+    do: open_items.party_setting.update
+    with: { document: CUS-1, dunning_block: "نزاع على المستخلص" }
+    expect: { dunning_block: "نزاع على المستخلص" }
+  - as: accountant
+    do: open_items.dunning.run
+    with: { date: "2027-01-11" }
+    expect: { notices: 0 }
+  - as: admin
+    do: open_items.setting.update
+    with:
+      dunning:
+        levels:
+          - { days: 30 }
+          - { days: 10 }
+    expect_error: { status: 400, reason: dunning_levels_invalid }
+then: []
+difference:
+  legacy_actual:
+    self_decisions:
+      - { line: 87, by: admin, do: ledger.journal_entry.approve, http_status: 200, document_status: approved }
+      - { line: 90, by: admin, do: ledger.journal_entry.approve, http_status: 200, document_status: approved }
+    submits_without_a_route:
+      - { line: 86, by: admin, http_status: 200, document_status: pending }
+      - { line: 89, by: admin, http_status: 200, document_status: pending }
+  expected_new:
+    creator_decision: { status: 422, code: workflow.self_approval }
+    substitutes: { admin: admin-2 }
+    declared_routes: [journal_entry]
+  reason: "قرار المالك 2026-11-26 (مُلزِم): BR-WF04 «لا يقرر صاحب الطلب في طلبه، ولا مسؤول النظام» يسري على كل اعتماد، ومنه القيود وأوامر الشراء والاستلام وفواتير المشتريات والمصروف المقدم وإغلاق العهدة. في إستر 5.0 قرر منشئ المستند فيه (self_decisions، السطور 87، 90). في إستر الجديد تُرفض محاولته (workflow.self_approval، من estr_ref.py)، ويقرر بدله معتمد ثانٍ معلَن (substitute_for) بوظيفته ومكانه، فتبقى نتيجة القرار كما سُجّلت | BR-WF03: لا اعتماد بلا مسار. في إستر 5.0 أُرسل المستند بلا مسار فاعتُمد اعتمادًا واحدًا بصلاحية الشاشة (submits_without_a_route)؛ في إستر الجديد تعلن الحالة في given مسارًا بخطوة واحدة بوظيفة من قرر في التسجيل (approval_route، declared_for: BR-WF03)"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

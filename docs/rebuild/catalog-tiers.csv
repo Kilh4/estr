@@ -829,7 +829,7 @@ sa41badb,sales,master,"ربط سندات الدفع بالفواتير","",B,"si
 s0e03194,sales,master,"الفاتورة الإلكترونية والإيصال الإلكتروني في مصر","",B,"simple master without legacy logic",26,0,8,0
 s90c17f8,sales,master,"ميزة حقل الباركود للمسح المتتالي","",B,"simple master without legacy logic",12,0,6,0
 s70efbc9,accounting,settings,"توجيهات المستندات","",B,"module settings: definition only",6,0,2,0
-sd31df3e,accounting,settings,"توجيهات سندات القبض والصرف والطلبات","",B,"module settings: definition only",62,0,14,6
+sd31df3e,accounting,settings,"توجيهات سندات القبض والصرف والطلبات","",B,"module settings: definition only",62,1,14,6
 sd6f7a77,accounting,settings,"توجيهات القيود والإقفال ومستندات الحسابات الأخرى","",B,"module settings: definition only",18,0,7,2
 sdf0cfb2,accounting,settings,"توجيهات الإشعارات الدائنة والمدينة وفواتير المتنوعات","",B,"module settings: definition only",30,0,3,4
 sd5887b7,accounting,settings,"توجيهات مستندات الأوراق التجارية","",B,"module settings: definition only",17,0,2,0

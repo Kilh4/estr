@@ -424,118 +424,140 @@
    "family": "ageing",
    "phase": "2",
    "domain_dir": "accounting",
-   "evidence": "to_record",
-   "legacy_tests": [],
+   "evidence": "recorded",
+   "legacy_tests": [
+    "ageing5"
+   ],
    "legacy_rule": "رصيد العميل مدين ناقص دائن، والمورد والمقاول دائن ناقص مدين، من سطور القيود المرحّلة حتى التاريخ المطلوب.",
-   "record_in": "P0-9"
+   "test_names": [
+    "ageing5: BR-R01/R02 open balances are aged oldest-settled-first, per side, with totals"
+   ]
   },
   {
    "id": "BR-R02",
    "family": "ageing",
    "phase": "2",
    "domain_dir": "accounting",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "ageing5"
    ],
    "legacy_rule": "السداد يُغلق أقدم المبالغ أولًا، والمفتوح يُعمَّر بتاريخ مستنده في خمس فئات (0–30، 31–60، 61–90، 91–180، أكثر من 180). العمر من تاريخ المستند لا من تاريخ الاستحقاق.",
-   "record_in": "P0-9"
+   "test_names": [
+    "ageing5: BR-R01/R02 open balances are aged oldest-settled-first, per side, with totals"
+   ]
   },
   {
    "id": "BR-FI01",
    "family": "fixed-income-and-instruments",
    "phase": "2",
    "domain_dir": "accounting",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "fi6"
    ],
    "legacy_rule": "شرط الدفع: أيام الصافي، خصم نقدي على درجتين (الأكبر أقرب)، أو أقساط مجموعها 100%. شرط البند ← شرط الطرف ← أيام شروط الاحتجاز ← الافتراضي.",
-   "record_in": "P0-9"
+   "test_names": [
+    "fi6: BR-FI01/FI02 terms of payment give the due date, the discount and the instalments; items stay open until cleared, in full or in part"
+   ]
   },
   {
    "id": "BR-FI02",
    "family": "fixed-income-and-instruments",
    "phase": "2",
    "domain_dir": "accounting",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "fi6"
    ],
    "legacy_rule": "كل سطر على حساب العملاء أو الموردين بند مفتوح حتى يُقاصّ. المقاصة الآلية: المبلغ المطابق أولًا ثم الأقدم؛ ما لا تغطيه الدفعة يبقى مفتوحًا على الفاتورة. إلغاء المقاصة يعيد فتح بنودها.",
-   "record_in": "P0-9"
+   "test_names": [
+    "fi6: BR-FI01/FI02 terms of payment give the due date, the discount and the instalments; items stay open until cleared, in full or in part"
+   ]
   },
   {
    "id": "BR-FI03",
    "family": "fixed-income-and-instruments",
    "phase": "2",
    "domain_dir": "accounting",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "fi6"
    ],
    "legacy_rule": "فرق الدفع داخل حد مجموعة السماح للمستخدم (مبلغ ونسبة، الأقل منهما) يُرحَّل إلى حساب فروق الدفع؛ خارجه تُرفض المقاصة وتُقترح الدفعة الجزئية. مثال: 6,000 مقابل 5,995 بحد 10 → فرق 5 مرحّل.",
-   "record_in": "P0-9"
+   "test_names": [
+    "fi6: BR-FI03 a payment difference inside the tolerance group is written off; beyond it the clearing is refused"
+   ]
   },
   {
    "id": "BR-FI04",
    "family": "fixed-income-and-instruments",
    "phase": "2",
    "domain_dir": "accounting",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "fi6"
    ],
    "legacy_rule": "الإنذار: مستويات بأيام التأخر بعد السماح، حد أدنى للمبلغ، ويرفع البند مستوى واحدًا في التشغيل ولا يتكرر داخل الفاصل.",
-   "record_in": "P0-9"
+   "test_names": [
+    "fi6: BR-FI04/FI05 dunning raises an overdue item one level per run and never twice inside the interval; blocks hold items back"
+   ]
   },
   {
    "id": "BR-FI05",
    "family": "fixed-income-and-instruments",
    "phase": "2",
    "domain_dir": "accounting",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "fi6"
    ],
    "legacy_rule": "حجب الطرف أو البند عن الإنذار أو عن الدفع بسبب مكتوب.",
-   "record_in": "P0-9"
+   "test_names": [
+    "fi6: BR-FI04/FI05 dunning raises an overdue item one level per run and never twice inside the interval; blocks hold items back"
+   ]
   },
   {
    "id": "BR-FI06",
    "family": "fixed-income-and-instruments",
    "phase": "2",
    "domain_dir": "accounting",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "fi6"
    ],
    "legacy_rule": "اقتراح الدفع: ما يستحق حتى التشغيل التالي، وما يفوت خصمه قبله بخصمه، ناقص دفعات المورد المقدمة، دون المحجوب. مثال: 10,000 بخصم 2% → 9,800؛ 7,000 ناقص دفعة 1,000 → 6,000.",
-   "record_in": "P0-9"
+   "test_names": [
+    "fi6: BR-FI06/FI07 the payment proposal takes what falls due before the next run, the cash discount still open, and leaves blocked items; another person approves"
+   ]
   },
   {
    "id": "BR-FI07",
    "family": "fixed-income-and-instruments",
    "phase": "2",
    "domain_dir": "accounting",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "fi6"
    ],
    "legacy_rule": "يعدّ الاقتراح المحاسب ويعتمده من يعتمد في الحسابات وليس من أعدّه، مرة واحدة.",
-   "record_in": "P0-9"
+   "test_names": [
+    "fi6: BR-FI06/FI07 the payment proposal takes what falls due before the next run, the cash discount still open, and leaves blocked items; another person approves"
+   ]
   },
   {
    "id": "BR-AU01",
    "family": "audit",
    "phase": "2",
    "domain_dir": "audit",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "audit14"
    ],
    "legacy_rule": "قاعدة بيانات سليمة تمر بلا ما يمنع الإقفال؛ التقرير لمدير النظام فقط ولا يغيّر شيئًا.",
-   "record_in": "P0-9"
+   "test_names": [
+    "audit14: BR-AU01 a clean database passes; the report is for administrators only"
+   ]
   },
   {
    "id": "BR-AU02",
@@ -547,7 +569,8 @@
     "audit14"
    ],
    "legacy_rule": "كل خطأ مزروع يُكتشف ويُسمّى: قيد غير متوازن، سطر بطرفين، حساب خارج الدليل، مخزون سالب.",
-   "record_in": "P0-9"
+   "record_in": "P0-9",
+   "record_note": "audit14 plants the faults with SQL INSERTs and calls app.audit.run() in process; record an HTTP-visible scenario (P0-9 follow-up)"
   },
   {
    "id": "BR-M01",
@@ -596,60 +619,68 @@
    "family": "project-cost",
    "phase": "3",
    "domain_dir": "project-cost",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "control5"
    ],
    "legacy_rule": "لكل بند: المتبقي حتى الإكمال `ETC = الالتزام المفتوح + المتبقي غير الملتزم`، و`EAC = الفعلي (مع العُهد) + ETC`، و`الانحراف = الموازنة المعتمدة − EAC`. بلا تقدير من الفريق يُعرض المتبقي من الموازنة مع علامة «budget».",
-   "record_in": "P0-9"
+   "test_names": [
+    "control5: BR-F01..F03: forecast to completion and WIP reproduce the method's worked example"
+   ]
   },
   {
    "id": "BR-F02",
    "family": "project-cost",
    "phase": "3",
    "domain_dir": "project-cost",
-   "evidence": "to_record",
+   "evidence": "by-meaning",
    "legacy_tests": [
     "control5"
    ],
    "legacy_rule": "الإنجاز بالتكلفة = الفعلي المؤهل ÷ EAC؛ المكتسب = قيمة العقد (مع التغييرات المعتمدة) × الإنجاز؛ الفرق مع المفوتر قبل الضريبة = فوترة زائدة أو مكتسب غير مفوتر.",
-   "record_in": "P0-9"
+   "test_names": []
   },
   {
    "id": "BR-F03",
    "family": "project-cost",
    "phase": "3",
    "domain_dir": "project-cost",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "control5"
    ],
    "legacy_rule": "تقرير WIP «يتطلب مراجعة» عند EAC صفري، أو قيمة عقد غير معروفة، أو تكلفة دون فوترة، أو تحصيل يتجاوز المفوتر.",
-   "record_in": "P0-9"
+   "test_names": [
+    "control5: BR-F01..F03: forecast to completion and WIP reproduce the method's worked example"
+   ]
   },
   {
    "id": "BR-F04",
    "family": "project-cost",
    "phase": "3",
    "domain_dir": "project-cost",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "control5"
    ],
    "legacy_rule": "كل تعديل للموازنة إصدار مرقّم بسبب إلزامي (عدا الأول)، والمبلغ الأصلي يبقى ظاهرًا بجانب المعتمد.",
-   "record_in": "P0-9"
+   "test_names": [
+    "control5: BR-F04: budget changes are numbered versions with a reason; the original stays visible"
+   ]
   },
   {
    "id": "BR-F05",
    "family": "project-cost",
    "phase": "3",
    "domain_dir": "project-cost",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "control5"
    ],
    "legacy_rule": "مصروف العهدة المعتمد وصرفها وردها تُرحَّل مرة واحدة بقيد متوازن عبر سند قيد معتمد؛ الحساب الناقص يجعل الحالة «بحاجة لربط الحسابات» ولا يُخمَّن حساب.",
-   "record_in": "P0-9"
+   "test_names": [
+    "control5: BR-F05: custody is posted to the ledger once, balanced, through a journal voucher; missing accounts are flagged, not guessed"
+   ]
   },
   {
    "id": "BR-F06",
@@ -680,72 +711,80 @@
    "family": "project-control-and-time",
    "phase": "3",
    "domain_dir": "project-cost",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "control6"
    ],
    "legacy_rule": "صفحة المشروع تجمع العقد والفوترة والتحصيل والمحتجز، الموازنة والالتزام والفعلي والمتوقع، الأوامر المفتوحة، الموقع والعُهد وإعادة العمل، وتنبيهاته؛ لا تخزّن شيئًا.",
-   "record_in": "P0-9"
+   "test_names": [
+    "control6: BR-PC01..PC03 the project centre gathers contract, cost, orders, site, custody and insights; lights only where there is data; outsiders get 404"
+   ]
   },
   {
    "id": "BR-PC02",
    "family": "project-control-and-time",
    "phase": "3",
    "domain_dir": "project-cost",
-   "evidence": "to_record",
+   "evidence": "by-meaning",
    "legacy_tests": [
     "control6"
    ],
    "legacy_rule": "ضوء لكل بُعد (تكلفة، تحصيل، موقع، جودة، برنامج): سليم/انتبه/خطر، و«لا بيانات» حين لا يملك النظام ما يحكم به.",
-   "record_in": "P0-9"
+   "test_names": []
   },
   {
    "id": "BR-PC03",
    "family": "project-control-and-time",
    "phase": "3",
    "domain_dir": "project-cost",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "control6"
    ],
    "legacy_rule": "من خارج مواقع المشروع لا يراه (404)؛ من لا يرى المبالغ يرى الكميات والساعات دونها.",
-   "record_in": "P0-9"
+   "test_names": [
+    "control6: BR-PC01..PC03 the project centre gathers contract, cost, orders, site, custody and insights; lights only where there is data; outsiders get 404"
+   ]
   },
   {
    "id": "BR-PT01",
    "family": "project-control-and-time",
    "phase": "3",
    "domain_dir": "project-cost",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "control6"
    ],
    "legacy_rule": "مرحلة كل أمر شراء من الاستلامات والفواتير المرتبطة: صدر، جزئي، استُلم، فوتر؛ ومتأخر إذا مضى أكثر من الحد بلا استلام كامل.",
-   "record_in": "P0-9"
+   "test_names": [
+    "control6: BR-PT01..PT03 an order is followed from order to receipt, suppliers are rated on what they delivered, and an item shows its price history"
+   ]
   },
   {
    "id": "BR-PT02",
    "family": "project-control-and-time",
    "phase": "3",
    "domain_dir": "project-cost",
-   "evidence": "to_record",
+   "evidence": "by-meaning",
    "legacy_tests": [
     "control6"
    ],
    "legacy_rule": "سجل المورد: عدد الأوامر وقيمتها، نسبة الاكتمال، المتأخر، متوسط أيام حتى أول استلام، والمطالبات عليه؛ تقييم A/B/C ولا تقييم بأقل من أمرين.",
-   "record_in": "P0-9"
+   "test_names": []
   },
   {
    "id": "BR-PT03",
    "family": "project-control-and-time",
    "phase": "3",
    "domain_dir": "project-cost",
-   "evidence": "to_record",
+   "evidence": "recorded",
    "legacy_tests": [
     "control6"
    ],
    "legacy_rule": "تاريخ سعر الصنف من الأوامر المعتمدة: آخر، أدنى، أعلى، متوسط، ولكل مورد.",
-   "record_in": "P0-9"
+   "test_names": [
+    "control6: BR-PT01..PT03 an order is followed from order to receipt, suppliers are rated on what they delivered, and an item shows its price history"
+   ]
   }
  ]
 }

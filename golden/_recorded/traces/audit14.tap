@@ -1,0 +1,23 @@
+TAP version 13
+# 2026-12-02T05:42:31.573Z 403 GET /api/audit 1ms aud.viewer
+# Subtest: BR-AU01 a clean database passes; the report is for administrators only
+ok 1 - BR-AU01 a clean database passes; the report is for administrators only
+  ---
+  duration_ms: 517.2685
+  type: 'test'
+  ...
+# Subtest: BR-AU02 every planted fault is found and named
+ok 2 - BR-AU02 every planted fault is found and named
+  ---
+  duration_ms: 413.2683
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1036.9565

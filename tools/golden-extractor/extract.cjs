@@ -67,7 +67,13 @@ for (const t of fs.readdirSync(path.join(out, 'traces')).filter(f => f.endsWith(
 }
 const idCount = rules.reduce((m, r) => m.set(r.id, (m.get(r.id) || 0) + 1), new Map());
 const index = rules.map(r => {
-  const files = [...r.tests.matchAll(/`([a-z0-9]+)`/g)].map(m => m[1]);
+  let files = [...r.tests.matchAll(/`([a-z0-9]+)`/g)].map(m => m[1]);
+  // A rule whose row lists no test file but that a recorded test names in its title (BR-R01: ageing5 "BR-R01/R02 ...") takes the
+  // files of those tests, so a gap in the legacy document does not hide recorded evidence. A row that lists files is taken as is.
+  if (!files.length) {
+    const named = new RegExp(`(?:^|BR-|/)${r.id.replace(/^BR-/, '')}(?![0-9])`);
+    files = Object.keys(traces).filter(f => traces[f].some(c => c.test && (c.test.includes(r.id) || named.test(c.test.split(' ')[0])))).sort();
+  }
   const calls = [];
   for (const file of files) {
     for (const c of traces[file] || []) {

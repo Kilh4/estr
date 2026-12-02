@@ -102,14 +102,14 @@ class Case {
   constructor(id, spec, calls) {
     this.id = id; this.spec = spec; this.calls = calls;
     this.users = { admin: { job: 'system_administrator', place: 'company:C-1' } };
-    this.refs = { record: new Map(), user: new Map() };
+    this.refs = { record: new Map(), user: new Map([[1, 'admin']]) };   // legacy's built-in administrator is user 1 (control5 BR-F05)
     this.counters = {};
     this.given = []; this.steps = []; this.dropped = new Set(); this.lines = []; this.keepVersion = false; this.codes = new Map();
   }
 
   ref(kind, id) {
     const hit = (this.refs[kind] || new Map()).get(Number(id));
-    const learned = kind === 'record' && this.learned && this.learned.get(Number(id));
+    const learned = this.learned && this.learned.get(`${kind}:${Number(id)}`);
     if (!hit && learned) {
       const step = this.steps.find(s => s._line === learned.fromLine);
       if (!step) throw new Error(`${this.id}: learned id ${id} comes from line ${learned.fromLine}, which is not a step`);
@@ -190,7 +190,7 @@ function build(id, spec, all, index) {
     const from = select(calls, l.from)[0], at = select(calls, l.at)[0];
     const id = evalPath(at.response, l.path);
     if (!Number.isInteger(id)) throw new Error(`${k.id}: learn ${l.path} at line ${at.line} is not an id`);
-    k.learned.set(id, { fromLine: from.line, name: l.name });
+    k.learned.set(`${l.kind || 'record'}:${id}`, { fromLine: from.line, name: l.name });
   }
   const dropLines = new Set((spec.drop || []).flatMap(s => select(calls, s).map(c => c.line)));
   for (const call of calls) {
@@ -225,8 +225,9 @@ function addUser(k, call) {
   const b = call.request;
   const unit = b.unitId ? `project:${k.ref('record', b.unitId)}` : 'company:C-1';
   if (call.status === 201) {
-    k.users[b.username] = { job: b.template, place: unit };
-    k.refs.user.set(call.response.user.id, b.username);
+    // /api/access/users answers { user } and takes a template; the older /api/users (audit14) answers the user and takes a role.
+    k.users[b.username] = { job: b.template || b.role, place: unit };
+    k.refs.user.set((call.response.user || call.response).id, b.username);
     k.lines.push({ line: call.line, role: 'given' });
   }
 }
@@ -474,10 +475,18 @@ function main() {
   const traces = {};
   const load = f => (traces[f] = traces[f] || fs.readFileSync(path.join(recorded, 'traces', `${f}.jsonl`), 'utf8').trim().split('\n').map(JSON.parse));
   let written = 0, changed = 0;
+  const skipped = [];
   for (const rule of scope.rules.filter(r => r.evidence !== 'to_record')) {
     if (only && !only.has(rule.id)) continue;
     const spec = SPECS[rule.id];
     if (!spec) throw new Error(`${rule.id} is in scope with recorded evidence but has no entry in emit-specs.cjs`);
+    // A rule whose recording holds no step that shows the behaviour (audit14 BR-AU02 plants rows by SQL and runs the check in process)
+    // gets no case file rather than an invented one: the spec says why, and the coverage report shows the rule as missing.
+    if (spec.noCase) {
+      skipped.push(rule.id);
+      for (const stray of strays(rule.id, null)) { changed++; if (argv.check) console.error(`stray case file: ${stray}`); else fs.rmSync(stray); }
+      continue;
+    }
     const k = build(rule.id, spec, load(spec.file), index);
     k.duties.adjust(actorsOf(k));
     k.difference = differenceOf(k, spec, load(spec.file));
@@ -494,7 +503,7 @@ function main() {
     const old = fs.existsSync(LABELS_FILE) ? fs.readFileSync(LABELS_FILE, 'utf8') : null, next = labelsText();
     if (old !== next) { changed++; if (argv.check) console.error(`differs: ${LABELS_FILE}${hasLegacy ? '' : ' (no ../legacy here)'}`); else fs.writeFileSync(LABELS_FILE, next); }
   }
-  console.log(`emit-cases: ${written} cases${argv.check ? ' checked' : ' written'}, ${changed} ${argv.check ? 'differ' : 'changed'}`);
+  console.log(`emit-cases: ${written} cases${argv.check ? ' checked' : ' written'}, ${changed} ${argv.check ? 'differ' : 'changed'}${skipped.length ? `, no case by design: ${skipped.join(', ')}` : ''}`);
   if (argv.check && changed) process.exit(1);
 }
 

@@ -1,0 +1,54 @@
+TAP version 13
+# 2026-12-02T05:42:32.692Z 409 POST /api/screens/s85792a5/records/11/action 2.2ms admin
+# Subtest: BR-F01..F03: forecast to completion and WIP reproduce the method's worked example
+ok 1 - BR-F01..F03: forecast to completion and WIP reproduce the method's worked example
+  ---
+  duration_ms: 690.3728
+  type: 'test'
+  ...
+# 2026-12-02T05:42:33.110Z 409 POST /api/screens/s85792a5/records/11/action 2ms admin
+# 2026-12-02T05:42:33.118Z 400 PUT /api/costs/projects/10/budget 1ms admin
+# Subtest: BR-F04: budget changes are numbered versions with a reason; the original stays visible
+ok 2 - BR-F04: budget changes are numbered versions with a reason; the original stays visible
+  ---
+  duration_ms: 260.6936
+  type: 'test'
+  ...
+# 2026-12-02T05:42:33.364Z 409 POST /api/screens/s85792a5/records/11/action 0.7ms admin
+# 2026-12-02T05:42:33.669Z 404 GET /api/contracts/changes/1 1.1ms pm8
+# 2026-12-02T05:42:33.677Z 403 POST /api/contracts/changes/1/decision 1.5ms qs7
+# 2026-12-02T05:42:33.680Z 400 POST /api/contracts/changes/1/decision 0.9ms pm7
+# 2026-12-02T05:42:33.682Z 400 POST /api/contracts/changes/1/decision 1ms pm7
+# 2026-12-02T05:42:33.688Z 409 POST /api/contracts/changes/1/decision 1.2ms pm7
+# Subtest: BR-C01..C04: a change order is decided by someone else, time and money separately, once; it moves the contract and the budget
+ok 3 - BR-C01..C04: a change order is decided by someone else, time and money separately, once; it moves the contract and the budget
+  ---
+  duration_ms: 575.0322
+  type: 'test'
+  ...
+# 2026-12-02T05:42:33.929Z 409 POST /api/screens/s85792a5/records/11/action 0.9ms admin
+# 2026-12-02T05:42:33.943Z 409 POST /api/contracts/notices/1/sent 0.9ms admin
+# Subtest: BR-C05: a notice deadline comes from a complete rule, otherwise it waits for verification
+ok 4 - BR-C05: a notice deadline comes from a complete rule, otherwise it waits for verification
+  ---
+  duration_ms: 249.1826
+  type: 'test'
+  ...
+# 2026-12-02T05:42:34.283Z 409 POST /api/screens/s85792a5/records/231/action 1ms admin
+# 2026-12-02T05:42:34.407Z 409 POST /api/custody/moves/2/decision 0.7ms admin
+# 2026-12-02T05:42:34.633Z 409 POST /api/screens/s85792a5/records/11/action 1.1ms admin
+# Subtest: BR-F05: custody is posted to the ledger once, balanced, through a journal voucher; missing accounts are flagged, not guessed
+ok 5 - BR-F05: custody is posted to the ledger once, balanced, through a journal voucher; missing accounts are flagged, not guessed
+  ---
+  duration_ms: 697.1413
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2605.5575

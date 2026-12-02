@@ -6,7 +6,7 @@
 //   expects  [{ at: 'L<line> <METHOD> <path prefix>', project: { name: 'path in the recorded response' } }]
 //            `at` may also be '<METHOD> <path prefix>#<n>' (n-th matching call of the test; -1 is the last)
 //   drop     calls of the test that are not part of the rule (the legacy test's own scaffolding)
-//   learn    an id the legacy test read from a response and used later: { from, idFrom, path, name }
+//   learn    an id the legacy test read from a response and used later: { from, at, path, name, kind? } (kind: the route's param kind, default 'record')
 //   clock    the case depends on the day it was recorded (the legacy test used the real clock)
 //   BR-WF03 / BR-WF04 on every approval (owner decision 2026-11-26) are applied to every case by emit-duties.cjs; a spec only says
 //   where the recording needs help:
@@ -17,6 +17,7 @@
 //   difference.recipes   rule-specific parts of the difference block (emit-cases.cjs RECIPES)
 //   notes      open questions and source readings for the accountant (never an expected value)
 //   status     only to force one; otherwise new_behaviour when the case has a difference block, else recorded
+//   noCase     why the recording cannot give this rule a case (no step shows the behaviour); no file is written, coverage shows it missing
 const J = 'POST /api/screens/s8f9c19f/records';
 
 const SPECS = {
@@ -358,6 +359,208 @@ const SPECS = {
       { at: 'L45 GET /api/costs/projects/8', project: { custody: 'lines[code=03-100].custody' } },
       { at: 'L49 POST /api/custody/1/close', project: { status: 'status' } },
       { at: 'L50 GET /api/custody', project: { visible_custody_count: 'items.length' } },
+    ],
+  },
+  // ---------------------------------------------------------------- fi6 (BR-FI01 .. BR-FI07), recorded 2026-12-02 (P0-9)
+  'BR-FI01': {
+    file: 'fi6', test: 'BR-FI01/FI02', dir: 'accounting', slug: 'payment-terms-give-due-date-discount-instalments', doc: 'accounting', clock: true,
+    title: 'شروط الدفع تحدد تاريخ الاستحقاق والخصم النقدي والأقساط لكل بند مفتوح',
+    expects: [
+      { at: 'L15 PUT /api/fi/terms', project: { key: 'key', discount1_bp: 'discount1Bp', discount1_days: 'discount1Days' } },
+      { at: 'L25 GET /api/fi/items', project: { open: 'items[*].open', due: 'items[*].due', overdue_days: 'items[*].overdueDays', discount: 'items[*].discount.amount', total_open: 'totals.open', total_overdue: 'totals.overdue' } },
+      { at: 'L27 GET /api/fi/items', project: { instalments: 'items[1].parts' } },
+    ],
+    learn: [{ from: 'L24 POST /api/screens/s8f9c19f/records/11/action', at: 'L25 GET /api/fi/items', path: 'items[1].lineId', name: 'second_invoice_item', kind: 'line' },
+      { from: 'L32 POST /api/fi/clearings/auto', at: 'L34 GET /api/fi/clearings', path: 'items[0].id', name: 'automatic_clearing', kind: 'clearing' }],
+  },
+  'BR-FI02': {
+    file: 'fi6', test: 'BR-FI01/FI02', dir: 'accounting', slug: 'open-items-stay-open-until-cleared', doc: 'accounting', clock: true,
+    title: 'البند يبقى مفتوحًا حتى يُسوّى كليًا أو جزئيًا؛ الدفعة على الحساب تُسوّى آليًا بالأقدم، والتسوية تُلغى بسبب',
+    learn: [{ from: 'L24 POST /api/screens/s8f9c19f/records/11/action', at: 'L25 GET /api/fi/items', path: 'items[1].lineId', name: 'second_invoice_item', kind: 'line' },
+      { from: 'L32 POST /api/fi/clearings/auto', at: 'L34 GET /api/fi/clearings', path: 'items[0].id', name: 'automatic_clearing', kind: 'clearing' }],
+    expects: [
+      { at: 'L31 GET /api/fi/items', project: { on_account: 'totals.onAccount' } },
+      { at: 'L32 POST /api/fi/clearings/auto', project: { clearings: 'clearings', amount: 'amount' } },
+      { at: 'L33 GET /api/fi/items', project: { kinds: 'items[*].kind', open: 'items[*].open', total_open: 'totals.open', on_account: 'totals.onAccount', total_overdue: 'totals.overdue' } },
+      { at: 'L35 POST /api/fi/clearings/1/reset', project: { status: 'status' } },
+      { at: 'L36 GET /api/fi/items', project: { on_account: 'totals.onAccount' } },
+    ],
+  },
+  'BR-FI03': {
+    file: 'fi6', test: 'BR-FI03', dir: 'accounting', slug: 'payment-difference-within-tolerance-written-off', doc: 'accounting', clock: true,
+    title: 'فرق الدفع داخل حد مجموعة المستخدم يُشطب بقيد؛ خارجه تُرفض التسوية',
+    expects: [
+      { at: 'L58 POST /api/fi/clearings', project: { difference: 'difference', cleared_items: 'items.length' } },
+      { at: 'L59 GET /api/fi/items', project: { open_items: 'items.length' } },
+      { at: 'L60 GET /api/ledger/statement', project: { closing: 'closing' } },
+      { at: 'L61 GET /api/ledger/statement', project: { closing: 'closing' } },
+      { at: 'L70 GET /api/fi/items', project: { open: 'items[*].open' } },
+    ],
+  },
+  'BR-FI04': {
+    file: 'fi6', test: 'BR-FI04/FI05', dir: 'accounting', slug: 'dunning-one-level-per-run', doc: 'accounting', clock: true,
+    title: 'الإنذار يرفع البند المتأخر مستوى واحدًا في كل تشغيل، ولا يكرره داخل المهلة',
+    expects: [
+      { at: 'L91 POST /api/fi/dunning/run', project: { notices: 'total', level: 'notices[0].level', amount: 'notices[0].amount', items: 'notices[0].items.length' } },
+      { at: 'L92 POST /api/fi/dunning/run', project: { notices: 'total' } },
+      { at: 'L93 POST /api/fi/dunning/run', project: { level: 'notices[0].level', items: 'notices[0].items.length', charge: 'notices[0].charge' } },
+    ],
+  },
+  'BR-FI05': {
+    file: 'fi6', test: 'BR-FI04/FI05', dir: 'accounting', slug: 'dunning-block-holds-items-back', doc: 'accounting', clock: true,
+    title: 'حظر الإنذار على الطرف يُبقي بنوده خارج التشغيل',
+    expects: [
+      { at: 'L94 PUT /api/fi/parties/7', project: { dunning_block: 'dunningBlock' } },
+      { at: 'L95 POST /api/fi/dunning/run', project: { notices: 'total' } },
+    ],
+  },
+  'BR-FI06': {
+    file: 'fi6', test: 'BR-FI06/FI07', dir: 'accounting', slug: 'payment-proposal-takes-what-falls-due', doc: 'accounting', clock: true,
+    title: 'اقتراح الدفع يأخذ ما يستحق قبل التشغيل التالي، ويطبّق الخصم النقدي الساري، ويترك المحظور',
+    expects: [
+      { at: 'L127 POST /api/fi/payments/propose', project: { parties: 'items[*].party.code', gross: 'items[*].gross', discount: 'items[*].discount', offset: 'items[*].offset', net: 'items[*].net', total: 'total', total_discount: 'discount', status: 'status' } },
+      { at: 'L132 POST /api/fi/payments/propose', project: { items: 'items.length', blocked: 'blocked.length', blocked_reason: 'blocked[0].reason' } },
+    ],
+  },
+  'BR-FI07': {
+    file: 'fi6', test: 'BR-FI06/FI07', dir: 'accounting', slug: 'payment-proposal-approved-by-another-person', doc: 'accounting', clock: true,
+    title: 'اقتراح الدفع يعتمده من يعتمد في الحسابات، مرة واحدة',
+    expects: [
+      { at: 'L129 POST /api/fi/payments/1/decision', project: { status: 'status' } },
+    ],
+  },
+  // ---------------------------------------------------------------- ageing5 (BR-R01, BR-R02), recorded 2026-12-02 (P0-9)
+  'BR-R01': {
+    file: 'ageing5', test: 'BR-R01/R02', dir: 'accounting', slug: 'party-balance-from-posted-lines-by-side', doc: 'accounting',
+    title: 'رصيد العميل مدين ناقص دائن، والمورد دائن ناقص مدين، من سطور القيود المرحّلة حتى التاريخ المطلوب',
+    expects: [
+      { at: 'L28 GET /api/ledger/ageing', project: { party: 'items[0].party', balance: 'items[0].balance', total_balance: 'totals.balance' } },
+      { at: 'L29 GET /api/ledger/ageing', project: { balance: 'items[*].balance' } },
+      { at: 'L30 GET /api/ledger/ageing', project: { parties: 'items[*].party', balances: 'items[*].balance' } },
+      { at: 'L31 GET /api/ledger/statement', project: { closing: 'closing' } },
+    ],
+  },
+  'BR-R02': {
+    file: 'ageing5', test: 'BR-R01/R02', dir: 'accounting', slug: 'oldest-settled-first-five-age-buckets', doc: 'accounting',
+    title: 'السداد يُغلق أقدم المبالغ أولًا، والمفتوح يُعمَّر بتاريخ مستنده في خمس فئات',
+    expects: [
+      { at: 'L28 GET /api/ledger/ageing', project: { buckets_count: 'labels.length', open_parties: 'items.length', buckets: 'items[0].buckets', oldest_open: 'items[0].oldestOpen', total_buckets: 'totals.buckets' } },
+      { at: 'L29 GET /api/ledger/ageing', project: { bucket_61_90: 'items[*].buckets[2]' } },
+    ],
+  },
+  // ---------------------------------------------------------------- audit14 (BR-AU01, BR-AU02), recorded 2026-12-02 (P0-9)
+  'BR-AU01': {
+    file: 'audit14', test: 'BR-AU01', dir: 'accounting', slug: 'clean-database-passes-health-report', doc: 'accounting',
+    title: 'قاعدة البيانات السليمة تنجح في كل فحوص الصحة، والتقرير لمديري النظام وحدهم',
+    expects: [
+      { at: 'L2 GET /api/audit', project: { blocking: 'counts.block', trial_balance: 'checks[key=tb].status', entry_balance: 'checks[key=entry].status', line_sides: 'checks[key=lines].status', account_codes: 'checks[key=codes].status', negative_stock: 'checks[key=stock_negative].status' } },
+    ],
+  },
+  'BR-AU02': {
+    file: 'audit14', test: 'BR-AU02', dir: 'accounting', slug: 'every-planted-fault-is-found', doc: 'accounting',
+    title: 'كل خلل مزروع في البيانات يجده فحص الصحة ويسمّيه',
+    noCase: 'the legacy test plants the faults with SQL INSERTs and calls app.audit.run() in process: no HTTP step shows the result',
+    notes: [
+      'الاختبار القديم audit14 يزرع الأخطاء بأوامر INSERT مباشرة في journal_lines وstock_moves (قيد JV-BAD-1 غير متوازن 100.00/90.00، وسطر JV-BAD-2 بالجانبين على حساب 9999 غير معرّف، وصرف 5 أكياس CEM فوق المستلم) ثم يستدعي app.audit.run() داخل العملية، فلا شيء من ذلك مسجّل عبر HTTP.',
+      'تأكيدات الاختبار القديم (legacy/test/audit14.test.cjs:31-34): الفحوص tb وentry وlines وclasses وstock_negative ليست ok، وأول بند في entry رمزه JV-BAD-1، وclasses يذكر الحساب 9999، والدرجة أقل من 100.',
+      'المطلوب: حالة إستر تبني نفس الأخطاء بطريقها (أو بأداة اختبار لا تمر بالواجهة) وتحسب النتيجة المتوقعة بالمرجع المستقل؛ لا قيمة متوقعة تُكتب هنا من غير تسجيل.',
+    ],
+  },
+  // ---------------------------------------------------------------- control5 (BR-F01 .. BR-F05), recorded 2026-12-02 (P0-9)
+  'BR-F01': {
+    file: 'control5', test: 'BR-F01..F03', dir: 'project-cost', slug: 'estimate-to-complete-and-at-completion', doc: 'project-cost', approvedBy: 'PENDING_PM',
+    title: 'لكل بند: المتبقي حتى الإكمال = الالتزام المفتوح + المتبقي غير الملتزم، والتقدير عند الإكمال = الفعلي + المتبقي، والانحراف عن الموازنة',
+    expects: [
+      { at: 'L24 PUT /api/costs/projects/10/forecast', project: { etc: 'totals.etc', eac: 'totals.eac', variance: 'totals.variance', etc_source_03_100: 'lines[code=03-100].etcSource' } },
+    ],
+  },
+  'BR-F02': {
+    file: 'control5', test: 'BR-F01..F03', dir: 'project-cost', slug: 'progress-by-cost-and-earned-value', doc: 'project-cost',
+    evidence: 'by-meaning', approvedBy: 'PENDING_PM',
+    title: 'الإنجاز بالتكلفة = الفعلي المؤهل ÷ التقدير عند الإكمال، والمكتسب = قيمة العقد × الإنجاز، والفرق مع المفوتر نقص أو زيادة فوترة',
+    expects: [
+      { at: 'L29 GET /api/costs/projects/10/wip', project: { progress_percent: 'progressPercent', earned: 'earned', billed: 'billed', under_billed: 'underBilled', over_billed: 'overBilled' } },
+    ],
+  },
+  'BR-F03': {
+    file: 'control5', test: 'BR-F01..F03', dir: 'project-cost', slug: 'wip-report-status', doc: 'project-cost', approvedBy: 'PENDING_PM',
+    title: 'تقرير الأعمال تحت التنفيذ يكون سليمًا إلا إذا كان التقدير صفرًا أو قيمة العقد مجهولة أو تكلفة بلا فوترة أو تحصيل فوق المفوتر',
+    expects: [
+      { at: 'L29 GET /api/costs/projects/10/wip', project: { contract_value: 'contract.value', eac: 'cost.eac', variance: 'cost.variance', status: 'status' } },
+    ],
+  },
+  'BR-F04': {
+    file: 'control5', test: 'BR-F04', dir: 'project-cost', slug: 'budget-versions-with-reason', doc: 'project-cost', approvedBy: 'PENDING_PM',
+    title: 'كل تعديل للموازنة إصدار مرقّم بسبب إلزامي، والمبلغ الأصلي يبقى ظاهرًا بجانب المعتمد',
+    expects: [
+      { at: 'L44 GET /api/costs/projects/10', project: { budget_version: 'budgetVersion', first_reason: 'versions[0].reason' } },
+      { at: 'L46 PUT /api/costs/projects/10/budget', project: { original_03_100: 'lines[code=03-100].original', budget_03_100: 'lines[code=03-100].budget', budget_version: 'budgetVersion', latest_total: 'versions[0].total' } },
+    ],
+  },
+  'BR-F05': {
+    file: 'control5', test: 'BR-F05', dir: 'project-cost', slug: 'custody-posted-once-balanced', doc: 'project-cost', approvedBy: 'PENDING_PM',
+    title: 'العهدة تُرحَّل مرة واحدة بقيد متوازن عبر سند قيد؛ الحساب الناقص يُعلَّم «بحاجة لربط» ولا يُخمَّن',
+    learn: [{ from: 'L105 GET /api/costs/codes', at: 'L105 GET /api/costs/codes', path: 'items[code=03-100].id', name: 'concrete_cost_code' },
+      { from: 'L106 GET /api/costs/codes', at: 'L106 GET /api/costs/codes', path: 'items[code=03-200].id', name: 'rebar_cost_code' }],
+    expects: [
+      { at: 'L105 GET /api/costs/codes', project: { concrete_cost_code_name: 'items[code=03-100].name' } },
+      { at: 'L106 GET /api/costs/codes', project: { rebar_cost_code_name: 'items[code=03-200].name' } },
+      { at: 'L113 POST /api/custody/1/moves', project: { posting: 'posting.status' } },
+      { at: 'L116 POST /api/custody/moves/2/decision', project: { posting: 'posting.status' } },
+      { at: 'L118 GET /api/custody/1', project: { journals: 'moves[*].journal.code' } },
+      { at: 'L119 GET /api/ledger/trial-balance', project: { accounts: 'items[*].account', debit: 'items[*].debit', credit: 'items[*].credit' } },
+      { at: 'L135 POST /api/custody/1/moves', project: { posting: 'posting.status' } },
+      { at: 'L136 GET /api/custody/1', project: { journal_note: 'moves[0].journalNote' } },
+    ],
+  },
+  // ---------------------------------------------------------------- control6 (BR-PT01 .. BR-PT03, BR-PC01 .. BR-PC03), recorded 2026-12-02 (P0-9)
+  'BR-PT01': {
+    file: 'control6', test: 'BR-PT01..PT03', dir: 'project-cost', slug: 'purchase-order-stage-and-lateness', doc: 'project-cost', clock: true, approvedBy: 'PENDING_PM',
+    title: 'مرحلة كل أمر شراء من استلاماته وفواتيره، ومتأخر إذا مضى أكثر من المهلة دون استلام كامل',
+    expects: [
+      { at: 'L22 GET /api/control/purchasing', project: { stage: 'items[code=PO-2026-0001].stage', received_percent: 'items[code=PO-2026-0001].receivedPercent', lead_days: 'items[code=PO-2026-0001].leadDays', late: 'items[code=PO-2026-0001].late', supplier: 'items[code=PO-2026-0001].supplier.code', project: 'items[code=PO-2026-0001].project.code', orders: 'totals.orders', open: 'totals.open', late_orders: 'totals.late', open_value: 'totals.openValue' } },
+      { at: 'L23 GET /api/control/purchasing', project: { ordered: 'items.length' } },
+    ],
+  },
+  'BR-PT02': {
+    file: 'control6', test: 'BR-PT01..PT03', dir: 'project-cost', slug: 'supplier-record-and-rating', doc: 'project-cost', clock: true,
+    evidence: 'by-meaning', approvedBy: 'PENDING_PM',
+    title: 'سجل المورد: عدد الأوامر والمتأخر منها ومتوسط أيام أول استلام وتقديره',
+    expects: [
+      { at: 'L22 GET /api/control/purchasing', project: { suppliers: 'suppliers[*].supplier.code', orders: 'suppliers[*].orders', late: 'suppliers[*].late', lead_days: 'suppliers[*].leadDays', rating: 'suppliers[*].rating' } },
+    ],
+  },
+  'BR-PT03': {
+    file: 'control6', test: 'BR-PT01..PT03', dir: 'project-cost', slug: 'item-price-history', doc: 'project-cost', approvedBy: 'PENDING_PM',
+    title: 'تاريخ سعر الصنف من الأوامر المعتمدة: آخر وأدنى وأعلى، ولكل مورد',
+    expects: [
+      { at: 'L24 GET /api/control/purchasing/prices', project: { count: 'count', last: 'last', lowest: 'lowest', highest: 'highest', first_supplier: 'suppliers[0].supplier.code', first_supplier_lowest: 'suppliers[0].lowest' } },
+    ],
+  },
+  'BR-PC01': {
+    file: 'control6', test: 'BR-PC01..PC03', dir: 'project-cost', slug: 'project-centre-gathers-everything', doc: 'project-cost', clock: true, approvedBy: 'PENDING_PM',
+    title: 'صفحة المشروع تجمع العقد والتكلفة والأوامر والموقع والعهد والتنبيهات',
+    expects: [
+      { at: 'L57 GET /api/control/projects/11', project: { client: 'project.client.code', budget: 'cost.budget', committed: 'cost.committed', open_orders: 'orders.open', open_orders_amount: 'orders.openAmount', first_unit: 'site.units[0].code', own_people: 'site.people.own', submitted_sheets: 'site.sheets.submitted' } },
+      { at: 'L59 GET /api/control/projects/11', project: { labour_hours: 'site.labourHours', equipment_hours: 'site.equipmentHours', charged: 'site.charged', actual: 'cost.actual' } },
+    ],
+  },
+  'BR-PC02': {
+    file: 'control6', test: 'BR-PC01..PC03', dir: 'project-cost', slug: 'project-centre-health-lights', doc: 'project-cost', clock: true,
+    evidence: 'by-meaning', approvedBy: 'PENDING_PM',
+    title: 'ضوء لكل بُعد: سليم أو انتبه أو خطر، و«لا بيانات» حين لا يملك النظام ما يحكم به',
+    expects: [
+      { at: 'L57 GET /api/control/projects/11', project: { cost: 'health.cost.state', site: 'health.site.state', schedule: 'health.schedule.state', quality: 'health.quality.state' } },
+      { at: 'L59 GET /api/control/projects/11', project: { site: 'health.site.state', quality: 'health.quality.state' } },
+    ],
+  },
+  'BR-PC03': {
+    file: 'control6', test: 'BR-PC01..PC03', dir: 'project-cost', slug: 'project-centre-visibility', doc: 'project-cost', clock: true, approvedBy: 'PENDING_PM',
+    title: 'من خارج مواقع المشروع لا يراه (404)، ومن لا يرى المبالغ يرى الكميات والساعات دونها',
+    expects: [
+      { at: 'L60 GET /api/control/projects/11', project: { money_visible: 'moneyVisible', cost: 'cost', contract: 'contract', units: 'site.units.length' } },
+      { at: 'L62 GET /api/control/projects', project: { visible_projects: 'items[*].code' } },
+      { at: 'L63 GET /api/control/projects', project: { visible_projects: 'items.length' } },
     ],
   },
 };

@@ -209,7 +209,7 @@
               }
             },
             {
-              "name": null,
+              "name": "employee",
               "type": "ref",
               "source": null,
               "label": {

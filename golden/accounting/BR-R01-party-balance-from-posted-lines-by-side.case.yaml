@@ -1,0 +1,233 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/ageing5.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-R01
+title: "رصيد العميل مدين ناقص دائن، والمورد دائن ناقص مدين، من سطور القيود المرحّلة حتى التاريخ المطلوب"
+status: new_behaviour
+source:
+  rule: "docs/business-rules/accounting.md#BR-R01"
+  test: legacy/test/ageing5.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-12-02"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/ageing5.jsonl
+  test: "BR-R01/R02 open balances are aged oldest-settled-first, per side, with totals"
+  lines:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 34
+  expectations:
+    - { where: "when[23]", line: 34, kind: error }
+    - where: "when[19]"
+      line: 28
+      kind: value
+      project: { party: "items[0].party", balance: "items[0].balance", total_balance: totals.balance }
+    - where: "when[20]"
+      line: 29
+      kind: value
+      project: { balance: "items[*].balance" }
+    - where: "when[21]"
+      line: 30
+      kind: value
+      project: { parties: "items[*].party", balances: "items[*].balance" }
+    - where: "when[22]"
+      line: 31
+      kind: value
+      project: { closing: closing }
+    - where: "when[2]"
+      line: 12
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: admin, decided_by: admin }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+  difference_lines: [11, 12, 14, 15, 17, 18, 20, 21, 23, 24, 26, 27]
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  store-only: { job: storekeeper, place: "company:C-1" }
+  admin-2: { job: system_administrator, place: "company:C-1", substitute_for: admin }
+given:
+  - client: { code: CUS-1, name: "شركة الإعمار" }
+  - client: { code: CUS-2, name: "عميل مسدد" }
+  - supplier: { code: SUP-1, name: "مورد الحديد", tax_number: "300111222300003" }
+  - account: { code: "1000", name: "البنك" }
+  - account: { code: "1200", name: "العملاء" }
+  - account: { code: "1300", name: "المخزون" }
+  - account: { code: "2100", name: "الموردون" }
+  - account: { code: "4000", name: "الإيرادات" }
+  - approval_route:
+      document_type: journal_entry
+      name: "سند قيد"
+      steps:
+        - name: "سند قيد"
+          jobs: [system_administrator]
+      declared_for: BR-WF03
+when:
+  - as: admin
+    do: ledger.journal_entry.create
+    with:
+      date: "2026-08-01"
+      lines:
+        - { account: "1200", party: CUS-1, debit: "10000.00", credit: "0.00" }
+        - { account: "4000", debit: "0.00", credit: "10000.00" }
+    save_as: journal_entry_1
+  - as: admin
+    do: ledger.journal_entry.submit
+    with: { document: "$journal_entry_1" }
+  - as: admin
+    do: ledger.journal_entry.approve
+    with: { document: "$journal_entry_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: admin-2
+    do: ledger.journal_entry.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$journal_entry_1" }
+  - as: admin
+    do: ledger.journal_entry.create
+    with:
+      date: "2026-10-20"
+      lines:
+        - { account: "1200", party: CUS-1, debit: "5000.00", credit: "0.00" }
+        - { account: "4000", debit: "0.00", credit: "5000.00" }
+    save_as: journal_entry_2
+  - as: admin
+    do: ledger.journal_entry.submit
+    with: { document: "$journal_entry_2" }
+  - as: admin-2
+    do: ledger.journal_entry.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$journal_entry_2" }
+  - as: admin
+    do: ledger.journal_entry.create
+    with:
+      date: "2026-11-05"
+      lines:
+        - { account: "1000", debit: "8000.00", credit: "0.00" }
+        - { account: "1200", party: CUS-1, debit: "0.00", credit: "8000.00" }
+    save_as: journal_entry_3
+  - as: admin
+    do: ledger.journal_entry.submit
+    with: { document: "$journal_entry_3" }
+  - as: admin-2
+    do: ledger.journal_entry.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$journal_entry_3" }
+  - as: admin
+    do: ledger.journal_entry.create
+    with:
+      date: "2026-09-10"
+      lines:
+        - { account: "1200", party: CUS-2, debit: "900.00", credit: "0.00" }
+        - { account: "4000", debit: "0.00", credit: "900.00" }
+    save_as: journal_entry_4
+  - as: admin
+    do: ledger.journal_entry.submit
+    with: { document: "$journal_entry_4" }
+  - as: admin-2
+    do: ledger.journal_entry.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$journal_entry_4" }
+  - as: admin
+    do: ledger.journal_entry.create
+    with:
+      date: "2026-10-01"
+      lines:
+        - { account: "1000", debit: "900.00", credit: "0.00" }
+        - { account: "1200", party: CUS-2, debit: "0.00", credit: "900.00" }
+    save_as: journal_entry_5
+  - as: admin
+    do: ledger.journal_entry.submit
+    with: { document: "$journal_entry_5" }
+  - as: admin-2
+    do: ledger.journal_entry.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$journal_entry_5" }
+  - as: admin
+    do: ledger.journal_entry.create
+    with:
+      date: "2026-09-01"
+      lines:
+        - { account: "1300", debit: "3000.00", credit: "0.00" }
+        - { account: "2100", party: SUP-1, debit: "0.00", credit: "3000.00" }
+    save_as: journal_entry_6
+  - as: admin
+    do: ledger.journal_entry.submit
+    with: { document: "$journal_entry_6" }
+  - as: admin-2
+    do: ledger.journal_entry.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$journal_entry_6" }
+  - as: admin
+    do: ledger.ageing.get
+    with: { side: receivable, as_of: "2026-11-12" }
+    expect: { party: CUS-1, balance: "7000.00", total_balance: "7000.00" }
+  - as: admin
+    do: ledger.ageing.get
+    with: { side: payable, as_of: "2026-11-12" }
+    expect:
+      balance: ["3000.00"]
+  - as: admin
+    do: ledger.ageing.get
+    with: { side: receivable, as_of: "2026-09-30" }
+    expect:
+      parties: [CUS-1, CUS-2]
+      balances: ["10000.00", "900.00"]
+  - as: admin
+    do: ledger.account_statement.get
+    with: { party_id: "1" }
+    expect: { closing: "7000.00" }
+  - as: store-only
+    do: ledger.ageing.get
+    expect_error: { status: 403, reason: ledger_view_forbidden }
+then: []
+difference:
+  legacy_actual:
+    self_decisions:
+      - { line: 12, by: admin, do: ledger.journal_entry.approve, http_status: 200, document_status: approved }
+      - { line: 15, by: admin, do: ledger.journal_entry.approve, http_status: 200, document_status: approved }
+      - { line: 18, by: admin, do: ledger.journal_entry.approve, http_status: 200, document_status: approved }
+      - { line: 21, by: admin, do: ledger.journal_entry.approve, http_status: 200, document_status: approved }
+      - { line: 24, by: admin, do: ledger.journal_entry.approve, http_status: 200, document_status: approved }
+      - { line: 27, by: admin, do: ledger.journal_entry.approve, http_status: 200, document_status: approved }
+    submits_without_a_route:
+      - { line: 11, by: admin, http_status: 200, document_status: pending }
+      - { line: 14, by: admin, http_status: 200, document_status: pending }
+      - { line: 17, by: admin, http_status: 200, document_status: pending }
+      - { line: 20, by: admin, http_status: 200, document_status: pending }
+      - { line: 23, by: admin, http_status: 200, document_status: pending }
+      - { line: 26, by: admin, http_status: 200, document_status: pending }
+  expected_new:
+    creator_decision: { status: 422, code: workflow.self_approval }
+    substitutes: { admin: admin-2 }
+    declared_routes: [journal_entry]
+  reason: "قرار المالك 2026-11-26 (مُلزِم): BR-WF04 «لا يقرر صاحب الطلب في طلبه، ولا مسؤول النظام» يسري على كل اعتماد، ومنه القيود وأوامر الشراء والاستلام وفواتير المشتريات والمصروف المقدم وإغلاق العهدة. في إستر 5.0 قرر منشئ المستند فيه (self_decisions، السطور 12، 15، 18، 21، 24، 27). في إستر الجديد تُرفض محاولته (workflow.self_approval، من estr_ref.py)، ويقرر بدله معتمد ثانٍ معلَن (substitute_for) بوظيفته ومكانه، فتبقى نتيجة القرار كما سُجّلت | BR-WF03: لا اعتماد بلا مسار. في إستر 5.0 أُرسل المستند بلا مسار فاعتُمد اعتمادًا واحدًا بصلاحية الشاشة (submits_without_a_route)؛ في إستر الجديد تعلن الحالة في given مسارًا بخطوة واحدة بوظيفة من قرر في التسجيل (approval_route، declared_for: BR-WF03)"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

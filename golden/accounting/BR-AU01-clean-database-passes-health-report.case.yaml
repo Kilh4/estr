@@ -1,0 +1,38 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/audit14.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-AU01
+title: "قاعدة البيانات السليمة تنجح في كل فحوص الصحة، والتقرير لمديري النظام وحدهم"
+status: recorded
+source:
+  rule: "docs/business-rules/accounting.md#BR-AU01"
+  test: legacy/test/audit14.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-12-02"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/audit14.jsonl
+  test: "BR-AU01 a clean database passes; the report is for administrators only"
+  lines: [2, 3, 5]
+  expectations:
+    - { where: "when[1]", line: 5, kind: error }
+    - where: "when[0]"
+      line: 2
+      kind: value
+      project:
+        blocking: counts.block
+        trial_balance: "checks[key=tb].status"
+        entry_balance: "checks[key=entry].status"
+        line_sides: "checks[key=lines].status"
+        account_codes: "checks[key=codes].status"
+        negative_stock: "checks[key=stock_negative].status"
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  aud.viewer: { job: viewer, place: "company:C-1" }
+when:
+  - as: admin
+    do: audit.health_report.get
+    expect: { blocking: 0, trial_balance: ok, entry_balance: ok, line_sides: ok, account_codes: ok, negative_stock: ok }
+  - as: aud.viewer
+    do: audit.health_report.get
+    expect_error: { status: 403, reason: forbidden }
+then: []

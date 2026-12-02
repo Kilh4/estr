@@ -38,6 +38,22 @@
   { "reason": "over_custody_ceiling", "message": "^الرصيد بعد الصرف .* يتجاوز سقف العهدة", "actor_bound": false },
   { "reason": "over_custody_available", "message": "^المبلغ يتجاوز رصيد العهدة المتاح", "actor_bound": false },
   { "reason": "not_custody_approver", "message": "^اعتماد مصروفات العهدة لمدير المشروع أو المالية", "actor_bound": true },
-  { "reason": "custody_has_balance", "message": "^لا تُغلق العهدة ورصيدها", "actor_bound": false }
+  { "reason": "custody_has_balance", "message": "^لا تُغلق العهدة ورصيدها", "actor_bound": false },
+  { "reason": "ledger_view_forbidden", "message": "^الأستاذ العام يتطلب صلاحية عرض وحدة الحسابات", "actor_bound": true },
+  { "reason": "payment_terms_forbidden", "message": "^شروط الدفع لمن يعتمد في الحسابات", "actor_bound": true },
+  { "reason": "cash_discount_order", "message": "^الخصم النقدي: الخصم الأول أكبر وأقرب", "actor_bound": false },
+  { "reason": "instalments_not_100", "message": "^نسب الأقساط مجموعها 100%", "actor_bound": false },
+  { "reason": "dunning_levels_invalid", "message": "^مستويات الإنذار من 1 إلى 4 بأيام متصاعدة", "actor_bound": false },
+  { "reason": "payment_proposal_approver", "message": "^اعتماد اقتراح الدفع لمن يعتمد في الحسابات", "actor_bound": true },
+  { "reason": "proposal_already_decided", "message": "^الاقتراح مقرَّر فيه بالفعل", "actor_bound": false },
+  { "reason": "invalid_state", "message": "^حالة السجل لا تسمح بهذا الإجراء", "actor_bound": false },
+  { "reason": "project_not_found", "message": "^المشروع غير موجود", "actor_bound": true },
+  { "reason": "change_approver_forbidden", "message": "^ليس لديك صلاحية اعتماد تغييرات العقد في هذا المشروع", "actor_bound": true },
+  { "reason": "partial_needs_choice", "message": "^المعتمد أقل من المطلوب: اختر «اعتماد جزئي»", "actor_bound": false },
+  { "reason": "request_already_decided", "message": "^صدر قرار في هذا الطلب", "actor_bound": false },
+  { "reason": "notice_already_sent", "message": "^سُجّل إرسال هذا الإشعار", "actor_bound": false },
+  { "reason": "move_not_pending", "message": "^الحركة ليست قيد الاعتماد", "actor_bound": false },
+  { "reason": "procurement_tracking_forbidden", "message": "^متابعة المشتريات تتطلب صلاحية عرض المشتريات أو الحسابات", "actor_bound": true },
+  { "reason": "read_only", "message": "^للقراءة فقط", "actor_bound": false }
  ]
 }

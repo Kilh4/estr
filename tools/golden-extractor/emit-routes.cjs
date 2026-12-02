@@ -20,6 +20,12 @@ const ENTITY = {
   'أمر شراء': { key: 'purchase_order', module: 'procurement' },
   'بند تكلفة مقاولات': { key: 'cost_code', module: 'project_control', master: true },
   'مستند استلام': { key: 'goods_receipt', module: 'procurement' },
+  'عميل': { key: 'client', module: 'sales', master: true },   // fi6 (P0-9); "client" as in ClientPurchaseOrder (glossary)
+  'بند قياسي': { key: 'standard_item', module: 'project_control', master: true },   // control5/6 (P0-9)
+  'عقد مشروع': { key: 'project_contract', module: 'contracting' },                  // control5/6 (P0-9)
+  'كشف ساعات الموقع': { key: 'timesheet', module: 'site' },                         // control6 (P0-9): not a legacy screen (/api/site/timesheets); named for its approval route
+  'موظف': { key: 'employee', module: 'workforce', master: true },                    // control6 (P0-9)
+  'مستخلص مشروع': { key: 'progress_certificate', module: 'contracting' },          // control5/6 (P0-9), ProgressCertificate in the glossary
 };
 
 // Form field labels and grid column labels of the legacy documents -> case field names. A non-empty field whose label is not
@@ -38,6 +44,10 @@ const DECIMALS = { debit: 2, credit: 2, quantity: 6, unit_price: 6 };
 const CENTS = {
   prepaid: ['amount'], commitment: ['instalment', 'amount'], budget: ['amount'], dividend: ['amount', 'revenue', 'costs', 'general', 'extras', 'capital'],
   route: ['minAmount', 'maxAmount'], custody: ['ceiling', 'amount', 'vat'], costBudget: ['amount'],
+  // fi6 (P0-9): tolerance amount, dunning charge and minimum in /api/fi/setup; a partial clearing's amount per item
+  openItemsSetup: ['differenceAmount', 'charge', 'minAmount'], clearing: ['amount'],
+  // control6 (P0-9): an employee's basic pay, an equipment unit's cost and internal hourly rate
+  hrTerms: ['basic'], fleetUnit: ['cost', 'internalRate'],
 };
 
 // route table: method, path pattern, operation, options
@@ -106,6 +116,43 @@ const ROUTES = [
   ['PUT', /^\/api\/matching\/settings$/, 'procurement.matching_setting.update', {}],
   ['GET', /^\/api\/matching\/invoices\/(\d+)$/, 'procurement.invoice_match.get', { params: ['record'], query: true }],
   ['POST', /^\/api\/matching\/invoices\/(\d+)\/override$/, 'procurement.invoice_match.override_price', { params: ['record'] }],
+  // control6 (P0-9): BR-PT01..PT03 purchasing tracker, BR-PC01..PC03 project centre (and the site steps that feed it)
+  ['GET', /^\/api\/control\/purchasing$/, 'procurement.purchase_tracker.get', { query: true }],
+  ['POST', /^\/api\/control\/purchasing$/, 'procurement.purchase_tracker.write', {}],
+  ['GET', /^\/api\/control\/purchasing\/prices$/, 'procurement.item_price_history.get', { query: true }],
+  ['GET', /^\/api\/control\/projects\/(\d+)$/, 'project_control.project_centre.get', { params: ['record'], query: true }],
+  ['GET', /^\/api\/control\/projects$/, 'project_control.project_centre.list', { query: true }],
+  ['PUT', /^\/api\/site\/hr\/terms\/(\d+)$/, 'site.employment_terms.set', { params: ['record'], cents: 'hrTerms' }],
+  ['POST', /^\/api\/fleet\/units$/, 'fleet.equipment_unit.create', { cents: 'fleetUnit', creates: 'unit' }],
+  ['POST', /^\/api\/fleet\/units\/(\d+)\/assign$/, 'fleet.equipment_unit.assign', { params: ['unit'] }],
+  ['POST', /^\/api\/site\/timesheets$/, 'site.timesheet.create', { creates: 'timesheet' }],
+  ['POST', /^\/api\/site\/timesheets\/(\d+)\/sign$/, 'site.timesheet.sign', { params: ['timesheet'] }],
+  ['POST', /^\/api\/site\/timesheets\/(\d+)\/submit$/, 'site.timesheet.submit', { params: ['timesheet'] }],
+  ['POST', /^\/api\/site\/timesheets\/(\d+)\/decision$/, 'site.timesheet.decide', { params: ['timesheet'] }],
+  // control5 (P0-9): BR-F01..F05
+  ['PUT', /^\/api\/costs\/projects\/(\d+)\/forecast$/, 'project_control.cost_forecast.set', { params: ['record'], cents: 'costBudget' }],
+  ['GET', /^\/api\/costs\/projects\/(\d+)\/wip$/, 'project_control.wip_report.get', { params: ['record'], query: true }],
+  ['GET', /^\/api\/costs\/codes$/, 'project_control.cost_code.list', { query: true }],
+  ['GET', /^\/api\/custody\/(\d+)$/, 'custody.account.get', { params: ['custody'], query: true }],
+  ['POST', /^\/api\/setup\/pack$/, 'setup.chart_of_accounts_pack.apply', {}],
+  // audit14 (P0-9): BR-AU01/AU02; the legacy test creates its viewer through /api/users
+  ['POST', /^\/api\/users$/, null, { user: true }],
+  ['GET', /^\/api\/audit$/, 'audit.health_report.get', { query: true }],
+  // ageing5 (P0-9): BR-R01/R02
+  ['GET', /^\/api\/ledger\/ageing$/, 'ledger.ageing.get', { query: true }],
+  // fi6 (P0-9): open items of customers and suppliers (BR-FI01..07)
+  ['PUT', /^\/api\/fi\/terms$/, 'open_items.payment_terms.set', {}],
+  ['PUT', /^\/api\/fi\/setup$/, 'open_items.setting.update', { cents: 'openItemsSetup' }],
+  ['PUT', /^\/api\/fi\/parties\/(\d+)$/, 'open_items.party_setting.update', { params: ['record'] }],
+  ['GET', /^\/api\/fi\/items$/, 'open_items.open_item.list', { query: true }],
+  ['PUT', /^\/api\/fi\/items\/(\d+)$/, 'open_items.open_item.update', { params: ['line'] }],
+  ['POST', /^\/api\/fi\/clearings$/, 'open_items.clearing.create', { cents: 'clearing', creates: 'clearing' }],
+  ['POST', /^\/api\/fi\/clearings\/auto$/, 'open_items.clearing.auto', {}],
+  ['GET', /^\/api\/fi\/clearings$/, 'open_items.clearing.list', { query: true }],
+  ['POST', /^\/api\/fi\/clearings\/(\d+)\/reset$/, 'open_items.clearing.reset', { params: ['clearing'] }],
+  ['POST', /^\/api\/fi\/dunning\/run$/, 'open_items.dunning.run', {}],
+  ['POST', /^\/api\/fi\/payments\/propose$/, 'open_items.payment_proposal.create', { creates: 'payment_run', createsKey: 'run' }],
+  ['POST', /^\/api\/fi\/payments\/(\d+)\/decision$/, 'open_items.payment_proposal.decide', { params: ['payment_run'] }],
   ['POST', /^\/api\/bank\/statements$/, 'banking.bank_statement.import', {}],
   ['GET', /^\/api\/bank\/reconciliation$/, 'banking.bank_reconciliation.get', { query: true }],
   ['POST', /^\/api\/bank\/reconciliation\/finalize$/, 'banking.bank_reconciliation.finalize', {}],

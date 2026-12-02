@@ -15,13 +15,15 @@ public sealed class GoldenCoverageTests(ITestOutputHelper output)
 {
     private static readonly string GoldenDir = Path.Combine(RepoPaths.Root, "golden");
 
-    private sealed record ScopeRule(string Id, string Family, string Evidence, string Phase);
+    /// <summary><c>RecordNote</c>: why a rule whose legacy test is recorded still awaits a recording that shows its behaviour (scope-sync NOT_OBSERVABLE).</summary>
+    private sealed record ScopeRule(string Id, string Family, string Evidence, string Phase, string? RecordNote = null);
 
     private static List<ScopeRule> LoadScope()
     {
         using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(GoldenDir, "scope", "phase-2-3.json")));
         return doc.RootElement.GetProperty("rules").EnumerateArray()
-            .Select(r => new ScopeRule(r.GetProperty("id").GetString()!, r.GetProperty("family").GetString()!, r.GetProperty("evidence").GetString()!, r.GetProperty("phase").GetString()!))
+            .Select(r => new ScopeRule(r.GetProperty("id").GetString()!, r.GetProperty("family").GetString()!, r.GetProperty("evidence").GetString()!, r.GetProperty("phase").GetString()!,
+                r.TryGetProperty("record_note", out var note) ? note.GetString() : null))
             .ToList();
     }
 
@@ -99,9 +101,17 @@ public sealed class GoldenCoverageTests(ITestOutputHelper output)
         using var index = JsonDocument.Parse(File.ReadAllText(Path.Combine(GoldenDir, "_recorded", "index.json")));
         var recorded = index.RootElement.GetProperty("rules").EnumerateArray()
             .Where(r => r.GetProperty("recorded").GetBoolean()).Select(r => r.GetProperty("id").GetString()!).ToHashSet(StringComparer.Ordinal);
+        var cases = GoldenCase.LoadAll(GoldenDir).Select(c => c.Id).ToHashSet(StringComparer.Ordinal);
         foreach (var rule in LoadScope())
         {
             var isRecorded = recorded.Contains(rule.Id);
+            // The one exception: a recorded test whose behaviour no recorded HTTP step shows (BR-AU02) stays to_record, says why, and has no case.
+            if (isRecorded && rule.Evidence == "to_record" && !string.IsNullOrWhiteSpace(rule.RecordNote))
+            {
+                Assert.False(cases.Contains(rule.Id), $"{rule.Id}: held as not observable ({rule.RecordNote}) yet a case file exists");
+                continue;
+            }
+
             Assert.True(isRecorded == (rule.Evidence != "to_record"), $"{rule.Id}: scope says evidence {rule.Evidence} but the recorded index says recorded={isRecorded}; re-run the scope sync");
         }
     }

@@ -35,7 +35,16 @@ ALLOWED_BUSINESS = {
         "depreciation", "draws", "margin", "name", "parties", "pending", "progress", "retention", "revenue", "timesheets", "trial",
         # bankops8 (recorded 2026-11-26): the kinds of a cheque / commercial paper move, response.moves[*].key
         "agio", "bounce", "cancel", "collect", "deposit", "endorse", "partial", "reject",
+        # audit14 (recorded 2026-12-02, P0-9): the names of the legacy health checks, response.checks[*].key
+        "accounts", "budget", "cash", "cert_chain", "certificates", "classes", "codes", "cost_codes", "cost_side", "ct_journal", "dates",
+        "entry", "lines", "months", "project_costs", "retention_balance", "stale", "stock_negative", "stock_value", "tb", "unposted", "vat",
+        # control6 (P0-9): a project:cost-code:line key of the overrun check
+        "P1:11:10",
+        # fi6 (P0-9): payment-terms codes as the user typed them (case kept; "BAD" and "INSX" are the test's refused codes)
+        "BAD", "D210", "INS3", "INSX", "N30", "d210", "n30",
     }),
+    # fi6 (P0-9): the payment-terms code a party or an invoice points to (same codes as above; "" = no terms)
+    "termsKey": frozenset({"", "D210", "INS3", "N30"}),
 }
 SUSPICIOUS_WORDS = ("pass", "secret", "token", "key", "auth", "cookie", "session", "pin", "otp", "salt")
 

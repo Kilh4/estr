@@ -1,0 +1,17 @@
+TAP version 13
+# 2026-12-02T07:51:55.913Z 403 GET /api/ledger/ageing 8.1ms store-only
+# Subtest: BR-R01/R02 open balances are aged oldest-settled-first, per side, with totals
+ok 1 - BR-R01/R02 open balances are aged oldest-settled-first, per side, with totals
+  ---
+  duration_ms: 798.1398
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 933.9806

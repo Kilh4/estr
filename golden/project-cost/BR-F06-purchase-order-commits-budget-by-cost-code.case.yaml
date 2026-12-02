@@ -6,7 +6,7 @@ source:
   rule: "docs/business-rules/project-cost.md#BR-F06"
   test: legacy/test/costs4.test.cjs
   legacy_version: "5.0.0"
-  recorded_at: "2026-11-25"
+  recorded_at: "2026-12-02"
 approved_by: "PENDING: بالمعنى لا بالاسم؛ يراجعها المحاسب أولًا ثم مدير المشروع (awaiting accountant signature, then project manager review)"
 evidence:
   kind: by-meaning

@@ -1,0 +1,41 @@
+TAP version 13
+# 2026-12-02T05:42:38.148Z 403 PUT /api/fi/terms 7.7ms accountant
+# 2026-12-02T05:42:38.151Z 400 PUT /api/fi/terms 0.9ms admin
+# 2026-12-02T05:42:38.162Z 400 PUT /api/fi/terms 1.4ms admin
+# Subtest: BR-FI01/FI02 terms of payment give the due date, the discount and the instalments; items stay open until cleared, in full or in part
+ok 1 - BR-FI01/FI02 terms of payment give the due date, the discount and the instalments; items stay open until cleared, in full or in part
+  ---
+  duration_ms: 837.0792
+  type: 'test'
+  ...
+# 2026-12-02T05:42:38.723Z 409 POST /api/fi/clearings 7ms accountant
+# Subtest: BR-FI03 a payment difference inside the tolerance group is written off; beyond it the clearing is refused
+ok 2 - BR-FI03 a payment difference inside the tolerance group is written off; beyond it the clearing is refused
+  ---
+  duration_ms: 541.5187
+  type: 'test'
+  ...
+# 2026-12-02T05:42:39.446Z 400 PUT /api/fi/setup 0.9ms admin
+# Subtest: BR-FI04/FI05 dunning raises an overdue item one level per run and never twice inside the interval; blocks hold items back
+ok 3 - BR-FI04/FI05 dunning raises an overdue item one level per run and never twice inside the interval; blocks hold items back
+  ---
+  duration_ms: 636.9762
+  type: 'test'
+  ...
+# 2026-12-02T05:42:39.983Z 403 POST /api/fi/payments/1/decision 3.9ms accountant
+# 2026-12-02T05:42:39.996Z 409 POST /api/fi/payments/1/decision 4.6ms cfo
+# Subtest: BR-FI06/FI07 the payment proposal takes what falls due before the next run, the cash discount still open, and leaves blocked items; another person approves
+ok 4 - BR-FI06/FI07 the payment proposal takes what falls due before the next run, the cash discount still open, and leaves blocked items; another person approves
+  ---
+  duration_ms: 561.3946
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2699.4853
