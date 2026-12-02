@@ -10,6 +10,16 @@
 - **التالي بالضبط:** CAL-0 في BOARD.md (مواصفات المعايرة الثلاث كما في `model-routing.md` §1-ج)، ثم CAL-1..3.
 - **الممنوع:** ما في `model-routing.md` قسم «الصلاحيات» وقواعد الليل في `lead-rules.md` للمشغّل.
 
+## وردية Claude الليلية الثانية (من 10:40) — آخر تحديث أثناء P0-9
+
+- **منجز ومدفوع:** CI-WIN1 (CI أخضر على `f64915b`)، FIX-SQL1 (`9121725`)، نتائج المعايرة الجولة 1 (`60d6d57`)، STATE (`3265302`).
+- **الجاري: P0-9، غير محفوظ في git عمدًا** (فحص CI `emit-cases --check` يفشل حتى تكتمل كل المدخلات الـ21):
+  - التسجيلات الستة في `golden/_recorded/` (`pass 16 fail 0`)، وقائمة الفاحص في `tools/secrets/scan_recorded.py` (`0 findings`، الاختبار الذاتي OK)، و`scope-sync` (21 قاعدة).
+  - `emit-routes.cjs`: مسارات `/api/fi/*` وكيان «عميل» ومفاتيح الهللات. `reasons.json`: 16 سببًا جديدًا (54). `emit-cases.cjs`: `learn` صار يقبل `kind`.
+  - `emit-specs.cjs`: BR-FI01..07 مكتوبة، والحالات السبع مولّدة في `golden/accounting/` وتطابق تأكيدات الاختبار القديم.
+- **التالي بالضبط:** مدخلات `ageing5` (BR-R02، وBR-R01 «to_record» بلا اختبار)، ثم `audit14` (AU01، AU02)، ثم `control5` (F01..F05)، ثم `control6` (PC01..03، PT01..03)؛ وتحقق أن مدخلات BR-F06/F07 القديمة ما زالت تشير لأسطر صحيحة لأن `costs4` أُعيد تسجيله. بعدها: `emit-cases.cjs` كاملًا ثم `--check`، `emit-docs.cjs`، `node --test tools/golden-extractor/*.test.cjs`، `verify_cases.py`، `GoldenTests`، ثم commit واحد.
+- **ممنوع ليلًا ومؤجل:** P0-3 (تثبيت حزم)، DELEGATE-WORDING (ملف محمي).
+
 ## تعليمات لمن يستلم إن غاب Claude
 
 - اقرأ `AGENTS.md` ثم الدستور ثم HANDOFF.md ثم BOARD.md.
