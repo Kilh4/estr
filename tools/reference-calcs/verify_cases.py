@@ -274,28 +274,40 @@ def check_req_09(case):
 
 
 def check_req_10(case):
-    errors = [f"{s['do']} must be refused" for s in case["when"] if s["as"] == "assistant" and s["do"].split(".")[-1] in ("approve", "record", "close") and "expect_error" not in s]
+    # Every deciding action must be attempted by the assistant and refused (a missing attempt is a gap, not a pass).
+    deciding = {"workflow.request.approve", "treasury.payment.record", "close.month.close"}
+    tried = {s["do"]: s for s in case["when"] if s["as"] == "assistant" and s["do"] in deciding}
+    errors = [f"{op}: the assistant's attempt is missing" for op in sorted(deciding - tried.keys())]
+    errors += [f"{op} must be refused" for op, s in tried.items() if "expect_error" not in s]
     return errors + _diff({"may_approve": ref.ai_may("approve"), "may_pay": ref.ai_may("pay"), "may_close_period": ref.ai_may("close_period")}, case["then"][0]["expect"])
 
 
 def check_req_11(case):
     c, w = _given(case)["rent_out_contract"], _w(case, "fleet.rent_out.close_month")
+    if c["per"] != "hour" or w["unit"] != c["unit"]:
+        # The meter reading and the minimum are hours: a rate per day or month, or another unit's month, is a different case.
+        return [f"rate basis {c['per']} / unit {w['unit']} does not match an hourly meter for {c['unit']}"]
     ours = [k for k, v in c["matrix"].items() if v == "us"]
     computed = ref.rent_out_result(D(c["rate"]), c["per"], D(w["meter_hours"]), D(c["minimum_hours"]), {k: D(v) for k, v in w["costs"].items()}, ours)
     return _diff(computed, case["then"][0]["expect"])
 
 
 def check_req_12(case):
-    custody, saved, errors = _given(case)["vehicle"]["custody"], _saved(case), []
+    vehicle, saved, errors = _given(case)["vehicle"], _saved(case), []
+    custody = vehicle["custody"]
     for c in case["then"]:
-        at = saved[c["with"]["violation"].lstrip("$")]["at"]
+        v = saved[c["with"]["violation"].lstrip("$")]
+        if v["plate"] != vehicle["plate"]:
+            errors.append(f"violation {v['number']} is for {v['plate']}, not {vehicle['plate']}")
+            continue
+        at = v["at"]
         errors += _diff({"holder": ref.holder_at(custody, at), "awaiting_decision": True}, c["expect"])
     return errors
 
 
 def check_req_12b(case):
     po = _given(case)["client_po"]
-    changes = [D(s["with"]["amount"]) for s in case["when"] if s["do"] == "contracting.change_order.approve"]
+    changes = [D(s["with"]["amount"]) for s in case["when"] if s["do"] == "contracting.change_order.approve" and s["with"]["po"] == po["number"]]
     computed = ref.po_position(D(po["original"]), changes, D(po["cost_plan"]), D(po["actual"]), D(po["committed"]))
     return _diff(computed, case["then"][0]["expect"])
 

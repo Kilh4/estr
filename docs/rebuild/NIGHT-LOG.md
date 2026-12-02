@@ -157,3 +157,9 @@
 - ثلاث حالات قرار (`kind: decision`): 14 (3 قرارات محسومة)، 15 (ترتيب البناء محسوم في MASTER-PROMPT؛ «مراحل أم دفعة واحدة» **مفتوح** بنص الوثيقة فلم يُحسم ليلًا)، 23 (WPF أصلي، ADR-ui-stack-review).
 - ثلاث محسوبة بدوال جديدة (`surplus_at_close`، `allocate_indirect`، `outside_the_gate`) وفحوصها. حزمة المالك 4.
 - `verify_cases.py` ← `match 83, mismatch 0, needs_example 3, no_reference 1, decision 3, schema_invalid 0` · الذهبية كلها `total: 98 failed: 86 succeeded: 9 skipped: 3` (الـ86 «لم يُبنَ» أو «بحاجة لمثال»، والثلاث المتخطاة حالات القرار) · `requirements: 24/24 chapters have a case` · `schema: 90/90`.
+
+### مراجعة عمل البديل (Codex `gpt-6.2-astra`، ورديتا 17:56 و18:19) — Opus
+- `36aaefa` مراجعة مستقلة لـFIX-SQL1 عبر الوسيط: `dotnet build Estr.sln -warnaserror --no-restore` ← `0 Warning(s) 0 Error(s)` · `--filter-class '*SyncSpike*'` ← `total: 58 failed: 0` · المعمارية ← `total: 489 failed: 0`. **مقبولة** مراجعةً ثانية من جهة أخرى (GPT لكود Opus)؛ FIX-SQL1 ← `cross-reviewed`.
+- `dcffb2a` مراجعة مسودة P0-10(ب): وجد **أربع ثغرات صحيحة** في فحوصي — تغيير المدخلات لا يُكشف: حذف محاولات المساعد المرفوضة (BR-REQ-10)، تغيير أساس السعر من ساعة إلى يوم (11)، مخالفة لسيارة أخرى (12)، أمر تغيير لأمر شراء آخر (12B). **مقبولة وأُصلحت**: `check_req_10` يشترط وجود المحاولات الثلاث مرفوضة، و`check_req_11` يشترط أساسًا بالساعة يطابق العداد، و`check_req_12` يشترط تطابق اللوحة، و`check_req_12b` يجمع أوامر تغيير ذلك الأمر وحده.
+- إعادة الطفرات الأربع على نسخة ← `mismatch: 4` (كُشفت كلها)؛ والحالات الحقيقية ← `match 83, mismatch 0`.
+- لا يُدمج من فرع الليل شيء آخر: التزاماته وثائق BOARD/HANDOFF قديمة تجاوزتها النسخة الرئيسية؛ ونتائجه نُقلت هنا.
