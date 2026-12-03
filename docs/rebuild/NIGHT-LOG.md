@@ -207,3 +207,11 @@
 - مراجعة Opus النهائية لـFIX-SQL1 (`9121725`): قراءة الفرق كاملًا (`git show 9121725`)؛ `grep -n "Admit\|Classify(" SyncSpikeEffects.cs` ← `WriteAsync` و`WriteScalarAsync` تستدعيان `Admit` (السطر 111 `Classify(sql)`)، و`ReadAsync` يستدعي `OneStatement` قبل أي تشغيل. **موافقة.**
 - `gh run list --branch merge/local-into-github --limit 4` ← `909b12b pull_request completed success` · `909b12b push completed success` · `67998d0 … success` ×2.
 - `.work/cal-0/run-round3.log` ← `2026-12-03T01:45:06+03:00 codex still limited (try 1)`؛ المشغّل حي (pid 34568).
+- 2026-12-03 03:44:51 وردية 106 · القائد claude (claude (session default, --continue)) · حد الاستخدام حتى 04:14 · السجل `C:\Users\bdalm\AppData\Local\Temp\claude\9051345d5a0e7ce1\26d902f5-8c79-4554-9234-48eb287caa0e\scratchpad\night\logs\20261203-020310-claude.jsonl`
+- 2026-12-03 03:44:52 المشغّل الليلي توقف: STOP.txt
+
+## إيقاف المشغّل وتعديلات المالك (2026-12-03)
+- 02:11 `STOP.txt` أُنشئ بأمر المالك. الوردية 106 (Claude) كانت تنتظر تجدد حصة Codex فقط.
+- 03:44 `taskkill /PID 34568 /T /F` (سكربت `.work/cal-0/run-round3.sh`، ما زال في «codex still limited (try 4)» ولم يشغّل أي نموذج) و`taskkill /PID 36928 /T /F` (وردية Claude 106 المنتظرة)؛ الذاكرة الفارغة كانت 0.8 جيجا. ← `shift 106 done` ← `stopping: STOP.txt` ← `NIGHT-REPORT.md` كُتب، والمهمة `ESTR-Night` حذفت نفسها، و`lead.lock` أُزيل.
+- تعديلات المشغّل بموافقة المالك (لا يُعاد تشغيله إلا بأمره): agy خارج التناوب (`-IncludeAgy` عند الشحن)؛ كل وردية Claude محادثة جديدة بلا `--continue` وتقرأ BOARD وHANDOFF وSTATE فقط؛ المشغّل يكتب ملخصًا قصيرًا في HANDOFF والسجلات الخام في `.work/night/shifts/`؛ لا وردية تبدأ والجلسة التفاعلية مفتوحة. المحاكاة: `interactive Claude Code session open (pid 16856); waiting 60 s` · دون agy: `shift 1 claude → limit`، `shift 2 codex → انتهت الوردية` · كتلة HANDOFF واحدة تُستبدل في كل تسليم.
+- HANDOFF.md قُلّص إلى ملخص؛ نسخته الكاملة (4793 سطرًا) في `.work/night/shifts/HANDOFF-raw-until-2026-12-03.md`.
