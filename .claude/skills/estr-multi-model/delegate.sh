@@ -61,7 +61,7 @@ if [ "$AGENT" = codex ]; then
     -s workspace-write -c sandbox_workspace_write.network_access=true \
     --add-dir "$(cygpath -w "$NUGET_CACHE")" --add-dir "$(cygpath -w "$NPM_CACHE")" \
     --add-dir "$(cygpath -w "$DOTNET_HOME_DIR")" --add-dir "$(cygpath -w "$TMP_DIR")" --add-dir "$(cygpath -w "$GITDIR")" \
-    -o "$OUT/reply.md" "$PROMPT" >"$OUT/log.txt" 2>&1 &
+    -o "$OUT/reply.md" "$PROMPT" </dev/null >"$OUT/log.txt" 2>&1 &
   TOOLPID=$!
 else
   write_agy_settings "$OUT/agy-settings.json" "$WT" "$GITDIR"

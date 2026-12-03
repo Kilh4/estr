@@ -23,7 +23,7 @@ harden_env
 cd "$SCRATCH"
 if [ "$AGENT" = codex ]; then
   codex exec --ephemeral --skip-git-repo-check -C "$(cygpath -w "$WS")" -m "$SLUG" -c model_reasoning_effort="\"$EFFORT\"" \
-    -s read-only -c sandbox_read_only.network_access=false -o "$ANS" "$PROMPT" >"$LOG" 2>&1
+    -s read-only -c sandbox_read_only.network_access=false -o "$ANS" "$PROMPT" </dev/null >"$LOG" 2>&1
   rc=$?
 else
   write_agy_settings "$SCRATCH/agy-settings.json" ""
