@@ -44,7 +44,7 @@ import type { Field, ScreenDefinition, Values } from './field-rules';
           }
         }
         @if (screen().actions.includes('submit')) {
-          <button class="primary" type="submit">إرسال القرار</button>
+          <button class="primary" type="submit">{{ submitLabel() }}</button>
         }
       </fieldset>
     </form>
@@ -52,6 +52,7 @@ import type { Field, ScreenDefinition, Values } from './field-rules';
 })
 export class ScreenRenderer {
   readonly screen = input.required<ScreenDefinition>();
+  readonly submitLabel = input('إرسال القرار');
   readonly disabled = input(false);
   readonly submitted = output<Values>();
   protected readonly values = signal<Values>({});

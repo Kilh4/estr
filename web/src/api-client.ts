@@ -1,3 +1,5 @@
+import createClient from 'openapi-fetch';
+import type { components, paths } from './api/schema';
 import type { ScreenDefinition, Values } from './screen-engine/field-rules';
 
 // The session itself is the HttpOnly cookie the API sets; script never sees it. The CSRF token the API returns at sign-in
@@ -7,6 +9,8 @@ import type { ScreenDefinition, Values } from './screen-engine/field-rules';
 export const csrfKey = 'estr.web.csrf';
 interface BrowserSession { id: string; csrf: string }
 export interface User { displayName: string; sessionId: string }
+type PingView = components['schemas']['PingView'];
+export type PingResult = { ping: PingView; replayed: boolean };
 export interface Summary {
   id: string; documentRef: string; documentTypeName: string; statusName: string;
   amount: string; currency: string; currencyName: string; requestedAt: string; pendingStep: number | null; pendingStepName: string | null;
@@ -25,6 +29,14 @@ export class ApiError extends Error {
     this.status = status;
     this.code = code;
   }
+}
+
+function apiError(status: number, problem: unknown): ApiError {
+  const details = problem && typeof problem === 'object' ? problem : {};
+  const code = 'code' in details && typeof details.code === 'string' ? details.code : '';
+  const message = 'detail' in details && typeof details.detail === 'string'
+    ? details.detail : 'تعذّر إتمام الطلب. حدّث الصفحة وأعد المحاولة.';
+  return new ApiError(status, code, message);
 }
 
 /** Tabs of this origin tell each other about sign-in and sign-out. Only the event name travels, never a token or an id. */
@@ -46,8 +58,14 @@ export function onSessionEvent(handler: (event: SessionEvent) => void): () => vo
 }
 
 export class WorkflowClient {
+  private readonly api = createClient<paths>({
+    credentials: 'same-origin',
+    cache: 'no-store',
+    headers: { Accept: 'application/json' }
+  });
   private session: BrowserSession | null = null;
   private pending: { fingerprint: string; key: string } | null = null;
+  private lastPing: { message: string; key: string } | null = null;
 
   async restore(): Promise<User | null> {
     const saved = sessionStorage.getItem(csrfKey);
@@ -64,12 +82,15 @@ export class WorkflowClient {
   }
 
   async login(username: string, password: string): Promise<User> {
-    const response = await this.request<{sessionId: string; csrfToken: string; user: {displayName: string}}>(
-      '/v1/identity/sessions', 'POST', { username, password, client: 'browser' });
-    this.session = { id: response.sessionId, csrf: response.csrfToken };
+    const { data, error, response } = await this.api.POST('/v1/identity/sessions', {
+      headers: this.csrfHeaders(),
+      body: { username, password, client: 'browser' }
+    });
+    if (!data) throw apiError(response.status, error);
+    this.session = { id: data.sessionId, csrf: data.csrfToken };
     sessionStorage.setItem(csrfKey, JSON.stringify(this.session));
     announce('signed-in');
-    return { displayName: response.user.displayName, sessionId: response.sessionId };
+    return { displayName: data.user.displayName, sessionId: data.sessionId };
   }
 
   async logout(): Promise<void> {
@@ -95,6 +116,7 @@ export class WorkflowClient {
 
   forget() {
     this.pending = null;
+    this.lastPing = null;
     this.session = null;
     sessionStorage.removeItem(csrfKey);
   }
@@ -114,6 +136,29 @@ export class WorkflowClient {
   detail(id: string) { return this.request<Detail>('/v1/workflow/requests/' + encodeURIComponent(id)); }
   screen() { return this.request<ScreenDefinition>('/v1/screens/workflow.decision'); }
 
+  async pingScreen(): Promise<ScreenDefinition> {
+    const { data, error, response } = await this.api.GET('/v1/screens/diagnostics.ping');
+    if (!response.ok) throw apiError(response.status, error);
+    // The endpoint serves the shared, schema-validated screen JSON as a JsonElement.
+    const screen = data as ScreenDefinition | null | undefined;
+    if (screen?.id !== 'diagnostics.ping' || screen.version !== 1) {
+      throw new Error('حدّث تطبيق إستر لفتح إصدار شاشة فحص الاتصال.');
+    }
+    return screen;
+  }
+
+  async ping(message: string): Promise<PingResult> {
+    if (this.lastPing?.message !== message) {
+      this.lastPing = { message, key: crypto.randomUUID() };
+    }
+    const { data, error, response } = await this.api.POST('/v1/diagnostics/pings', {
+      headers: { ...this.csrfHeaders(), 'Idempotency-Key': this.lastPing.key },
+      body: { message }
+    });
+    if (!data) throw apiError(response.status, error);
+    return { ping: data, replayed: response.headers.get('Idempotent-Replayed') === 'true' };
+  }
+
   async decide(id: string, step: number, values: Values): Promise<Detail> {
     const path = '/v1/workflow/requests/' + encodeURIComponent(id) + '/decisions';
     const body = { ...values, step };
@@ -126,10 +171,13 @@ export class WorkflowClient {
     return result;
   }
 
+  private csrfHeaders(): Record<string, string> {
+    return this.session ? { 'X-CSRF-Token': this.session.csrf } : {};
+  }
+
   private async request<T>(path: string, method = 'GET', body?: unknown, key?: string): Promise<T> {
-    const headers: Record<string, string> = { Accept: 'application/json' };
+    const headers: Record<string, string> = { Accept: 'application/json', ...(method === 'GET' ? {} : this.csrfHeaders()) };
     if (body !== undefined) headers['Content-Type'] = 'application/json';
-    if (method !== 'GET' && this.session) headers['X-CSRF-Token'] = this.session.csrf;
     if (key) headers['Idempotency-Key'] = key;
     const response = await fetch(path, {
       method, headers, credentials: 'same-origin', cache: 'no-store',

@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Walking-skeleton module: ping.create crosses every layer (delivery plan phase 0, slice 2). -->
   <ItemGroup>
+    <EmbeddedResource Include="$(RepoRoot)contracts/screens/diagnostics.ping.screen.json" LogicalName="diagnostics.ping.screen.json" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Npgsql" />
     <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
