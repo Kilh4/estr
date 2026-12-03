@@ -11,6 +11,18 @@
 | `tslib` | 2.9.1 (النطاق `^2.8.1`) | تشغيل | مساعدات TypeScript التي يتطلبها Angular | 0BSD |
 | `typescript` | 6.0.3 (النطاق `~6.0.0`) | تطوير | المترجم الذي يشترطه Angular 22 | Apache-2.0 |
 | `@playwright/test` | 1.65.1 | تطوير | اختبار المتصفح (`npm run test:browser`) لمحرك الشاشات | Apache-2.0 |
+| `openapi-fetch` | 0.17.0 | تشغيل | عميل HTTP مُنمَّط يقرأ الأنواع المولَّدة في `web/src/api/schema.d.ts` (P0-3، TD-002). موافقة المالك 2026-12-03 | MIT |
+
+## مولّد العقد (`tools/openapi-codegen/package.json`، مجلد مستقل)
+| الحزمة | الإصدار المثبَّت | النوع | لماذا | الرخصة |
+| --- | --- | --- | --- | --- |
+| `openapi-typescript` | 7.13.0 | أداة | يولّد أنواع TypeScript من `contracts/openapi/estr-v1.json` (P0-3). موافقة المالك 2026-12-03 | MIT |
+| `typescript` | 5.9.3 | أداة | تبعية نظيرة يشترطها `openapi-typescript` 7 (`^5.x`)؛ لذلك المولّد في مجلده لا في `web/` الذي يستعمل TypeScript 6 | Apache-2.0 |
+
+## أدوات .NET المحلية (`dotnet-tools.json`)
+| الأداة | الإصدار المثبَّت | لماذا | الرخصة |
+| --- | --- | --- | --- |
+| `microsoft.openapi.kiota` | 1.39.0 | يولّد عميل C# (`src/Clients/Estr.ApiClient/Generated`) من العقد (P0-3). موافقة المالك 2026-12-03 | MIT |
 
 ## خطوط الواجهة (ملفات لا حزم npm)
 مخزّنة في `assets/brand/fonts/web` و`desktop`، وتُنسخ إلى `web/public/fonts` بـ`tools/design-tokens/build.mjs --web-assets`. نصوص الرخصة محفوظة بجانب الخطوط.
@@ -26,4 +38,7 @@
 ## .NET (Directory.Packages.props)
 | الحزمة | الإصدار المثبَّت | النوع | لماذا | الرخصة |
 | --- | --- | --- | --- | --- |
+| `Microsoft.AspNetCore.OpenApi` | 10.0.15 | تشغيل (المضيف) | يولّد وثيقة OpenAPI 3.1 من نقاط النهاية (P0-3). موافقة المالك 2026-12-03 | MIT |
+| `Microsoft.Extensions.ApiDescription.Server` | 10.0.15 | بناء فقط (`PrivateAssets`) | يكتب الوثيقة وقت البناء حين يطلبها `tools/openapi-codegen` (`-p:OpenApiGenerateDocuments=true`). موافقة المالك 2026-12-03 | MIT |
+| `Microsoft.Kiota.Bundle` | 2.2.0 | تشغيل (العميل) | مكتبات تشغيل عميل Kiota المولَّد (Abstractions وHttpClient وJSON/Text/Form/Multipart). موافقة المالك 2026-12-03 | MIT |
 | `Mono.Cecil` | 0.11.3 | اختبار | قارئ IL الذي تعتمد عليه `NetArchTest.Rules` 1.3.2 أصلًا (تبعية انتقالية بالإصدار نفسه تمامًا، فلا تبعية جديدة). ثُبّتت صراحةً لأن اختبارات FF الذاتية تبني وحدة في الذاكرة وتسلّمها إلى NetArchTest عبر مُنشئها الداخلي (الواجهة العامة للملفات تُبقي الملف مقفولًا على ويندوز)، فلا يجوز أن يتحرك إصدارها مع تحديث NetArchTest دون قصد. اختبار «canary» يفشل برسالة واضحة إذا تغيّر المُنشئ. | MIT |

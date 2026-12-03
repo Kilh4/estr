@@ -18,6 +18,13 @@
     <PackageVersion Include="YamlDotNet" Version="18.1.0" />
     <!-- Desktop MVVM source generators for WPF view models. MIT. -->
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <!-- OpenAPI 3.1 document for the API (P0-3, TD-002): Microsoft.AspNetCore.OpenApi generates it, ApiDescription.Server writes it at build
+         to contracts/openapi/ (build time only, PrivateAssets). Microsoft, MIT. .NET 10 LTS servicing line. Owner-approved 2026-12-03. -->
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.ApiDescription.Server" Version="10.0.15" />
+    <!-- Runtime of the C# client that Microsoft Kiota generates into Estr.ApiClient (abstractions, HttpClient adapter, JSON/text/form/multipart
+         serializers). Microsoft, MIT. Owner-approved 2026-12-03. -->
+    <PackageVersion Include="Microsoft.Kiota.Bundle" Version="2.2.0" />
     <!-- Tests. MIT / Apache-2.0. -->
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />

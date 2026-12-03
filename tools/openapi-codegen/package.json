@@ -1,0 +1,10 @@
+{
+  "name": "estr-openapi-codegen",
+  "private": true,
+  "type": "module",
+  "description": "Generates web/src/api/schema.d.ts (openapi-typescript) and the C# client (Kiota, dotnet local tool) from contracts/openapi/estr-v1.json. Own folder because openapi-typescript 7 needs TypeScript 5 while web/ uses TypeScript 6.",
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}

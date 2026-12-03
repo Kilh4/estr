@@ -23,7 +23,8 @@ public sealed partial class FloatingPointPolicyTests
 
     private static readonly string[] ProjectRoots = ["src", "tests"];
 
-    private static readonly string[] ExcludedDirectories = [".git", "bin", "obj", "node_modules", "artifacts", ".claude-flow", ".vs"];
+    // .work holds git-ignored task folders and delegated clones (estr-multi-model); their code is checked here once it is merged.
+    private static readonly string[] ExcludedDirectories = [".git", "bin", "obj", "node_modules", "artifacts", ".claude-flow", ".vs", ".work"];
 
     // ---- the real repository ----
 

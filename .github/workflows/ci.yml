@@ -24,6 +24,16 @@ jobs:
         run: dotnet test --no-build --project tests/Estr.UnitTests
       - name: Fitness functions
         run: dotnet test --no-build --project tests/Estr.ArchitectureTests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/openapi-codegen/package-lock.json
+      - name: OpenAPI contract and generated clients are current (P0-3; red when an endpoint changes without regenerating)
+        run: |
+          npm ci --prefix tools/openapi-codegen
+          dotnet tool restore
+          node tools/openapi-codegen/build.mjs --check
       - name: Integration tests (real PostgreSQL 18 in a Testcontainers container)
         run: dotnet test --no-build --project tests/Estr.IntegrationTests --output Detailed
       - name: Golden coverage and case schema (blocking)

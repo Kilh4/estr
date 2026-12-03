@@ -28,6 +28,8 @@ builder.Services.AddAccessModule();
 builder.Services.AddAuditModule(builder.Configuration);
 builder.Services.AddListsModule();
 builder.Services.AddWorkflowModule();
+// The contract the generated clients are built from (P0-3): contracts/openapi/estr-v1.json, written by tools/openapi-codegen.
+builder.Services.AddOpenApi("v1", EstrOpenApi.Configure);
 
 // The background loops belong to Estr.Worker. They run inside the API only when Estr:Workers:InProcess is true (default, one-process development);
 // the Compose stack sets it to false so that only the Worker container dispatches the outbox and runs the daily audit check.
@@ -57,6 +59,11 @@ app.MapGet("/health/ready", async (NpgsqlDataSource db, CancellationToken cancel
     await cmd.ExecuteScalarAsync(cancellationToken);
     return Results.Ok(new { status = "ready" });
 }).AllowAnonymousEstr();
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi("/openapi/{documentName}.json").AllowAnonymousEstr();
+}
+
 app.MapIdentity();
 app.MapDiagnostics();
 app.MapOrganization();
