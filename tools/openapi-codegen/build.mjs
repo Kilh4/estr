@@ -29,7 +29,9 @@ try {
   run('dotnet', ['build', join('src', 'Hosts', 'Estr.Api', 'Estr.Api.csproj'), '-warnaserror', '-nologo', '-v:q',
     '-p:OpenApiGenerateDocuments=true', `-p:EstrOpenApiOut=${raw}${process.platform === 'win32' ? '\\' : '/'}`,
     '--artifacts-path', join(work, 'build')]);
-  const doc = JSON.parse(readFileSync(join(raw, 'estr-v1.json'), 'utf8'));
+  // Descriptions come from XML doc comments, whose line breaks follow the source file's line endings on this machine
+  // (CRLF in a Windows working copy, LF in CI): normalise every string so the contract is the same everywhere.
+  const doc = JSON.parse(readFileSync(join(raw, 'estr-v1.json'), 'utf8'), (_, v) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n') : v));
   const out = join(work, 'out');
   mkdirSync(join(out, dirname(targets.spec)), { recursive: true });
   writeFileSync(join(out, targets.spec), JSON.stringify(doc, null, 2) + '\n');
@@ -55,6 +57,7 @@ try {
   }
   // FF02: nothing may hide code from the ESTR analyzers, and Roslyn skips code marked as generated. So the Kiota output loses its
   // generated-code comment and [GeneratedCode] attributes and is analyzed like hand-written code; the header still says do not edit.
+  rmSync(join(out, targets.cs, '.kiota.log'), { force: true });   // Kiota's run log (written on some platforms): not part of the client
   for (const f of walk(join(out, targets.cs))) {
     let text = readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
     if (f.endsWith('.cs')) {

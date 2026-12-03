@@ -4206,7 +4206,7 @@
             ]
           }
         },
-        "description": "`Decision`: \"approve\", \"approve_partial\" (with `ApprovedAmount`), \"reject\", or \"return\" (to the requester for an\r\n        answer). Reject, partial and return need a comment."
+        "description": "`Decision`: \"approve\", \"approve_partial\" (with `ApprovedAmount`), \"reject\", or \"return\" (to the requester for an\n        answer). Reject, partial and return need a comment."
       },
       "DefineRoute": {
         "required": [
@@ -4977,7 +4977,7 @@
             }
           }
         },
-        "description": "\"What was done in your name\" (target-architecture §11): counts over the whole period, your sign-ins listed apart, and\r\nthe newest lines (done by you, for you, or tried on your name). The counts and sign-ins cannot be pushed out of view by\r\na flood of failed tries (review finding 7)."
+        "description": "\"What was done in your name\" (target-architecture §11): counts over the whole period, your sign-ins listed apart, and\nthe newest lines (done by you, for you, or tried on your name). The counts and sign-ins cannot be pushed out of view by\na flood of failed tries (review finding 7)."
       },
       "MoveOrgUnit": {
         "required": [
