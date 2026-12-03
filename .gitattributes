@@ -5,3 +5,5 @@
 *.woff2 binary
 # ZATCA evidence is hashed byte for byte: never touch its line ends.
 golden/zatca/**/*.xml -text
+*.bat text eol=crlf
+*.cmd text eol=crlf
