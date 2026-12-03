@@ -13,6 +13,16 @@
 | `@playwright/test` | 1.65.1 | تطوير | اختبار المتصفح (`npm run test:browser`) لمحرك الشاشات | Apache-2.0 |
 | `openapi-fetch` | 0.17.0 | تشغيل | عميل HTTP مُنمَّط يقرأ الأنواع المولَّدة في `web/src/api/schema.d.ts` (P0-3، TD-002). موافقة المالك 2026-12-03 | MIT |
 
+## الجوال (`mobile/package.json`، P0-5)
+| الحزمة أو الأداة | الإصدار المثبَّت | النوع | لماذا | الرخصة |
+| --- | --- | --- | --- | --- |
+| `@capacitor/core`، `@capacitor/android` | 8.6.2 | تشغيل | يغلّف بناء `web/` نفسه في تطبيق أندرويد (ADR-ui-stack-review، قرار المالك 2026-11-25 بالنسخة 8.6.2؛ 8.6.3 و9.0.0 صدرتا بعده ولم تُعتمدا) | MIT |
+| `@capacitor/cli` | 8.6.2 | تطوير | `cap add` و`cap sync` | MIT |
+| Gradle (عبر الـwrapper) | 8.14.3 | أداة بناء | يحدده مشروع أندرويد الذي ولّده Capacitor 8.6.2، ويُنزَّل من services.gradle.org | Apache-2.0 |
+| Android Gradle Plugin | 8.13.0 | أداة بناء | يحدده `@capacitor/android` 8.6.2 | Apache-2.0 |
+| Temurin JDK | 21.0.13 | أداة | يشترطه AGP 8.13؛ مثبّت 2026-11-25 بموافقة المالك، و`JAVA_HOME` عليه | GPLv2+CE |
+| Android SDK: `platforms;android-36`، `build-tools;36.1.0`، `platform-tools` 37.0.3، `emulator` 37.3.10، `system-images;android-36;google_apis;x86_64` | كما ذُكر | أداة | compileSdk/targetSdk 36 من `@capacitor/android` 8.6.2؛ مثبّت 2026-11-25 (P0-1) | Android SDK License |
+
 ## مولّد العقد (`tools/openapi-codegen/package.json`، مجلد مستقل)
 | الحزمة | الإصدار المثبَّت | النوع | لماذا | الرخصة |
 | --- | --- | --- | --- | --- |

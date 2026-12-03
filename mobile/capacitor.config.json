@@ -1,0 +1,11 @@
+{
+  "appId": "com.estr.erp",
+  "appName": "إستر",
+  "webDir": "../web/dist/estr/browser",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "estr-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ESTR on Android: the web/ Angular build wrapped by Capacitor (P0-5). iOS is not built or tested here (no macOS).",
+  "scripts": {
+    "sync": "cap sync android",
+    "build:web": "npm --prefix ../web run build"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/core": "8.6.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2"
+  }
+}

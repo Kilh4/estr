@@ -116,6 +116,42 @@ jobs:
           python tools/secrets/test_scan_recorded.py
           python tools/secrets/scan_recorded.py golden/_recorded
 
+  android:
+    name: android (Capacitor debug APK, release hardening checked in the built manifests)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # P0-5: the same web build wrapped by Capacitor 8.6.2. The runner's preinstalled Android SDK gets exactly the platform and
+    # build-tools the Capacitor major asks for; Gradle comes from the project's wrapper (8.14.3), JDK 21 from setup-java.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            mobile/package-lock.json
+      - name: Android SDK platform 36 and build-tools 36.1.0
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-36" "build-tools;36.1.0" > /dev/null
+      - name: Web build, Capacitor sync
+        run: |
+          npm ci --prefix web
+          npm run build --prefix web
+          npm ci --prefix mobile
+          (cd mobile && npx cap sync android)
+      - name: Debug and release APKs
+        working-directory: mobile/android
+        run: ./gradlew --no-daemon assembleDebug assembleRelease
+      - name: Release hardening, read from the built manifests (not from the sources)
+        run: bash mobile/check-apk.sh mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+
   compose:
     name: compose (images, full stack smoke on Linux)
     runs-on: ubuntu-24.04
