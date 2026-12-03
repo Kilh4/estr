@@ -47,6 +47,7 @@ public static partial class PasswordRules
     [GeneratedRegex(@"^(.)\1+$", RegexOptions.CultureInvariant | RegexOptions.Singleline)]
     private static partial Regex Repeated();
 
+    // estr-allow:digit-class trailing digits of any script are stripped on purpose before the common-password check (Arabic-Indic included)
     [GeneratedRegex(@"[\d\W_]+$", RegexOptions.CultureInvariant)]
     private static partial Regex TrailingDigitsOrSymbols();
 

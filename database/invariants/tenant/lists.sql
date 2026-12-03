@@ -13,10 +13,10 @@ WHERE l.behavior_required AND i.origin = 'tenant' AND i.behaves_like IS NULL
 
 UNION ALL
 -- BR-LST06: a list stays within its size.
-SELECT 'list ' || l.code, 'holds ' || count(i.code) || ' items, more than its limit ' || l.max_items
+SELECT 'list ' || l.code, 'holds ' || count(*) || ' items, more than its limit ' || l.max_items
 FROM choice_lists l JOIN choice_items i ON i.tenant_id = l.tenant_id AND i.list_code = l.code
 GROUP BY l.code, l.max_items
-HAVING count(i.code) > l.max_items
+HAVING count(*) > l.max_items
 
 UNION ALL
 -- BR-LST07: two items in force at the same time never share a name.

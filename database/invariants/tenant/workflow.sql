@@ -1,11 +1,11 @@
 -- Workflow (slice 13, docs/business-rules/workflow.md). Each row is a finding: (subject, problem).
 
 -- BR-WF06: an open request has exactly one step to decide now.
-SELECT 'request ' || r.id, 'pending with ' || count(s.step_no) FILTER (WHERE s.status = 'pending') || ' pending steps'
+SELECT 'request ' || r.id, 'pending with ' || count(*) FILTER (WHERE s.status = 'pending') || ' pending steps'
 FROM approval_requests r JOIN approval_request_steps s ON s.tenant_id = r.tenant_id AND s.request_id = r.id
 WHERE r.status IN ('pending', 'returned')
 GROUP BY r.id
-HAVING count(s.step_no) FILTER (WHERE s.status = 'pending') <> 1
+HAVING count(*) FILTER (WHERE s.status = 'pending') <> 1
 
 UNION ALL
 -- BR-WF06: an approved request was approved at every step that applied.
@@ -46,7 +46,8 @@ UNION ALL
 SELECT 'request ' || r.id, 'approved ' || r.approved_amount || ' but its last step approved ' || last.approved_amount
 FROM approval_requests r
 JOIN LATERAL (SELECT s.approved_amount FROM approval_request_steps s WHERE s.tenant_id = r.tenant_id AND s.request_id = r.id AND s.status = 'approved'
-              ORDER BY s.step_no DESC LIMIT 1) last ON true
+              ORDER BY s.step_no DESC LIMIT 1 -- estr-allow:order-unique step_no is unique within one request (primary key)
+              ) last ON true
 WHERE r.status IN ('approved', 'partially_approved') AND last.approved_amount <> r.approved_amount
 
 UNION ALL

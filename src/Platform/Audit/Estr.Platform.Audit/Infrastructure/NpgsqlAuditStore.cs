@@ -191,7 +191,7 @@ public sealed class NpgsqlAuditStore : IAuditStore
         await using var cmd = s.Command(
             """
             SELECT id, ran_at, ran_by, ok, lines_checked, head_seq, anchoring, anchors_checked, anchored_seq, findings::text
-            FROM integrity_runs WHERE tenant_id = @t ORDER BY ran_at DESC LIMIT @limit
+            FROM integrity_runs WHERE tenant_id = @t ORDER BY ran_at DESC, id DESC LIMIT @limit
             """);
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("limit", limit);

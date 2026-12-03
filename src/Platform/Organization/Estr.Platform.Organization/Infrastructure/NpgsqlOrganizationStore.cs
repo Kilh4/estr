@@ -166,7 +166,7 @@ public sealed class NpgsqlOrganizationStore : IOrganizationStore
             DELETE FROM org_unit_paths p
             WHERE p.tenant_id = @t
               AND p.descendant_id IN (SELECT descendant_id FROM org_unit_paths WHERE tenant_id = @t AND ancestor_id = @u)
-              AND p.ancestor_id NOT IN (SELECT descendant_id FROM org_unit_paths WHERE tenant_id = @t AND ancestor_id = @u);
+              AND NOT EXISTS (SELECT 1 FROM org_unit_paths sub WHERE sub.tenant_id = @t AND sub.ancestor_id = @u AND sub.descendant_id = p.ancestor_id);
             INSERT INTO org_unit_paths (tenant_id, ancestor_id, descendant_id, depth)
             SELECT @t, a.ancestor_id, d.descendant_id, a.depth + d.depth + 1
             FROM org_unit_paths a
@@ -230,7 +230,7 @@ public sealed class NpgsqlOrganizationStore : IOrganizationStore
                 JOIN org_units a ON a.tenant_id = p.tenant_id AND a.id = p.ancestor_id
                 JOIN legal_entities le ON le.tenant_id = a.tenant_id AND le.id = a.legal_entity_id
                 WHERE p.tenant_id = u.tenant_id AND p.descendant_id = u.id
-                ORDER BY p.depth
+                ORDER BY p.depth -- estr-allow:order-unique a tree path has exactly one ancestor at each depth
                 LIMIT 1
             ) eff ON true
             WHERE u.tenant_id = @t

@@ -89,7 +89,7 @@ public sealed class NpgsqlIdentityStore : IIdentityStore
         }
 
         var s = Scope(unit);
-        await using var cmd = s.Command("SELECT password_hash FROM password_history WHERE tenant_id = @t AND user_id = @u ORDER BY replaced_at DESC LIMIT @n");
+        await using var cmd = s.Command("SELECT password_hash FROM password_history WHERE tenant_id = @t AND user_id = @u ORDER BY replaced_at DESC LIMIT @n -- estr-allow:order-unique replaced_at is unique per user (primary key tenant, user, replaced_at)");
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("u", userId);
         cmd.Parameters.AddWithValue("n", count);

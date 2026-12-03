@@ -25,7 +25,8 @@ public sealed class NpgsqlListStore : IListStore
         var s = Scope(unit);
         await using var cmd = s.Command(
             $"""
-            SELECT {ListColumns}, count(i.code),
+            SELECT {ListColumns}, count(i.code), -- estr-allow:count-column LEFT JOIN: a list with no item counts 0, not 1
+
                    count(i.code) FILTER (WHERE i.valid_from <= @d AND (i.valid_to IS NULL OR i.valid_to > @d))
             FROM choice_lists l
             LEFT JOIN choice_items i ON i.tenant_id = l.tenant_id AND i.list_code = l.code

@@ -186,9 +186,10 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
             JOIN LATERAL (
                 SELECT version FROM approval_route_versions v
                 WHERE v.tenant_id = r.tenant_id AND v.route_id = r.id AND v.effective_from <= @now
-                ORDER BY v.version DESC LIMIT 1) v ON true
+                ORDER BY v.version DESC LIMIT 1 -- estr-allow:order-unique version is unique within one route (primary key)
+                ) v ON true
             WHERE r.tenant_id = @t AND r.document_type = @d
-            ORDER BY p.depth
+            ORDER BY p.depth -- estr-allow:order-unique one ancestor per depth on a tree path, and one route per scope unit and document type
             LIMIT 1
             """))
         {
@@ -400,7 +401,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
     public async Task<IReadOnlyList<RequestRow>> RequestsByAsync(IUnitOfWork unit, Guid requestedBy, int limit, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
-        await using var cmd = s.Command($"SELECT {RequestColumns} FROM approval_requests q WHERE q.tenant_id = @t AND q.requested_by = @u ORDER BY q.requested_at DESC LIMIT @limit");
+        await using var cmd = s.Command($"SELECT {RequestColumns} FROM approval_requests q WHERE q.tenant_id = @t AND q.requested_by = @u ORDER BY q.requested_at DESC, q.id DESC LIMIT @limit");
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("u", requestedBy);
         cmd.Parameters.AddWithValue("limit", limit);
@@ -457,7 +458,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
     public async Task<RequestRow?> LatestRequestAsync(IUnitOfWork unit, string documentType, Guid documentId, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
-        await using var cmd = s.Command($"SELECT {RequestColumns} FROM approval_requests q WHERE q.tenant_id = @t AND q.document_type = @d AND q.document_id = @doc ORDER BY q.requested_at DESC LIMIT 1");
+        await using var cmd = s.Command($"SELECT {RequestColumns} FROM approval_requests q WHERE q.tenant_id = @t AND q.document_type = @d AND q.document_id = @doc ORDER BY q.requested_at DESC, q.id DESC LIMIT 1");
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.AddWithValue("d", documentType);
         cmd.Parameters.AddWithValue("doc", documentId);
@@ -505,7 +506,7 @@ public sealed class NpgsqlWorkflowStore : IWorkflowStore
     public async Task<IReadOnlyList<ExceptionRow>> OpenExceptionsAsync(IUnitOfWork unit, Guid? owner, CancellationToken cancellationToken)
     {
         var s = Scope(unit);
-        await using var cmd = s.Command($"SELECT {ExceptionColumns} FROM exception_items WHERE tenant_id = @t AND status = 'open' AND (@o::uuid IS NULL OR owner_user_id = @o::uuid) ORDER BY due_at LIMIT 500");
+        await using var cmd = s.Command($"SELECT {ExceptionColumns} FROM exception_items WHERE tenant_id = @t AND status = 'open' AND (@o::uuid IS NULL OR owner_user_id = @o::uuid) ORDER BY due_at, id LIMIT 500");
         cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
         cmd.Parameters.Add(new NpgsqlParameter("o", NpgsqlDbType.Uuid) { Value = owner is { } o ? o : DBNull.Value });
         return await ExceptionsAsync(cmd, cancellationToken);
