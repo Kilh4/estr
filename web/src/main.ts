@@ -1,6 +1,6 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { ApiError, WorkflowClient } from './api-client';
+import { ApiError, WorkflowClient, onSessionEvent } from './api-client';
 import type { Detail, Summary, User } from './api-client';
 import type { ScreenDefinition, Values } from './screen-engine/field-rules';
 import { ScreenRenderer } from './screen-engine/screen-renderer';
@@ -10,7 +10,7 @@ import { ScreenRenderer } from './screen-engine/screen-renderer';
   imports: [ScreenRenderer],
   templateUrl: './app.html'
 })
-class App implements OnInit {
+class App implements OnInit, OnDestroy {
   protected readonly user = signal<User | null>(null);
   protected readonly busy = signal(true);
   protected readonly error = signal('');
@@ -19,6 +19,7 @@ class App implements OnInit {
   protected readonly detail = signal<Detail | null>(null);
   protected readonly definition = signal<ScreenDefinition | null>(null);
   private readonly client = new WorkflowClient();
+  private readonly stopListening = onSessionEvent(() => void this.recheck());
 
   ngOnInit() {
     void this.run(async () => {
@@ -26,6 +27,31 @@ class App implements OnInit {
       this.user.set(user);
       if (user) await this.refresh();
     }, true);
+  }
+
+  ngOnDestroy() { this.stopListening(); }
+
+  // The session cookie is shared by every tab: another tab may sign out or sign in as someone else. Check again whenever this
+  // tab comes back to the front, and at once when another tab announces it; never leave a tab working on a dead session.
+  @HostListener('window:focus')
+  @HostListener('document:visibilitychange')
+  onFront() {
+    if (document.visibilityState === 'visible') void this.recheck();
+  }
+
+  private async recheck() {
+    if (!this.user()) return;
+    try {
+      const state = await this.client.verify();
+      if (state === 'live') return;
+      this.client.forget();
+      this.clear();
+      this.error.set(state === 'ended'
+        ? 'انتهت جلستك أو سُجّل خروجك من تبويب آخر. سجّل الدخول من جديد.'
+        : 'دخل مستخدم آخر من تبويب آخر في هذا المتصفح. سجّل الدخول من جديد في هذا التبويب.');
+    } catch {
+      // No answer (network): leave the screen as it is; the next action reports the connection problem.
+    }
   }
 
   protected login(event: Event, username: HTMLInputElement, password: HTMLInputElement) {

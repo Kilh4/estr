@@ -27,6 +27,24 @@ export class ApiError extends Error {
   }
 }
 
+/** Tabs of this origin tell each other about sign-in and sign-out. Only the event name travels, never a token or an id. */
+export type SessionEvent = 'signed-in' | 'signed-out';
+const channelName = 'estr.web.session-events';
+function announce(event: SessionEvent) {
+  if (typeof BroadcastChannel === 'undefined') return;
+  const channel = new BroadcastChannel(channelName);
+  channel.postMessage(event);
+  channel.close();
+}
+export function onSessionEvent(handler: (event: SessionEvent) => void): () => void {
+  if (typeof BroadcastChannel === 'undefined') return () => undefined;
+  const channel = new BroadcastChannel(channelName);
+  channel.onmessage = (message: MessageEvent) => {
+    if (message.data === 'signed-in' || message.data === 'signed-out') handler(message.data);
+  };
+  return () => channel.close();
+}
+
 export class WorkflowClient {
   private session: BrowserSession | null = null;
   private pending: { fingerprint: string; key: string } | null = null;
@@ -50,12 +68,29 @@ export class WorkflowClient {
       '/v1/identity/sessions', 'POST', { username, password, client: 'browser' });
     this.session = { id: response.sessionId, csrf: response.csrfToken };
     sessionStorage.setItem(csrfKey, JSON.stringify(this.session));
+    announce('signed-in');
     return { displayName: response.user.displayName, sessionId: response.sessionId };
   }
 
   async logout(): Promise<void> {
     await this.request('/v1/identity/sessions/current', 'DELETE');
     this.forget();
+    announce('signed-out');
+  }
+
+  /**
+   * Is this tab still on a live session, and is it the same one? Called when the tab regains focus or another tab announces a
+   * sign-out or a new sign-in: the cookie is shared by all tabs, so another tab can end it or replace it at any moment.
+   */
+  async verify(): Promise<'live' | 'ended' | 'replaced'> {
+    if (!this.session) return 'ended';
+    try {
+      const me = await this.request<User>('/v1/identity/me');
+      return me.sessionId === this.session.id ? 'live' : 'replaced';
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) return 'ended';
+      throw error;
+    }
   }
 
   forget() {

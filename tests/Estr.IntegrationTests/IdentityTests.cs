@@ -93,6 +93,53 @@ public sealed class IdentityTests(DatabaseFixture fx)
         Assert.Equal(HttpStatusCode.Created, (await http.SendAsync(withCsrf, Ct)).StatusCode);
     }
 
+    /// <summary>
+    /// The browser keeps {sessionId, csrfToken} in sessionStorage (web/src/api-client.ts, P0-4). Neither value, alone or together,
+    /// may open the session: only the HttpOnly cookie's token does, and it is a different value from both.
+    /// </summary>
+    [Fact]
+    public async Task What_the_browser_keeps_in_session_storage_cannot_open_the_session_without_the_httponly_cookie()
+    {
+        await using var env = Start();
+        var user = await NewUserAsync(env);
+        using var http = env.Http();
+        var login = await LoginAsync(http, user, DatabaseFixture.TestPassword);
+        Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+        var body = await login.Content.ReadFromJsonAsync<JsonElement>(Ct);
+        var sessionId = body.GetProperty("sessionId").GetString()!;
+        var csrf = body.GetProperty("csrfToken").GetString()!;
+        var setCookie = Assert.Single(login.Headers.GetValues("Set-Cookie"));
+        var token = setCookie.Split(';')[0]["estr_session=".Length..];
+
+        Assert.NotEqual(sessionId, token);
+        Assert.NotEqual(csrf, token);
+        Assert.NotEqual(sessionId, csrf);
+
+        using var bare = env.Api.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri($"http://{Host}/"), HandleCookies = false });
+
+        async Task<HttpStatusCode> MeWith(Action<HttpRequestMessage> credential)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, "v1/identity/me");
+            credential(request);
+            return (await bare.SendAsync(request, Ct)).StatusCode;
+        }
+
+        Assert.Equal(HttpStatusCode.Unauthorized, await MeWith(r => r.Headers.Add("Cookie", "estr_session=" + sessionId)));
+        Assert.Equal(HttpStatusCode.Unauthorized, await MeWith(r => r.Headers.Add("Cookie", "estr_session=" + csrf)));
+        Assert.Equal(HttpStatusCode.Unauthorized, await MeWith(r => r.Headers.Authorization = new("Bearer", sessionId)));
+        Assert.Equal(HttpStatusCode.Unauthorized, await MeWith(r => r.Headers.Authorization = new("Bearer", csrf)));
+        Assert.Equal(HttpStatusCode.Unauthorized, await MeWith(r => r.Headers.Add("X-CSRF-Token", csrf)));
+
+        using var write = new HttpRequestMessage(HttpMethod.Post, "v1/diagnostics/pings") { Content = JsonContent.Create(new { message = "بالمعرّف والرمز فقط" }) };
+        write.Headers.Add("Idempotency-Key", Guid.NewGuid().ToString());
+        write.Headers.Add("Cookie", "estr_session=" + sessionId);
+        write.Headers.Add("X-CSRF-Token", csrf);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await bare.SendAsync(write, Ct)).StatusCode);
+
+        // Control: the cookie's own token opens it, so the refusals above are about the value, not the request shape.
+        Assert.Equal(HttpStatusCode.OK, await MeWith(r => r.Headers.Add("Cookie", "estr_session=" + token)));
+    }
+
     [Fact]
     public async Task Five_failures_lock_the_name_for_15_minutes_even_with_the_right_password()
     {
