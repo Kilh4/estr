@@ -35,7 +35,7 @@ echo ".work/" >> "$GITDIR/info/exclude"   # task files never get committed
 ( cd "$WT" && chmod -R a-w .claude .github/workflows AGENTS.md CLAUDE.md docs/constitution.md 2>/dev/null; [ -f GEMINI.md ] && chmod a-w GEMINI.md ) || true
 mkdir -p "$WT/.work/$TASK/run"; cp "$SPEC" "$WT/.work/$TASK/SPEC.md"; cp "$SKILL_DIR/request.ps1" "$WT/.work/$TASK/run/"
 # Restore packages now, outside the sandbox (HTTPS does not work inside the Codex sandbox on this machine).
-( cd "$WT" && harden_env && dotnet restore Estr.sln >"$OUT/restore.txt" 2>&1 && { [ ! -f web/package-lock.json ] || (cd web && npm ci --no-audit --no-fund >>"$OUT/restore.txt" 2>&1); } )   || echo "WARNING: pre-restore failed, see $OUT/restore.txt"
+( cd "$WT" && harden_env && dotnet restore Estr.sln >"$OUT/restore.txt" 2>&1     && { [ ! -f dotnet-tools.json ] || dotnet tool restore >>"$OUT/restore.txt" 2>&1; }     && { [ ! -f web/package-lock.json ] || (cd web && npm ci --no-audit --no-fund >>"$OUT/restore.txt" 2>&1); }     && { [ ! -f tools/openapi-codegen/package-lock.json ] || npm ci --prefix tools/openapi-codegen --no-audit --no-fund >>"$OUT/restore.txt" 2>&1; } )   || echo "WARNING: pre-restore failed, see $OUT/restore.txt"
 
 AGY_NOTE=""
 [ "$AGENT" = agy ] && AGY_NOTE="
