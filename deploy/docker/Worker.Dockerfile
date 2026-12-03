@@ -8,7 +8,7 @@ ENV DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
 COPY global.json Directory.Build.props Directory.Packages.props .editorconfig ./
 COPY eng ./eng
 COPY database ./database
-COPY contracts/screens/workflow.decision.screen.json ./contracts/screens/workflow.decision.screen.json
+COPY contracts/screens/*.screen.json ./contracts/screens/
 COPY src ./src
 RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \
     dotnet publish src/Hosts/Estr.Worker/Estr.Worker.csproj -c Release -o /out -p:UseAppHost=false

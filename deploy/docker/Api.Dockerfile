@@ -10,7 +10,7 @@ ENV DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
 COPY global.json Directory.Build.props Directory.Packages.props .editorconfig ./
 COPY eng ./eng
 COPY database ./database
-COPY contracts/screens/workflow.decision.screen.json ./contracts/screens/workflow.decision.screen.json
+COPY contracts/screens/*.screen.json ./contracts/screens/
 COPY src ./src
 # Restore and publish in one step with a NuGet cache mount; warnings stay errors exactly as in CI.
 RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \

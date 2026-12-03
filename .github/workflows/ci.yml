@@ -116,6 +116,41 @@ jobs:
           python tools/secrets/test_scan_recorded.py
           python tools/secrets/scan_recorded.py golden/_recorded
 
+  e2e:
+    name: e2e (Playwright on Chromium against the real Compose stack)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # P0-4: sign-in, ping, replay, wrong password, 401, two-tab sign-out and the approvals flow, in a real browser, against PostgreSQL 18,
+    # the Migrator, the API and the Worker built from this commit (deploy/e2e-browser.sh). No mocks.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --prefix web
+      - name: Read the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('./web/node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.playwright.outputs.version }}
+      - name: Chromium and its system libraries
+        run: npx --prefix web playwright install --with-deps chromium
+      - name: Browser tests against the real stack
+        env:
+          ESTR_TEST_CHROME_CHANNEL: chromium
+        run: bash deploy/e2e-browser.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-browser
+          path: artifacts/web-browser/
+          retention-days: 14
+
   android:
     name: android (Capacitor debug APK, release hardening checked in the built manifests)
     runs-on: ubuntu-24.04

@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using Estr.Platform.Diagnostics.Application;
 using Estr.Web;
 using Microsoft.AspNetCore.Builder;
@@ -11,6 +12,13 @@ public static class DiagnosticsEndpoints
 {
     public static IEndpointRouteBuilder MapDiagnostics(this IEndpointRouteBuilder routes)
     {
+        routes.MapGet("/v1/screens/diagnostics.ping", () => Results.Json(PingScreen.Definition))
+            .RequireEstrUser()
+            .WithName("DiagnosticsGetPingScreen")
+            .Produces<JsonElement>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         var group = routes.MapGroup("/v1/diagnostics").RequireEstrUser();
 
         group.MapPost("/pings", async (HttpContext http, CreatePing body, CreatePingHandler handler, CancellationToken cancellationToken) =>

@@ -1,9 +1,11 @@
 import { Component, HostListener, OnDestroy, OnInit, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { ApiError, WorkflowClient, onSessionEvent } from './api-client';
-import type { Detail, Summary, User } from './api-client';
+import type { Detail, PingResult, Summary, User } from './api-client';
 import type { ScreenDefinition, Values } from './screen-engine/field-rules';
 import { ScreenRenderer } from './screen-engine/screen-renderer';
+
+const sessionEnded = 'انتهت جلستك أو سُجّل خروجك من تبويب آخر. سجّل الدخول من جديد.';
 
 @Component({
   selector: 'estr-app',
@@ -18,6 +20,9 @@ class App implements OnInit, OnDestroy {
   protected readonly requests = signal<Summary[] | null>(null);
   protected readonly detail = signal<Detail | null>(null);
   protected readonly definition = signal<ScreenDefinition | null>(null);
+  protected readonly screen = signal<'inbox' | 'ping'>('inbox');
+  protected readonly pingDefinition = signal<ScreenDefinition | null>(null);
+  protected readonly pingResult = signal<PingResult | null>(null);
   private readonly client = new WorkflowClient();
   private readonly stopListening = onSessionEvent(() => void this.recheck());
 
@@ -47,7 +52,7 @@ class App implements OnInit, OnDestroy {
       this.client.forget();
       this.clear();
       this.error.set(state === 'ended'
-        ? 'انتهت جلستك أو سُجّل خروجك من تبويب آخر. سجّل الدخول من جديد.'
+        ? sessionEnded
         : 'دخل مستخدم آخر من تبويب آخر في هذا المتصفح. سجّل الدخول من جديد في هذا التبويب.');
     } catch {
       // No answer (network): leave the screen as it is; the next action reports the connection problem.
@@ -65,6 +70,35 @@ class App implements OnInit, OnDestroy {
   }
 
   protected reloadInbox() { void this.run(() => this.refresh()); }
+
+  protected openInbox() {
+    this.screen.set('inbox');
+    this.error.set('');
+    this.notice.set('');
+  }
+
+  protected openPing() {
+    const user = this.user();
+    if (!user) return;
+    void this.run(async () => {
+      this.screen.set('ping');
+      if (this.pingDefinition()) return;
+      const definition = await this.client.pingScreen();
+      if (this.user() === user) this.pingDefinition.set(definition);
+    });
+  }
+
+  protected submitPing(values: Values) {
+    const user = this.user();
+    const message = values['message'];
+    if (!user || message === undefined) return;
+    void this.run(async () => {
+      this.pingResult.set(null);
+      const result = await this.client.ping(message);
+      if (this.user() === user) this.pingResult.set(result);
+    });
+  }
+
   protected logout() {
     void this.run(async () => {
       await this.client.logout();
@@ -113,20 +147,31 @@ class App implements OnInit, OnDestroy {
     this.detail.set(null);
     this.definition.set(null);
     this.requests.set(null);
+    this.screen.set('inbox');
+    this.pingDefinition.set(null);
+    this.pingResult.set(null);
+    this.notice.set('');
   }
 
   private async run(action: () => Promise<void>, initializing = false) {
     if (this.busy() && !initializing) return;
+    const user = this.user();
     this.busy.set(true);
     this.error.set('');
     this.notice.set('');
     try {
       await action();
     } catch (error) {
+      if (user && this.user() !== user) return;
       if (error instanceof ApiError && error.status === 401) {
+        const signedIn = this.user() !== null;
         this.client.forget();
         this.clear();
         if (initializing) return;
+        if (signedIn) {
+          this.error.set(sessionEnded);
+          return;
+        }
       }
       this.error.set(error instanceof TypeError ? 'تعذّر الاتصال بالخادم. تحقق من الاتصال وأعد المحاولة.'
         : error instanceof Error ? error.message : 'تعذّر تحميل البيانات. أعد المحاولة.');

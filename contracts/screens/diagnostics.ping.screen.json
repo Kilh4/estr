@@ -1,0 +1,20 @@
+{
+  "id": "diagnostics.ping",
+  "version": 1,
+  "module": "diagnostics",
+  "kind": "document",
+  "entity": "CreatePing",
+  "title": { "ar": "فحص الاتصال" },
+  "permissions": { "screen": "authenticated" },
+  "header": [
+    {
+      "section": "ping",
+      "title": { "ar": "إشارة الاختبار" },
+      "fields": [
+        { "name": "message", "type": "text", "label": { "ar": "الرسالة" }, "state": "required" }
+      ]
+    }
+  ],
+  "fieldRules": [],
+  "actions": ["submit"]
+}

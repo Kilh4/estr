@@ -8,7 +8,7 @@
 !eng/**
 !src/**
 !database/**
-!contracts/screens/workflow.decision.screen.json
+!contracts/screens/*.screen.json
 !deploy/docker/*.sh
 **/bin
 **/obj
