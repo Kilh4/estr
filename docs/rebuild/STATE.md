@@ -246,6 +246,19 @@
   - `8e09b09`، **ما يحفظه المتصفح لا يفتح الجلسة:** `sessionId` معرّف GUID للجلسة، والكوكي يحمل رمزًا عشوائيًا آخر يُطابَق بتجزئته فقط (`SessionMiddleware` ← `authenticator.AuthenticateAsync(token)`). اختبار جديد `What_the_browser_keeps_in_session_storage_cannot_open_the_session_without_the_httponly_cookie`: القيم الثلاث مختلفة، و`sessionId` أو رمز CSRF ككوكي أو Bearer أو معًا ← 401، وكتابة بهما معًا ← 401، ورمز الكوكي نفسه ← 200. `IdentityTests` ← `total: 15 failed: 0`.
   - `8e09b09`، **الخروج بين التبويبات:** حلّ محل مستمع `storage`: قناة `BroadcastChannel` تحمل اسم الحدث فقط (`signed-in`/`signed-out`)، وكل تبويب يعيد فحص `/v1/identity/me` حين يعود للواجهة؛ الجلسة الميتة أو المستبدَلة تمسح التبويب برسالة عربية. اختباره في المتصفح ضمن Playwright في P0-4.
 
+### 2026-12-03 (وضع مستقل): FF-23، وإصلاح CI لينكس، وP0-4، وP0-5
+- **FF-23 (`a1707ef`):** اتجاه الطبقات من الـIL (Cecil) ومنه أنواع المترجم المولّدة؛ سدّ ثغرة FF-03 التي لم ترَ مرجع Application→Api داخل lambda غير متزامنة. وجد خرقًا قديمًا (الشريحة 11): `AuditEndpoints` يستعمل `Infrastructure.AuditIntegrity`؛ صار منفذ Application `IAuditIntegrityChecks`. المعمارية `total: 508 failed: 0` · التكامل `total: 214 failed: 0` · FF-23 أحمر بإرجاع المرجع القديم ثم أخضر.
+- **CI لـ`67b6ada`:** windows وweb وcompose وcontracts ✓، **linux ✗**: `generated API files are stale (3)`: `contracts/openapi/estr-v1.json` و`Generated/.kiota.log` و`kiota-lock.json`. السبب بتوليد الوثيقة في `mcr.microsoft.com/dotnet/sdk:10.0`: أوصاف من تعليقات XML تحمل CRLF من نسخة ويندوز. الإصلاح `6c83264`: تطبيع كل نصوص الوثيقة إلى LF وحذف سجل Kiota؛ وثيقة لينكس بعد التطبيع = المحفوظة بايتًا ببايت.
+- **CI لـ`6c83264`:** التشغيلان (push وpull_request): linux ✓ windows ✓ web ✓ compose ✓ contracts ✓.
+- **P0-4 (`d3e52fb`):** الجزء أ لـSol (شاشة Ping ومحرك الشاشات وopenapi-fetch وستة اختبارات Playwright)، والجزء ب ومراجعة الدمج لـOpus. توقف Sol أولًا عند قيد الأسرار (صحيح)، ورفض فاحص الصلاحيات تخفيف القيد له، فقُسمت المهمة: لا أسرار عند Sol، وOpus يشغّل المكدّس.
+  - `bash deploy/e2e-browser.sh` (عبر القفل) ← `Running 7 tests using 2 workers` ← `7 passed (14.7s)`؛ Playwright 1.65.1، Chrome 158.0.8127.107؛ الصورة `artifacts/web-browser/diagnostics-ping.png`؛ كلمة مرور المسؤول لا تظهر في السجل (العدد 0).
+  - **اكتُشف بالتشغيل الحقيقي:** صور Docker تنسخ `workflow.decision.screen.json` وحده؛ صارت كل `contracts/screens/*.screen.json`.
+  - تحقق Opus على الشجرة المدموجة: البناء 0/0 · الوحدة 266/266 · المعمارية 508/508 · التكامل 214/214 · العقد current (46 مسارًا) · الشاشات OK (2) · الويب `main 145.05 kB`.
+- **P0-5:**
+  - (أ، ج، د) `e0cb9cf` و`749f768`: Capacitor 8.6.2 و`com.estr.erp`؛ `gradlew --version` ← `Gradle 8.14.3`، `Launcher JVM: 21.0.13.1`؛ `assembleDebug` ← `BUILD SUCCESSFUL in 1m 59s`؛ badging: `package: name='com.estr.erp' versionCode='1' versionName='1.0'`، `minSdkVersion:'24'`، `targetSdkVersion:'36'`. التحصين من الـAPK المبني (`mobile/check-apk.sh`): release ← `ok: … cleartext none, only MainActivity exported, not debuggable`؛ debug ← `cleartext only 10.0.2.2`؛ فحص debug كأنه release ← `release is debuggable` (rc=1). مهمة android في CI.
+  - (ب، كود فقط) `535218f`: الدخول كجهاز داخل أندرويد عبر CapacitorHttp، والرمز في الذاكرة فقط. **لم يُشغَّل حتى النهاية:** أوقف حارس الذاكرة التشغيل الأول أثناء إقلاع المحاكي (الذاكرة الفارغة 0.5 جيجا)، وهُدم المكدّس يدويًا. **Android: لم يُختبر على المحاكي بعد؛ iOS: لم يُختبر (لا macOS).**
+  - **ينتظر المالك:** إضافة `@aparajita/capacitor-secure-storage` 8.0.1 (MIT) لحفظ رمز الجهاز في Keystore؛ رفض فاحص الصلاحيات تثبيتها لأن المالك لم يسمّها.
+
 ### سجل الجلسة نفسها قبل الحفظ
 - **طلبات المالك:** لا نسخة أضعف ولا ميزة أقل (محفوظ في الذاكرة). يُستعاد كتالوج الشاشات القديمة كاملًا. تُكمل بوابة المرحلة 0 وتقوَّى نواة المنصة، ويُبنى نظام بيانات ERP عالمي.
 - **الكتالوج** (`catalog-restorer`، وراجعه `catalog-reviewer` ووافق):
