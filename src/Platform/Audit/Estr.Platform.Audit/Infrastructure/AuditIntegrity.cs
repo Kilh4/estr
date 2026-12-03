@@ -18,12 +18,6 @@ public sealed record AuditIntegrityOptions(string? AnchorDirectory, string? Anch
     public bool Anchoring => !string.IsNullOrWhiteSpace(AnchorDirectory) && !string.IsNullOrWhiteSpace(AnchorKeyFile);
 }
 
-public sealed record FindingView(string Area, string Subject, string Problem);
-
-public sealed record IntegrityReport(
-    Guid RunId, DateTime RanAt, bool Ok, long LinesChecked, long HeadSeq, bool Anchoring, int AnchorsChecked, long? LastAnchoredSeq, long? AnchoredSeq,
-    IReadOnlyList<FindingView> Findings);
-
 /// <summary>
 /// The audit integrity check (estr-sync-integrity §6): recompute the chain, compare it with every anchor outside the
 /// database, and, for the daily run, anchor the current head only when everything agreed. Each run is recorded in
@@ -31,6 +25,7 @@ public sealed record IntegrityReport(
 /// </summary>
 public sealed class AuditIntegrity(
     IUnitOfWorkFactory units, TenantDirectory tenants, IAuditStore store, IAccessGuard access, AuditIntegrityOptions options, TimeProvider clock, AuditRunLock runLock)
+    : IAuditIntegrityChecks
 {
     /// <summary>The refusal code when another process (a second worker, or the API and the worker) is running the check of this tenant now.</summary>
     public const string BusyCode = "audit.integrity.busy";

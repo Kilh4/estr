@@ -22,6 +22,7 @@ public static class AuditModule
         services.AddSingleton<AuditQueries>();
         services.AddSingleton<AuditRunLock>();
         services.AddSingleton<AuditIntegrity>();
+        services.AddSingleton<IAuditIntegrityChecks>(sp => sp.GetRequiredService<AuditIntegrity>());
         return services;
     }
 

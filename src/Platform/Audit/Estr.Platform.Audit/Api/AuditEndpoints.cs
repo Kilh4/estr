@@ -1,6 +1,5 @@
 using Estr.Platform.Audit.Application;
 using Estr.Platform.Audit.Contracts;
-using Estr.Platform.Audit.Infrastructure;
 using Estr.Web;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -35,7 +34,7 @@ public static class AuditEndpoints
             .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
 
         // A check reads and records its result; repeating it is safe (each run is its own record), so it takes no Idempotency-Key.
-        routes.MapPost("/v1/audit/integrity/checks", async (HttpContext http, AuditIntegrity integrity, CancellationToken cancellationToken) =>
+        routes.MapPost("/v1/audit/integrity/checks", async (HttpContext http, IAuditIntegrityChecks integrity, CancellationToken cancellationToken) =>
             Results.Ok(await integrity.CheckAsync(http.CommandContext(), cancellationToken)))
             .RequireEstrPermission(AuditPermissions.IntegrityVerify)
             .WithName("AuditRunIntegrityCheck")
@@ -45,7 +44,7 @@ public static class AuditEndpoints
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
 
-        routes.MapGet("/v1/audit/integrity/checks", async (HttpContext http, int? limit, AuditIntegrity integrity, CancellationToken cancellationToken) =>
+        routes.MapGet("/v1/audit/integrity/checks", async (HttpContext http, int? limit, IAuditIntegrityChecks integrity, CancellationToken cancellationToken) =>
             Results.Ok(new AuditIntegrityRunsResponse(await integrity.RunsAsync(http.CommandContext(), limit ?? 20, cancellationToken))))
             .RequireEstrPermission(AuditPermissions.IntegrityVerify)
             .WithName("AuditListIntegrityChecks")
