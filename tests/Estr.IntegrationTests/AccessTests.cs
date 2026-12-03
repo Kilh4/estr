@@ -305,7 +305,7 @@ public sealed class AccessTests(DatabaseFixture fx)
             DatabaseFixture.ConfigureHermetic(b, fx.Pg.AppConnectionString);
             b.ConfigureTestServices(s => s.AddSingleton<TimeProvider>(clock));
         });
-        HttpClient Http() => api.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri($"http://{host}/") });
+        HttpClient Http() => api.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri($"http://{host}/") });
         async Task<HttpClient> SignedIn(string name)
         {
             await fx.EnsureUserAsync(host, name, DatabaseFixture.TestPassword, api.Services);

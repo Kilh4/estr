@@ -65,4 +65,5 @@ step "the ping is in the audit log, done by the device session"
 ping_id="$(sed -n 's/.*"id":"\([^"]*\)".*/\1/p' artifacts/mobile/mobile-ping.json)"
 db "select 'audit: seq ' || seq || ' ' || action || ' ' || entity || ' ' || entity_id || ' by ' || actor from t_mob.audit_log where entity_id = '$ping_id'"
 db "select 'session: kind ' || kind || ', user agent ' || coalesce(user_agent, '-') from t_mob.sessions where revoked_at is null order by created_at desc limit 1"
-"$adb" logcat -d -s Capacitor:* | tail -5 | sed 's/^/  logcat: /'
+# No raw logcat in the output: plugin arguments can hold credentials (Capacitor logging is off: capacitor.config.json loggingBehavior none).
+echo "logcat lines naming the admin password: $("$adb" logcat -d 2>/dev/null | grep -cF -- "$admin_password" || true) (must be 0)"

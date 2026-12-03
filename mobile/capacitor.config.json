@@ -3,7 +3,9 @@
   "appName": "إستر",
   "webDir": "../web/dist/estr/browser",
   "android": {
-    "allowMixedContent": false
+    "allowMixedContent": false,
+    "loggingBehavior": "none",
+    "zoomEnabled": true
   },
   "server": {
     "androidScheme": "https"
@@ -12,5 +14,6 @@
     "CapacitorHttp": {
       "enabled": true
     }
-  }
+  },
+  "loggingBehavior": "none"
 }

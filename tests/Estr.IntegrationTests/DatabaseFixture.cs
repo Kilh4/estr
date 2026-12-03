@@ -50,7 +50,7 @@ public sealed class DatabaseFixture : IAsyncLifetime
 
     public HttpClient Client(string host)
     {
-        var client = Api.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri($"http://{host}/") });
+        var client = Api.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri($"http://{host}/") });
         return client;
     }
 

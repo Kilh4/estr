@@ -26,7 +26,7 @@ public sealed class IdentityTests(DatabaseFixture fx)
         public required MutableTimeProvider Clock { get; init; }
 
         public HttpClient Http(string host = Host) =>
-            Api.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri($"http://{host}/"), HandleCookies = true });
+            Api.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri($"http://{host}/"), HandleCookies = true });
 
         public ValueTask DisposeAsync() => Api.DisposeAsync();
     }
@@ -115,7 +115,7 @@ public sealed class IdentityTests(DatabaseFixture fx)
         Assert.NotEqual(csrf, token);
         Assert.NotEqual(sessionId, csrf);
 
-        using var bare = env.Api.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri($"http://{Host}/"), HandleCookies = false });
+        using var bare = env.Api.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri($"http://{Host}/"), HandleCookies = false });
 
         async Task<HttpStatusCode> MeWith(Action<HttpRequestMessage> credential)
         {

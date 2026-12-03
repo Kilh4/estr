@@ -184,7 +184,7 @@ public sealed class AuditTests(DatabaseFixture fx)
         {
             var t = await NewTenantAsync(fx, "anc");
             await fx.EnsureUserAsync(Host(t), "bossx", DatabaseFixture.TestPassword, api.Services);
-            var client = new EstrApiClient(api.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri($"http://{Host(t)}/") }));
+            var client = new EstrApiClient(api.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri($"http://{Host(t)}/") }));
             await client.SignInAsync("bossx", DatabaseFixture.TestPassword, Ct);
             for (var i = 0; i < 4; i++)
             {
