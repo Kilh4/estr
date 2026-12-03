@@ -1,3 +1,4 @@
+using Estr.Api;
 using Estr.Persistence;
 using Estr.Platform.Diagnostics;
 using Estr.Platform.Diagnostics.Api;
@@ -52,13 +53,19 @@ app.UseEstrTenancy();
 app.UseEstrSessions();
 app.UseEstrAccess();
 
-app.MapGet("/health/live", () => Results.Ok(new { status = "live" })).AllowAnonymousEstr();
+app.MapGet("/health/live", () => Results.Ok(new HealthStatusResponse("live")))
+    .AllowAnonymousEstr()
+    .WithName("HealthLive")
+    .Produces<HealthStatusResponse>(StatusCodes.Status200OK);
 app.MapGet("/health/ready", async (NpgsqlDataSource db, CancellationToken cancellationToken) =>
 {
     await using var cmd = db.CreateCommand("SELECT 1");
     await cmd.ExecuteScalarAsync(cancellationToken);
-    return Results.Ok(new { status = "ready" });
-}).AllowAnonymousEstr();
+    return Results.Ok(new HealthStatusResponse("ready"));
+})
+    .AllowAnonymousEstr()
+    .WithName("HealthReady")
+    .Produces<HealthStatusResponse>(StatusCodes.Status200OK);
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi("/openapi/{documentName}.json").AllowAnonymousEstr();
@@ -76,3 +83,8 @@ await app.RunAsync();
 
 /// <summary>Entry point, visible to the in-process test host.</summary>
 public partial class Program;
+
+namespace Estr.Api
+{
+    public sealed record HealthStatusResponse(string Status);
+}

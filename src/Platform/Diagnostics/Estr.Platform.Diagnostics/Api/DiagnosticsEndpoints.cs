@@ -28,7 +28,14 @@ public static class DiagnosticsEndpoints
             }
 
             return Results.Content(outcome.Response.Body, "application/json", Encoding.UTF8, outcome.Response.StatusCode);
-        });
+        })
+            .WithName("DiagnosticsCreatePing")
+            .Produces<PingView>(StatusCodes.Status201Created)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
 
         group.MapGet("/pings/{id:guid}", async (HttpContext http, Guid id, GetPingHandler handler, CancellationToken cancellationToken) =>
         {
@@ -36,7 +43,11 @@ public static class DiagnosticsEndpoints
             return view is null
                 ? EstrProblems.NotFound("diagnostics.ping.not_found", "لا توجد إشارة بهذا المعرّف في منشأتك. تأكد من المعرّف.")
                 : Results.Ok(view);
-        });
+        })
+            .WithName("DiagnosticsGetPing")
+            .Produces<PingView>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
 
         return routes;
     }

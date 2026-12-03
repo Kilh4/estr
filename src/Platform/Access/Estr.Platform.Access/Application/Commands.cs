@@ -2,6 +2,7 @@ using Estr.Contracts.Abstractions;
 using System.Text.Json;
 using Estr.Application;
 using Estr.Kernel;
+using Estr.Platform.Access.Api;
 using Estr.Platform.Access.Contracts;
 using Estr.Platform.Access.Domain;
 using Estr.Platform.Identity.Contracts;
@@ -127,7 +128,7 @@ public sealed class AccessCommands(IUnitOfWorkFactory units, IAccessStore store,
             await store.RevokeAsync(unit, assignment.Id, now, context.Actor, cancellationToken);
             var seq = await unit.AuditAsync(new AuditEntry(operation, "role_assignment", assignment.Id.ToString(), new { user = assignment.UserId, role = role.Code, unit = place.Id }), cancellationToken);
             await unit.EnqueueAsync(new RoleRevokedV1(assignment.Id, assignment.UserId, role.Code, place.Id), $"{operation}:{idempotencyKey}", cancellationToken);
-            return new StoredResponse(200, JsonSerializer.Serialize(new { id = assignment.Id, revokedAt = now, revokedBy = context.Actor, auditSeq = seq }, Json));
+            return new StoredResponse(200, JsonSerializer.Serialize(new AccessRevokeRoleResponse(assignment.Id, now, context.Actor, seq), Json));
         }, cancellationToken);
     }
 
@@ -184,7 +185,8 @@ public sealed class AccessCommands(IUnitOfWorkFactory units, IAccessStore store,
             await store.InsertRoleAsync(unit, role, now, context.Actor, cancellationToken);
             var seq = await unit.AuditAsync(new AuditEntry(operation, "role", code, role), cancellationToken);
             await unit.EnqueueAsync(new RoleCreatedV1(code, wanted), $"{operation}:{idempotencyKey}", cancellationToken);
-            return new StoredResponse(201, JsonSerializer.Serialize(new { role.Code, role.Name, role.Description, role.IsSystem, role.Permissions, auditSeq = seq }, Json));
+            return new StoredResponse(201, JsonSerializer.Serialize(new AccessCreateRoleResponse(
+                role.Code, role.Name, role.Description, role.IsSystem, role.Permissions, seq), Json));
         }, cancellationToken);
     }
 
