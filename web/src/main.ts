@@ -1,6 +1,6 @@
-import { Component, HostListener, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { ApiError, WorkflowClient, sessionKey } from './api-client';
+import { ApiError, WorkflowClient } from './api-client';
 import type { Detail, Summary, User } from './api-client';
 import type { ScreenDefinition, Values } from './screen-engine/field-rules';
 import { ScreenRenderer } from './screen-engine/screen-renderer';
@@ -26,11 +26,6 @@ class App implements OnInit {
       this.user.set(user);
       if (user) await this.refresh();
     }, true);
-  }
-
-  @HostListener('window:storage', ['$event'])
-  onStorage(event: StorageEvent) {
-    if (event.key === sessionKey || event.key === null) location.reload();
   }
 
   protected login(event: Event, username: HTMLInputElement, password: HTMLInputElement) {

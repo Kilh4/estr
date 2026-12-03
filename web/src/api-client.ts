@@ -1,6 +1,10 @@
 import type { ScreenDefinition, Values } from './screen-engine/field-rules';
 
-export const sessionKey = 'estr.web.session';
+// The session itself is the HttpOnly cookie the API sets; script never sees it. The CSRF token the API returns at sign-in
+// is kept for this tab only (sessionStorage, never localStorage), so it survives a reload but not another tab or a closed
+// browser: a new tab that finds a live cookie but no token asks the user to sign in again (P0-4, owner rule: no token in
+// localStorage).
+export const csrfKey = 'estr.web.csrf';
 interface BrowserSession { id: string; csrf: string }
 export interface User { displayName: string; sessionId: string }
 export interface Summary {
@@ -28,7 +32,7 @@ export class WorkflowClient {
   private pending: { fingerprint: string; key: string } | null = null;
 
   async restore(): Promise<User | null> {
-    const saved = localStorage.getItem(sessionKey);
+    const saved = sessionStorage.getItem(csrfKey);
     if (!saved) return null;
     const candidate: unknown = JSON.parse(saved);
     if (!candidate || typeof candidate !== 'object' || !('id' in candidate) || typeof candidate.id !== 'string' ||
@@ -45,7 +49,7 @@ export class WorkflowClient {
     const response = await this.request<{sessionId: string; csrfToken: string; user: {displayName: string}}>(
       '/v1/identity/sessions', 'POST', { username, password, client: 'browser' });
     this.session = { id: response.sessionId, csrf: response.csrfToken };
-    localStorage.setItem(sessionKey, JSON.stringify(this.session));
+    sessionStorage.setItem(csrfKey, JSON.stringify(this.session));
     return { displayName: response.user.displayName, sessionId: response.sessionId };
   }
 
@@ -57,7 +61,7 @@ export class WorkflowClient {
   forget() {
     this.pending = null;
     this.session = null;
-    localStorage.removeItem(sessionKey);
+    sessionStorage.removeItem(csrfKey);
   }
 
   /** The whole inbox: every keyset page, followed through nextCursor until the server returns none. */
