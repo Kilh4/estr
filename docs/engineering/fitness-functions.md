@@ -28,6 +28,7 @@
 | FF-22 | كل عملية في عقد OpenAPI لها معرّف ومخطط JSON لكل استجابة نجاح تحمل جسمًا، وكل عملية تتطلب تسجيل الدخول تعلن 401 | ذرية، بناء | صفر | 0 | `tests/Estr.ArchitectureTests/OpenApiContractTests.cs` |
 | FF-23 | اتجاه الطبقات داخل كل وحدة من الـIL مباشرة (Cecil)، ومنه الأنواع التي يولّدها المترجم (async وlambda): Domain لا يعرف غيره، وApplication لا يعرف Infrastructure ولا Api، وInfrastructure لا يعرف Api، وApi لا يعرف Infrastructure. سدّ ثغرة FF-03 (NetArchTest لم يرَ مرجعًا داخل lambda غير متزامنة) | ذرية، بناء | صفر | 0 | `tests/Estr.ArchitectureTests/LayerDirection.cs`، `LayerDirectionTests.cs` |
 | FF-24 | مخاطر SQL والنص في `database/**/*.sql` وفي سلاسل SQL داخل C# (عبر Roslyn): `NOT IN (SELECT…)`، و`BETWEEN` على عمود زمني، و`COUNT(عمود)`، و`UNION` بلا `ALL`، و`LIMIT` بلا ترتيب ينتهي بمفتاح فريد، و`\d` في .NET (يطابق الأرقام العربية الهندية وغيرها). الاستثناء المقصود بعلامة `estr-allow:<القاعدة> <سبب>` | ذرية، بناء | صفر | 0 | `tests/Estr.ArchitectureTests/SqlAndTextHazards.cs`، `SqlAndTextHazardsTests.cs` |
+| FF-26 | (T14) ملفات تعليمات الوكلاء والتسليم واللوحة لا تتجاوز 20 KB (`AGENTS.md` و`CLAUDE.md` و`GEMINI.md` و`HANDOFF.md` و`BOARD.md` و`model-routing.md` و`engineering-rules.md` و`spec-template.md` وكل `SKILL.md`)، ولا وثيقتان في `docs/` بالعنوان الأول نفسه | ذرية، بناء | صفر | 0 | `tests/Estr.ArchitectureTests/InstructionFilesTests.cs` |
 
 تعديل حد في هذا الجدول يحتاج ADR.
 
