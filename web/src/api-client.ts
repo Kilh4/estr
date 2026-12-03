@@ -1,6 +1,7 @@
 import createClient from 'openapi-fetch';
 import type { components, paths } from './api/schema';
 import type { ScreenDefinition, Values } from './screen-engine/field-rules';
+import { apiBase, isNative } from './platform';
 
 // The session itself is the HttpOnly cookie the API sets; script never sees it. The CSRF token the API returns at sign-in
 // is kept for this tab only (sessionStorage, never localStorage), so it survives a reload but not another tab or a closed
@@ -59,15 +60,19 @@ export function onSessionEvent(handler: (event: SessionEvent) => void): () => vo
 
 export class WorkflowClient {
   private readonly api = createClient<paths>({
-    credentials: 'same-origin',
+    baseUrl: apiBase,
+    credentials: isNative ? 'omit' : 'same-origin',
     cache: 'no-store',
     headers: { Accept: 'application/json' }
   });
   private session: BrowserSession | null = null;
+  /** Native app only: the bearer token of the device session, in memory and nowhere else (see platform.ts). */
+  private deviceToken: string | null = null;
   private pending: { fingerprint: string; key: string } | null = null;
   private lastPing: { message: string; key: string } | null = null;
 
   async restore(): Promise<User | null> {
+    if (isNative) return null;   // the device token lives in memory only: a fresh app start always signs in
     const saved = sessionStorage.getItem(csrfKey);
     if (!saved) return null;
     const candidate: unknown = JSON.parse(saved);
@@ -84,11 +89,16 @@ export class WorkflowClient {
   async login(username: string, password: string): Promise<User> {
     const { data, error, response } = await this.api.POST('/v1/identity/sessions', {
       headers: this.csrfHeaders(),
-      body: { username, password, client: 'browser' }
+      body: { username, password, client: isNative ? 'device' : 'browser' }
     });
     if (!data) throw apiError(response.status, error);
     this.session = { id: data.sessionId, csrf: data.csrfToken };
-    sessionStorage.setItem(csrfKey, JSON.stringify(this.session));
+    if (isNative) {
+      if (!data.deviceToken) throw new Error('لم يُرجع الخادم رمز الجهاز. حدّث تطبيق إستر.');
+      this.deviceToken = data.deviceToken;
+    } else {
+      sessionStorage.setItem(csrfKey, JSON.stringify(this.session));
+    }
     announce('signed-in');
     return { displayName: data.user.displayName, sessionId: data.sessionId };
   }
@@ -118,7 +128,8 @@ export class WorkflowClient {
     this.pending = null;
     this.lastPing = null;
     this.session = null;
-    sessionStorage.removeItem(csrfKey);
+    this.deviceToken = null;
+    if (!isNative) sessionStorage.removeItem(csrfKey);
   }
 
   /** The whole inbox: every keyset page, followed through nextCursor until the server returns none. */
@@ -137,7 +148,7 @@ export class WorkflowClient {
   screen() { return this.request<ScreenDefinition>('/v1/screens/workflow.decision'); }
 
   async pingScreen(): Promise<ScreenDefinition> {
-    const { data, error, response } = await this.api.GET('/v1/screens/diagnostics.ping');
+    const { data, error, response } = await this.api.GET('/v1/screens/diagnostics.ping', { headers: isNative ? this.csrfHeaders() : {} });
     if (!response.ok) throw apiError(response.status, error);
     // The endpoint serves the shared, schema-validated screen JSON as a JsonElement.
     const screen = data as ScreenDefinition | null | undefined;
@@ -171,16 +182,18 @@ export class WorkflowClient {
     return result;
   }
 
+  /** Browser: the CSRF token for unsafe methods (the cookie carries the session). Native: the device's bearer token. */
   private csrfHeaders(): Record<string, string> {
+    if (isNative) return this.deviceToken ? { Authorization: 'Bearer ' + this.deviceToken } : {};
     return this.session ? { 'X-CSRF-Token': this.session.csrf } : {};
   }
 
   private async request<T>(path: string, method = 'GET', body?: unknown, key?: string): Promise<T> {
-    const headers: Record<string, string> = { Accept: 'application/json', ...(method === 'GET' ? {} : this.csrfHeaders()) };
+    const headers: Record<string, string> = { Accept: 'application/json', ...(method === 'GET' && !isNative ? {} : this.csrfHeaders()) };
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     if (key) headers['Idempotency-Key'] = key;
-    const response = await fetch(path, {
-      method, headers, credentials: 'same-origin', cache: 'no-store',
+    const response = await fetch(apiBase + path, {
+      method, headers, credentials: isNative ? 'omit' : 'same-origin', cache: 'no-store',
       body: body === undefined ? undefined : JSON.stringify(body)
     });
     if (!response.ok) {
