@@ -24,7 +24,7 @@ allowed() { # command -> 0 if allowlisted
   esac
   return 1
 }
-is_heavy() { case "$1" in *docker*|*IntegrationTests*|*smoke*|*Testcontainers*|"dotnet build"*|"dotnet test"*) return 0 ;; esac; return 1; }
+is_heavy() { case "$1" in *docker*|*IntegrationTests*|*smoke*|*Testcontainers*|*test:browser*|*playwright*|"dotnet build"*|"dotnet test"*) return 0 ;; esac; return 1; }
 protected_touched() {
   { git -C "$WT" diff --name-only "origin/$BASE"...HEAD; git -C "$WT" status --porcelain | cut -c4-; } | grep -E "$PROTECTED_RE"
 }
