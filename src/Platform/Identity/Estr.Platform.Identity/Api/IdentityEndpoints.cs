@@ -32,15 +32,13 @@ public static class IdentityEndpoints
                         });
                     }
 
-                    return Results.Ok(new
-                    {
-                        user = new { id = s.UserId, username = s.Username, displayName = s.DisplayName },
-                        sessionId = s.SessionId,
-                        csrfToken = s.CsrfToken,
-                        deviceToken = s.Kind == "device" ? s.Token : null,
-                        idleMinutes = s.IdleMinutes,
-                        absoluteExpiresAt = s.AbsoluteExpiresAt,
-                    });
+                    return Results.Ok(new IdentitySignInResponse(
+                        new IdentityUserResponse(s.UserId, s.Username, s.DisplayName),
+                        s.SessionId,
+                        s.CsrfToken,
+                        s.Kind == "device" ? s.Token : null,
+                        s.IdleMinutes,
+                        s.AbsoluteExpiresAt));
                 case LoginOutcome.Locked locked:
                     return EstrProblems.Problem(StatusCodes.Status423Locked, "identity.locked",
                         $"الحساب مقفل مؤقتًا بسبب محاولات دخول فاشلة. حاول بعد {locked.Minutes} دقيقة أو اطلب من مدير النظام فتحه.",
@@ -48,7 +46,14 @@ public static class IdentityEndpoints
                 default:
                     return EstrProblems.Problem(StatusCodes.Status401Unauthorized, "identity.invalid_credentials", "اسم المستخدم أو كلمة المرور غير صحيحة.");
             }
-        }).AllowAnonymousEstr();
+        })
+            .AllowAnonymousEstr()
+            .WithName("IdentitySignIn")
+            .Produces<IdentitySignInResponse>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status423Locked);
 
         group.MapDelete("/sessions/current", async (HttpContext http, SessionsHandler handler, CancellationToken cancellationToken) =>
         {
@@ -56,19 +61,35 @@ public static class IdentityEndpoints
             await handler.LogoutAsync(http.CommandContext(), user.UserId, user.SessionId, cancellationToken);
             http.Response.Cookies.Delete(SessionMiddleware.CookieName, new CookieOptions { Path = "/" });
             return Results.NoContent();
-        }).RequireEstrUser();
+        })
+            .RequireEstrUser()
+            .WithName("IdentitySignOut")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound);
 
         group.MapGet("/me", (HttpContext http) =>
         {
             var user = EstrUserAccessor.Get(http)!;
-            return Results.Ok(new { id = user.UserId, username = user.Username, displayName = user.DisplayName, sessionId = user.SessionId });
-        }).RequireEstrUser();
+            return Results.Ok(new IdentityMeResponse(user.UserId, user.Username, user.DisplayName, user.SessionId));
+        })
+            .RequireEstrUser()
+            .WithName("IdentityGetMe")
+            .Produces<IdentityMeResponse>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
 
         group.MapGet("/sessions", async (HttpContext http, SessionsHandler handler, CancellationToken cancellationToken) =>
         {
             var user = EstrUserAccessor.Get(http)!;
-            return Results.Ok(new { sessions = await handler.ListAsync(http.CommandContext(), user.UserId, user.SessionId, cancellationToken) });
-        }).RequireEstrUser();
+            return Results.Ok(new IdentitySessionsResponse(await handler.ListAsync(http.CommandContext(), user.UserId, user.SessionId, cancellationToken)));
+        })
+            .RequireEstrUser()
+            .WithName("IdentityListSessions")
+            .Produces<IdentitySessionsResponse>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
 
         group.MapDelete("/sessions/{id:guid}", async (HttpContext http, Guid id, SessionsHandler handler, CancellationToken cancellationToken) =>
         {
@@ -82,20 +103,40 @@ public static class IdentityEndpoints
             {
                 return EstrProblems.NotFound("identity.session_not_found", ex.Message);
             }
-        }).RequireEstrUser();
+        })
+            .RequireEstrUser()
+            .WithName("IdentityRevokeSession")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
 
         group.MapPost("/sessions:sign-out-others", async (HttpContext http, SessionsHandler handler, CancellationToken cancellationToken) =>
         {
             var user = EstrUserAccessor.Get(http)!;
-            return Results.Ok(new { signedOut = await handler.SignOutOthersAsync(http.CommandContext(), user.UserId, user.SessionId, cancellationToken) });
-        }).RequireEstrUser();
+            return Results.Ok(new IdentitySignOutOthersResponse(await handler.SignOutOthersAsync(http.CommandContext(), user.UserId, user.SessionId, cancellationToken)));
+        })
+            .RequireEstrUser()
+            .WithName("IdentitySignOutOthers")
+            .Produces<IdentitySignOutOthersResponse>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound);
 
         group.MapPost("/password", async (HttpContext http, ChangePassword body, ChangePasswordHandler handler, CancellationToken cancellationToken) =>
         {
             var user = EstrUserAccessor.Get(http)!;
             await handler.HandleAsync(http.CommandContext(), user.UserId, user.SessionId, body, cancellationToken);
             return Results.NoContent();
-        }).RequireEstrUser();
+        })
+            .RequireEstrUser()
+            .WithName("IdentityChangePassword")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
 
         return routes;
     }
