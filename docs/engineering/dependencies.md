@@ -18,6 +18,7 @@
 | --- | --- | --- | --- | --- |
 | `@capacitor/core`، `@capacitor/android` | 8.6.2 | تشغيل | يغلّف بناء `web/` نفسه في تطبيق أندرويد (ADR-ui-stack-review، قرار المالك 2026-11-25 بالنسخة 8.6.2؛ 8.6.3 و9.0.0 صدرتا بعده ولم تُعتمدا) | MIT |
 | `@capacitor/cli` | 8.6.2 | تطوير | `cap add` و`cap sync` | MIT |
+| `@aparajita/capacitor-secure-storage` | 8.0.1 (integrity `sha512-NSYIQtH6…ULsVg==`) | تشغيل | يحفظ **رمز جلسة الجهاز وحده** في Android Keystore (AES/GCM) بين تشغيلات التطبيق (TD-020). موافقة المالك 2026-12-03 بشروط. فُحص قبل التثبيت: المستودع `github.com/aparajita/capacitor-secure-storage`، الرخصة MIT، **لا سكربتات install/preinstall/postinstall** فيه ولا في تبعياته (`@capacitor/app` 8.1.2، `@capacitor/keyboard` 8.0.6، `@capacitor/ios` و`core` و`android` 8.6.2، كلها MIT من مستودعات ionic-team)، ولا كود شبكة أو تشغيل عمليات في جزئه الأندرويدي؛ ثُبّت بـ`--ignore-scripts`. **خطر:** يصونه شخص واحد (`ckgaparajita`)؛ إن توقف أو تغيّر صاحبه نثبّت الإصدار ونراجع أي ترقية سطرًا بسطر، والبديل كتابة إضافة Keystore صغيرة بأنفسنا. | MIT |
 | Gradle (عبر الـwrapper) | 8.14.3 | أداة بناء | يحدده مشروع أندرويد الذي ولّده Capacitor 8.6.2، ويُنزَّل من services.gradle.org | Apache-2.0 |
 | Android Gradle Plugin | 8.13.0 | أداة بناء | يحدده `@capacitor/android` 8.6.2 | Apache-2.0 |
 | Temurin JDK | 21.0.13 | أداة | يشترطه AGP 8.13؛ مثبّت 2026-11-25 بموافقة المالك، و`JAVA_HOME` عليه | GPLv2+CE |

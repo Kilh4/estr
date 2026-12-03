@@ -49,7 +49,7 @@ class App implements OnInit, OnDestroy {
     try {
       const state = await this.client.verify();
       if (state === 'live') return;
-      this.client.forget();
+      void this.client.forget();
       this.clear();
       this.error.set(state === 'ended'
         ? sessionEnded
@@ -165,7 +165,7 @@ class App implements OnInit, OnDestroy {
       if (user && this.user() !== user) return;
       if (error instanceof ApiError && error.status === 401) {
         const signedIn = this.user() !== null;
-        this.client.forget();
+        void this.client.forget();
         this.clear();
         if (initializing) return;
         if (signedIn) {

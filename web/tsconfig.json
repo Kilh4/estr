@@ -12,7 +12,9 @@
     ],
     "types": [],
     "isolatedModules": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true
   },
   "angularCompilerOptions": {
     "strictTemplates": true,

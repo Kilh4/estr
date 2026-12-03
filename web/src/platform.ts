@@ -2,9 +2,8 @@
 // token). Inside the Android app (Capacitor) there is no same origin and no cookie: the app signs in as a "device", gets a bearer
 // token, and calls the API through Capacitor's native HTTP (CapacitorHttp, part of @capacitor/core), which is not subject to CORS.
 //
-// The device token is kept in memory only for now: it is never written to localStorage, sessionStorage or a file, so closing the
-// app signs the user out. Keeping it across restarts needs the Android Keystore (a secure-storage plugin, TD-020), which waits for
-// the owner's approval of that package.
+// The device token is kept in memory while the app runs and in the Android Keystore between launches (device-token.ts); never in
+// localStorage, sessionStorage or a file.
 interface CapacitorGlobal { isNativePlatform?: () => boolean }
 
 export const isNative: boolean =
