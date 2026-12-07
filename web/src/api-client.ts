@@ -70,6 +70,20 @@ export interface ClientOptions {
   baseUrl?: string;
 }
 
+/** This tab's {session id, CSRF token}, or null; a malformed record is removed (P0-14 #10). */
+function readTabSession(): BrowserSession | null {
+  const saved = sessionStorage.getItem(csrfKey);
+  if (!saved) return null;
+  try {
+    const value: unknown = JSON.parse(saved);
+    if (value && typeof value === 'object' && 'id' in value && typeof value.id === 'string' && 'csrf' in value && typeof value.csrf === 'string') {
+      return { id: value.id, csrf: value.csrf };
+    }
+  } catch { /* fall through */ }
+  sessionStorage.removeItem(csrfKey);
+  return null;
+}
+
 export class WorkflowClient {
   private readonly native: boolean;
   private readonly base: string;
@@ -98,17 +112,44 @@ export class WorkflowClient {
 
   async restore(): Promise<User | null> {
     if (this.native) return this.restoreDevice();
-    const saved = sessionStorage.getItem(csrfKey);
-    if (!saved) return null;
-    const candidate: unknown = JSON.parse(saved);
-    if (!candidate || typeof candidate !== 'object' || !('id' in candidate) || typeof candidate.id !== 'string' ||
-        !('csrf' in candidate) || typeof candidate.csrf !== 'string') {
-      return null;
+    const candidate = readTabSession();
+    let me: User;
+    try {
+      me = await this.request<User>('/v1/identity/me');
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {   // no live cookie: sign in
+        sessionStorage.removeItem(csrfKey);
+        return null;
+      }
+      throw error;
     }
-    const me = await this.request<User>('/v1/identity/me');
-    if (candidate.id !== me.sessionId) throw new Error('تغيّرت جلسة الدخول. افتح تبويب الجلسة الحالية أو أنهِ الجلسة منه.');
-    this.session = { id: candidate.id, csrf: candidate.csrf };
+    if (candidate && candidate.id === me.sessionId) {
+      this.session = candidate;
+      return me;
+    }
+    // SEC-1: the browser has a live session (the shared cookie) but this tab has no token for it, or a token of an older session:
+    // opened on its own, or another tab signed in since. Ask the server for this session's token instead of sending the user to sign-in.
+    await this.renewCsrf();
     return me;
+  }
+
+  /** A new CSRF token for the cookie's session (POST /v1/identity/sessions/current/csrf, which needs no token). */
+  private async renewCsrf(): Promise<void> {
+    const { data, error, response } = await this.api.POST('/v1/identity/sessions/current/csrf', {});
+    if (!data) throw apiError(response.status, error);
+    this.session = { id: data.sessionId, csrf: data.csrfToken };
+    sessionStorage.setItem(csrfKey, JSON.stringify(this.session));
+  }
+
+  /** Browser: a write refused with 403 identity.csrf (another tab renewed the token) renews it once and sends the same request again. */
+  private async withCsrfRetry<T>(attempt: () => Promise<T>): Promise<T> {
+    try {
+      return await attempt();
+    } catch (error) {
+      if (this.native || !(error instanceof ApiError) || error.status !== 403 || error.code !== 'identity.csrf') throw error;
+      await this.renewCsrf();
+      return attempt();
+    }
   }
 
   async login(username: string, password: string): Promise<User> {
@@ -210,12 +251,15 @@ export class WorkflowClient {
     if (this.lastPing?.message !== message) {
       this.lastPing = { message, key: crypto.randomUUID() };
     }
-    const { data, error, response } = await this.api.POST('/v1/diagnostics/pings', {
-      headers: { ...this.csrfHeaders(), 'Idempotency-Key': this.lastPing.key },
-      body: { message }
+    const key = this.lastPing.key;
+    return this.withCsrfRetry(async () => {
+      const { data, error, response } = await this.api.POST('/v1/diagnostics/pings', {
+        headers: { ...this.csrfHeaders(), 'Idempotency-Key': key },
+        body: { message }
+      });
+      if (!data) throw apiError(response.status, error);
+      return { ping: data, replayed: response.headers.get('Idempotent-Replayed') === 'true' };
     });
-    if (!data) throw apiError(response.status, error);
-    return { ping: data, replayed: response.headers.get('Idempotent-Replayed') === 'true' };
   }
 
   async decide(id: string, step: number, values: Values): Promise<Detail> {
@@ -236,7 +280,11 @@ export class WorkflowClient {
     return this.session ? { 'X-CSRF-Token': this.session.csrf } : {};
   }
 
-  private async request<T>(path: string, method = 'GET', body?: unknown, key?: string): Promise<T> {
+  private request<T>(path: string, method = 'GET', body?: unknown, key?: string): Promise<T> {
+    return method === 'GET' ? this.send1<T>(path, method, body, key) : this.withCsrfRetry(() => this.send1<T>(path, method, body, key));
+  }
+
+  private async send1<T>(path: string, method: string, body?: unknown, key?: string): Promise<T> {
     const headers: Record<string, string> = { Accept: 'application/json', ...(method === 'GET' && !this.native ? {} : this.csrfHeaders()) };
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     if (key) headers['Idempotency-Key'] = key;

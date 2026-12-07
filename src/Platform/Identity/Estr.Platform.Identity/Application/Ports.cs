@@ -59,6 +59,9 @@ public interface IIdentityStore
     Task<int> RevokeOtherSessionsAsync(IUnitOfWork unit, Guid userId, Guid keepSessionId, string reason, DateTime at, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<SessionRecord>> ActiveSessionsAsync(IUnitOfWork unit, Guid userId, CancellationToken cancellationToken);
+
+    /// <summary>Replaces the CSRF hash of a live browser session of the user; false when it is not theirs, not a browser session, or ended.</summary>
+    Task<bool> ReplaceCsrfAsync(IUnitOfWork unit, Guid userId, Guid sessionId, string csrfHash, CancellationToken cancellationToken);
 }
 
 /// <summary>A command context whose actor becomes known during the command (sign-in learns who the user is).</summary>

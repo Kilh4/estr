@@ -112,6 +112,22 @@ public static class IdentityEndpoints
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
 
+        // SEC-1: a tab opened on its own has the shared cookie but no CSRF token (tokens live in each tab's sessionStorage). It asks for a
+        // new one here. No Idempotency-Key, like sign-in: repeating it only issues another token.
+        group.MapPost("/sessions/current/csrf", async (HttpContext http, SessionsHandler handler, CancellationToken cancellationToken) =>
+        {
+            var user = EstrUserAccessor.Get(http)!;
+            var token = await handler.RenewCsrfAsync(http.CommandContext(), user.UserId, user.SessionId, cancellationToken);
+            return Results.Ok(new IdentityCsrfResponse(user.SessionId, token));
+        })
+            .RequireEstrUser()
+            .WithMetadata(new CsrfRenewalEndpoint())
+            .WithName("IdentityRenewCsrf")
+            .Produces<IdentityCsrfResponse>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
+
         group.MapPost("/sessions:sign-out-others", async (HttpContext http, SessionsHandler handler, CancellationToken cancellationToken) =>
         {
             var user = EstrUserAccessor.Get(http)!;

@@ -163,6 +163,18 @@ public sealed class NpgsqlIdentityStore : IIdentityStore
         return await r.ReadAsync(cancellationToken) ? ReadSession(r) : null;
     }
 
+    public async Task<bool> ReplaceCsrfAsync(IUnitOfWork unit, Guid userId, Guid sessionId, string csrfHash, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command(
+            "UPDATE sessions SET csrf_hash = @h WHERE tenant_id = @t AND id = @id AND user_id = @u AND kind = 'browser' AND revoked_at IS NULL");
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("id", sessionId);
+        cmd.Parameters.AddWithValue("u", userId);
+        cmd.Parameters.AddWithValue("h", csrfHash);
+        return await cmd.ExecuteNonQueryAsync(cancellationToken) == 1;
+    }
+
     public async Task TouchSessionAsync(IUnitOfWork unit, Guid sessionId, DateTime at, CancellationToken cancellationToken)
     {
         var s = Scope(unit);

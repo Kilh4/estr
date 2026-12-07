@@ -12,3 +12,5 @@ public sealed record IdentityMeResponse(Guid Id, string Username, string Display
 public sealed record IdentitySessionsResponse(IReadOnlyList<SessionView> Sessions);
 
 public sealed record IdentitySignOutOthersResponse(int SignedOut);
+
+public sealed record IdentityCsrfResponse(Guid SessionId, string CsrfToken);

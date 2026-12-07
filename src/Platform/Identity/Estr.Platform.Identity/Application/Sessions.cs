@@ -97,6 +97,25 @@ public sealed class SessionsHandler(IUnitOfWorkFactory units, IIdentityStore sto
         await unit.CommitAsync(cancellationToken);
         return count;
     }
+
+    /// <summary>
+    /// A new CSRF token for the caller's own browser session (SEC-1). A browser tab keeps its token in sessionStorage, so a tab opened
+    /// on its own has the shared cookie but no token; it asks for one here instead of being stuck at sign-in. The old token stops
+    /// working (other tabs renew the same way on their next 403 identity.csrf). Device sessions have no CSRF token: refused.
+    /// </summary>
+    public async Task<string> RenewCsrfAsync(ICommandContext context, Guid userId, Guid sessionId, CancellationToken cancellationToken)
+    {
+        await using var unit = await units.BeginAsync(context, cancellationToken);
+        var token = Tokens.New();
+        if (!await store.ReplaceCsrfAsync(unit, userId, sessionId, Tokens.HashOf(token), cancellationToken))
+        {
+            throw new DomainException("identity.csrf_not_browser", "هذه الجلسة ليست جلسة متصفح، فلا رمز تحقق لها.");
+        }
+
+        await unit.AuditAsync(new AuditEntry("identity.session.csrf_renewed", "session", sessionId.ToString(), new { }), cancellationToken);
+        await unit.CommitAsync(cancellationToken);
+        return token;
+    }
 }
 
 /// <summary>Another user's session, or none: answered 404 so its existence is not revealed.</summary>

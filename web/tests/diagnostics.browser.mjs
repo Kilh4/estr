@@ -129,3 +129,27 @@ test('sign-out clears the second tab without a click in that tab', async ({ page
   await expect(secondTab.getByRole('alert')).toHaveText(sessionEnded);
   await expect(secondTab.getByRole('button', { name: 'خروج' })).toHaveCount(0);
 });
+
+test('a tab opened on its own (no opener) shares the session and can send a ping (SEC-1)', async ({ page, context }) => {
+  expect((await signIn(page)).status()).toBe(200);
+  await page.getByRole('button', { name: 'خروج' }).waitFor();
+  // A new page in the same browser context shares the cookie but not sessionStorage: it has no CSRF token of its own.
+  const own = await context.newPage();
+  const renewal = apiResponse(own, '/v1/identity/sessions/current/csrf', 'POST');
+  await own.goto('/');
+  expect((await renewal).status()).toBe(200);
+  await own.getByRole('button', { name: 'خروج' }).waitFor();
+  await expect(own.getByRole('heading', { name: signInHeading })).toHaveCount(0);
+  await own.getByRole('button', { name: 'فحص الاتصال', exact: true }).click();
+  await own.getByRole('textbox', { name: /الرسالة/ }).fill(`Own tab ${randomUUID()}`);
+  expect((await submitPing(own)).status()).toBe(201);
+  // The first tab's token was replaced; its next write renews and still succeeds.
+  await page.bringToFront();
+  await page.getByRole('button', { name: 'فحص الاتصال', exact: true }).click();
+  await page.getByRole('textbox', { name: /الرسالة/ }).fill(`First tab ${randomUUID()}`);
+  const response = apiResponse(page, '/v1/diagnostics/pings', 'POST');
+  await page.getByRole('button', { name: 'إرسال الإشارة' }).click();
+  // 403 identity.csrf, renewal, then the same request again: the last answer is 201.
+  await expect.poll(async () => (await response).status()).toBeGreaterThan(0);
+  await expect(page.getByRole('region', { name: 'نتيجة فحص الاتصال' })).toBeVisible();
+});

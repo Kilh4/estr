@@ -7,7 +7,7 @@ GRANT SELECT, INSERT, UPDATE ON audit_chain_head TO {{app_role}};
 GRANT SELECT ON security_policy TO {{app_role}};
 GRANT SELECT, INSERT ON users, password_history, sessions TO {{app_role}};
 GRANT UPDATE (password_hash, password_changed_at, status, display_name) ON users TO {{app_role}};
-GRANT UPDATE (last_seen_at, revoked_at, revoked_reason) ON sessions TO {{app_role}};
+GRANT UPDATE (last_seen_at, revoked_at, revoked_reason, csrf_hash) ON sessions TO {{app_role}};  -- csrf_hash: SEC-1 renewal
 GRANT SELECT, INSERT, UPDATE ON login_throttle TO {{app_role}};
 GRANT SELECT, INSERT ON legal_entities TO {{app_role}};
 GRANT SELECT ON org_functions TO {{app_role}};

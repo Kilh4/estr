@@ -140,6 +140,58 @@ public sealed class IdentityTests(DatabaseFixture fx)
         Assert.Equal(HttpStatusCode.OK, await MeWith(r => r.Headers.Add("Cookie", "estr_session=" + token)));
     }
 
+    /// <summary>
+    /// SEC-1: a tab opened on its own shares the cookie but has no CSRF token. It renews the token with the cookie alone; the old token
+    /// stops working and the new one works. Device sessions, anonymous callers and ended sessions get nothing.
+    /// </summary>
+    [Fact]
+    public async Task A_cookie_session_renews_its_csrf_token_and_only_the_new_token_works()
+    {
+        await using var env = Start();
+        var user = await NewUserAsync(env);
+        using var http = env.Http();
+        var login = await (await LoginAsync(http, user, DatabaseFixture.TestPassword)).Content.ReadFromJsonAsync<JsonElement>(Ct);
+        var oldCsrf = login.GetProperty("csrfToken").GetString()!;
+        var sessionId = login.GetProperty("sessionId").GetString()!;
+
+        var renewed = await http.PostAsync("v1/identity/sessions/current/csrf", null, Ct);   // the cookie, and no CSRF header
+        Assert.Equal(HttpStatusCode.OK, renewed.StatusCode);
+        var body = await renewed.Content.ReadFromJsonAsync<JsonElement>(Ct);
+        Assert.Equal(sessionId, body.GetProperty("sessionId").GetString());
+        var newCsrf = body.GetProperty("csrfToken").GetString()!;
+        Assert.NotEqual(oldCsrf, newCsrf);
+
+        async Task<HttpResponseMessage> PingWith(string csrf)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Post, "v1/diagnostics/pings") { Content = JsonContent.Create(new { message = "بعد التجديد" }) };
+            request.Headers.Add("Idempotency-Key", Guid.NewGuid().ToString());
+            request.Headers.Add("X-CSRF-Token", csrf);
+            return await http.SendAsync(request, Ct);
+        }
+
+        var stale = await PingWith(oldCsrf);
+        Assert.Equal(HttpStatusCode.Forbidden, stale.StatusCode);
+        Assert.Equal("identity.csrf", await CodeAsync(stale));
+        Assert.Equal(HttpStatusCode.Created, (await PingWith(newCsrf)).StatusCode);
+
+        // Only the renewal endpoint is exempt: every other unsafe cookie request still needs the token.
+        using var noToken = new HttpRequestMessage(HttpMethod.Post, "v1/identity/sessions:sign-out-others");
+        Assert.Equal(HttpStatusCode.Forbidden, (await http.SendAsync(noToken, Ct)).StatusCode);
+
+        // A device session has no CSRF token to renew.
+        using var device = await DeviceAsync(env, user);
+        var refused = await device.PostAsync("v1/identity/sessions/current/csrf", null, Ct);
+        Assert.Equal("identity.csrf_not_browser", await CodeAsync(refused));
+
+        // No session, or an ended one: nothing.
+        using var anonymous = env.Http();
+        Assert.Equal(HttpStatusCode.Unauthorized, (await anonymous.PostAsync("v1/identity/sessions/current/csrf", null, Ct)).StatusCode);
+        using var logout = new HttpRequestMessage(HttpMethod.Delete, "v1/identity/sessions/current");
+        logout.Headers.Add("X-CSRF-Token", newCsrf);
+        Assert.Equal(HttpStatusCode.NoContent, (await http.SendAsync(logout, Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await http.PostAsync("v1/identity/sessions/current/csrf", null, Ct)).StatusCode);
+    }
+
     [Fact]
     public async Task Five_failures_lock_the_name_for_15_minutes_even_with_the_right_password()
     {
