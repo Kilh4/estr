@@ -17,7 +17,11 @@ public static class IdentityEndpoints
         group.MapPost("/sessions", async (HttpContext http, LoginRequest body, LoginHandler handler, IHostEnvironment environment, CancellationToken cancellationToken) =>
         {
             var tenant = TenantResolutionMiddleware.Tenant(http);
-            var outcome = await handler.HandleAsync(tenant.Id, body, http.Connection.RemoteIpAddress?.ToString(), http.Request.Headers.UserAgent.ToString(), http.TraceIdentifier, cancellationToken);
+            // A browser session the cookie carried (the middleware has already checked its CSRF token) is replaced by this sign-in (TD-057).
+            var replacing = EstrUserAccessor.Get(http) is { } current && !http.Request.Headers.Authorization.ToString().StartsWith("Bearer ", StringComparison.Ordinal)
+                ? new ReplacedSession(current.UserId, current.SessionId)
+                : null;
+            var outcome = await handler.HandleAsync(tenant.Id, body, http.Connection.RemoteIpAddress?.ToString(), http.Request.Headers.UserAgent.ToString(), http.TraceIdentifier, cancellationToken, replacing);
             switch (outcome)
             {
                 case LoginOutcome.Success { Session: var s }:

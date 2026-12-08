@@ -193,6 +193,44 @@ public sealed class IdentityTests(DatabaseFixture fx)
         Assert.Equal(HttpStatusCode.Unauthorized, (await http.PostAsync("v1/identity/sessions/current/csrf", null, Ct)).StatusCode);
     }
 
+    /// <summary>
+    /// TD-057: a browser that still holds a live cookie session (its tab lost the token: a sign-out the server never heard) signs in
+    /// as someone else. The new cookie replaces the old one, and the old session ends on the server in the same sign-in, instead of
+    /// living on until the idle limit. A wrong password ends nothing (WEB-1, N-1).
+    /// </summary>
+    [Fact]
+    public async Task Signing_in_over_a_live_browser_session_ends_that_session_on_the_server()
+    {
+        await using var env = Start();
+        var first = await NewUserAsync(env);
+        var second = await NewUserAsync(env);
+        using var http = env.Http();
+        var firstToken = Assert.Single((await LoginAsync(http, first, DatabaseFixture.TestPassword)).Headers.GetValues("Set-Cookie")).Split(';')[0]["estr_session=".Length..];
+
+        async Task<HttpResponseMessage> SignInWithRenewedToken(string username, string password)
+        {
+            var csrf = (await (await http.PostAsync("v1/identity/sessions/current/csrf", null, Ct)).Content.ReadFromJsonAsync<JsonElement>(Ct)).GetProperty("csrfToken").GetString();
+            using var request = new HttpRequestMessage(HttpMethod.Post, "v1/identity/sessions") { Content = JsonContent.Create(new { username, password }) };
+            request.Headers.Add("X-CSRF-Token", csrf);
+            return await http.SendAsync(request, Ct);
+        }
+
+        using var bare = env.Api.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri($"https://{Host}/"), HandleCookies = false });
+        async Task<HttpStatusCode> MeWithFirstCookie()
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, "v1/identity/me");
+            request.Headers.Add("Cookie", "estr_session=" + firstToken);
+            return (await bare.SendAsync(request, Ct)).StatusCode;
+        }
+
+        Assert.Equal(HttpStatusCode.Unauthorized, (await SignInWithRenewedToken(second, "wrong-password-xx")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, await MeWithFirstCookie());
+
+        Assert.Equal(HttpStatusCode.OK, (await SignInWithRenewedToken(second, DatabaseFixture.TestPassword)).StatusCode);
+        Assert.Equal(second, (await (await http.GetAsync("v1/identity/me", Ct)).Content.ReadFromJsonAsync<JsonElement>(Ct)).GetProperty("username").GetString());
+        Assert.Equal(HttpStatusCode.Unauthorized, await MeWithFirstCookie());
+    }
+
     [Fact]
     public async Task Five_failures_lock_the_name_for_15_minutes_even_with_the_right_password()
     {

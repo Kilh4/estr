@@ -7,6 +7,9 @@ namespace Estr.Platform.Identity.Application;
 
 public sealed record LoginRequest(string? Username, string? Password, string? Client);
 
+/// <summary>The live browser session the request's cookie carried, which a browser sign-in replaces (TD-057).</summary>
+public sealed record ReplacedSession(Guid UserId, Guid SessionId);
+
 public sealed record SignedIn(Guid UserId, string Username, string DisplayName, Guid SessionId, string Token, string CsrfToken, string Kind, int IdleMinutes, DateTime AbsoluteExpiresAt);
 
 public abstract record LoginOutcome
@@ -21,11 +24,12 @@ public abstract record LoginOutcome
 /// <summary>
 /// Sign-in (BR-SEC02, BR-SEC03). The throttle row of the name is locked first, so attempts on one name are serialised. A locked
 /// name is refused even with the right password; an unknown name costs the same hashing time and locks the same way.
-/// Failures are committed before the refusal is returned, so they count.
+/// Failures are committed before the refusal is returned, so they count. A browser sign-in replaces the cookie, so the live
+/// browser session that cookie carried ends in the same transaction (TD-057); a failed sign-in ends nothing.
 /// </summary>
 public sealed class LoginHandler(IUnitOfWorkFactory units, IIdentityStore store, IPasswordHasher hasher, TimeProvider clock)
 {
-    public async Task<LoginOutcome> HandleAsync(TenantId tenant, LoginRequest request, string? ip, string? userAgent, string correlationId, CancellationToken cancellationToken)
+    public async Task<LoginOutcome> HandleAsync(TenantId tenant, LoginRequest request, string? ip, string? userAgent, string correlationId, CancellationToken cancellationToken, ReplacedSession? replacing = null)
     {
         var key = UsernameKey.Of(request.Username);
         var password = request.Password is { Length: <= SecurityPolicy.MaxPasswordLength } p ? p : string.Empty;
@@ -77,6 +81,12 @@ public sealed class LoginHandler(IUnitOfWorkFactory units, IIdentityStore store,
         var sessionId = Guid.CreateVersion7(new DateTimeOffset(now));
         await store.InsertSessionAsync(unit, new NewSession(sessionId, user.Id, Tokens.HashOf(token), Tokens.HashOf(csrf), kind, Trim(userAgent, 300), Trim(ip, 64), now), cancellationToken);
         context.SessionId = sessionId;
+        if (kind == SessionKinds.Browser && replacing is { } old
+            && await store.RevokeSessionAsync(unit, old.UserId, old.SessionId, "logout", now, cancellationToken))
+        {
+            await unit.AuditAsync(new AuditEntry("identity.session.replaced", "session", old.SessionId.ToString(), new { user = old.UserId, by = sessionId }), cancellationToken);
+        }
+
         await unit.AuditAsync(new AuditEntry("identity.login.succeeded", "session", sessionId.ToString(), new { kind, ip, agent = Trim(userAgent, 300) }), cancellationToken);
         await unit.CommitAsync(cancellationToken);
         return new LoginOutcome.Success(new SignedIn(user.Id, user.Username, user.DisplayName, sessionId, token, csrf, kind, policy.IdleMinutes, now.AddHours(policy.AbsoluteHours)));
