@@ -1,15 +1,63 @@
 # ESTR CI: build and test on Linux and Windows (owner rule, AGENTS.md). Every job prints its commands' real output;
 # STATE.md records a result only with the run that produced it.
+#
+# Minutes (GitHub Actions quota, 2026-12): a pull request runs once per commit (push runs only on main), a newer commit cancels the
+# older run of the same pull request, and a commit that changes only docs/ or root *.md files skips the four costly jobs (windows,
+# e2e, android, compose) ONLY when the run of the commit before it succeeded; linux (all .NET tests and fitness functions, T14 among
+# them), web and contracts always run. Anything else (opened, reopened, force push, code change, a base run that failed or was
+# cancelled, main, manual run) runs everything. The scope job prints why.
 name: ci
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   DOTNET_NOLOGO: "1"
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
 
 jobs:
+  scope:
+    name: scope (full run, or a docs-only commit on a green base)
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, actions: read }
+    outputs:
+      full: ${{ steps.decide.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.pull_request.head.sha }}
+        run: |
+          full=true; reason="event '$EVENT/$ACTION' always runs everything"
+          if [ "$EVENT" = pull_request ] && [ "$ACTION" = synchronize ] && [ -n "$BEFORE" ] && [ -n "$AFTER" ]; then
+            if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              reason="the previous head $BEFORE is not in the history (force push)"
+            else
+              other=$(git diff --name-only "$BEFORE" "$AFTER" | grep -Ev '^docs/|^[^/]+\.md$' || true)
+              if [ -n "$other" ]; then
+                reason="non-docs files changed since $BEFORE: $(printf '%s ' $other | cut -c1-300)"
+              else
+                prev=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$BEFORE&event=pull_request&per_page=50" \
+                  --jq '[.workflow_runs[] | select(.path == ".github/workflows/ci.yml" and .status == "completed")] | sort_by(.created_at) | last | .conclusion // "none"')
+                if [ "$prev" = success ]; then full=false; reason="only docs changed since $BEFORE, whose run succeeded"
+                else reason="only docs changed since $BEFORE, but its run is '$prev'"; fi
+              fi
+            fi
+          fi
+          echo "full=$full: $reason"
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+
   linux:
     name: linux (build, unit, fitness, integration on PostgreSQL 18)
     runs-on: ubuntu-24.04
@@ -45,6 +93,8 @@ jobs:
 
   windows:
     name: windows (build incl. WPF, unit, fitness, integration)
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -118,6 +168,8 @@ jobs:
 
   e2e:
     name: e2e (Playwright on Chromium against the real Compose stack)
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     # P0-4: sign-in, ping, replay, wrong password, 401, two-tab sign-out and the approvals flow, in a real browser, against PostgreSQL 18,
@@ -153,6 +205,8 @@ jobs:
 
   android:
     name: android (Capacitor debug APK, release hardening checked in the built manifests)
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     # P0-5: the same web build wrapped by Capacitor 8.6.2. The runner's preinstalled Android SDK gets exactly the platform and
@@ -189,6 +243,8 @@ jobs:
 
   compose:
     name: compose (images, full stack smoke on Linux)
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     # Owner rule: the deployment is the full Docker Compose stack (API, Worker, Migrator, PostgreSQL). This job builds the three images and runs
