@@ -33,8 +33,9 @@ public sealed record ChoiceItem(
     /// <summary>The product item whose meaning applies (BR-LST05).</summary>
     public string? Behavior => IsProduct ? Code : BehavesLike;
 
+    // No end is unbounded, not DateOnly.MaxValue (exclusive): an item starting on the last date still overlaps (AUDIT-B LST-1).
     public bool Overlaps(DateOnly from, DateOnly? to) =>
-        ValidFrom < (to ?? DateOnly.MaxValue) && from < (ValidTo ?? DateOnly.MaxValue);
+        (to is null || ValidFrom < to.Value) && (ValidTo is null || from < ValidTo.Value);
 }
 
 /// <summary>The rules of slice 12 (docs/business-rules/lists.md), free of storage.</summary>
