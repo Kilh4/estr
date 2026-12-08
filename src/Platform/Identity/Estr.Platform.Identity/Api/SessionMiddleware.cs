@@ -36,10 +36,10 @@ public sealed class SessionMiddleware(RequestDelegate next)
         }
 
         var tenant = TenantResolutionMiddleware.Tenant(http);
-        var check = await authenticator.AuthenticateAsync(tenant.Id, token, http.TraceIdentifier, http.RequestAborted);
+        var check = await authenticator.AuthenticateAsync(tenant.Id, token, fromCookie ? SessionKinds.Browser : SessionKinds.Device, http.TraceIdentifier, http.RequestAborted);
         switch (check)
         {
-            case SessionCheck.Valid valid when valid.Session.Kind == (fromCookie ? "browser" : "device"):
+            case SessionCheck.Valid valid:
                 if (fromCookie && !HttpMethods.IsGet(http.Request.Method) && !HttpMethods.IsHead(http.Request.Method) && !HttpMethods.IsOptions(http.Request.Method)
                     && http.GetEndpoint()?.Metadata.GetMetadata<CsrfRenewalEndpoint>() is null)
                 {
@@ -67,9 +67,9 @@ public sealed class SessionMiddleware(RequestDelegate next)
     private static (string? Token, bool FromCookie) ReadToken(HttpRequest request)
     {
         var auth = request.Headers.Authorization.ToString();
-        if (auth.StartsWith("Bearer ", StringComparison.Ordinal) && auth.Length > 7)
+        if (auth.StartsWith("Bearer ", StringComparison.Ordinal) && auth[7..].Trim() is { Length: > 0 } bearer)
         {
-            return (auth[7..].Trim(), false);
+            return (bearer, false);
         }
 
         return request.Cookies.TryGetValue(CookieName, out var cookie) && !string.IsNullOrEmpty(cookie) ? (cookie, true) : (null, false);

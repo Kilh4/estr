@@ -29,7 +29,7 @@ public sealed class LoginHandler(IUnitOfWorkFactory units, IIdentityStore store,
     {
         var key = UsernameKey.Of(request.Username);
         var password = request.Password is { Length: <= SecurityPolicy.MaxPasswordLength } p ? p : string.Empty;
-        var kind = string.Equals(request.Client, "device", StringComparison.Ordinal) ? "device" : "browser";
+        var kind = string.Equals(request.Client, SessionKinds.Device, StringComparison.Ordinal) ? SessionKinds.Device : SessionKinds.Browser;
         if (key is null)
         {
             hasher.Verify(password, hasher.DummyHash);

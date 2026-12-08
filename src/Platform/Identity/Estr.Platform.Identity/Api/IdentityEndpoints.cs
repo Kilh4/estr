@@ -21,23 +21,16 @@ public static class IdentityEndpoints
             switch (outcome)
             {
                 case LoginOutcome.Success { Session: var s }:
-                    if (s.Kind == "browser")
+                    if (s.Kind == SessionKinds.Browser)
                     {
-                        http.Response.Cookies.Append(SessionMiddleware.CookieName, s.Token, new CookieOptions
-                        {
-                            HttpOnly = true,
-                            SameSite = SameSiteMode.Strict,
-                            Secure = !environment.IsDevelopment() || http.Request.IsHttps,
-                            Path = "/",
-                            IsEssential = true,
-                        });
+                        http.Response.Cookies.Append(SessionMiddleware.CookieName, s.Token, SessionCookie(http, environment));
                     }
 
                     return Results.Ok(new IdentitySignInResponse(
                         new IdentityUserResponse(s.UserId, s.Username, s.DisplayName),
                         s.SessionId,
                         s.CsrfToken,
-                        s.Kind == "device" ? s.Token : null,
+                        s.Kind == SessionKinds.Device ? s.Token : null,
                         s.IdleMinutes,
                         s.AbsoluteExpiresAt));
                 case LoginOutcome.Locked locked:
@@ -56,11 +49,11 @@ public static class IdentityEndpoints
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status423Locked);
 
-        group.MapDelete("/sessions/current", async (HttpContext http, SessionsHandler handler, CancellationToken cancellationToken) =>
+        group.MapDelete("/sessions/current", async (HttpContext http, SessionsHandler handler, IHostEnvironment environment, CancellationToken cancellationToken) =>
         {
             var user = EstrUserAccessor.Get(http)!;
             await handler.LogoutAsync(http.CommandContext(), user.UserId, user.SessionId, cancellationToken);
-            http.Response.Cookies.Delete(SessionMiddleware.CookieName, new CookieOptions { Path = "/" });
+            http.Response.Cookies.Delete(SessionMiddleware.CookieName, SessionCookie(http, environment));
             return Results.NoContent();
         })
             .RequireEstrUser()
@@ -157,4 +150,18 @@ public static class IdentityEndpoints
 
         return routes;
     }
+
+    /// <summary>
+    /// The browser session cookie's attributes, the same when it is set and when it is deleted (a browser matches a deletion by name,
+    /// path and domain; the rest keeps the deleting Set-Cookie as strict as the original). Secure everywhere except Development, where
+    /// plain HTTP keeps it off (SEC-2).
+    /// </summary>
+    private static CookieOptions SessionCookie(HttpContext http, IHostEnvironment environment) => new()
+    {
+        HttpOnly = true,
+        SameSite = SameSiteMode.Strict,
+        Secure = !environment.IsDevelopment() || http.Request.IsHttps,
+        Path = "/",
+        IsEssential = true,
+    };
 }
