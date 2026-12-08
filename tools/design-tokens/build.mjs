@@ -121,9 +121,17 @@ ${Object.entries(tokens.space).map(([k, v]) => `  <sys:Double x:Key="Estr.Space.
 </ResourceDictionary>
 `;
 
+// ---------- web/src/index.html: only the theme-color line is generated (the browser bar takes the accent; FF-18a, P0-14 #16)
+const indexFile = join(root, 'web', 'src', 'index.html');
+const themeLine = /<meta name="theme-color" content="[^"]*">/;
+const indexNow = readFileSync(indexFile, 'utf8').replace(/\r\n/g, '\n');
+if (!themeLine.test(indexNow)) throw new Error('web/src/index.html has no <meta name="theme-color"> line to generate');
+const indexText = indexNow.replace(themeLine, `<meta name="theme-color" content="${light.accent}">`);
+
 const outputs = [
   [join(root, 'web', 'src', 'tokens.css'), css],
   [join(root, 'src', 'Clients', 'Estr.Desktop', 'Themes', 'Tokens.xaml'), xaml],
+  [indexFile, indexText],
 ];
 const check = process.argv.includes('--check');
 let stale = 0;

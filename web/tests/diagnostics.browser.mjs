@@ -60,6 +60,8 @@ test('sign-in shows the account display name', async ({ page }) => {
   // Keep account information out of assertion output.
   expect(await page.locator('.account span').evaluate((name, expected) =>
     name.textContent === expected && expected.length > 0, displayName)).toBe(true);
+  // ...and the user can see it (WEB-2 W2): displayed, not only present in the DOM. A boolean, so the name is never printed.
+  expect(await page.getByText(displayName, { exact: true }).first().isVisible()).toBe(true);
 });
 
 test('Ping shows the returned identifier and audit sequence', async ({ page }) => {
@@ -128,6 +130,9 @@ test('sign-out clears the second tab without a click in that tab', async ({ page
   await expect(secondTab.getByRole('heading', { name: signInHeading })).toBeVisible();
   await expect(secondTab.getByRole('alert')).toHaveText(sessionEnded);
   await expect(secondTab.getByRole('button', { name: 'خروج' })).toHaveCount(0);
+  // WEB-2 W3: the second tab kept no token, and the server refuses that tab now (the session is ended, not only hidden).
+  expect(await secondTab.evaluate(() => sessionStorage.getItem('estr.web.csrf'))).toBeNull();
+  expect(await secondTab.evaluate(async () => (await fetch('/v1/identity/me', { credentials: 'include' })).status)).toBe(401);
 });
 
 test('a tab opened on its own (no opener) shares the session and can send a ping (SEC-1)', async ({ page, context }) => {

@@ -8,10 +8,11 @@ const request = {
 };
 const detail = { request, youCanDecide: true, approvedAmount: null, steps: [], notes: [] };
 
-test('approver opens the inbox, changes decision, retries the same command and signs out', async ({ page }) => {
+test('(mocked API) approver opens the inbox, changes decision, gets a new key for a changed body, retries the same command and signs out', async ({ page }) => {
   const calls = [];
   let submitted = false;
   let logoutToken;
+  let logoutMethod;
   let signedIn = false; // like the real server: /me is 401 until sign-in sets the cookie (SEC-1 renews the CSRF token for a live cookie)
   await page.route('**/v1/**', async route => {
     const path = new URL(route.request().url()).pathname;
@@ -25,6 +26,7 @@ test('approver opens the inbox, changes decision, retries the same command and s
       response = { sessionId: 'test-session', displayName: 'مراجع الاختبار' };
     } else if (path === '/v1/identity/sessions/current') {
       logoutToken = route.request().headers()['x-csrf-token'];
+      logoutMethod = route.request().method();
       return route.fulfill({ status: 204 });
     } else if (path === '/v1/workflow/inbox') {
       response = { requests: submitted ? [] : [request] };
@@ -32,7 +34,7 @@ test('approver opens the inbox, changes decision, retries the same command and s
       response = screen;
     } else if (path.endsWith('/decisions')) {
       calls.push({ body: route.request().postDataJSON(), headers: route.request().headers() });
-      if (calls.length === 1) return route.abort();
+      if (calls.length <= 2) return route.abort();   // the first two attempts never reach the server
       submitted = true;
       response = { ...detail, youCanDecide: false, approvedAmount: '25.00', request: { ...request, statusName: 'معتمد جزئيًا' } };
     } else if (path === '/v1/workflow/requests/' + request.id) {
@@ -61,15 +63,24 @@ test('approver opens the inbox, changes decision, retries the same command and s
   await choice.selectOption('approve_partial');
   await comment.fill('اعتماد جزء من الطلب');
   await page.getByRole('button', { name: 'إرسال القرار' }).click();
+  await expect.poll(() => calls.length).toBe(1);
   await expect(page.getByRole('alert')).toBeVisible();
+  await comment.fill('اعتماد جزء من الطلب بعد المراجعة');   // a changed body is a new command: it must get a new key
   await page.getByRole('button', { name: 'إرسال القرار' }).click();
+  await expect.poll(() => calls.length).toBe(2);
+  await expect(page.getByRole('alert')).toBeVisible();
+  await page.getByRole('button', { name: 'إرسال القرار' }).click();   // the same body again: the same command, the same key
   await expect(page.getByText('سُجّل قرارك.')).toBeVisible();
-  expect(calls).toHaveLength(2);
+  expect(calls).toHaveLength(3);
   expect(calls[0].headers['idempotency-key']).toBeTruthy();
-  expect(calls[1].headers['idempotency-key']).toBe(calls[0].headers['idempotency-key']);
-  expect(calls[1].headers['x-csrf-token']).toBe('test-csrf');
-  expect(calls[1].body).toEqual({ decision: 'approve_partial', comment: 'اعتماد جزء من الطلب', approvedAmount: '25.00', step: 2 });
+  expect(calls[1].headers['idempotency-key']).toBeTruthy();
+  expect(calls[1].headers['idempotency-key']).not.toBe(calls[0].headers['idempotency-key']);
+  expect(calls[2].headers['idempotency-key']).toBe(calls[1].headers['idempotency-key']);
+  expect(calls[2].headers['x-csrf-token']).toBe('test-csrf');
+  expect(calls[0].body).toEqual({ decision: 'approve_partial', comment: 'اعتماد جزء من الطلب', approvedAmount: '25.00', step: 2 });
+  expect(calls[2].body).toEqual({ decision: 'approve_partial', comment: 'اعتماد جزء من الطلب بعد المراجعة', approvedAmount: '25.00', step: 2 });
   await page.getByRole('button', { name: 'خروج' }).click();
   await expect(page.getByRole('heading', { name: 'تسجيل الدخول' })).toBeVisible();
+  expect(logoutMethod).toBe('DELETE');
   expect(logoutToken).toBe('test-csrf');
 });
