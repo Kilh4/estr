@@ -140,3 +140,14 @@ test('(mocked API) a write refused because another tab signed in as someone else
   expect(state.deletes).toBe(1);                            // refused once, never replayed with the other session's token
   expect(state.signedIn).toBe(true);                        // the other tab's user is still signed in
 });
+
+test('(mocked API) a corrupted tab record is dropped and the live session gets a fresh token, not an error (P0-14 #10)', async ({ page }) => {
+  const state = await fakeApi(page, {});
+  Object.assign(state, { signedIn: true, session: 'session-live', csrf: 'csrf-live' });   // the cookie of an earlier sign-in
+  await page.addInitScript(() => sessionStorage.setItem('estr.web.csrf', '{not json'));
+  await page.goto('/');
+  await expect(page.getByText(name)).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  const saved = await page.evaluate(() => JSON.parse(sessionStorage.getItem('estr.web.csrf') ?? 'null'));
+  expect(saved).toEqual({ id: 'session-live', csrf: 'csrf-live-renewed' });
+});
