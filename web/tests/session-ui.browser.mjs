@@ -8,19 +8,36 @@ const request = {
 };
 const name = 'مستخدم الاختبار';
 
+// Like the server: one session cookie shared by the browser (`state.session`), a CSRF token per session checked on every write sent
+// with a live cookie (the sign-in too), and the renewal endpoint that needs none (SEC-1).
 async function fakeApi(page, handlers) {
-  const state = { signedIn: false };
+  const state = { signedIn: false, session: null, csrf: null, count: 0, deletes: 0 };
+  const csrfOk = route => !state.signedIn || route.request().headers()['x-csrf-token'] === state.csrf;
+  const refused = route => route.fulfill({ status: 403, contentType: 'application/problem+json', json: { status: 403, code: 'identity.csrf', title: 'csrf' } });
   await page.route('**/v1/**', async route => {
     const path = new URL(route.request().url()).pathname;
     const method = route.request().method();
     const custom = handlers[method + ' ' + path];
-    if (custom) return custom(route, state);
+    if (custom && (await custom(route, state)) !== 'default') return;   // a handler returns 'default' to answer like the server
     if (path === '/v1/identity/sessions' && method === 'POST') {
-      state.signedIn = true;
-      return route.fulfill({ json: { csrfToken: 'test-csrf', sessionId: 'test-session', user: { displayName: name } } });
+      if (!csrfOk(route)) return refused(route);
+      state.count++;
+      Object.assign(state, { signedIn: true, session: 'session-' + state.count, csrf: 'csrf-' + state.count });
+      return route.fulfill({ json: { csrfToken: state.csrf, sessionId: state.session, user: { displayName: name } } });
+    }
+    if (path === '/v1/identity/sessions/current/csrf' && method === 'POST') {
+      if (!state.signedIn) return route.fulfill({ status: 401, contentType: 'application/problem+json', json: { status: 401, code: 'session.unknown', title: 'unknown' } });
+      state.csrf = state.csrf + '-renewed';
+      return route.fulfill({ json: { csrfToken: state.csrf, sessionId: state.session } });
+    }
+    if (path === '/v1/identity/sessions/current' && method === 'DELETE') {
+      state.deletes++;
+      if (!csrfOk(route)) return refused(route);
+      state.signedIn = false;
+      return route.fulfill({ status: 204 });
     }
     if (path === '/v1/identity/me') {
-      return state.signedIn ? route.fulfill({ json: { sessionId: 'test-session', displayName: name } })
+      return state.signedIn ? route.fulfill({ json: { sessionId: state.session, displayName: name } })
         : route.fulfill({ status: 401, contentType: 'application/problem+json', json: { status: 401, code: 'session.unknown', title: 'unknown' } });
     }
     if (path === '/v1/workflow/inbox') return route.fulfill({ json: { requests: [] } });
@@ -69,11 +86,39 @@ test('(mocked API) after the session ends in this tab mid-request, a new sign-in
   state.signedIn = false;                                   // another tab signed out: /me now answers 401
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
   await expect(page.getByRole('heading', { name: 'تسجيل الدخول' })).toBeVisible();
-  state.signedIn = false;
-  await fillSignIn(page);                                   // the screen is not stuck busy: signing in again works
-  await expect.poll(() => inboxCalls).toBe(3);
+  await fillSignIn(page);                                   // the screen is not stuck busy: signing in again works (a new session id)
+  await expect(page.getByText('لا توجد طلبات تنتظر قرارك.')).toBeVisible();   // the new session's own inbox is on screen
+  const late = page.waitForResponse(r => new URL(r.url()).pathname === '/v1/workflow/inbox');
   release();
-  await page.waitForTimeout(300);                           // let the old session's late answer land
+  await (await late).finished();                            // the old session's late answer has reached the page
+  await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 50)));
   await expect(page.getByText('REQ-LATE')).toHaveCount(0);
   await expect(page.getByText(name)).toBeVisible();
+});
+
+test('(mocked API) signing in after a sign-out the server did not hear ends the old session first (WEB-1 F-1)', async ({ page }) => {
+  let aborted = false;
+  const state = await fakeApi(page, {
+    'DELETE /v1/identity/sessions/current': (route, st) => {
+      if (!aborted) { aborted = true; st.deletes++; return route.abort(); }
+      return 'default';
+    }
+  });
+  await signIn(page);
+  const first = state.session;
+  await page.getByRole('button', { name: 'خروج' }).click();
+  await expect(page.getByRole('alert')).toContainText('تعذّر إبلاغ الخادم');
+  await fillSignIn(page);                                   // the cookie is still live and this tab has no token for it
+  expect(state.session).not.toBe(first);
+  expect(state.deletes).toBe(2);                            // the forgotten session was ended on the server before the new sign-in
+});
+
+test('(mocked API) a write refused because another tab signed in as someone else is not resent as that user (WEB-1 F-2)', async ({ page }) => {
+  const state = await fakeApi(page, {});
+  await signIn(page);
+  Object.assign(state, { session: 'session-other', csrf: 'csrf-other' });   // another tab signed in: the shared cookie changed
+  await page.getByRole('button', { name: 'خروج' }).click();
+  await expect(page.getByRole('heading', { name: 'تسجيل الدخول' })).toBeVisible();
+  expect(state.deletes).toBe(1);                            // refused once, never replayed with the other session's token
+  expect(state.signedIn).toBe(true);                        // the other tab's user is still signed in
 });

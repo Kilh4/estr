@@ -133,26 +133,51 @@ export class WorkflowClient {
     return me;
   }
 
-  /** A new CSRF token for the cookie's session (POST /v1/identity/sessions/current/csrf, which needs no token). */
-  private async renewCsrf(): Promise<void> {
+  /**
+   * A new CSRF token for the cookie's session (POST /v1/identity/sessions/current/csrf, which needs no token). With `expected`, the
+   * token is kept only if the cookie still holds that session: another tab may have signed in as someone else since (WEB-1 F-2).
+   */
+  private async renewCsrf(expected?: string): Promise<void> {
     const { data, error, response } = await this.api.POST('/v1/identity/sessions/current/csrf', {});
     if (!data) throw apiError(response.status, error);
+    if (expected !== undefined && data.sessionId !== expected) {
+      throw new ApiError(401, 'session.replaced', 'دخل مستخدم آخر من تبويب آخر في هذا المتصفح. سجّل الدخول من جديد في هذا التبويب.');
+    }
     this.session = { id: data.sessionId, csrf: data.csrfToken };
     sessionStorage.setItem(csrfKey, JSON.stringify(this.session));
   }
 
-  /** Browser: a write refused with 403 identity.csrf (another tab renewed the token) renews it once and sends the same request again. */
+  /**
+   * Browser: a write refused with 403 identity.csrf (another tab renewed the token of this same session) renews it once and sends the
+   * same request again. Never for another session: a request of this tab's user is not replayed as whoever signed in since.
+   */
   private async withCsrfRetry<T>(attempt: () => Promise<T>): Promise<T> {
+    const expected = this.session?.id;
     try {
       return await attempt();
     } catch (error) {
       if (this.native || !(error instanceof ApiError) || error.status !== 403 || error.code !== 'identity.csrf') throw error;
-      await this.renewCsrf();
+      if (expected === undefined) throw error;
+      await this.renewCsrf(expected);
       return attempt();
     }
   }
 
   async login(username: string, password: string): Promise<User> {
+    try {
+      return await this.signIn(username, password);
+    } catch (error) {
+      if (this.native || !(error instanceof ApiError) || error.status !== 403 || error.code !== 'identity.csrf') throw error;
+      // WEB-1 F-1: the cookie still holds a session this tab has no token for (a sign-out the server did not hear, or a session of
+      // another tab). Finish that session on the server, then sign in: one browser, one live session.
+      await this.renewCsrf();
+      await this.send1('/v1/identity/sessions/current', 'DELETE');
+      await this.forget();
+      return this.signIn(username, password);
+    }
+  }
+
+  private async signIn(username: string, password: string): Promise<User> {
     const { data, error, response } = await this.api.POST('/v1/identity/sessions', {
       headers: this.csrfHeaders(),
       body: { username, password, client: this.native ? 'device' : 'browser' }
@@ -171,12 +196,22 @@ export class WorkflowClient {
   }
 
   async logout(): Promise<void> {
+    const id = this.session?.id;
     try {
       await this.request('/v1/identity/sessions/current', 'DELETE');
-    } finally {
-      await this.forget();   // the token is gone from this device even if the server could not be told
+    } catch (error) {
+      if (!(error instanceof ApiError && error.status === 401)) {   // 401: already ended on the server, a sign-out all the same
+        await this.forgetIf(id);
+        throw error;
+      }
     }
+    await this.forgetIf(id);
     announce('signed-out');
+  }
+
+  /** The token is gone from this device even if the server could not be told, unless a newer sign-in replaced it meanwhile. */
+  private async forgetIf(id: string | undefined): Promise<void> {
+    if (this.session?.id === id) await this.forget();
   }
 
   /** Native launch: the token from the Keystore, if any, checked against the server; a token the server refuses is dropped. */
@@ -269,8 +304,9 @@ export class WorkflowClient {
     if (!this.pending || this.pending.fingerprint !== fingerprint) {
       this.pending = { fingerprint, key: crypto.randomUUID() };
     }
-    const result = await this.request<Detail>(path, 'POST', body, this.pending.key);
-    this.pending = null;
+    const key = this.pending.key;
+    const result = await this.request<Detail>(path, 'POST', body, key);
+    if (this.pending?.key === key) this.pending = null;   // a late answer does not drop a newer decision's key
     return result;
   }
 

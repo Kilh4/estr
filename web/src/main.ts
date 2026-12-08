@@ -5,7 +5,7 @@ import type { Detail, PingResult, Summary, User } from './api-client';
 import type { ScreenDefinition, Values } from './screen-engine/field-rules';
 import { ScreenRenderer } from './screen-engine/screen-renderer';
 
-const logoutUnconfirmed = 'خرجت من هذه الشاشة، لكن تعذّر إبلاغ الخادم. إن كان الجهاز مشتركًا فادخل واخرج مرة أخرى حين يعود الاتصال.';
+const logoutUnconfirmed = 'خرجت من هذه الشاشة، لكن تعذّر إبلاغ الخادم، فقد تبقى الجلسة حية في هذا المتصفح. إن كان الجهاز مشتركًا فادخل من جديد حين يعود الاتصال: الدخول يُنهي الجلسة السابقة.';
 const sessionEnded = 'انتهت جلستك أو سُجّل خروجك من تبويب آخر. سجّل الدخول من جديد.';
 
 @Component({
@@ -28,8 +28,9 @@ class App implements OnInit, OnDestroy {
   private readonly stopListening = onSessionEvent(() => void this.recheck());
 
   ngOnInit() {
-    void this.run(async () => {
+    void this.run(async live => {
       const user = await this.client.restore();
+      if (!live()) return;
       this.user.set(user);
       if (user) await this.refresh();
     }, true);
@@ -46,10 +47,11 @@ class App implements OnInit, OnDestroy {
   }
 
   private async recheck() {
-    if (!this.user()) return;
+    const user = this.user();
+    if (!user) return;
     try {
       const state = await this.client.verify();
-      if (state === 'live') return;
+      if (state === 'live' || this.user() !== user) return;   // a check started for an earlier user never touches a newer sign-in
       void this.client.forget();
       this.abandonRun();
       this.clear();
@@ -63,9 +65,10 @@ class App implements OnInit, OnDestroy {
 
   protected login(event: Event, username: HTMLInputElement, password: HTMLInputElement) {
     event.preventDefault();
-    void this.run(async () => {
+    void this.run(async live => {
       const user = await this.client.login(username.value.trim(), password.value);
       password.value = '';
+      if (!live()) return;
       this.user.set(user);
       await this.refresh();
     });
@@ -104,16 +107,17 @@ class App implements OnInit, OnDestroy {
   // P0-14 #6: the screen is cleared whether or not the server heard the sign-out. The token is already forgotten on this device;
   // if the server was not reached, the browser cookie may still be live, so the message says to sign out again when online.
   protected logout() {
-    void this.run(async () => {
+    void this.run(async live => {
       try {
         await this.client.logout();
       } catch (error) {
+        if (!live()) return;   // abandoned (the session ended meanwhile): a newer sign-in keeps its screen
         this.clear();
         // Set here, not thrown: run() drops errors of a user who is no longer signed in, and this one must be read.
         if (!(error instanceof ApiError && error.status === 401)) this.error.set(logoutUnconfirmed);   // 401: already ended on the server
         return;
       }
-      this.clear();
+      if (live()) this.clear();
     });
   }
 
@@ -122,6 +126,7 @@ class App implements OnInit, OnDestroy {
     void this.run(async () => {
       this.detail.set(null);
       const detail = await this.client.detail(id);
+      if (this.user() !== user) return;
       if (detail.youCanDecide && !this.definition()) {
         const screen = await this.client.screen();
         if (screen.id !== 'workflow.decision' || screen.version !== 1) {
@@ -182,7 +187,8 @@ class App implements OnInit, OnDestroy {
 
   private currentRun = 0;
 
-  private async run(action: () => Promise<void>, initializing = false) {
+  /** `live()` is false once the run is abandoned: a step after an await checks it before writing to the screen. */
+  private async run(action: (live: () => boolean) => Promise<void>, initializing = false) {
     if (this.busy() && !initializing) return;
     const user = this.user();
     const id = ++this.currentRun;
@@ -190,9 +196,9 @@ class App implements OnInit, OnDestroy {
     this.error.set('');
     this.notice.set('');
     try {
-      await action();
+      await action(() => this.currentRun === id);
     } catch (error) {
-      if (user && this.user() !== user) return;
+      if (this.currentRun !== id || (user && this.user() !== user)) return;   // an abandoned run's error is not the new user's
       if (error instanceof ApiError && error.status === 401) {
         const signedIn = this.user() !== null;
         void this.client.forget();
