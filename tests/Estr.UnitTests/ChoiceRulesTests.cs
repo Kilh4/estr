@@ -114,6 +114,17 @@ public sealed class ChoiceRulesTests
         ChoiceRules.EnsureNameFree(ReasonItems, "تعثر تمويل", Today, null, except: "funding");
     }
 
+    /// <summary>D105 (owner, 2026-12-09): the limit is 100 visible characters (graphemes); a separate storage limit stops abuse.</summary>
+    [Fact]
+    public void The_name_limit_counts_visible_characters_and_storage_has_its_own_limit()
+    {
+        var voweled = string.Concat(Enumerable.Repeat("بِ", 100)); // 100 graphemes, 200 UTF-16 units
+        Assert.Equal(voweled, ChoiceRules.Name(voweled, "العنصر"));
+        Assert.Equal("lists.name_invalid", Assert.Throws<DomainException>(() => ChoiceRules.Name(voweled + "بِ", "العنصر")).Code);
+        var family = string.Concat(Enumerable.Repeat("\U0001F468‍\U0001F469‍\U0001F467", 100)); // 100 graphemes, 800 units
+        Assert.Equal("lists.name_too_long_to_store", Assert.Throws<DomainException>(() => ChoiceRules.Name(family, "العنصر")).Code);
+    }
+
     [Fact]
     public void Names_are_trimmed_and_bounded_and_dates_print_gregorian_whatever_the_culture()
     {

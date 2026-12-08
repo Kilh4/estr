@@ -51,6 +51,7 @@ public sealed class AccessCommands(IUnitOfWorkFactory units, IAccessStore store,
             if (actor is { } grantor)
             {
                 await WithinWhatTheyHoldAsync(unit, grantor, role, place, "تمنح", now, cancellationToken);
+                EndsWithTheGrantor(validTo, await store.HoldEndsAsync(unit, grantor, Permissions.GrantsManage, place.Id, now, cancellationToken));
             }
             else if (!Actors.IsSystem(context.Actor))
             {
@@ -234,6 +235,19 @@ public sealed class AccessCommands(IUnitOfWorkFactory units, IAccessStore store,
         if (notHeld.Count > 0)
         {
             throw new AccessDeniedException("access.escalation", $"لا {verb} دور «{role.Name}» في {place.Code}: فيه صلاحيات لا تملكها هناك ({string.Join("، ", notHeld)}).");
+        }
+    }
+
+    /// <summary>
+    /// AC-2 (owner, 2026-12-09): whoever holds the right to grant only for a time grants only for a time, ending with that right
+    /// or before it. <paramref name="grantorEnds"/> is when the grantor's right to grant over the unit ends; null means never.
+    /// </summary>
+    private static void EndsWithTheGrantor(DateTime? validTo, DateTime? grantorEnds)
+    {
+        if (grantorEnds is { } end && (validTo is null || validTo.Value > end))
+        {
+            throw new AccessDeniedException("access.grant_outlives_grantor",
+                $"صلاحيتك في منح الأدوار تنتهي في {end.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)} (UTC)، فلا تمنح إلا دورًا مؤقتًا ينتهي في هذا الموعد أو قبله.");
         }
     }
 

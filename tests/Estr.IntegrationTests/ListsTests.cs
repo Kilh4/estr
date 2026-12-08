@@ -34,6 +34,17 @@ public sealed class ListsTests(DatabaseFixture fx)
     private static async Task<List<string?>> CodesAsync(HttpClient by, string list, string query = "") =>
         (await SendAsync(by, HttpMethod.Get, $"v1/lists/{list}{query}")).Body.GetProperty("items").EnumerateArray().Select(i => i.GetProperty("code").GetString()).ToList();
 
+    /// <summary>D105 (owner, 2026-12-09): 100 visible characters fit even when vowel marks double the code points.</summary>
+    [Fact]
+    public async Task A_voweled_name_of_one_hundred_letters_is_stored()
+    {
+        var (_, admin) = await TenantAsync("lstv");
+        var voweled = string.Concat(Enumerable.Repeat("بِ", 100));
+        var added = await AddAsync(admin, Constraints, new { name = voweled });
+        Assert.Equal(HttpStatusCode.Created, added.Status);
+        Assert.Equal("lists.name_invalid", (await AddAsync(admin, Constraints, new { name = voweled + "بِ" })).Code);
+    }
+
     [Fact]
     public async Task A_new_tenant_has_the_product_lists_at_their_levels()
     {

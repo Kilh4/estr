@@ -72,6 +72,25 @@ public sealed class NpgsqlAccessStore : IAccessStore
         return await cmd.ExecuteScalarAsync(cancellationToken) is true;
     }
 
+    public async Task<DateTime?> HoldEndsAsync(IUnitOfWork unit, Guid userId, string permission, Guid orgUnitId, DateTime now, CancellationToken cancellationToken)
+    {
+        var s = Scope(unit);
+        await using var cmd = s.Command(
+            $"""
+            SELECT CASE WHEN bool_or(a.valid_to IS NULL) THEN NULL ELSE max(a.valid_to) END
+            FROM role_assignments a
+            JOIN role_permissions rp ON rp.tenant_id = a.tenant_id AND rp.role_code = a.role_code AND rp.permission = @p
+            JOIN org_unit_paths p ON p.tenant_id = a.tenant_id AND p.ancestor_id = a.unit_id AND p.descendant_id = @unit
+            WHERE a.tenant_id = @t AND a.user_id = @u AND {Live}
+            """);
+        cmd.Parameters.AddWithValue("t", s.Tenant.Id.Value);
+        cmd.Parameters.AddWithValue("u", userId);
+        cmd.Parameters.AddWithValue("p", permission);
+        cmd.Parameters.AddWithValue("unit", orgUnitId);
+        cmd.Parameters.AddWithValue("now", now);
+        return await cmd.ExecuteScalarAsync(cancellationToken) is DateTime end ? DateTime.SpecifyKind(end, DateTimeKind.Utc) : null;
+    }
+
     public async Task<bool> HoldsAnywhereAsync(IUnitOfWork unit, Guid userId, string permission, DateTime now, CancellationToken cancellationToken)
     {
         var s = Scope(unit);

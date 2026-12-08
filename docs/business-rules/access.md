@@ -17,6 +17,7 @@
 | BR-ACC09 | **الطبقة الثانية:** كل جدول يحمل سجلات مكان له عمود `unit_id` وسياسة RLS مقيِّدة `unit_scope` تستدعي `unit_visible(صلاحية العرض, unit_id)`. بلا مستخدم محدد لا يُرى شيء؛ و`verify` يبلّغ عن أي جدول فيه `unit_id` بلا هذه السياسة | `0004_access.sql`، `NpgsqlUnitOfWork` (`app.user_id`)، `access.sql` | `The_database_hides_rows…` | منفّذ (لا جدول مستندات بعد؛ أولها مع المشتريات). حدّها: تمنع الخطأ لا من يملك اتصال التطبيق، انظر TD-035 |
 | BR-ACC10 | التغطية تتبع الشجرة: نقل مشروع تحت مديرية يدخله في نطاق من يملك دورًا على المديرية، فورًا | `org_unit_paths` | `Coverage_follows_the_tree…` | منفّذ |
 | BR-ACC11 | من لا يملك إدارة الصلاحيات على وحدة لا يعرف منها شيئًا: الإسناد خارج نطاقه أو في منشأة أخرى يُجاب بـ«غير موجود» (404)، والمنح يُرفض قبل البحث عن اسم المستخدم فلا يُستدل به على وجود الأسماء | `RevokeAsync`، `GrantAsync` | `Out_of_place_and_foreign…` | منفّذ |
+| BR-ACC13 | **قرار المالك (AC-2، 2026-12-09):** من صلاحيته في «منح الأدوار وسحبها» على الوحدة مؤقتة يمنح أدوارًا مؤقتة فقط، تنتهي مع صلاحيته أو قبلها (`access.grant_outlives_grantor`، 403). إن كان له إسناد دائم يحمل الصلاحية على الوحدة فلا قيد | `GrantAsync` (`EndsWithTheGrantor`)، `IAccessStore.HoldEndsAsync` | `A_temporary_grantor_grants_only_roles_that_end_with_their_right_or_before` | منفّذ |
 | BR-ACC12 | مفتاح منع التكرار مربوط بمرسله: إعادة الطلب نفسه تعيد الجواب الأول، ومستخدم آخر بالمفتاح نفسه يُرفض (`idempotency.key_reused`) | `RequestFingerprint.ForActor` | `A_repeated_grant…` | منفّذ |
 
 ## نقطتا الفحص

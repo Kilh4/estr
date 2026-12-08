@@ -240,6 +240,28 @@ public sealed class AccessTests(DatabaseFixture fx)
         Assert.Equal("access.last_administrator", (await SendAsync(w.Admin, HttpMethod.Post, $"v1/access/assignments/{mine}/revoke")).Code);
     }
 
+    /// <summary>AC-2 (owner, 2026-12-09): a temporary right to grant hands out temporary roles only, ending with it or before.</summary>
+    [Fact]
+    public async Task A_temporary_grantor_grants_only_roles_that_end_with_their_right_or_before()
+    {
+        var w = await WorldAsync();
+        var until = TimeProvider.System.GetUtcNow().UtcDateTime.Date.AddDays(3); // whole seconds: the database keeps microseconds
+        await GrantAsync(w, w.Admin, "tmpgx", "access_manager", w.Project, until);
+        using var temp = await fx.UserHttpAsync(Host(w.Tenant), "tmpgx");
+        await fx.EnsureUserAsync(Host(w.Tenant), "engx", DatabaseFixture.TestPassword);
+
+        var permanent = await GrantAsync(w, temp, "engx", "access_manager", w.Project);
+        Assert.Equal("access.grant_outlives_grantor", permanent.Code);
+        Assert.Equal(HttpStatusCode.Forbidden, permanent.Status);
+        Assert.Equal("access.grant_outlives_grantor", (await GrantAsync(w, temp, "engx", "access_manager", w.Project, until.AddMinutes(1))).Code);
+        Assert.Equal(HttpStatusCode.Created, (await GrantAsync(w, temp, "engx", "access_manager", w.Project, until)).Status);
+
+        // A permanent right to grant alongside the temporary one lifts the limit.
+        await GrantAsync(w, w.Admin, "tmpgx", "access_manager", w.Root);
+        Assert.Equal(HttpStatusCode.Created, (await GrantAsync(w, temp, "eng2x", "access_manager", w.Project)).Status);
+        Assert.Empty(await fx.Pg.Migrator.VerifyInvariantsAsync(w.Tenant.Schema, Ct));
+    }
+
     [Fact]
     public async Task Out_of_place_and_foreign_assignments_answer_404_and_nobody_learns_who_exists_without_the_right()
     {

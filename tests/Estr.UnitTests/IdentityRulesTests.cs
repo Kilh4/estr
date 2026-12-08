@@ -11,6 +11,30 @@ public sealed class IdentityRulesTests
     private static readonly SecurityPolicy Defaults = new(12, 0, 3, 5, 15, 1440, 24, 7, 60, 8);
     private static readonly DateTime T0 = new(2026, 11, 17, 6, 0, 0, DateTimeKind.Utc);
 
+    /// <summary>D101 (owner, 2026-12-09): English letters, digits and . _ - only, NFKC, compared without case.</summary>
+    [Theory]
+    [InlineData("ahmad.k", "ahmad.k")]
+    [InlineData("Site_Eng-2", "Site_Eng-2")]
+    [InlineData("ａdmin", "admin")] // full-width a folds to a
+    [InlineData("  ali  ", "ali")]
+    public void A_user_name_is_ascii_after_nfkc(string typed, string stored) => Assert.Equal(stored, UsernameKey.Validate(typed));
+
+    [Theory]
+    [InlineData("أحمد")]
+    [InlineData("user١")] // Arabic-Indic one
+    [InlineData("a@b.com")]
+    [InlineData("paаl")] // Cyrillic a
+    [InlineData("a")]
+    public void A_user_name_outside_the_allowed_letters_is_refused(string typed) =>
+        Assert.Equal("identity.username_invalid", Assert.Throws<DomainException>(() => UsernameKey.Validate(typed)).Code);
+
+    [Fact]
+    public void Look_alike_user_names_share_one_key()
+    {
+        Assert.Equal(UsernameKey.Of("admin"), UsernameKey.Of("Ａｄｍｉｎ"));
+        Assert.Equal(UsernameKey.Of("admin"), UsernameKey.Of("ADMIN"));
+    }
+
     [Fact]
     public void Lock_minutes_double_per_lock_and_stop_at_a_day()
     {

@@ -22,6 +22,7 @@
 | BR-LST08 | المنشأة تنشئ قوائمها الخاصة (مستوى «قائمة المنشأة») لما يخصها، وتُستعمل مع الحقول المرنة لاحقًا | `CreateListAsync` | `A_tenant_makes_its_own_lists…` | منفّذ (الربط بالحقول المرنة مع محرك الشاشات) |
 | BR-LST09 | قراءة القوائم لكل مستخدم داخل (كل نموذج يختار منها)؛ الإضافة والتعديل لمن يملك «إدارة عناصر القوائم» على المنشأة، وإنشاء القوائم لمن يملك «إنشاء قوائم المنشأة». كل تغيير بسطر تدقيق وحدث في الصادر ومفتاح منع تكرار | `ListEndpoints`، `ListCommands` | `Everyone_reads_lists…` | منفّذ |
 | BR-LST10 | **عقد الوحدات الأخرى (`IChoiceLists`):** `ResolveAsync` للقيمة التي تُختار الآن (موجودة وسارية في تاريخ المستند، وإلا رسالة تسمّي القائمة)، و`DescribeAsync` لعرض قيمة محفوظة أيًا كان تاريخها | `ChoiceListsService` | `What_a_user_adds…`، `An_ended_item_stays_readable…` | منفّذ |
+| BR-LST11 | **قرار المالك (D105، 2026-12-09):** حد اسم القائمة والعنصر 100 حرف **ظاهر** (grapheme)، فالتشكيل لا يُحسب حرفًا؛ ومعه حد تخزين تقني منفصل 400 وحدة UTF-16 (`lists.name_too_long_to_store`) تفحصه الجداول أيضًا | `ChoiceRules.Name`، `0014_lists_name_graphemes.sql` | `The_name_limit_counts_visible_characters…`، `A_voweled_name_of_one_hundred_letters_is_stored` | منفّذ |
 
 ## التاريخ
 تواريخ السريان **تواريخ عمل** بتوقيت السعودية (UTC+3) بلا وقت، من `BusinessDate.Today`. والتاريخ يُكتب ميلاديًا بصيغة `yyyy-MM-dd` أيًا كانت لغة الجهاز (ثقافة ar-SA تكتب الهجري افتراضيًا).

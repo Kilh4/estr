@@ -19,6 +19,12 @@ public interface IAccessStore
 
     Task<bool> HoldsOverUnitAsync(IUnitOfWork unit, Guid userId, string permission, Guid orgUnitId, DateTime now, CancellationToken cancellationToken);
 
+    /// <summary>
+    /// When the user's hold of <paramref name="permission"/> over the unit ends: the latest end among the live assignments that
+    /// give it, or null when one of them never ends (or none gives it; callers check holding first).
+    /// </summary>
+    Task<DateTime?> HoldEndsAsync(IUnitOfWork unit, Guid userId, string permission, Guid orgUnitId, DateTime now, CancellationToken cancellationToken);
+
     Task<bool> HoldsAnywhereAsync(IUnitOfWork unit, Guid userId, string permission, DateTime now, CancellationToken cancellationToken);
 
     Task<UnitRef?> UnitAsync(IUnitOfWork unit, Guid orgUnitId, CancellationToken cancellationToken);

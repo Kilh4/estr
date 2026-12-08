@@ -113,12 +113,24 @@ public static partial class ChoiceRules
         return code;
     }
 
+    /// <summary>The visible limit of a name, in characters as the reader sees them (graphemes; owner, D105, 2026-12-09).</summary>
+    public const int MaxNameCharacters = 100;
+
+    /// <summary>The storage limit of a name in UTF-16 units, apart from the visible one; the tables check the same bound.</summary>
+    public const int MaxStoredNameUnits = 400;
+
     public static string Name(string? value, string what)
     {
         var name = Collapse(value);
-        if (name.Length is 0 or > 100)
+        var visible = name.Length == 0 ? 0 : new StringInfo(name).LengthInTextElements;
+        if (visible is 0 or > MaxNameCharacters)
         {
-            throw new DomainException("lists.name_invalid", $"اكتب اسم {what}، حتى 100 حرف.");
+            throw new DomainException("lists.name_invalid", $"اكتب اسم {what}، حتى {MaxNameCharacters} حرف.");
+        }
+
+        if (name.Length > MaxStoredNameUnits)
+        {
+            throw new DomainException("lists.name_too_long_to_store", $"اسم {what} أطول مما يُحفظ: قلّل الرموز المركّبة فيه.");
         }
 
         return name;

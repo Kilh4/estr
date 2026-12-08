@@ -9,6 +9,7 @@
 | BR-SEC05 | الطول (12 افتراضيًا حتى 256)، الشائعة، التكرار والتسلسل، اسم المستخدم، الأنواع حسب السياسة، لا تُعاد آخر 3 (الحالية منها) | `Domain/PasswordRules.cs`، `Application/Passwords.cs` | `IdentityTests.Password_policy…`، `IdentityRulesTests.Password_rules_refuse` | منفّذ؛ العمر الأقصى لم يُنفَّذ |
 | BR-SEC06 | قائمة الجلسات بالجهاز والعنوان؛ إنهاء واحدة أو كل الأخريات؛ لا تُنهى الحالية إلا بـ«خروج»؛ تنتهي بعد 60 دقيقة عدم نشاط و8 ساعات حدًا أقصى | `Application/Sessions.cs`، `Domain/SessionRules.cs` | `IdentityTests.A_session_ends…`، `Sessions_are_listed…` | منفّذ؛ «النبض لا يُعد نشاطًا» مع التحديث المباشر لاحقًا |
 | BR-SEC10 (جزء) | تخمين كلمة المرور الحالية من نموذج التغيير يُحسب في القفل؛ بلا رمز CSRF يُرفض؛ جلسة غيرك 404 | `Application/Passwords.cs`، `Api/SessionMiddleware.cs` | `IdentityTests.Guessing…`، `Browser_sign_in…`، `With_a_live_browser_session…` | منفّذ؛ «درجة الحماية» لاحقًا |
+| BR-SEC11 | **قرار المالك (D101، 2026-12-09):** اسم المستخدم من 2 إلى 64: حروف إنجليزية وأرقام و`.` و`_` و`-` فقط، بعد تطبيع NFKC، ويُقارن بلا حالة الأحرف؛ فالشبيه (`ａdmin` بعرض كامل) يُطوى إلى الاسم الذي يشبهه ويُرفض لأنه مأخوذ. الاسم الظاهر حر بأي لغة | `Domain/UsernameKey.cs` | `IdentityRulesTests.A_user_name_is_ascii_after_nfkc`، `…outside_the_allowed_letters_is_refused`، `Look_alike_user_names_share_one_key` | منفّذ |
 | BR-SEC01، 04، 07، 08، 09 | التحقق بخطوتين، العناوين المسموحة، الخطوات الإلزامية، حد الطلبات | — | — | لم يُنفَّذ (TD-022) |
 
 ## فروق مقصودة عن إستر 5.0

@@ -44,8 +44,8 @@
 | D93 | Neon | لا ينطبق الآن: لا خط إصدار بعد؛ يُفحص مع أول إصدار موقّع |
 | D95 | Sol+Neon | مثبت: عنوان المحاكي ثابت في نسخة release. مسجّل: MOB-1 (P0-14 #4) |
 | D97 | Sol+Neon | مثبت: `src/Hosts/Estr.Api/Program.cs:60-63` الجاهزية `SELECT 1` فقط، لا تفحص أن الترحيلات طُبّقت. مهمة جديدة HEALTH-1 |
-| D101 | Neon | محتمل، سؤال للمالك: `UsernameKey.Of` يطبّع NFC لا NFKC، والقاعدة تقبل كل حرف ورقم يونيكود، فـ`admin` و`ａdmin` (عرض كامل) و`user1` و`user١` مستخدمون مختلفون متشابهون شكلًا. القاعدة موروثة من إستر 5.0، فتغييرها قرار المالك |
-| D105 | Sol | لا ينطبق: الحروف العربية في المستوى الأساسي (وحدة UTF-16 واحدة)، فحد 100 يطابق ما يراه المستخدم؛ أثر الرموز التعبيرية حد أضيق فقط |
+| D101 | Neon | محتمل، سؤال للمالك: `UsernameKey.Of` يطبّع NFC لا NFKC، والقاعدة تقبل كل حرف ورقم يونيكود، فـ`admin` و`ａdmin` (عرض كامل) و`user1` و`user١` مستخدمون مختلفون متشابهون شكلًا. القاعدة موروثة من إستر 5.0، فتغييرها قرار المالك **حُسم (المالك 2026-12-09): ASCII بعد NFKC، ونُفّذ في BR-SEC11.** |
+| D105 | Sol | لا ينطبق: الحروف العربية في المستوى الأساسي (وحدة UTF-16 واحدة)، فحد 100 يطابق ما يراه المستخدم؛ أثر الرموز التعبيرية حد أضيق فقط **حُسم (المالك 2026-12-09): 100 حرف ظاهر مع حد تخزين 400، ونُفّذ في BR-LST11.** |
 | D106 | Sol | محتمل، أثر منخفض: `Outbox.cs:72` يقطع نص الخطأ عند 300 وحدة UTF-16 وقد يقسم زوجًا بديلًا؛ إن رفض Npgsql النص غير الصالح فشل تسجيل محاولة التسليم. الإصلاح: لا يُقطع بعد بديل أعلى، مع اختبار |
 | D134 | Neon | محتمل: `AuditAnchors.cs:159` يكتب المرساة باسمها النهائي مباشرة؛ انقطاع أثناء الكتابة يترك ملفًا مبتورًا يكشفه `verify` (لا يمر صامتًا) |
 | D141 | Sol | محتمل، أثر منخفض: `auditSeq` رقم JSON يفقد الدقة فوق 2^53 في المتصفح؛ عرض فقط وليس مالًا |
@@ -281,11 +281,11 @@
 | D95 | ينطبق الآن | web/src/platform.ts:15 | YES release-config gate | SUSPECT web/src/platform.ts:15 Native API address is fixed to the development emulator. |
 | D96 | ينطبق الآن | deploy/docker/Api.Dockerfile:16, deploy/e2e-android.sh:2 | YES clean-runner OS matrix | Check paths, casing and writable locations. |
 | D98 | ينطبق الآن | src/BuildingBlocks/Estr.Persistence/Outbox.cs:144, src/BuildingBlocks/Estr.Web/Tenancy.cs:58 | YES log correlation fault test | Follow one failure across components. |
-| D101 | ينطبق الآن | src/Platform/Identity/Estr.Platform.Identity/Domain/UsernameKey.cs:13 | YES Unicode equivalence vectors | Check canonical equivalents produce the same login key. |
+| D101 | ينطبق الآن | src/Platform/Identity/Estr.Platform.Identity/Domain/UsernameKey.cs:13 | YES Unicode equivalence vectors | Check canonical equivalents produce the same login key. **حُسم (المالك 2026-12-09): ASCII بعد NFKC، ونُفّذ في BR-SEC11.** |
 | D102 | ينطبق الآن | src/Platform/Identity/Estr.Platform.Identity/Domain/UsernameKey.cs:20, src/Platform/Lists/Estr.Platform.Lists/Domain/ChoiceRules.cs:118 | YES display-name round trip | Check whether comparison normalization rewrites authoritative labels. |
 | D103 | ينطبق الآن | src/Platform/Lists/Estr.Platform.Lists/Domain/ChoiceRules.cs:118, src/Platform/Identity/Estr.Platform.Identity/Domain/UsernameKey.cs:20 | YES Arabic input vectors | Verify Arabic names through validation and persistence. |
 | D104 | ينطبق الآن | src/Platform/Workflow/Estr.Platform.Workflow/Api/WorkflowEndpoints.cs:123, web/src/screen-engine/screen-renderer.ts:36 | YES Arabic-Indic numeric input test | Check Arabic and Persian digits in approval amounts. |
-| D105 | ينطبق الآن | src/Platform/Lists/Estr.Platform.Lists/Domain/ChoiceRules.cs:118 | YES grapheme-boundary tests | SUSPECT src/Platform/Lists/Estr.Platform.Lists/Domain/ChoiceRules.cs:118 Name validator counts UTF-16 code units. |
+| D105 | ينطبق الآن | src/Platform/Lists/Estr.Platform.Lists/Domain/ChoiceRules.cs:118 | YES grapheme-boundary tests | SUSPECT src/Platform/Lists/Estr.Platform.Lists/Domain/ChoiceRules.cs:118 Name validator counts UTF-16 code units. **حُسم (المالك 2026-12-09): 100 حرف ظاهر مع حد تخزين 400، ونُفّذ في BR-LST11.** |
 | D106 | ينطبق الآن | src/BuildingBlocks/Estr.Persistence/Outbox.cs:72 | YES Unicode truncation vectors | SUSPECT src/BuildingBlocks/Estr.Persistence/Outbox.cs:72 Error truncation can split surrogate pairs. |
 | D108 | ينطبق الآن | web/src/app.html:35 | YES RTL bidi visual test | Check the displayed order of mixed-direction identifiers. |
 | D143 | ينطبق الآن | src/BuildingBlocks/Estr.Application/RequestFingerprint.cs:14 | YES reordered JSON test | Check fingerprint equivalence after transport keys are reordered. |

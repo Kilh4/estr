@@ -15,6 +15,9 @@ public sealed class WorkflowMoneyHardeningTests
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
+    /// <summary>The newest tenant migration: "applied to the end" means through 0013 and whatever came after it.</summary>
+    private static int Latest => SchemaMigrator.Scripts("tenant")[^1].Version;
+
     [Fact]
     public async Task W1_an_amount_of_ten_to_the_fifteen_stops_0012_by_name_and_the_schema_stays_at_0010_unchanged()
     {
@@ -96,7 +99,7 @@ public sealed class WorkflowMoneyHardeningTests
         }
 
         await migrator.ApplyAsync(db.AppRole, TextWriter.Null, Ct);
-        Assert.Equal(13, await TenantAtVersion.VersionAsync(db, "busy", Ct));
+        Assert.Equal(Latest, await TenantAtVersion.VersionAsync(db, "busy", Ct));
     }
 
     [Fact]
@@ -115,10 +118,11 @@ public sealed class WorkflowMoneyHardeningTests
     {
         await using var db = await PostgresFixture.CreateAsync(Ct);
         var tenant = SchemaMigrator.Scripts("tenant");
-        Assert.Equal(13, tenant[^1].Version);
+        Assert.Contains(tenant, s => s.Version == 13);
+        Assert.Equal(Enumerable.Range(1, tenant.Count), tenant.Select(s => s.Version)); // no gap: every later migration applies too
         foreach (var code in new[] { "shabeel", "other" })
         {
-            Assert.Equal(13, await TenantAtVersion.VersionAsync(db, code, Ct));
+            Assert.Equal(Latest, await TenantAtVersion.VersionAsync(db, code, Ct));
         }
 
         // As an operator bootstraps a tenant with Estr.Migrator create-user and grant-role; then verify is ok, with no finding at all.
@@ -142,7 +146,7 @@ public sealed class WorkflowMoneyHardeningTests
 
         await db.Migrator.ApplyAsync(db.AppRole, TextWriter.Null, Ct);
 
-        Assert.Equal(13, await TenantAtVersion.VersionAsync(db, "keep", Ct));
+        Assert.Equal(Latest, await TenantAtVersion.VersionAsync(db, "keep", Ct));
         Assert.Equal(before, await ScalarAsync<string>(db, AmountsDigestSql("t_keep")));
         Assert.Equal(8L, await ScalarAsync<long>(db, "SELECT count(*) FROM information_schema.columns WHERE table_schema = 't_keep' AND domain_name = 'money_amount'"));
         Assert.Equal(1L, await ScalarAsync<long>(db, "SELECT count(*) FROM pg_trigger WHERE tgrelid = 't_keep.approval_request_steps'::regclass AND tgname = 'approval_step_zero_amount' AND tgenabled = 'O'"));
