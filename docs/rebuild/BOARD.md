@@ -29,11 +29,11 @@
 | CI-MIN1 | خفض دقائق GitHub Actions بلا إضعاف فحص | أ1 | normal | Claude | Opus 5.5 | high | — | done | 2026-12-08 | رُفع مع `3ee9e57`؛ القياس من أول تشغيلات CI بعده (STATE.md) |
 | DB-CUR1 | `database/current/`: التعريف الحالي لكل دالة وسياسة RLS، واختبار تكامل يفشل إن خالف ما تنتجه الترحيلات على قاعدة فارغة (المرحلة 1 ج) | ب | normal | Codex | GPT-6.2 Sol | high | `ext/codex-gpt-6.2-sol/db-cur1` | merged | 2026-12-08 | `f3f897c`؛ تحقق Opus وزرع فرق |
 | P1C-CHECKS | فحوص المرحلة 1 (ج) الباقية: الساعة (FF-28)، وGET لا يغيّر الحالة (FF-29)، ورفض الصلاحية لغير المدير (FF-30)، و`rule-paths.md` وفحصه (FF-31) | ب | normal | Codex | GPT-6.2 Sol | high | `ext/codex-gpt-6.2-sol/p1c-checks` | in-progress:codex/gpt-6.2-sol | 2026-12-08 | المواصفة `.work/p1c-checks/SPEC.md`؛ يتحقق Opus من كل نتيجة وكل سطر في rule-paths |
-| MOB-1 | عنوان HTTPS لنسخة release من إعداد البناء، وفشل البناء بلا عنوان أو بعنوان HTTP (P0-14 #4) | ب | normal | Sol | GPT-6.2 Sol | high | — | todo | 2026-12-03 | يحتاج SPEC |
+| MOB-1 | عنوان HTTPS لنسخة release من إعداد البناء، وفشل البناء بلا عنوان أو بعنوان HTTP (P0-14 #4) | ب | normal | Sol | GPT-6.2 Sol | high | — | spec-ready | 2026-12-08 | `.work/mob-1/SPEC.md`؛ يحتاج JDK 21 وذاكرة لـGradle |
 | MOB-2 | WebViewClient يفرض الأصل الكامل ويرفض data:/blob: للمستندات (P0-14 #5) | أ2 | hard | Claude | Opus 5.5 | high | — | todo | 2026-12-03 | يُجرَّب على المحاكي |
-| MOB-3 | فحص الجوال يؤكد سطر التدقيق وجلسة الجهاز؛ check-apk يتحقق من المورد المشار إليه وكامل سياسة debug (P0-14 #11 #12) | ب | normal | Sol | GPT-6.2 Sol | high | — | todo | 2026-12-03 | يحتاج SPEC |
+| MOB-3 | فحص الجوال يؤكد سطر التدقيق وجلسة الجهاز؛ check-apk يتحقق من المورد المشار إليه وكامل سياسة debug (P0-14 #11 #12) | ب | normal | Sol | GPT-6.2 Sol | high | — | spec-ready | 2026-12-08 | `.work/mob-3/SPEC.md`؛ بعد دمج MOB-1 (الملف نفسه) |
 | WEB-1 | الخروج الفاشل، وأجيال الجلسة للطلبات الجارية، وسجل التبويب التالف (P0-14 #6 #7 #10) | أ2 | hard | Claude | Opus 5.5 | high | — | todo | 2026-12-03 | بعد SEC-1 |
-| WEB-2 | تقوية اختبارات Playwright (تغيّر الجسم، DELETE، الظهور، التبويب المستقل، التركيز وحده) ولون theme-color من الرموز (P0-14 #13 #14 #16) | ب | normal | Sol | GPT-6.2 Sol | high | — | todo | 2026-12-03 | يحتاج SPEC |
+| WEB-2 | تقوية اختبارات Playwright (تغيّر الجسم، DELETE، الظهور، التبويب المستقل، التركيز وحده) ولون theme-color من الرموز (P0-14 #13 #14 #16) | ب | normal | Sol | GPT-6.2 Sol | high | — | spec-ready | 2026-12-08 | `.work/web-2/SPEC.md`؛ بعد P1C-CHECKS (ذاكرة) |
 | P0-6 | خادم الفرع (Compose الموقع) | ب | normal | — | — | — | — | blocked:ADR-branch-server-os مفتوح | 2026-12-02 | ينتظر المالك |
 | P0-11 | وسوم QR 7–9 لزاتكا | — | — | — | — | — | — | blocked:SDK 3.4.8 من المالك | 2026-12-02 | ينتظر المالك |
 | P0-12 | قراءة أونكس | — | — | — | — | — | — | blocked:ملفات من المالك | 2026-12-02 | ينتظر المالك |
