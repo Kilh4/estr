@@ -140,7 +140,8 @@ export class WorkflowClient {
   private async renewCsrf(expected?: string): Promise<void> {
     const { data, error, response } = await this.api.POST('/v1/identity/sessions/current/csrf', {});
     if (!data) throw apiError(response.status, error);
-    if (expected !== undefined && data.sessionId !== expected) {
+    // Checked after the wait: the cookie may hold another session now, or this tab may have forgotten or replaced it meanwhile (N-3).
+    if (expected !== undefined && (data.sessionId !== expected || this.session?.id !== expected)) {
       throw new ApiError(401, 'session.replaced', 'دخل مستخدم آخر من تبويب آخر في هذا المتصفح. سجّل الدخول من جديد في هذا التبويب.');
     }
     this.session = { id: data.sessionId, csrf: data.csrfToken };
@@ -169,11 +170,21 @@ export class WorkflowClient {
     } catch (error) {
       if (this.native || !(error instanceof ApiError) || error.status !== 403 || error.code !== 'identity.csrf') throw error;
       // WEB-1 F-1: the cookie still holds a session this tab has no token for (a sign-out the server did not hear, or a session of
-      // another tab). Finish that session on the server, then sign in: one browser, one live session.
+      // another tab). Sign in with that session's token, so the password is checked before anything ends (N-1); only then end the
+      // old session, best effort: the server ends only the user's own sessions, and the cookie already points to the new one.
       await this.renewCsrf();
-      await this.send1('/v1/identity/sessions/current', 'DELETE');
-      await this.forget();
-      return this.signIn(username, password);
+      const old = this.session?.id;
+      let user: User;
+      try {
+        user = await this.signIn(username, password);
+      } catch (failure) {
+        await this.forget();   // the tab stays signed out; the other session is left as it was
+        throw failure;
+      }
+      if (old && old !== user.sessionId) {
+        await this.send1('/v1/identity/sessions/' + encodeURIComponent(old), 'DELETE').catch(() => undefined);
+      }
+      return user;
     }
   }
 

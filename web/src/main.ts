@@ -205,7 +205,7 @@ class App implements OnInit, OnDestroy {
         this.clear();
         if (initializing) return;
         if (signedIn) {
-          this.error.set(sessionEnded);
+          this.error.set(error.code === 'session.replaced' ? error.message : sessionEnded);
           return;
         }
       }

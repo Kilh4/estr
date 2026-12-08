@@ -21,6 +21,9 @@ async function fakeApi(page, handlers) {
     if (custom && (await custom(route, state)) !== 'default') return;   // a handler returns 'default' to answer like the server
     if (path === '/v1/identity/sessions' && method === 'POST') {
       if (!csrfOk(route)) return refused(route);
+      if (route.request().postDataJSON().password === 'wrong') {
+        return route.fulfill({ status: 401, contentType: 'application/problem+json', json: { status: 401, code: 'identity.login_failed', title: 'failed', detail: 'اسم المستخدم أو كلمة المرور غير صحيحة.' } });
+      }
       state.count++;
       Object.assign(state, { signedIn: true, session: 'session-' + state.count, csrf: 'csrf-' + state.count });
       return route.fulfill({ json: { csrfToken: state.csrf, sessionId: state.session, user: { displayName: name } } });
@@ -29,6 +32,12 @@ async function fakeApi(page, handlers) {
       if (!state.signedIn) return route.fulfill({ status: 401, contentType: 'application/problem+json', json: { status: 401, code: 'session.unknown', title: 'unknown' } });
       state.csrf = state.csrf + '-renewed';
       return route.fulfill({ json: { csrfToken: state.csrf, sessionId: state.session } });
+    }
+    if (/^\/v1\/identity\/sessions\/session-/.test(path) && method === 'DELETE') {
+      state.deletes++;
+      if (path.endsWith('/' + state.session)) state.signedIn = false;
+      state.ended = [...(state.ended ?? []), path.split('/').pop()];
+      return route.fulfill({ status: 204 });
     }
     if (path === '/v1/identity/sessions/current' && method === 'DELETE') {
       state.deletes++;
@@ -96,7 +105,7 @@ test('(mocked API) after the session ends in this tab mid-request, a new sign-in
   await expect(page.getByText(name)).toBeVisible();
 });
 
-test('(mocked API) signing in after a sign-out the server did not hear ends the old session first (WEB-1 F-1)', async ({ page }) => {
+test('(mocked API) a wrong password after an unheard sign-out ends nothing; signing in then ends the old session (WEB-1 F-1, N-1)', async ({ page }) => {
   let aborted = false;
   const state = await fakeApi(page, {
     'DELETE /v1/identity/sessions/current': (route, st) => {
@@ -108,9 +117,15 @@ test('(mocked API) signing in after a sign-out the server did not hear ends the 
   const first = state.session;
   await page.getByRole('button', { name: 'خروج' }).click();
   await expect(page.getByRole('alert')).toContainText('تعذّر إبلاغ الخادم');
+  await page.getByLabel('اسم المستخدم').fill('tester');
+  await page.getByLabel('كلمة المرور').fill('wrong');
+  await page.getByRole('button', { name: 'دخول', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('غير صحيحة');
+  expect(state.session).toBe(first);                        // a wrong password ends nothing (N-1)
+  expect(state.signedIn).toBe(true);
   await fillSignIn(page);                                   // the cookie is still live and this tab has no token for it
   expect(state.session).not.toBe(first);
-  expect(state.deletes).toBe(2);                            // the forgotten session was ended on the server before the new sign-in
+  await expect.poll(() => state.ended).toEqual([first]);    // the forgotten session is ended once the new sign-in succeeded
 });
 
 test('(mocked API) a write refused because another tab signed in as someone else is not resent as that user (WEB-1 F-2)', async ({ page }) => {
@@ -119,6 +134,7 @@ test('(mocked API) a write refused because another tab signed in as someone else
   Object.assign(state, { session: 'session-other', csrf: 'csrf-other' });   // another tab signed in: the shared cookie changed
   await page.getByRole('button', { name: 'خروج' }).click();
   await expect(page.getByRole('heading', { name: 'تسجيل الدخول' })).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);     // the refusal was read as the session being replaced, not as a failure (N-4)
   expect(state.deletes).toBe(1);                            // refused once, never replayed with the other session's token
   expect(state.signedIn).toBe(true);                        // the other tab's user is still signed in
 });
