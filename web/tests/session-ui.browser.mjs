@@ -35,6 +35,8 @@ async function fakeApi(page, handlers) {
     }
     if (/^\/v1\/identity\/sessions\/session-/.test(path) && method === 'DELETE') {
       state.deletes++;
+      if (!state.signedIn) return route.fulfill({ status: 401, contentType: 'application/problem+json', json: { status: 401, code: 'session.unknown', title: 'unknown' } });
+      if (!csrfOk(route)) return refused(route);
       if (path.endsWith('/' + state.session)) state.signedIn = false;
       state.ended = [...(state.ended ?? []), path.split('/').pop()];
       return route.fulfill({ status: 204 });

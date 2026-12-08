@@ -181,8 +181,8 @@ export class WorkflowClient {
         await this.forget();   // the tab stays signed out; the other session is left as it was
         throw failure;
       }
-      if (old && old !== user.sessionId) {
-        await this.send1('/v1/identity/sessions/' + encodeURIComponent(old), 'DELETE').catch(() => undefined);
+      if (old && old !== user.sessionId) {   // not awaited: the new sign-in reaches the screen at once (N-5)
+        void this.send1('/v1/identity/sessions/' + encodeURIComponent(old), 'DELETE').catch(() => undefined);
       }
       return user;
     }
