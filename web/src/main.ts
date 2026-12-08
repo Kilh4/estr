@@ -5,6 +5,7 @@ import type { Detail, PingResult, Summary, User } from './api-client';
 import type { ScreenDefinition, Values } from './screen-engine/field-rules';
 import { ScreenRenderer } from './screen-engine/screen-renderer';
 
+const logoutUnconfirmed = 'خرجت من هذه الشاشة، لكن تعذّر إبلاغ الخادم. إن كان الجهاز مشتركًا فادخل واخرج مرة أخرى حين يعود الاتصال.';
 const sessionEnded = 'انتهت جلستك أو سُجّل خروجك من تبويب آخر. سجّل الدخول من جديد.';
 
 @Component({
@@ -50,6 +51,7 @@ class App implements OnInit, OnDestroy {
       const state = await this.client.verify();
       if (state === 'live') return;
       void this.client.forget();
+      this.abandonRun();
       this.clear();
       this.error.set(state === 'ended'
         ? sessionEnded
@@ -99,14 +101,24 @@ class App implements OnInit, OnDestroy {
     });
   }
 
+  // P0-14 #6: the screen is cleared whether or not the server heard the sign-out. The token is already forgotten on this device;
+  // if the server was not reached, the browser cookie may still be live, so the message says to sign out again when online.
   protected logout() {
     void this.run(async () => {
-      await this.client.logout();
+      try {
+        await this.client.logout();
+      } catch (error) {
+        this.clear();
+        // Set here, not thrown: run() drops errors of a user who is no longer signed in, and this one must be read.
+        if (!(error instanceof ApiError && error.status === 401)) this.error.set(logoutUnconfirmed);   // 401: already ended on the server
+        return;
+      }
       this.clear();
     });
   }
 
   protected open(id: string) {
+    const user = this.user();
     void this.run(async () => {
       this.detail.set(null);
       const detail = await this.client.detail(id);
@@ -115,9 +127,10 @@ class App implements OnInit, OnDestroy {
         if (screen.id !== 'workflow.decision' || screen.version !== 1) {
           throw new Error('حدّث تطبيق إستر لفتح إصدار شاشة الاعتماد.');
         }
+        if (this.user() !== user) return;
         this.definition.set(screen);
       }
-      this.detail.set(detail);
+      if (this.user() === user) this.detail.set(detail);
     });
   }
 
@@ -125,10 +138,14 @@ class App implements OnInit, OnDestroy {
     const detail = this.detail();
     if (!detail?.youCanDecide || detail.request.pendingStep == null) return;
     const step = detail.request.pendingStep;
+    const user = this.user();
     void this.run(async () => {
-      this.detail.set(await this.client.decide(detail.request.id, step, values));
+      const decided = await this.client.decide(detail.request.id, step, values);
+      if (this.user() !== user) return;
+      this.detail.set(decided);
       this.notice.set('سُجّل قرارك.');
-      this.requests.set((await this.client.inbox()).requests);
+      const inbox = await this.client.inbox();
+      if (this.user() === user) this.requests.set(inbox.requests);
     });
   }
 
@@ -136,10 +153,14 @@ class App implements OnInit, OnDestroy {
     return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { dateStyle: 'medium', timeZone: 'Asia/Riyadh' }).format(new Date(value));
   }
 
+  // P0-14 #7: every answer is written only if the tab is still signed in as the user who asked. Another tab (recheck on focus or
+  // on its announcement) may end the session while a request is in flight; its late answer must not reappear after sign-out.
   private async refresh() {
+    const user = this.user();
     this.detail.set(null);
     this.requests.set(null);
-    this.requests.set((await this.client.inbox()).requests);
+    const inbox = await this.client.inbox();
+    if (user && this.user() === user) this.requests.set(inbox.requests);
   }
 
   private clear() {
@@ -153,9 +174,18 @@ class App implements OnInit, OnDestroy {
     this.notice.set('');
   }
 
+  /** The session ended under a run still waiting for the server: free the screen for a new sign-in; the run's late answer is dropped. */
+  private abandonRun() {
+    this.currentRun++;
+    this.busy.set(false);
+  }
+
+  private currentRun = 0;
+
   private async run(action: () => Promise<void>, initializing = false) {
     if (this.busy() && !initializing) return;
     const user = this.user();
+    const id = ++this.currentRun;
     this.busy.set(true);
     this.error.set('');
     this.notice.set('');
@@ -176,7 +206,7 @@ class App implements OnInit, OnDestroy {
       this.error.set(error instanceof TypeError ? 'تعذّر الاتصال بالخادم. تحقق من الاتصال وأعد المحاولة.'
         : error instanceof Error ? error.message : 'تعذّر تحميل البيانات. أعد المحاولة.');
     } finally {
-      this.busy.set(false);
+      if (this.currentRun === id) this.busy.set(false);   // an abandoned run does not end a newer one's busy state
     }
   }
 }
