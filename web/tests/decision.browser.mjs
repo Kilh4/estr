@@ -12,13 +12,16 @@ test('approver opens the inbox, changes decision, retries the same command and s
   const calls = [];
   let submitted = false;
   let logoutToken;
+  let signedIn = false; // like the real server: /me is 401 until sign-in sets the cookie (SEC-1 renews the CSRF token for a live cookie)
   await page.route('**/v1/**', async route => {
     const path = new URL(route.request().url()).pathname;
     let response;
     if (path === '/v1/identity/sessions') {
       expect(route.request().postDataJSON().client).toBe('browser');
+      signedIn = true;
       response = { csrfToken: 'test-csrf', sessionId: 'test-session', user: { displayName: 'مراجع الاختبار' } };
     } else if (path === '/v1/identity/me') {
+      if (!signedIn) return route.fulfill({ status: 401, contentType: 'application/problem+json', json: { status: 401, code: 'session.unknown', title: 'unknown session' } });
       response = { sessionId: 'test-session', displayName: 'مراجع الاختبار' };
     } else if (path === '/v1/identity/sessions/current') {
       logoutToken = route.request().headers()['x-csrf-token'];
