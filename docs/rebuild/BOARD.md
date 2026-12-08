@@ -22,8 +22,10 @@
 | P0-9 | تسجيل وكتابة الحالات الـ22 الناقصة | أ1 (القيم المتوقعة) | hard | Claude | Opus 5.5 | xhigh | — | done-awaiting-review | 2026-12-02 | `e079abf`: 54/55 (BR-AU02 بانتظار سيناريو HTTP)؛ يوقّع المحاسب الحالات الـ21 الجديدة |
 | P0-10 | حزمة BR-REQ (24 فصلًا، 4 شرائح) | أ1 (القيم المتوقعة) | hard | Claude | Opus 5.5 | xhigh | — | done-awaiting-review | 2026-12-02 | 24/24 فصلًا؛ حزم المالك 1–4 في owner-review/ — بوابة بشرية: قرار المالك لكل فصل قبل البناء |
 | P0-14 | مراجعة مستقلة لـAngular والجوال | أ1 | hard | Claude | Opus 5.5 | high | — | blocked:SEC-1 وMOB-1 (P0-14 لم يجتز) | 2026-12-03 | المراجعة وأحكامها في `docs/rebuild/review-P0-14.md` |
-| SEC-1 | تبويب جديد بكوكي حي لا يدخل (403 identity.csrf): نقطة إصدار رمز CSRF للجلسة الحالية، واستعادة التبويب، واختبار تبويب مستقل (P0-14 #3) | أ1 | hard | Claude | Opus 5.5 | high | — | todo | 2026-12-03 | التصميم: POST بلا CSRF للجلسة الحالية فقط (الكوكي SameSite=Strict)، يدوّر الرمز، ومنح UPDATE (csrf_hash) |
-| SEC-2 | ربط نوع الجلسة بنوع النقل، وعلم Secure إلزامي خارج التطوير (P0-14 #8 #9) | أ2 | hard | Claude | Opus 5.5 | high | — | todo | 2026-12-03 | اختباران سالبان لكل حالة |
+| SEC-1 | تبويب جديد بكوكي حي لا يدخل (403 identity.csrf): نقطة إصدار رمز CSRF للجلسة الحالية، واستعادة التبويب، واختبار تبويب مستقل (P0-14 #3) | أ1 | hard | Claude | Opus 5.5 | high | — | done-awaiting-review | 2026-12-08 | `072f6c1` محلي: البناء والوحدة والمعمارية والعقد والويب و`IdentityTests` خضراء؛ التكامل كاملًا وPlaywright لم يُشغَّلا (الذاكرة الفارغة ~1.6 جيجا) |
+| SEC-2 | ربط نوع الجلسة بنوع النقل، وعلم Secure إلزامي خارج التطوير (P0-14 #8 #9) | أ2 | hard | Codex | GPT-6.2 Astra | high | `ext/codex-gpt-6.2-astra/sec-2` | in-progress:codex/gpt-6.2-astra | 2026-12-08 | SPEC بقلم Opus `.work/sec-2/SPEC.md`؛ بعده مراجعة Carbon (agy، جهة ثانية) ثم Opus |
+| P1-B | `docs/engineering/defect-checklist-estr.md`: تصنيف D1–D300 وR1–R100 وT1–T26 (أمر المالك، المرحلة 1 ب) | ج (المسودة) + أ1 (الحكم) | hard | Codex + agy | GPT-6.2 Sol high، Gemini 4 Neon high (مسودتان مستقلتان) | high | — | in-progress:codex/sol + agy/neon | 2026-12-08 | Opus يقارن المسودتين ويتحقق من ≥ 20% من الإسنادات ويكتب الملف |
+| CI-MIN1 | خفض دقائق GitHub Actions بلا إضعاف فحص | أ1 | normal | Claude | Opus 5.5 | high | — | done-awaiting-push | 2026-12-08 | `8900fe8` محلي؛ القياس بعد أول رفع (STATE.md) |
 | MOB-1 | عنوان HTTPS لنسخة release من إعداد البناء، وفشل البناء بلا عنوان أو بعنوان HTTP (P0-14 #4) | ب | normal | Sol | GPT-6.2 Sol | high | — | todo | 2026-12-03 | يحتاج SPEC |
 | MOB-2 | WebViewClient يفرض الأصل الكامل ويرفض data:/blob: للمستندات (P0-14 #5) | أ2 | hard | Claude | Opus 5.5 | high | — | todo | 2026-12-03 | يُجرَّب على المحاكي |
 | MOB-3 | فحص الجوال يؤكد سطر التدقيق وجلسة الجهاز؛ check-apk يتحقق من المورد المشار إليه وكامل سياسة debug (P0-14 #11 #12) | ب | normal | Sol | GPT-6.2 Sol | high | — | todo | 2026-12-03 | يحتاج SPEC |
@@ -38,6 +40,6 @@
 
 | الجهة | الحالة | آخر تحقق |
 | --- | --- | --- |
-| Claude | available | 2026-12-02 |
-| OpenAI (Codex) | available | 2026-12-02 |
-| Google (agy) | available | 2026-12-02 |
+| Claude | available | 2026-12-08 |
+| OpenAI (Codex) | available | 2026-12-08 |
+| Google (agy) | available (عاد للتناوب بطلب المالك 2026-12-08؛ `ask.sh agy gemini-4-neon low` ← `pong`) | 2026-12-08 |
