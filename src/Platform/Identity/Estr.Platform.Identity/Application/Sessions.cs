@@ -14,15 +14,27 @@ public abstract record SessionCheck
     public sealed record Unknown : SessionCheck;
 }
 
-/// <summary>Every request with a token: the session must exist, be live, belong to an active user, and be inside its idle and absolute limits.</summary>
+/// <summary>The two kinds of session and the only transport each is accepted from (SEC-2): browser = the HttpOnly cookie, device = Bearer.</summary>
+public static class SessionKinds
+{
+    public const string Browser = "browser";
+    public const string Device = "device";
+}
+
+/// <summary>
+/// Every request with a token: the session must exist, be live, be of the kind its transport carries, belong to an active user, and be
+/// inside its idle and absolute limits. A session sent over the other kind's transport is unknown before anything else happens: it is
+/// neither expired, revoked nor touched, so the wrong transport can neither keep a session alive nor learn its state (SEC-2).
+/// </summary>
 public sealed class SessionAuthenticator(IUnitOfWorkFactory units, IIdentityStore store, TimeProvider clock)
 {
-    public async Task<SessionCheck> AuthenticateAsync(TenantId tenant, string token, string correlationId, CancellationToken cancellationToken)
+    public async Task<SessionCheck> AuthenticateAsync(TenantId tenant, string token, string expectedKind, string correlationId, CancellationToken cancellationToken)
     {
         var context = new IdentityContext(tenant, "system:sessions", correlationId);
         await using var unit = await units.BeginAsync(context, cancellationToken);
         var session = await store.FindSessionByTokenHashAsync(unit, Tokens.HashOf(token), cancellationToken);
-        if (session is null || session.RevokedAt is not null || !string.Equals(session.UserStatus, "active", StringComparison.Ordinal))
+        if (session is null || session.RevokedAt is not null || !string.Equals(session.UserStatus, "active", StringComparison.Ordinal)
+            || !string.Equals(session.Kind, expectedKind, StringComparison.Ordinal))
         {
             return new SessionCheck.Unknown();
         }

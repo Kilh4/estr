@@ -5,16 +5,16 @@ using Microsoft.AspNetCore.Http;
 namespace Estr.Platform.Identity.Api;
 
 /// <summary>
-/// Resolves the session of the request. Browsers send the HttpOnly cookie and, on unsafe methods, the CSRF token header;
-/// desktop and mobile send "Authorization: Bearer". A session from another tenant is simply not found in this tenant's schema.
-/// </summary>
-/// <summary>
 /// Marks the one endpoint that issues a new CSRF token for the cookie's own session (SEC-1), so it is the one unsafe request a cookie
 /// session may send without the token. Safe because the cookie is SameSite=Strict (no other site can make the browser send it) and
 /// the API allows no cross-origin reads, so the new token reaches only a page of this origin.
 /// </summary>
 public sealed record CsrfRenewalEndpoint;
 
+/// <summary>
+/// Resolves the session of the request. Browsers send the HttpOnly cookie and, on unsafe methods, the CSRF token header;
+/// desktop and mobile send "Authorization: Bearer". A session from another tenant is simply not found in this tenant's schema.
+/// </summary>
 public sealed class SessionMiddleware(RequestDelegate next)
 {
     public const string CookieName = "estr_session";
@@ -36,7 +36,7 @@ public sealed class SessionMiddleware(RequestDelegate next)
         }
 
         var tenant = TenantResolutionMiddleware.Tenant(http);
-        var check = await authenticator.AuthenticateAsync(tenant.Id, token, http.TraceIdentifier, http.RequestAborted);
+        var check = await authenticator.AuthenticateAsync(tenant.Id, token, fromCookie ? SessionKinds.Browser : SessionKinds.Device, http.TraceIdentifier, http.RequestAborted);
         switch (check)
         {
             case SessionCheck.Valid valid:
@@ -67,9 +67,9 @@ public sealed class SessionMiddleware(RequestDelegate next)
     private static (string? Token, bool FromCookie) ReadToken(HttpRequest request)
     {
         var auth = request.Headers.Authorization.ToString();
-        if (auth.StartsWith("Bearer ", StringComparison.Ordinal) && auth.Length > 7)
+        if (auth.StartsWith("Bearer ", StringComparison.Ordinal) && auth[7..].Trim() is { Length: > 0 } bearer)
         {
-            return (auth[7..].Trim(), false);
+            return (bearer, false);
         }
 
         return request.Cookies.TryGetValue(CookieName, out var cookie) && !string.IsNullOrEmpty(cookie) ? (cookie, true) : (null, false);

@@ -25,8 +25,9 @@ public sealed class IdentityTests(DatabaseFixture fx)
 
         public required MutableTimeProvider Clock { get; init; }
 
+        // HTTPS like production: the session cookie is Secure outside Development (SEC-2), so a cookie jar sends it back over HTTPS only.
         public HttpClient Http(string host = Host) =>
-            Api.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri($"http://{host}/"), HandleCookies = true });
+            Api.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri($"https://{host}/"), HandleCookies = true });
 
         public ValueTask DisposeAsync() => Api.DisposeAsync();
     }
