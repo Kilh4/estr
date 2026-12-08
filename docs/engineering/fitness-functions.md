@@ -29,6 +29,10 @@
 | FF-23 | اتجاه الطبقات داخل كل وحدة من الـIL مباشرة (Cecil)، ومنه الأنواع التي يولّدها المترجم (async وlambda): Domain لا يعرف غيره، وApplication لا يعرف Infrastructure ولا Api، وInfrastructure لا يعرف Api، وApi لا يعرف Infrastructure. سدّ ثغرة FF-03 (NetArchTest لم يرَ مرجعًا داخل lambda غير متزامنة) | ذرية، بناء | صفر | 0 | `tests/Estr.ArchitectureTests/LayerDirection.cs`، `LayerDirectionTests.cs` |
 | FF-24 | مخاطر SQL والنص في `database/**/*.sql` وفي سلاسل SQL داخل C# (عبر Roslyn): `NOT IN (SELECT…)`، و`BETWEEN` على عمود زمني، و`COUNT(عمود)`، و`UNION` بلا `ALL`، و`LIMIT` بلا ترتيب ينتهي بمفتاح فريد، و`\d` في .NET (يطابق الأرقام العربية الهندية وغيرها). الاستثناء المقصود بعلامة `estr-allow:<القاعدة> <سبب>` | ذرية، بناء | صفر | 0 | `tests/Estr.ArchitectureTests/SqlAndTextHazards.cs`، `SqlAndTextHazardsTests.cs` |
 | FF-26 | (T14) ملفات تعليمات الوكلاء والتسليم واللوحة لا تتجاوز 20 KB (`AGENTS.md` و`CLAUDE.md` و`GEMINI.md` و`HANDOFF.md` و`BOARD.md` و`model-routing.md` و`engineering-rules.md` و`spec-template.md` وكل `SKILL.md`)، ولا وثيقتان في `docs/` بالعنوان الأول نفسه | ذرية، بناء | صفر | 0 | `tests/Estr.ArchitectureTests/InstructionFilesTests.cs` |
+| FF-28 | قراءة الساعة في `src/**/*.cs` تمر عبر `TimeProvider`. يحظر Roslyn خواص الوقت المباشرة `DateTime.Now` و`DateTime.UtcNow` و`DateTime.Today` و`DateTimeOffset.Now` و`DateTimeOffset.UtcNow` | ذرية، بناء | صفر | 0 | `tests/Estr.ArchitectureTests/ClockRules.cs`، `ClockRulesTests.cs` |
+| FF-29 | كل مسار GET ينجح لمستخدم مسجَّل يملك جميع الصلاحيات، وتبقى بصمات جداول المنصة والمشترك كما هي، مع استثناء أعمدة تتبّع الجلسة المحددة في الاختبار | تكامل | صفر | 0 | `tests/Estr.IntegrationTests/GetIsReadOnlyTests.cs` |
+| FF-30 | كل مسار يعلن صلاحية يرد على مستخدم مسجَّل بلا دور بـ403 ورمز `access.denied` قبل ربط المدخلات أو البحث عن السجل | تكامل | صفر | 0 | `tests/Estr.IntegrationTests/PermissionRefusalTests.cs` |
+| FF-31 | لكل طريقة ومسار كتابة صف واحد في `rule-paths.md`، وكل صف يقابل مسار كتابة مسجَّلًا في الواجهة البرمجية | تكامل | صفر | 0 | `tests/Estr.IntegrationTests/RulePathsTests.cs` |
 
 تعديل حد في هذا الجدول يحتاج ADR.
 
