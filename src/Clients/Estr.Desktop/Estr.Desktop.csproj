@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Native Windows program (owner decision, ADR-ui-stack-review): WPF and XAML. No WebView2, no embedded browser (FF-17). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Estr.Desktop</RootNamespace>
+    <AssemblyName>Estr.Desktop</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <ProjectReference Include="..\Estr.ApiClient\Estr.ApiClient.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The ESTR typefaces (OFL), embedded so the program never depends on fonts installed on the machine (docs/design/identity.md). -->
+    <Resource Include="..\..\..\assets\brand\fonts\desktop\*.ttf" LinkBase="Fonts" />
+  </ItemGroup>
+</Project>

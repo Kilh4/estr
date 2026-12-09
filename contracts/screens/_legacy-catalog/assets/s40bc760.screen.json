@@ -267,7 +267,7 @@
           },
           "columns": [
             {
-              "name": null,
+              "name": "assetCustody",
               "type": "text",
               "label": {
                 "ar": "عهدة",

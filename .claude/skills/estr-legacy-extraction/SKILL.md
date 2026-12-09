@@ -44,6 +44,10 @@ when:
     do: procurement.purchase_order.create
     with: { supplier: SUP-1, project: P-101, lines: [ { item: CEM-42, qty: "200", unit_price: "150.00", cost_code: "03-CONC" } ] }
     save_as: po
+  - as: buyer
+    do: workflow.approve
+    with: { document: $po }
+    expect_error: { status: 422, code: workflow.self_approval }   # BR-WF04: المنشئ لا يقرر في مستنده (من estr_ref.py)
   - as: approver
     do: workflow.approve
     with: { document: $po }
@@ -51,18 +55,15 @@ then:
   - query: project_control.forecast
     with: { project: P-101, cost_code: "03-CONC" }
     expect: { committed: "30000.00", actual: "0.00" }
-refusals:
-  - as: buyer
-    do: workflow.approve
-    with: { document: $po }
-    expect_error: { status: 403 }
 ```
 
 القواعد:
 
 1. **الأرقام من التشغيل.** شغّل `tools/golden-extractor` على `legacy/` وسجّل ما أعاده النظام فعلًا. لا تكتب `expect` من فهمك للقاعدة. المبالغ نصوص بخانتين كما يعيدها النظام القديم.
 2. **أسماء لا مفاتيح.** `supplier`، `qty`، `unit_price` من `docs/glossary.md`. إن غاب المصطلح فأضفه للمسرد أولًا.
-3. **حالات الرفض جزء من الحالة.** كل `assert.rejects` أو رد 4xx في الاختبار القديم يصير بندًا في `refusals`.
+3. **حالات الرفض جزء من التسلسل.** كل رد 4xx في الاختبار القديم يصير خطوة في `when` في مكانها نفسه مع `expect_error` (الرفض يعتمد على الحالة فلا يُنقل إلى آخر الحالة)، ومعه **سبب الرفض** لا الحالة وحدها: `reason` مفتاح من `details.code` أو من جدول `tools/golden-extractor/reasons.json` لرسالة القديم (رسالة لا يعرفها الجدول توقف المولّد)، و`code` لرمز إستر الجديد الكامل حين يأتي من `estr_ref.py`. رمز إستر يجب أن ينتهي بالسبب (`workflow.self_approval` يجيب `self_approval`). `refusals` في آخر الحالة لرفض لا يعتمد على الحالة فقط.
+3أ. **المتن سلوك إستر الجديد، والقديم في `difference.legacy_actual` وحده.** قرار المالك 2026-11-26: لا يقرر أحد في طلبه ولو كان مسؤول النظام، في كل اعتماد. ما قرره منشئ المستند في القديم يقرره في الحالة معتمد بديل معلَن (`actors.<اسم>-2.substitute_for` والخطوة `substitute: { for, rule }`)، ومحاولة المنشئ خطوة مرفوضة؛ والإرسال بلا مسار يأخذ مسارًا معلنًا في `given` (`approval_route`، `declared_for: BR-WF03`). يطبّقها `emit-duties.cjs` ويفحصها `verify_duties.py`.
+3ب. **كل `expect` و`expect_error` وكل `then` له سطر في `evidence.expectations`** (value من مسار في الرد المسجَّل، أو error بالسبب، أو reference باستدعاء `estr_ref.py`)، وإلا فشل `verify_cases.py`.
 4. **حالة لكل معرّف BR.** قاعدة بلا اختبار في القديم تُعلَّم `status: needs_example` وتُرفع للمرجع المحاسبي أو صاحب العملية.
 5. **لا تنسخ عيبًا.** إن أظهرت الحالة أحد العيوب العشرة (حذف قيود عند الإلغاء، فرق تقريب من الأرقام العائمة)، سجّل النتيجتين: `legacy_actual` و`expected_new` مع سبب الفرق، وانتظر الموافقة.
 

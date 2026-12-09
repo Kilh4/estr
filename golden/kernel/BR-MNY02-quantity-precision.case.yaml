@@ -1,0 +1,38 @@
+# محسوبة بـ estr_ref.py (quantity_refusal). بانتظار توقيع المحاسب.
+id: BR-MNY02
+title: الكمية حتى 6 خانات عشرية؛ السابعة تُرفض
+status: new_behaviour
+source:
+  rule: docs/business-rules/money.md#BR-MNY02
+  test: legacy/calc.js
+  legacy_version: 5.0.0
+actors:
+  accountant: { job: accountant, place: "company:C-1" }
+when:
+  - as: accountant
+    do: kernel.quantity.of
+    with: { quantity: "1.234567" }
+    save_as: q1
+  - as: accountant
+    do: kernel.quantity.of
+    with: { quantity: "-2.500000" }
+    save_as: q2
+then:
+  - as: accountant
+    query: kernel.quantity.get
+    with: { quantity: $q1 }
+    expect: { quantity: "1.234567" }
+  - as: accountant
+    query: kernel.quantity.get
+    with: { quantity: $q2 }
+    expect: { quantity: "-2.500000" }
+refusals:
+  - as: accountant
+    do: kernel.quantity.of
+    with: { quantity: "1.2345678" }
+    expect_error: { status: 422, code: quantity.precision }
+difference:
+  legacy_actual: {"1.234567": "1.234567", "-2.500000": "-2.500000", "1.2345678": "1.234568"}
+  expected_new: {"1.234567": "1.234567", "-2.500000": "-2.500000", "1.2345678": "refused (quantity.precision)"}
+  reason: إستر 5.0 يقرّب السابعة بصمت (dec(qty, 6)). الجديد يرفضها
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

@@ -1,0 +1,5 @@
+CREATE OR REPLACE FUNCTION tenant.currency_scale(code character)
+ RETURNS integer
+ LANGUAGE sql
+ IMMUTABLE PARALLEL SAFE STRICT
+RETURN CASE code WHEN 'SAR'::bpchar THEN 2 ELSE NULL::integer END

@@ -1,33 +1,25 @@
-# إستر ERP — المستودع الجديد
+# إستر ERP — شركة شبيل العربية للمقاولات
 
-إعادة بناء إستر لشركة شبيل العربية للمقاولات. القواعد في `AGENTS.md` و`docs/constitution.md`، والحالة الحالية في `docs/rebuild/STATE.md`.
+إعادة بناء إستر من الصفر: C# على .NET 10، PostgreSQL، تطبيق واحد بوحدات، ويب Angular، برنامج ويندوز أصلي WPF، جوال Capacitor.
 
-## مكان المستودع
-يتوقع المستودع أن يكون بجانب المصدر القديم والحزمة:
+ابدأ بـ`AGENTS.md` (ملزم)، ثم `docs/constitution.md`، ثم `docs/rebuild/STATE.md` (أين وصلنا).
 
+## التشغيل على ويندوز
+
+```powershell
+powershell -ExecutionPolicy Bypass -File eng\dev.ps1 build       # بناء بلا تحذيرات
+powershell -ExecutionPolicy Bypass -File eng\dev.ps1 test        # دوال اللياقة + التكامل (PostgreSQL حقيقي) + الحالات الذهبية
+powershell -ExecutionPolicy Bypass -File eng\dev.ps1 db-setup    # قاعدة estr_dev ودور التطبيق والمشترك shabeel
+powershell -ExecutionPolicy Bypass -File eng\dev.ps1 api         # الخادم على http://localhost:5080
+powershell -ExecutionPolicy Bypass -File eng\dev.ps1 desktop     # برنامج ويندوز
 ```
-workspace/
-├─ legacy/               مصدر إستر 5.0 كما هو (للقراءة فقط)
-├─ estr-rebuild-kit/     حزمة إعادة البناء
-└─ estr/                 هذا المستودع
-```
 
-## الأوامر (من داخل `estr/`)
-| الأمر | ما يثبته |
+السجلات الكاملة في `artifacts\logs\`. كلمات المرور من متغيرات بيئة المستخدم فقط (`ESTR_DEV_PG_SUPERPASSWORD`، `ESTR_APP_DB_PASSWORD`).
+
+## الأدوات
+
+| الأداة | الأمر |
 | --- | --- |
-| `dotnet build Estr.sln -warnaserror` | البناء نظيف، وأي تحذير يفشله |
-| `dotnet run --no-build --project tests/Estr.Kernel.Tests` | المال والتقريب |
-| `dotnet run --no-build --project src/Platform/Ping/Estr.Ping.Tests` | أمر الهيكل الماشي: التدقيق والصادر في التزام واحد، ومنع التكرار |
-| `dotnet run --no-build --project tests/Estr.ArchitectureTests` | دوال اللياقة FF-01 إلى FF-04 وFF-17 |
-| `dotnet run --no-build --project tests/Estr.GoldenTests` | الحالات الذهبية. **تفشل عمدًا في المرحلة 0** لأن النظام لم يُبنَ |
-| `python3 tools/reference-calcs/verify_golden.py` | الحاسبة المرجعية تطابق الحالات الذهبية (يحتاج `pip install pyyaml`) |
-| `bash tools/spikes/isolation/run.sh` | تجربة write skew على PostgreSQL (متغيرات `PGHOST` و`PGUSER` و`PGPASSWORD`) |
-
-أوامر الأدوات، وتُشغَّل من مجلد `workspace/`:
-```
-node estr/tools/catalog-converter/convert.ts legacy estr
-node estr/tools/golden-extractor/extract.cjs legacy estr/golden/_recorded BR-GL BR-M BR-F06 BR-F07
-python3 estr/tools/legacy-inventory/inventory.py legacy estr-rebuild-kit/estr-file-map.csv estr
-```
-
-المتطلبات: ‎.NET 10 SDK، وNode 22.18 أو أحدث، وPython 3، وPostgreSQL 16 لتجربة العزل.
+| تحويل كتالوج الشاشات (978) | `node tools/catalog-converter/convert.ts ../legacy .` |
+| تسجيل ما يجيبه إستر 5.0 | `node tools/golden-extractor/extract.cjs --legacy ../legacy --files flow3,gl9` |
+| مطابقة الحالات الذهبية مع الحاسبة المرجعية | `python tools/reference-calcs/verify_cases.py` |

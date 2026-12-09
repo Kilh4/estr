@@ -1,0 +1,77 @@
+# مولَّد بـ tools/reference-calcs/gen_mny05.py: كل قيمة متوقعة من estr_ref.py (money_column_refusal، money_column_stored). لا تُعدَّل يدويًا.
+id: BR-MNY05
+title: "المبلغ المحفوظ يُرفض ولا يُقرَّب: خانة خامسة، أو أكثر من 15 خانة صحيحة، أو NaN ولانهاية، أو خانات أكثر من العملة"
+status: new_behaviour
+source:
+  rule: docs/business-rules/money.md#BR-MNY05
+  test: legacy/calc.js
+  legacy_version: 5.0.0
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+actors:
+  accountant: { job: accountant, place: "company:C-1" }
+given:
+  - currency: { code: SAR, minor_units: 2 }
+when:
+  - as: accountant
+    do: kernel.money_column.store
+    with: { amount: "1.00", currency: SAR }
+    save_as: a1
+  - as: accountant
+    do: kernel.money_column.store
+    with: { amount: "999999999999999.99", currency: SAR }
+    save_as: a2
+  - as: accountant
+    do: kernel.money_column.store
+    with: { amount: "-0.5", currency: SAR }
+    save_as: a3
+then:
+  - as: accountant
+    query: kernel.money_column.get
+    with: { amount: $a1 }
+    expect: { amount: "1.00" }
+  - as: accountant
+    query: kernel.money_column.get
+    with: { amount: $a2 }
+    expect: { amount: "999999999999999.99" }
+  - as: accountant
+    query: kernel.money_column.get
+    with: { amount: $a3 }
+    expect: { amount: "-0.50" }
+refusals:
+  - as: accountant
+    do: kernel.money_column.store
+    with: { amount: "1.00001", currency: SAR }
+    expect_error: { status: 422, code: money.precision }
+  - as: accountant
+    do: kernel.money_column.store
+    with: { amount: "1000000000000000.00", currency: SAR }
+    expect_error: { status: 422, code: money.range }
+  - as: accountant
+    do: kernel.money_column.store
+    with: { amount: "NaN", currency: SAR }
+    expect_error: { status: 422, code: money.format }
+  - as: accountant
+    do: kernel.money_column.store
+    with: { amount: "Infinity", currency: SAR }
+    expect_error: { status: 422, code: money.format }
+  - as: accountant
+    do: kernel.money_column.store
+    with: { amount: "1e5", currency: SAR }
+    expect_error: { status: 422, code: money.format }
+  - as: accountant
+    do: kernel.money_column.store
+    with: { amount: " 1.00", currency: SAR }
+    expect_error: { status: 422, code: money.format }
+  - as: accountant
+    do: kernel.money_column.store
+    with: { amount: "1.005", currency: SAR }
+    expect_error: { status: 422, code: money.not_rounded }
+  - as: accountant
+    do: kernel.money_column.store
+    with: { amount: "10.00", currency: USD }
+    expect_error: { status: 422, code: currency.unsupported }
+difference:
+  legacy_actual: {"numeric(19,4) column before 0013": "a fifth decimal is rounded to four in silence; NaN is accepted"}
+  expected_new: {"1.00001 SAR": "money.precision", "1000000000000000.00 SAR": "money.range", "NaN SAR": "money.format", "Infinity SAR": "money.format", "1e5 SAR": "money.format", " 1.00 SAR": "money.format", "1.005 SAR": "money.not_rounded", "10.00 USD": "currency.unsupported"}
+  reason: "BR-MNY05 (قرار المالك 2026-11-27): القاعدة ترفض ولا تقرّب (ترحيل 0013، النطاق money_amount وقيد amount_at_currency_scale)، والمخزن يرفض قبلها (money.not_rounded)، وMoney.Parse يرفض الشكل غير الصريح (money.format) وما فوق 15 خانة صحيحة (money.range)"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

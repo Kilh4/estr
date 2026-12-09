@@ -1,0 +1,87 @@
+TAP version 13
+# 2026-11-25T09:40:45.736Z 409 POST /api/screens/s8f9c19f/records/12/action 5ms admin
+# 2026-11-25T09:40:45.768Z 409 POST /api/screens/s8f9c19f/records/13/action 1.9ms admin
+# 2026-11-25T09:40:45.798Z 409 POST /api/screens/s8f9c19f/records/15/action 2.8ms admin
+# 2026-11-25T09:40:45.801Z 400 POST /api/gl/exceptions 1.2ms admin
+# Subtest: BR-GL01 a system account refuses hand-made entries; an exception opens it for one person, one side, one window
+ok 1 - BR-GL01 a system account refuses hand-made entries; an exception opens it for one person, one side, one window
+  ---
+  duration_ms: 675.7407
+  type: 'test'
+  ...
+# 2026-11-25T09:40:46.221Z 409 POST /api/screens/s8f9c19f/records/12/action 3.3ms admin
+# Subtest: BR-GL02 a frozen account takes nothing in its window, from any document
+ok 2 - BR-GL02 a frozen account takes nothing in its window, from any document
+  ---
+  duration_ms: 438.2638
+  type: 'test'
+  ...
+# 2026-11-25T09:40:46.598Z 400 POST /api/gl/reverse/12 1.1ms admin
+# 2026-11-25T09:40:46.612Z 409 POST /api/gl/reverse/12 1.1ms admin
+# 2026-11-25T09:40:46.617Z 409 POST /api/gl/reverse/13 0.9ms admin
+# Subtest: BR-GL03 a posted entry is reversed once by its mirror; the reversal is not reversed
+ok 3 - BR-GL03 a posted entry is reversed once by its mirror; the reversal is not reversed
+  ---
+  duration_ms: 374.9981
+  type: 'test'
+  ...
+# 2026-11-25T09:40:46.987Z 409 POST /api/gl/prepaid/1/action 0.9ms admin
+# Subtest: BR-GL04 prepaid rent 36,500 for 2026: January 3,100, February 2,800 by days; quarterly payments 9,125; charged to the project
+ok 4 - BR-GL04 prepaid rent 36,500 for 2026: January 3,100, February 2,800 by days; quarterly payments 9,125; charged to the project
+  ---
+  duration_ms: 374.7611
+  type: 'test'
+  ...
+# 2026-11-25T09:40:47.337Z 409 POST /api/gl/commitments/1/action 1.1ms admin
+# Subtest: BR-GL05 a commitment: 12 × 5,000, paid per instalment, never above it; rescheduled with the old schedule kept
+ok 5 - BR-GL05 a commitment: 12 × 5,000, paid per instalment, never above it; rescheduled with the old schedule kept
+  ---
+  duration_ms: 348.8924
+  type: 'test'
+  ...
+# 2026-11-25T09:40:47.724Z 409 POST /api/screens/s8f9c19f/records/13/action 3ms admin
+# Subtest: BR-GL06 a budget that blocks: rent 10,000 for 2026 — 8,000 passes, 3,000 more is refused; warn mode lets it pass with the note
+ok 6 - BR-GL06 a budget that blocks: rent 10,000 for 2026 — 8,000 passes, 3,000 more is refused; warn mode lets it pass with the note
+  ---
+  duration_ms: 417.5943
+  type: 'test'
+  ...
+# 2026-11-25T09:40:48.090Z 400 POST /api/gl/distributions 1.3ms admin
+# 2026-11-25T09:40:48.121Z 409 POST /api/gl/distributions/1/run 1.2ms admin
+# Subtest: BR-GL07 shared overhead spread on projects 50/30/20 once per month
+ok 7 - BR-GL07 shared overhead spread on projects 50/30/20 once per month
+  ---
+  duration_ms: 362.9134
+  type: 'test'
+  ...
+# 2026-11-25T09:40:48.464Z 400 PUT /api/gl/partners 1.2ms admin
+# 2026-11-25T09:40:48.481Z 409 POST /api/gl/dividends 1.6ms admin
+# Subtest: BR-GL08 dividends split by shares that add up to 100%, never above retained earnings
+ok 8 - BR-GL08 dividends split by shares that add up to 100%, never above retained earnings
+  ---
+  duration_ms: 371.2438
+  type: 'test'
+  ...
+# 2026-11-25T09:40:48.819Z 409 PUT /api/gl/reviews/1 1.1ms admin
+# 2026-11-25T09:40:48.826Z 409 PUT /api/gl/reviews/1 1ms admin
+# Subtest: BR-GL09 a ledger review is signed only when its notes are resolved, and then it is closed
+ok 9 - BR-GL09 a ledger review is signed only when its notes are resolved, and then it is closed
+  ---
+  duration_ms: 332.4545
+  type: 'test'
+  ...
+# Subtest: BR-GL10 dividends the Nama way: shares 60/30/10, 10% to management from the first two, the first partner manages; 15,000 − 3,000 − 2,000 = 10,000
+ok 10 - BR-GL10 dividends the Nama way: shares 60/30/10, 10% to management from the first two, the first partner manages; 15,000 − 3,000 − 2,000 = 10,000
+  ---
+  duration_ms: 300.9242
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4143.6681

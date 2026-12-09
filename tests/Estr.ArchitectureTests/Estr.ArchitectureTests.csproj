@@ -1,14 +1,31 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!--
-    Fitness functions FF-01..FF-04 and FF-17 (docs/engineering/fitness-functions.md).
-    Every src project is referenced by wildcard so a new module is inspected without editing this file;
-    FF-02 also fails if a src project has no assembly to inspect.
-  -->
+  <!-- Fitness functions that run at build time (docs/engineering/fitness-functions.md): FF-01..04, FF-17, and the async-void rule. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Estr.TestHarness\Estr.TestHarness.csproj" />
-    <ProjectReference Include="..\..\src\**\*.csproj" Exclude="..\..\src\**\*.Tests.csproj" />
+    <Using Include="Xunit" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="NetArchTest.Rules" />
+    <!-- The IL reader behind NetArchTest, referenced directly: the self-tests build in-memory modules with it. Version pinned in Directory.Packages.props. -->
+    <PackageReference Include="Mono.Cecil" />
+    <!-- Snippet tests of ESTR0001 compile code with the analyzer (CompilationWithAnalyzers). -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <!-- Also referenced as an assembly, so the tests can instantiate the analyzer; it still analyses this project as an analyzer. -->
+    <ProjectReference Update="..\..\eng\Estr.Analyzers\Estr.Analyzers.csproj" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Testing\Estr.Testing.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Application\Estr.Application.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Persistence\Estr.Persistence.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Web\Estr.Web.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Diagnostics\Estr.Platform.Diagnostics\Estr.Platform.Diagnostics.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Diagnostics\Estr.Platform.Diagnostics.Contracts\Estr.Platform.Diagnostics.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Clients\Estr.ApiClient\Estr.ApiClient.csproj" />
+    <ProjectReference Include="..\..\src\Hosts\Estr.Api\Estr.Api.csproj" />
+    <ProjectReference Include="..\..\src\Hosts\Estr.Worker\Estr.Worker.csproj" />
   </ItemGroup>
 </Project>

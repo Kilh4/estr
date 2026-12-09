@@ -523,7 +523,7 @@
               }
             },
             {
-              "name": null,
+              "name": "unitPrice",
               "type": "money",
               "typeGuessed": true,
               "label": {

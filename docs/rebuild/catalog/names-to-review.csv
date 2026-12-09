@@ -1,0 +1,2523 @@
+﻿label_ar,type,occurrences,screens,placeholder
+الموقع,ref,88,46,u_8937faa1
+المخزن,ref,86,44,u_3622dce9
+الذمة,ref,67,62,u_7034ecf6
+ملاحظات,text,64,62,u_d446d2dc
+العملة,ref,54,54,u_30ce3a1d
+المعدل,num,54,54,u_54b29abb
+الكود,ref,53,53,u_e28ef005
+الصافي,num,51,27,u_14561ea1
+الرقم المسلسل,code,47,47,u_729fba9c
+الصنف,ref,46,46,u_5b12a452
+الإصدار,ref,45,44,u_f14158b9
+المقاس,ref,44,43,u_d32ec91f
+اللون,ref,43,43,u_041b469d
+رقم الشحنه,code,43,43,u_896a9c16
+كمية الصنف | قيمة,num,42,42,u_8e1bfb7d
+كمية الصنف | وحدة,ref,42,42,u_3711c12c
+الوحدة الثانية | الكمية,num,42,42,u_7b277cb4
+تاريخ الإنتهاء,date,42,42,u_d1c5dcf7
+تاريخ الأستحقاق,date,29,29,u_cbb028ba
+سعر الوحدة,num,29,29,u_c274e3ec
+المتبقي,num,28,27,u_b2127e3a
+الإجمالي,num,26,26,u_baed6e99
+إجمالي المدفوع,num,26,25,u_f3f83c63
+نموذج الدفع,ref,26,26,u_67033dc8
+التشكيلة,text,25,25,u_0a0a57e0
+التخفيض,num,25,25,u_9368ac70
+السعر الكلي,num,25,25,u_8dc229f6
+جهة إتصال,ref,24,24,u_6d0d9e77
+تصنيف الفاتورة,ref,24,24,u_3107964f
+إجمالي الخصم,num,24,24,u_8b9ac022
+صافي بعد الخصم,num,24,24,u_8607a572
+إجمالي ضريبة مبيعات 1,num,24,24,u_489a2df1
+بعد ضريبة الفاتورة,num,24,24,u_7f8bbf1c
+المدفوع نقدا,num,24,24,u_6931ab36
+خصم 1 | %,num,24,24,u_027c1e05
+خصم 1 | القيمة,num,24,24,u_fc03bed4
+ضريبة مبيعات | %,num,24,24,u_e64272e0
+ضريبة مبيعات | القيمة,num,24,24,u_ad66048b
+صنف مجاني,check,24,24,u_76f76070
+نوع السطر,select,24,24,u_42de4a93
+عنوان الشحن,textarea,24,24,u_e0a57449
+الســداد,select,24,24,u_c27621ba
+العميل,ref,22,21,u_a042411e
+طريقة الدفع,ref,21,21,u_ae2d6005
+القيمة,num,20,15,u_4c49efec
+اجمالى التكلفة,num,19,19,u_7c6c2801
+النوع,select,19,18,u_caa3f2bb
+تاريخ الإنتاج,date,18,18,u_ee7cab98
+تكلفة الوحده,num,18,18,u_40fd6e11
+الحالة,select,18,17,u_c3a4749c
+البيان,textarea,15,10,u_15391f77
+المورد,ref,14,14,u_4680c31a
+تاريخ التسليم,date,14,14,u_4fe5ad3e
+مدين,num,14,10,u_b19917a3
+مندوب المشتريات,ref,13,13,u_da704e21
+حالة الحجز,select,13,13,u_0dc706d5
+الموظف,ref,13,12,u_b71a39c8
+سياسة الضريبة,num,13,12,u_ca265408
+دائن,num,13,10,u_a9179823
+الكمية المنفذة مخزنيا,num,12,12,u_840bab12
+الكمية المتبقية مخزنيا,num,12,12,u_013fd058
+مندوب المبيعات,ref,12,12,u_98fd668d
+نفس عنوان الشحن,check,12,12,u_083ac030
+طريقة الشحن,select,12,12,u_1d3fd933
+الكمية المحجوزة,num,12,12,u_f3bbdd1f
+الوحدة,ref,12,11,u_9a08d7d4
+الأولوية,select,11,10,u_4c3e5a87
+الكمية,num,11,10,u_935e2185
+الاسم العربي / الاسم الإنجليزي,text,11,11,u_2c121fec
+كود البند,code,11,11,u_52a9d48a
+من تاريخ / إلى تاريخ,date,10,10,u_fb6a0851
+الحساب,ref,10,10,u_66dcee1f
+البند القياسي,ref,8,8,u_f69b345e
+الوصف,textarea,7,7,u_95023fc7
+entityType,text,7,2,u_b4753588
+خاضع للضريبة,num,7,6,u_8d1c87e5
+المنتج,text,7,6,u_a79e304d
+الحساب البنكي,ref,6,6,u_0ae0c8b2
+الكود، المجموعة، الاسم العربي، الاسم الإنجليزي,ref,6,5,u_f2072a2f
+الموظف المسئول Responsible( )Employee,ref,6,6,u_9f43ae92
+تأثير الأقساط,check,6,5,u_fe73d2b2
+المهمة,ref,6,6,u_f69daab9
+الأصل الثابت,ref,6,6,u_5c2e8599
+المعايير,text,5,5,u_4682ada9
+الفاتورة,text,5,4,u_17d786d8
+توجيه المستند,ref,5,5,u_e83f5033
+الخزينة,ref,5,5,u_359f0a71
+القيمة المحلية,num,5,5,u_1d0267e2
+المستند المرتبط,ref,5,5,u_addd93e7
+code,text,5,1,u_5694d08a
+الحقل,text,5,3,u_7af0df77
+اختيار,text,5,5,u_fdcd3da0
+الإستشاري,ref,5,4,u_2fe98ddf
+الكمية | متعاقد عليها,num,5,5,u_a0ef8b51
+كود بند المشروع,code,5,5,u_01703d39
+الفني,text,5,5,u_cafddf89
+مدين القيمة التقديرية / دائن القيمة التقديرية,num,5,5,u_2c2a28aa
+مدين القيمة الفعلية / دائن القيمة الفعلية,num,5,5,u_69df490a
+طريقة حساب القيمة الفعلية,select,5,5,u_5f70b661
+توزيع القيمة الفعلية على أنواع الفواتير,num,5,5,u_f83b681d
+طول لاحقة الكود,num,5,2,u_9f08782d
+دفع الأقساط بالترتيب,check,5,5,u_4bd7a012
+API Token,text,4,2,u_c85b0e36
+قائمة الأنواع,text,4,4,u_69c21bda
+السنة المالية / الفترة المحاسبية,text,4,3,u_f789bb2b
+القيود المحاسبية,text,4,4,u_ef0ff348
+الفواتير المبدئية,text,4,4,u_1bb4b7cd
+التكلفة الواصلة,num,4,4,u_5cc16d86
+دفتر الأوراق التجارية,ref,4,4,u_088442e9
+النسبة,num,4,4,u_0b39fb8d
+مدة السداد,num,4,4,u_3ab9180e
+المحددات,text,4,4,u_90ef30f7
+type,text,4,1,u_1303c06b
+حساب,ref,4,4,u_c28daebc
+مدين محلي,num,4,4,u_90002986
+دائن محلي,num,4,4,u_667b9c51
+القطاع,ref,4,4,u_ddd2750c
+الفرع,ref,4,4,u_8a706d30
+الإدارة,ref,4,4,u_a3b53d11
+المجموعة التحليلية,ref,4,4,u_c486b94a
+المبلغ,num,4,4,u_1cd480f9
+العدد,num,4,4,u_92085a8f
+نوع المهمة,select,4,4,u_7620db6c
+Item,text,4,1,u_652bcc3a
+الكود / المجموعة / الاسم العربي / الاسم الإنجليزي,code,4,4,u_505e1c31
+التاريخ الفعلي لسند الإذن — من تاريخ / إلى تاريخ,date,4,4,u_0c1cf911
+معيار سند الإذن / استعلام سند الإذن,text,4,4,u_b0d1a172
+محددات الموظف — الشركة، الفرع، القطاع,ref,4,4,u_016e3227
+إدارة موظف (محدد الإدارة في ملف الموظف ),ref,4,4,u_edfee3ad
+محددات الموظف — المجموعة التحليلية,ref,4,4,u_e4fd720e
+إدارة موظف (سجل إدارة الموظف في الموارد البشرية ),ref,4,4,u_e0ba7d50
+إجمالي السعر,num,4,4,u_d98ea378
+الكمية | حالي,num,4,4,u_b129d7d8
+المرحلة,ref,4,4,u_332fbdf1
+الشرط,text,4,4,u_3ac0d2a2
+عقد المشروع,ref,4,4,u_790bdaa7
+الآلة,text,4,4,u_1cdb29ae
+PAX,text,4,2,u_0361473f
+نوع السجل في التطبيق,select,4,3,u_72a19fd9
+النوع / قائمة الأنواع,select,4,2,u_a45dd9a4
+صيغة حساب الكود,code,4,1,u_e42b2c7a
+ربط الفاتورة فى جريد الفواتير فى سندات القبض والدفع,check,4,4,u_3b65d134
+اختصار القيد,check,4,3,u_d6f1aa91
+يمكن تعديل الضريبة,num,4,3,u_21b1ce0d
+نوع المستند,select,3,3,u_0a1375cb
+التاريخ الفعلي,date,3,3,u_1bd0ea5a
+المعلومات الأساسية,text,3,3,u_66a68be6
+محددات السعر,num,3,1,u_0f176b8e
+التصنيف,ref,3,3,u_3a7c87ed
+اسم المستخدم / كلمة المرور,ref,3,3,u_1af6686b
+الدفتر,ref,3,3,u_9d350527
+الشرط القياسي,text,3,1,u_ceac1035
+المرفقات,text,3,3,u_33d13dd1
+GUI URL,text,3,1,u_c42741d2
+URL Prefix,text,3,2,u_c6ad2978
+المستخدم / ملف الصلاحية,ref,3,3,u_4fc4d992
+الشركة / القطاع / الفرع / الإدارة / مجموعة التحليل,ref,3,3,u_028c6f83
+الشيكات تحت التحصيل,text,3,3,u_fb00e5cd
+الشيكات حسب الحالة,select,3,3,u_c35046dc
+العملة الرئيسية,ref,3,3,u_03c75f92
+غير نشط,check,3,3,u_b719ac8a
+للنوع,text,3,2,u_f79be12f
+Description,text,3,3,u_526e0087
+Nama API Key,text,3,3,u_da4f071e
+قائمة التدفقات النقدية,text,3,3,u_f8ffa9d3
+نوع التدفق النقدي,select,3,3,u_a8c0a236
+أنشطة تشغيل,text,3,3,u_b463e1b5
+أنشطة تمويلية,text,3,3,u_9dc2a537
+حساب نقدية,ref,3,3,u_8f415384
+ربح - خسارة,num,3,3,u_5e280c2e
+نوع المعادلة,select,3,3,u_3c79518d
+الايرادات الأخرى,text,3,3,u_cbbcc2c5
+القسم وطبيعة الجانب,ref,3,3,u_6a681fe6
+إظهار الضرائب,check,3,3,u_7fed64ba
+إظهار تفاصيل التصنيف,check,3,3,u_4d52bd74
+نوع التدفق,select,3,3,u_64e9de6e
+النقدي والقسم وطبيعة الجانب,ref,3,3,u_1537f9b7
+نوع أصل,select,3,3,u_5520e90e
+العمر الإفتراضي,num,3,2,u_80414400
+العمر المتبقي,num,3,2,u_27d251c4
+كود مصلحة الضرائب,code,3,3,u_7cf72d74
+تاريخ الشراء,date,3,2,u_dc24afda
+قيمة الاقتناء الافتتاحية,num,3,2,u_31bd05d7
+الإضافات,text,3,2,u_f1bb5f7a
+الكود والاسم العربي والاسم الإنجليزي والمجموعة,code,3,3,u_663e71e9
+المدخلات,text,3,2,u_dd378093
+name1name2,text,3,1,u_dd9d82b0
+مسئول العهدة,ref,3,3,u_fcd8d97b
+الحسابات,ref,3,3,u_c447ac42
+عدد الأيام,num,3,3,u_32266c44
+ذمة المستخدم الحالي,ref,3,3,u_d14ec0cd
+وحدة الصنف,ref,3,3,u_e427d30e
+الكمية | الوحدة,num,3,3,u_cb1f385a
+رقم العملية,code,3,3,u_fb2df5da
+صالة الإنتاج,text,3,3,u_d4a2025a
+BOM,text,3,1,u_1471d8c7
+Routing,text,3,1,u_bcba696f
+Quantity,text,3,2,u_822bab8d
+Date,text,3,2,u_99c40ab4
+رقم المستند (الدفتر / الكود),code,3,3,u_0a00d1a0
+تجميع الموظفين,ref,3,3,u_98dc7547
+إسم الموظف,ref,3,3,u_3fb5f134
+تاريخ الميلاد / الجنسية,date,3,3,u_ba83e981
+رمز المهنة,text,3,3,u_712bed0d
+رقم الحدود,num,3,3,u_f086941e
+عدد مرات نقل الكفالة,num,3,3,u_f1baf953
+قيمة رسوم نقل الكفالة,num,3,3,u_5473a898
+الأقامة (رقم / تاريخ الإصدار / تاريخ الأنتهاء),date,3,3,u_5db1e782
+جواز السفر (رقم / تاريخ الإصدار / تاريخ الأنتهاء),date,3,3,u_21bf530d
+اسم الكفيل / رقم الكفيل,code,3,3,u_5f584b79
+رقم موافقة مكتب العمل,code,3,3,u_8aad088f
+رقم المنشأة بمكتب العمل,code,3,3,u_c85f2ec6
+مرفق 5…1,text,3,3,u_0fda960d
+موقع الطابق,ref,3,3,u_a01d4552
+حالة الطابق,select,3,3,u_09a214e1
+العقود المرتبطة,text,3,3,u_221b5001
+إنشاء وحدات,check,3,3,u_301285c7
+العقد,ref,3,3,u_c28a5781
+تكويد يدوي,check,3,3,u_3bc4af3a
+Fields Map,text,3,3,u_d7f0b9f7
+مجموعة مراحل,ref,3,3,u_253befe2
+المشروع,ref,3,3,u_7eb84d94
+نسبة التنفيذ,num,3,3,u_1e858b7c
+الكمية | سابق,num,3,3,u_8ceccc19
+نسبة الدفعة,num,3,3,u_ed119f69
+من تاريخ,date,3,3,u_996988db
+نوع الصيانة,select,3,3,u_d681a46f
+العمود,text,3,3,u_3c9b2ef4
+حالة التسليم,select,3,3,u_41d0e938
+يرتبط بـ,text,3,3,u_f99e7598
+يبدأ في,date,3,2,u_b62a0fef
+الكود والمجموعة والاسم العربي والاسم الإنجليزي,code,3,3,u_9baee56e
+الدولة / المدينة,text,3,2,u_8957ecf6
+المهام والواجبات,text,3,3,u_9bf87ed6
+حقول الهيدر,text,3,3,u_d872e0f7
+الإعدادات,text,3,3,u_5fd9563e
+نوع مصدر الحساب,select,3,3,u_c682fc36
+التحقق من مطابقة المتبقي لإجمالى الاقساط,check,3,3,u_26cc0d6c
+إنشاء التأثير المحاسبى,check,3,3,u_9ca00b78
+عدم تطبيق تاثير الاقساط,check,3,2,u_9a8c0489
+تتبع كميات فى الحقول بناءا على,ref,3,3,u_8d82baf2
+المتبقي من متابعة الكميات حسب,check,3,3,u_83895e63
+مدين / دائن,check,3,3,u_bc546b70
+كود القسط,num,3,3,u_eb5a94a9
+استخدام كود المشروع غير اجباري في مستندات التكاليف,check,3,2,u_b6fcdd88
+قسم الصنف,ref,2,2,u_4ce6c7d5
+الماركة,text,2,2,u_0adf93a2
+السائق,text,2,2,u_66cf5b4d
+سيارة توصيل,text,2,2,u_3eb300c8
+منطقة التوصيل,text,2,2,u_cfc03f69
+منظمة التوصيل للسائقين,text,2,2,u_cb32086e
+توصيل كل ايام الاسبوع,text,2,2,u_f10088d0
+سطور الجدول,text,2,2,u_fa837c76
+الطابور,text,2,2,u_0f90a79e
+تعريف التقرير,text,2,2,u_cfef6277
+بداية الفترة / نهاية الفترة,text,2,2,u_b655ffd0
+مصادر المبيعا ت,text,2,2,u_a7ff7a13
+فلاتر البيانات,textarea,2,2,u_590ec5f3
+البيانات الجديدة,textarea,2,2,u_703e2526
+البيانات السابقة,textarea,2,2,u_0134f2a8
+كود المستند,code,2,2,u_62eadfd6
+المسئول عن العميل,ref,2,2,u_e1439fd2
+الاسم,text,2,2,u_52ab0984
+دفتر مستند نواقص طلبات العملاء,ref,2,2,u_1519560d
+توجيه مستند نواقص طلبات العملاء,ref,2,2,u_33b237b2
+طريقة البحث عن مستند نواقص طلبات العملاء,select,2,2,u_78453fae
+Branch ID,text,2,1,u_a4e12f01
+تاريخ الوفاء,date,2,1,u_4d06b136
+اسم المستخدم (User Name(,ref,2,1,u_91b656e0
+Field ID,text,2,2,u_11a5bf19
+إسم العميل,ref,2,2,u_b6a6a452
+الإيميل,text,2,2,u_3a9cc967
+كود الدولة,code,2,2,u_39a179e0
+رقم الموبايل,code,2,2,u_d358594b
+مرجع العميل,ref,2,2,u_4b786896
+رابط الدفع,text,2,2,u_87b837f7
+معرف النشاط,text,2,2,u_6f64b7fe
+السماح بالدفع الجزئي,check,2,2,u_d81def7e
+استخدام الفواتير المتكررة,check,2,2,u_11007ba1
+Public Key,text,2,2,u_a51af74c
+إنشاء سند قبض بعد الدفع,check,2,2,u_3ef1eacc
+حفظ سند القبض كـ,text,2,2,u_625411a8
+حقول سند القبض,text,2,2,u_08937cdc
+دفتر الايصالات,ref,2,2,u_a27c9ce9
+الكود / الاسم,code,2,2,u_8eab024a
+الكود / الاسم العربي / الاسم الإنجليزي,code,2,2,u_9db0286c
+# المستند,text,2,2,u_4188d0ff
+Field Type,text,2,2,u_fc538a4c
+اسم المستخدم Usernam( )e,ref,2,2,u_9638bf20
+كلمة المرور Password( (,text,2,2,u_ea13416d
+Save Salasa Orders Using Magento Site,text,2,2,u_60df9c2d
+ملف ربط الأصناف بموقع ماجنتو,ref,2,2,u_8375b184
+المخزن / إلى مخزن,ref,2,2,u_b39c3a33
+طريقة حفظ مردود المبيعات المنشأ,select,2,2,u_f721412c
+الحساب الضريبي,ref,2,2,u_bace7c1e
+الكود الإنجليزي,code,2,2,u_448f3e16
+القيمة السوقية,num,2,1,u_c731543b
+قيمة الأصل كخردة,num,2,2,u_a72ee068
+قسط الإهلاك,num,2,1,u_6eee6f42
+حساب الأصل,ref,2,2,u_943302af
+الإستقطاعات,ref,2,2,u_76c14535
+تاريخ بداية الاهلاك,date,2,2,u_9526b078
+ملحوظة,text,2,2,u_b46f46f7
+رقم الإصدار,code,2,2,u_e78242d1
+التاريخ,date,2,2,u_d90c3841
+معلومات إضافية,text,2,2,u_65ae7825
+البعد الكياني والمراجع,check,2,2,u_536f4918
+طريقة البدء,select,2,2,u_e3a94226
+مطبق على,text,2,2,u_7b2127fd
+key,text,2,1,u_2c70e12b
+enLabel,text,2,1,u_d74c5f0b
+arLabel,text,2,1,u_33268115
+column,text,2,1,u_881d5fb6
+onCellClick,text,2,1,u_c7c8a26e
+currency,text,2,2,u_466e5b9c
+crossFilterBindings,text,2,1,u_431ea85a
+المالك,ref,2,2,u_ee9b5203
+الحساب الرئيسي,ref,2,2,u_94188125
+بيانات البنك,ref,2,2,u_a3a5df7e
+مجموعة العناصر,ref,2,2,u_fa1f5f4b
+وزنه الأقصى,num,2,2,u_68081729
+معلومات الضرائب,text,2,2,u_843cc839
+الفترة,text,2,2,u_0335edfe
+مخزن الصرف / موقع الصرف,ref,2,2,u_5dabdc33
+مخزن التوريد / موقع التوريد,ref,2,2,u_3d7b8b47
+الإصدار، المقاس، اللون,text,2,2,u_917fc02d
+متوسط سعر البيع,num,2,2,u_103892c6
+عدم التشارك في تكلفة الأصناف الغير المخططة,check,2,2,u_df6e73af
+تحديث كمية الأصناف الثانوية مع إدخال كمية الصنف الرئيسي,num,2,2,u_7f37e63a
+المدة,num,2,2,u_a7947509
+التكلفة,num,2,2,u_4d5bcf19
+نوع التأثير,select,2,2,u_a17b89f6
+درجة الحرارة والرطوبة والتهوية,text,2,2,u_318fa335
+أبعاد التعبئة,text,2,1,u_8706349d
+إلي موقع,ref,2,2,u_28cc802c
+الكود والاسم العربي,code,2,2,u_713c1da2
+يدوي,check,2,2,u_a62cb779
+عدد الموارد,num,2,2,u_d6b14826
+الكود والصنف,code,2,2,u_f42d8215
+حساب الانحرافات مع الحفظ,ref,2,2,u_9c7b977e
+Required Qty,text,2,1,u_2ada93c8
+Required On,text,2,1,u_91c87b63
+Selected,text,2,1,u_57fd7a0c
+Warehouse,text,2,1,u_2a625c25
+Order Type,text,2,1,u_eace9098
+Doc,text,2,1,u_49f4e57c
+رقم المستند,code,2,2,u_e7bc12c4
+تاريخ البداية / تاريخ النهاية,date,2,2,u_72c424ec
+عدد ايام الشهر,num,2,2,u_81ac13d3
+التقويم,text,2,2,u_c6c25b9b
+ويضّيق التصنيف الفئة أكثر، ولبعض,ref,2,2,u_0ecafeb2
+الحجب عند (Block on(,text,2,2,u_8a82245f
+مرفق 5–1,text,2,2,u_c3d61155
+تاريخ المباشرة الفعلية / تاريخ إنتهاء العقد / مدة العقد بالشهور,date,2,2,u_e25c2eb3
+مكان العمل الحالي / من تاريخ / إلى تاريخ (في الترويسة ),date,2,2,u_9988c649
+الموظف (لكل سطر),ref,2,2,u_9ea7bd64
+مكان العمل / مكان العمل السابق (لكل سطر),text,2,2,u_c226b728
+من تاريخ / إلى تاريخ (لكل سطر),date,2,2,u_1cfed26d
+العقوبة,text,2,1,u_d5616157
+الغرامة المالية,num,2,1,u_d7305582
+بناءا على,ref,2,2,u_b7e13c96
+العنوان,text,2,2,u_2d110e56
+إنشاء سند حجز,check,2,2,u_77628ba6
+إجمالي التكلفة بعد التسليم التكلفة المحسوبة سابقًا,num,2,2,u_a2e635cd
+التكلفة المتبقية,num,2,2,u_6ffbf7e4
+عكس التأثير المحاسبي للعمولات,text,2,2,u_b34715fa
+مدة العقد,num,2,2,u_cc229b1c
+الاسم العربي / الإنجليزي,text,2,2,u_3bb793d1
+التأمين,text,2,2,u_10cb38c6
+نسبة السماحية,num,2,2,u_b0305c0e
+الكمية المخصومة,num,2,2,u_dc406a88
+نوع القيمة,select,2,2,u_4e9d3bce
+من تاريخ، إلى تاريخ,date,2,2,u_492a60fc
+عدم الإرسال إلى مصلحة الضرائب,check,2,2,u_8ee6c6a7
+المهام,text,2,2,u_001eea52
+المصدر,ref,2,2,u_64660bb8
+نوع العقد,select,2,2,u_2b9fa3db
+تكويد البنود يدويا,check,2,2,u_b117779a
+العقار الأعلى,text,2,2,u_594cc7db
+الكمية | إجمالي,num,2,2,u_f90c71d8
+قيمة الغرامة,num,2,2,u_ca092eb3
+مقاول باطن,ref,2,2,u_5c76ffa9
+إضافة,text,2,2,u_d52453ac
+تجميع البنود,text,2,1,u_7edcdffa
+تجميع الشروط,textarea,2,1,u_f0fd6970
+المشروع والعميل,ref,2,2,u_05a6aa58
+المراحل,text,2,2,u_f1f674e3
+نسبة الإتمام,num,2,2,u_acb3910f
+مصروف داخلى,text,2,2,u_0b931fb4
+ساعات العمل ǀ الإجمالي,num,2,2,u_5142591e
+نوع مكون الأصل,select,2,2,u_c01a5191
+قيمة التخلص,num,2,2,u_568d479a
+شركه الصيانة,text,2,2,u_346cd21b
+موارد التشغيل,text,2,1,u_8afb16a3
+الوكيل (Agent( والوسيط )Mediator),text,2,2,u_4abc8f64
+تاريخ بداية المشروع / تاريخ نهاية المشروع,date,2,2,u_3032365a
+المستند المنشأ,text,2,2,u_7ff34b3c
+ينتهى,date,2,2,u_61fa150d
+ساعات العمل,num,2,2,u_62ad30c3
+الاسم العربي / الاسم الإنجليزي Name1 /( )Name2,text,2,2,u_40eb22c6
+العطل,text,2,2,u_62e651e9
+القالب,ref,2,2,u_4b8a1586
+المبنى,text,2,2,u_9f302b28
+TPL / DBL / SGL / PAX,text,2,2,u_2fc7baba
+المرشد السياحي / قائد الرحلة,text,2,2,u_0b8e929b
+ضيف (Guest( المطعم )Restaurant),text,2,2,u_2d5428b3
+PAX بالغ / طفل,text,2,2,u_08928afc
+المستخدم,ref,2,2,u_2fb01868
+شركة التأمين الطبي,ref,2,2,u_9bc60e86
+أقل عدد من الأماكن الشاغرة / أقصي عدد من الأماكن الشاغرة,num,2,2,u_45dd0d8d
+عدد سنين الخبر المطلوبة,num,2,2,u_8d7d3421
+عنوان عربي / عنوان إنجليزي,text,2,2,u_b9d25640
+بادئة حساب التسلسل,ref,2,2,u_9583c95d
+أول رقم في لاحقة الكود,code,2,2,u_861812cf
+Integrator Id,text,2,1,u_aca631aa
+Save As User,text,2,1,u_975f5c79
+Integrator URL,text,2,1,u_4ee4d57c
+الذمة المتعلق,ref,2,2,u_a9089446
+نوع الحافظة، كود الحساب من الحقيبة,select,2,1,u_2002fbd3
+تحصيل ضمني للشيكات,check,2,2,u_112bbf29
+عدم استعمال الفواتير في أعمار الديون,check,2,2,u_f16493b1
+عدم مقارنة إجمالي قيم الفواتير مع مبلغ رأس السند,check,2,2,u_3ad34627
+Fields Map For External Payment Added Lines,check,2,2,u_43f1acc4
+استعمال سطور الدفعات في أعمار الديون,check,2,2,u_7a3786e8
+لا يمكن تعديل القطاع / الفرع / الإدارة / المجموعة التحليلية,check,2,2,u_ca99ed53
+احتساب الذمة من الجهة الأعلى إن وجدت,check,2,2,u_8d4a3930
+عدم إختصار قيود مصروفات طرق الدفع,check,2,2,u_acef116e
+تعمل مبيعات ليست مشتريات,check,2,2,u_1b530f28
+مردود فاتورة,check,2,2,u_e6599909
+عدم اعتبار المقاس,check,2,1,u_fd8ea8fa
+عدم اعتبار اللون,check,2,1,u_2bb097e2
+عدم اعتبار الإصدار,check,2,1,u_28c824fb
+عدم اعتبار الصندوق,check,2,1,u_374d684e
+عدم اعتبار الشحنة,check,2,1,u_be17174c
+عدم اعتبار النسبة الفعالة,check,2,1,u_015f33c7
+عدم اعتبار النسبة غير الفعالة,check,2,1,u_d3481b23
+عدم اعتبار الصنف الفرعي,check,2,1,u_53291935
+عدم اعتبار المخزن,check,2,1,u_a5550fee
+عدم اعتبار الأبعاد,check,2,1,u_1ac4cef1
+عدم اعتبار الرقم المسلسل,check,2,1,u_7e915a28
+عدم اعتبار الموقع,check,2,1,u_bbd58d83
+عدم التأثير على المتبقي,check,2,2,u_42021687
+دفتر أمر انتاج / توجيه أمر الإنتاج,ref,2,1,u_08a46ab1
+الموقع الوظيفي,ref,2,2,u_664a19ca
+زرائر سطور المبيعات,text,2,2,u_a0d46396
+خطة الضريبة,num,2,2,u_81cb6a0c
+مدين ضريبة / 1 دائن ضريبة 1، مدين ضريبة / 2 دائن ضريبة 2,num,2,2,u_a33c9768
+تقسيم القسط الواحد عند امتداده بين عامين متتاليين في القيد,num,2,2,u_0913f951
+سطور إعدادات التوجيه,ref,2,2,u_0350c937
+السماح بتعديل ضريبة الفاتورة في السطر,check,2,2,u_6d9183a1
+نوع القسط,select,2,1,u_21c25701
+حساب تكلفة العقارات الفعلية من الكارت التحليلي,num,2,1,u_e1da830f
+استخدام كود الموازنة التنفيذية اجباريا في مستندات التكاليف,check,2,2,u_1e5ab08e
+استخدام كود الموازنة التقديرية اجباريا في مستندات التكاليف,check,2,2,u_21ce56fe
+إضافة سطور كارت التحليل,check,2,2,u_7b5ae632
+عدم نسخ بنود العقد عند اختياره,check,2,2,u_5700fdbd
+مدين ودائن,check,2,1,u_171c6e3a
+الإجمالى,num,2,2,u_820ec139
+تاريخ التحرير والتاريخ الفعلي,date,2,2,u_a2f120b6
+الإعتماد المستندي — مطلوب,text,2,2,u_89be6cf6
+مورد,ref,2,2,u_9b286307
+العملة والمعدل,num,2,2,u_152c9977
+عدم التأثير في التكاليف,check,2,2,u_e476b841
+الضريبة قابلة للتعديل,num,2,2,u_a163fa74
+مشتريات خلال الفترة,text,2,1,u_1ac44814
+الاستبعادات,text,2,1,u_efa1e976
+تخلص,text,2,1,u_f46b0b84
+مجمع الاهلاك اول الفترة,text,2,1,u_6544636a
+اهلاك العام,text,2,1,u_80ed572d
+مجمع إهلاك اخر الفترة,text,2,1,u_04c919a3
+صافى قيمة الأصل,num,2,1,u_9ce2bdd2
+رقم حساب البنك Bank( )Account,code,2,1,u_05f73877
+تاريخ الدفع,date,2,2,u_e35687ed
+query,text,2,1,u_a8b77192
+idOrCode,text,2,1,u_f3710829
+fieldId,text,2,1,u_58eda186
+فئة الصنف,ref,1,1,u_fd3b3eed
+الموقع المخزني والموقع,ref,1,1,u_78a49d04
+الألوان والمقاسات,text,1,1,u_d7bce41f
+نوع الصلاحيات Capability( )Types,select,1,1,u_725dab5e
+مجموعة الوحدات,ref,1,1,u_82035dbb
+الوحدة الأساسية (الأصغر),ref,1,1,u_c7e48645
+وحدة الشراء,ref,1,1,u_8dcbeb5b
+وحدة البيع,ref,1,1,u_bba20e7f
+وحدة التقارير 2 / 1,ref,1,1,u_4fbe79ff
+السعر الافتراضي وأقل سعر واقصي سعر وأقل ربح,num,1,1,u_46f28910
+أقل كمية بيع,num,1,1,u_b422d314
+أقل كمية بالمضاعفات,num,1,1,u_24a9e0a1
+استعلام عندما,text,1,1,u_439a6d74
+قالب الملخص / قالب التفاصيل,ref,1,1,u_41de8bfb
+مؤجل,text,1,1,u_123e14d0
+توزيع تكلفة الخامات بإجمالي متوسط سعر البيع و ليس الكمية,num,1,1,u_844e65f2
+حساب كمية الصنف المجمع من الأصناف الموردة,num,1,1,u_c8983d59
+استخدام الأصناف المسحوبة المخططه في حساب التكاليف,check,1,1,u_a4fe9900
+حساب الأصناف الموردة من خلال طريقة التجميع للأصناف المسحوبة,select,1,1,u_83413249
+السماح بصرف وتوريد نفس الصنف في نفس سند التجميع,check,1,1,u_e234a9d6
+منع الحفظ حال لم تحتوى عمليات التجميع على الأصناف الموردة,check,1,1,u_07fc0740
+منع الحفظ بدون أصناف مسحوبة عند إستحدام طريقة تجميع,check,1,1,u_11948e23
+حساب متوسط سعر البيع من خلال تكلفة صرف سند الفك,num,1,1,u_0e098756
+عدم تأثير كمية الاستلام الفعلية على الكمية المسحوبة,check,1,1,u_d31e4c9e
+الغير مباشرة,text,1,1,u_d02d43e6
+طريقة التطبيق والوحدة والقيمة,select,1,1,u_3cdc0573
+المواد الخام,text,1,1,u_ff117189
+المواد الخام المساعدة,text,1,1,u_f2e20471
+رقم/اسم المنفذ,text,1,1,u_fb4c2f03
+تسجيل الخروج تلقائيًا في حالة عدم النشاط لمدة (بالدقائق ),select,1,1,u_79bd3d08
+حقل كود الرف,code,1,1,u_9b4a507f
+كود الصنف,code,1,1,u_1a181aff
+حقل العبوة,text,1,1,u_f104026f
+حقل نسبة إنحراف الكمية / النسبة الإفتراضية لإنحراف الكمية,num,1,1,u_fad42317
+حقل محسوب / 1 حقل محسوب 2,text,1,1,u_18741541
+حقل متوسط الوقت المستغرق / استعلام حساب متوسط الوقت المستغرق,time,1,1,u_dd23270d
+الصلاحيات,text,1,1,u_3e16256d
+طرق ترتيب سطور طلبات الصرف,text,1,1,u_6b09c512
+مواصفات باركود 5–1,code,1,1,u_6f3b9960
+الاسم العربي,text,1,1,u_e904f3e9
+الاسم الإنجليزي,text,1,1,u_18d6df12
+ماذا يعرض,text,1,1,u_b0e0966a
+الكود البديل,code,1,1,u_27df51f1
+السماح بطباعة المسودات,check,1,1,u_b29c4911
+الكود والاسم العربي والاسم الإنجليزي وملاحظات,textarea,1,1,u_2634c0f4
+الصنف ( ),ref,1,1,u_0bc5ba7f
+السعر الافتراضي في قائمة الأسعار ( ),num,1,1,u_91ba6891
+جدول أسعار إضافية ( ),text,1,1,u_f3aa2a8e
+جدول مواصفات المحدد ( ),text,1,1,u_ccfed9bd
+إدارة نطاق التاريخ,date,1,1,u_2a925797
+استهداف العملاء,text,1,1,u_55e924ae
+تحديد الصنف,ref,1,1,u_b4109cae
+رمز الصنف,ref,1,1,u_9ed1ce87
+محددات الصنف,ref,1,1,u_1ba62b95
+تطبيق على الأصناف,check,1,1,u_d2af39dc
+هيكل التسعير,text,1,1,u_8c5c9e57
+السعر الافتراضي,num,1,1,u_37ec9601
+السعر المخصص,num,1,1,u_8aaab8c3
+أدنى سعر,num,1,1,u_630fe8cd
+أعلى سعر,num,1,1,u_f7b04590
+السعر بعد الضريبة,num,1,1,u_6f19d58f
+أقصى كمية,num,1,1,u_f46b783a
+وحدة القياس,ref,1,1,u_02e927a2
+الكمية بوحدة القياس الأساسية,num,1,1,u_c59bb8dd
+استهداف العملاء والتصنيف,ref,1,1,u_fd932a41
+الصلاحية الأمنية,text,1,1,u_f41f2326
+الإعداد الأساسي,text,1,1,u_0d4981df
+الرمز /الاسم,code,1,1,u_07951ae4
+الميزات المتقدمة,text,1,1,u_31ba004b
+طريفة حساب القسيمة,ref,1,1,u_1629c25e
+تستخدم مره واحده,text,1,1,u_b93185e0
+Mobile Correction Query,text,1,1,u_69413c81
+Terminal and Branch ID Config,text,1,1,u_689f21ec
+معرف التاجر Merchant( )Token,text,1,1,u_38ec3e0a
+Partner Code,text,1,1,u_2855754b
+POS Register ID,text,1,1,u_4fc36dee
+Certificate / Private Key / Public Key,text,1,1,u_5631f3d8
+Branch ID / Terminal ID,text,1,1,u_75accc19
+Certificate / Private Key,text,1,1,u_966bfb6a
+( branchesInfo.documentBook ),text,1,1,u_f72af0b7
+والتوجيه,ref,1,1,u_aa482975
+( branchesInfo.documentTerm ),text,1,1,u_6c493a2a
+والمحددات,text,1,1,u_ae0fc81d
+الخمسة,text,1,1,u_1a988ade
+Installm ent Doc,text,1,1,u_115cee0a
+Installm ent Code,text,1,1,u_1ae7be27
+Paid Value,text,1,1,u_177f6b44
+Due Date,text,1,1,u_57870fd0
+Remaini ng,text,1,1,u_73d424cb
+Net Value,text,1,1,u_c30cfd51
+Collectio n Discount,text,1,1,u_47beb79f
+فترة العمل الأولية للشرط,text,1,1,u_065e2a35
+فترة التمديد,text,1,1,u_4987fd93
+غرامة التمديد,num,1,1,u_8a6bbe4a
+إجمالي غرامات التمديد,num,1,1,u_f56d5f46
+وثيقة الوفاء,text,1,1,u_112543ce
+حقول مرجع,text,1,1,u_0f6bbc8f
+حقول رقمية,text,1,1,u_cc7309e8
+حقول نصية,text,1,1,u_08f71629
+حقول التاريخ,date,1,1,u_e73295c4
+مصدر سعر الوحدة,num,1,1,u_138e9415
+نوع مصدر سعر الوحدة,select,1,1,u_f24c4b3c
+عدد كسور الكمية,num,1,1,u_91007040
+تجاهل وتقريب القيمة إذا كان عدد خانات الكسر أكبر من المسموح به,check,1,1,u_bab0345e
+اقصي عدد للسطور عند تجميع مستندات الضرائب,num,1,1,u_dc5df918
+رسوم الخدمة او ما يتحمله العميل,ref,1,1,u_cbf8ef94
+في حالة الخصم,select,1,1,u_6a12f28e
+في حالة الإضافة,select,1,1,u_ec5d9a76
+وقت حساب ضريبة المبيعات,time,1,1,u_c991ca56
+Terminal Alias,text,1,1,u_048a115c
+Resource And Keystore Files Path,text,1,1,u_390622b3
+أقل مبلغ للدفع / أقصى مبلغ للدفع,num,1,1,u_c2df00de
+On Success Entity Flow,text,1,1,u_c6e9c3ac
+On Error Entity Flow,text,1,1,u_37dc62ed
+تطابق عندما / عدم تطابق عندما,text,1,1,u_4b55bcff
+قائمة الأنواع Entity Type( )List,text,1,1,u_d7c99c90
+تطبيق عند التوافق مع الاستعلام,check,1,1,u_00acdf4f
+منع التطبيق عند التوافق مع الاستعلام,check,1,1,u_b27a1651
+النوع Entity( )Type,select,1,1,u_6477c043
+Document,text,1,1,u_d6bd8c0a
+Online Payment Config,text,1,1,u_8cc335a8
+Track ID / Invoice ID,text,1,1,u_f7a5be90
+Transaction Status,text,1,1,u_f4b33096
+Paid Amount,text,1,1,u_6723294e
+Authorization Number,text,1,1,u_02fae006
+Transaction ID,text,1,1,u_be8c6227
+Reference,text,1,1,u_71bf9093
+Link Status,text,1,1,u_40c23e4b
+نوع المستند / قائمة الأنواع,select,1,1,u_82883686
+Reference Number Expression,text,1,1,u_4fe3e3d5
+Extra Fields Map,text,1,1,u_9d191b74
+من تاريخ From( )Date,date,1,1,u_cd4559ee
+إلى تاريخ To( )Date,date,1,1,u_23f9c975
+المستند المدين,text,1,1,u_03941827
+المستند الدائن,text,1,1,u_98268c41
+المبلغ المسدد,num,1,1,u_c07e46b2
+المتبقي للمدين المتبقي للدائن,text,1,1,u_0d5459a1
+أحتساب القيم,text,1,1,u_681d51a7
+نسب التغيير,text,1,1,u_d5e66699
+أحتساب قيم السنة الحالية,text,1,1,u_28dc4d3e
+حساب عام,ref,1,1,u_f65c2837
+حساب ذمة,ref,1,1,u_32297513
+حساب فرعي,ref,1,1,u_93340d73
+ميزان مراجعة الذمم,text,1,1,u_7d20df03
+ميزان مراجعة بتصنيف,ref,1,1,u_23bbd6a4
+الشركات (فارغ = الكل( )Legal Entities),text,1,1,u_f64e201e
+طريقة ترجمة العملات Translation( (Method,select,1,1,u_6dbc6f80
+الشركة، الفرع، القطاع، الإدارة، المجموعة التحليلية,ref,1,1,u_24d5322e
+بادئة التكويد,text,1,1,u_dc1d6eb5
+صيغة التاريخ,date,1,1,u_644cb22f
+طول اللاحقة,num,1,1,u_6493b717
+إظهار الفرع / الإدارة / المجموعة التحليلية / القطاع في التفاصيل,check,1,1,u_757fbf28
+عدم اقتراح أسطر في سند القبض /الصرف,check,1,1,u_c1127471
+استخدام المستخدم الحالي كمحِّص ل,check,1,1,u_b575a46d
+السماح بأكثر من طريقة دفع في سندات القبض /الصرف,check,1,1,u_da11f388
+استخدام القيمة المحلية في القبض والصرف,check,1,1,u_b966e0e2
+السماح بتعديل الذمة في تفاصيل القبض /الصرف,check,1,1,u_6c76b872
+السماح بتجاوز قيمة السند لقيمة الطلب (قبًضا/صرًفا),check,1,1,u_81908806
+( من الورقه التجارية في عدم اقتراح قيم ) الذمه -القيمة,num,1,1,u_5308f8a3
+مستندي القبض والصرف,check,1,1,u_665d76af
+حساب قيمة سند القبض و الصرف دائما مع إدخال الشيكات,num,1,1,u_17244d36
+تفعيل منع تغيير طبيعة رصيد الحساب,check,1,1,u_beeb4801
+هامش منع تغيير طبيعة الرصيد,num,1,1,u_03c633f2
+السماح بحسابات بلا نوع ذمة,check,1,1,u_81107d67
+تفعيل السماح بالحركة بدون ذمة,check,1,1,u_86955c0b
+السماح بتحريك الذمم لحساب غير مذكور فيه,check,1,1,u_253629ff
+السماح بتعديل حسابات الذمة بعد الاستخدام,check,1,1,u_b9723c53
+السماح بتعديل حسابات الذمم داخل الذمم بعد استعمالها في حركات,check,1,1,u_600dc6a5
+عدم التحقق من الذمة مع الحساب (حتى تاريخ ),date,1,1,u_b206d8d0
+عدم التحقق من الذمم في القيد الختامي,check,1,1,u_719d4973
+إنشاء أوراق تجارية من سند الصرف / القبض / مستند الافتتاح,check,1,1,u_b2ff17a4
+حذف الأوراق الموَّلدة عند حذف المستند المصدر,ref,1,1,u_1a0e7862
+السماح بترك تاريخ استحقاق الورقة فارًغا,date,1,1,u_c626fc67
+السماح بإشعار على الأوراق المنشأة,check,1,1,u_c5032b7a
+السماح بدفتر شيكات بلا حساب بنكي,check,1,1,u_fb38c42b
+السماح بالتعامل بالكمبيالات,check,1,1,u_49a26ce8
+تجميع سطور الأوراق ذات أرقام الشيكات المتشابهة,check,1,1,u_5f689944
+الحافظة البنكيه تغير دائما الحساب البنكي للورقة,ref,1,1,u_6a7de694
+تسوية فرق العملة,ref,1,1,u_4695ad1c
+السماح بعمل قيد الإغلاق حتى مع وجود حركات غير معالجة,check,1,1,u_b34b4dea
+تفعيل الموافقات للموازنات,check,1,1,u_c8026fcc
+تفعيل منع الحفظ للموازنات,check,1,1,u_28b6bb6f
+استخدام من تاريخ /إلى تاريخ في التحقق والموافقة,date,1,1,u_81e6c045
+حساب القيم الدائنة والمدينة في الموازنة المالية,ref,1,1,u_b353598a
+إضافة حقول الضريبة لسند الصرف / القبض,num,1,1,u_5ae52930
+إضافة حقول الضريبة 2 / 1 لسند القيد,num,1,1,u_1641a98b
+عدم تجميع أسطر سداد فائدة الوديعة بعد تاريخ نهايتها,date,1,1,u_9808b210
+عدم التحقق من القروض والودائع قبل تاريخ,date,1,1,u_0d02af0a
+إظهار قيم المدين والدائن في سطور سند إعداد قائمة مالية,check,1,1,u_4818a0cc
+دمج تكويد الحسابات والشجرة,check,1,1,u_c10535f7
+السماح بتكرار بادئة التكويد في دفتر الأوراق,check,1,1,u_a1ca70b7
+إنشاء قيد نظامي للسطور الفارغة,check,1,1,u_492c0f02
+السماح بالتحويل بين أكثر من شركتين في جاري تحويل الشركات,check,1,1,u_853cb473
+Bank Reconciliation Formula,check,1,1,u_32bd1f4a
+Subsidiary Reconciliation Formula,check,1,1,u_1952ab0b
+Provider,text,1,1,u_472590ae
+عنوان السيرفر IP( )Address,text,1,1,u_034b89f3
+Method Group,text,1,1,u_4b4f2b57
+الجانب المدين لفرق الورديه / الجانب الدائن لفرق الورديه,check,1,1,u_b9d3c161
+إخفاء في دفع المبيعات / إخفاء في دفع المردودات,check,1,1,u_2e83187e
+خصم نسبة من الفاتورة مع طريقة الدفع (في خصم الهيدر),select,1,1,u_23cd5499
+نوع المنطقه,select,1,1,u_c5386b9b
+المنطقة الأعلي,text,1,1,u_77b3614b
+يستخدم في العناوين,check,1,1,u_66b7b971
+مستخدم لنقاط البيع,num,1,1,u_319859f8
+الرسالة,text,1,1,u_c957bb1d
+«يجب ألا يكون للدوله مجموعه اعلي »,text,1,1,u_37749e27
+«الامجموعه الأعلي للمحافظه يجب ان تكون دوله»,text,1,1,u_e2505220
+«المجموعه الأعلي للمدينه يجب أن تكون محافظه»,text,1,1,u_daef138b
+«المجموعة الأعلي للشارع يجب أن تكون منطقة »,ref,1,1,u_fa02d087
+Invalid Parent,text,1,1,u_95e788a8
+كلمة مفتاحية (عربي ( / كلمة مفتاحية )إنجليزي ),text,1,1,u_0a891d5a
+Approval Entity,text,1,1,u_90fde4be
+Priority,text,1,1,u_d60dbba0
+Use With Insert,text,1,1,u_17c325a7
+Use With Update,text,1,1,u_b7f0705b
+Comment Required,text,1,1,u_3b0783a8
+Require Execution,text,1,1,u_2447bcf5
+Confirm Before Starting,text,1,1,u_c1f7e585
+Revise On Completion,text,1,1,u_64413eaf
+Allow Modify While Under Approval,text,1,1,u_4bd47412
+Require OTP For All Steps,text,1,1,u_18d984ef
+Fallback,text,1,1,u_325e8493
+Alternate,text,1,1,u_1b99710f
+Other Alternates,text,1,1,u_020730d2
+Approval Reference 1 Source,text,1,1,u_f416e174
+Approval Reference 2 Source,text,1,1,u_4cfe6492
+Consider Request Date As Creation Date,text,1,1,u_f205a469
+Summary Template,text,1,1,u_317c3351
+Summary Query,text,1,1,u_dace9d62
+Flush Before Summary,text,1,1,u_eceb3982
+Template Name,text,1,1,u_f95e97c2
+ملحق كود المرسل Sender Code( )Extension,code,1,1,u_8dba2bc2
+Media URL,text,1,1,u_a56a654b
+قالب اسم الملف File Name( )Template,ref,1,1,u_ccef7078
+Sender ID,text,1,1,u_98a9bbd4
+Public ID,text,1,1,u_3705b64f
+Secret,text,1,1,u_7e32a729
+طابور المهام,text,1,1,u_4f34f385
+Max Retry Count,text,1,1,u_b2a8421d
+Retry Every Seconds,text,1,1,u_0b86f36e
+انتظار انتهاء معالجة الكميات,text,1,1,u_4c3810f1
+Minute (الدقيقة ),text,1,1,u_a780e6c9
+Hour (الساعة ),text,1,1,u_8de336f9
+Day of Month (يوم الشهر),text,1,1,u_fbc4bf5c
+Month (الشهر),text,1,1,u_21bdb34f
+Day of Week (يوم الأسبوع),text,1,1,u_72a95f81
+subject,text,1,1,u_a9491f4c
+sendto,text,1,1,u_182364da
+sendto#type و sendto#id,text,1,1,u_5a51851b
+parameterName#type و parameterName#id,text,1,1,u_674a6403
+parameterName,text,1,1,u_eb2b9638
+Perform Action As Field,text,1,1,u_6de6c3ad
+تشغيل مع إجراء نظامي Run With System( )Action,text,1,1,u_1c67b86a
+للنوع / قائمة الأنواع,text,1,1,u_1302697d
+Fields To Update,text,1,1,u_723c41cd
+For Insert Line / For Delete Line,text,1,1,u_a394d1ab
+Call System Post Actor Of Field,text,1,1,u_432527f6
+Call GUI Action,text,1,1,u_240d2e47
+Context Field 1 … 30,text,1,1,u_0dacec40
+معيار عدم التفيذ Reversed Criteria( )Definition,text,1,1,u_18ef7435
+استعمال بعرض القائمة,text,1,1,u_131f2b03
+نصية والمعايير النصية,text,1,1,u_d14b81da
+Ignore Lines From Top,text,1,1,u_dd0627e3
+Ignore Lines From End,text,1,1,u_a4ef48d0
+Skip Line If Matched With Query,text,1,1,u_7498e4cb
+Parse Data From Files,check,1,1,u_937c2083
+المتابعة عند حدوث خطأ,check,1,1,u_b59c5944
+Copy Inserted Property From Old Data,check,1,1,u_59a70b14
+Expression Type / Expression,text,1,1,u_5ba076ac
+Date Formats,text,1,1,u_c2b183a4
+سجل جديد,text,1,1,u_6e25a64d
+تاريخ البداية الميلادي,date,1,1,u_44257e44
+اول سنة هجرية,text,1,1,u_ff2c1e49
+السابق,text,1,1,u_a9e9d067
+Used For Checking Backups On Google Drive,text,1,1,u_85cfff81
+Used For Emptying Trash of Google Drive Account,text,1,1,u_92bf4943
+Used For Sending Emails From Gmail,text,1,1,u_bed10405
+Authorized,text,1,1,u_67f542ba
+إيميل المستخدم,ref,1,1,u_712db230
+Credentials JSON,text,1,1,u_4addedf1
+رقم الجهة الحكومية Agency( )Organization ID,code,1,1,u_cf23d2b2
+مهلة القراءة بالثانية Read Timeout( )Seconds,text,1,1,u_0b13cfd8
+تسجيل تفاصيل الإرسال Log Sending( )Details,text,1,1,u_2c761e45
+عنصر الراتب الأساسي Basic Salary( )Component,num,1,1,u_c7343d63
+نوع الإجازة الاعتيادية Annual Vacation( )Type,select,1,1,u_5313b5ae
+رقم الوظيفة من حقل بالموظف,code,1,1,u_c6be8335
+كود المسمى الفعلي للوظيفة من حقل بالموظف,code,1,1,u_9aadfac3
+تاريخ أول مرتبة من حقل بالموظف,date,1,1,u_c5c3b655
+رقم الجهة الحكومية من حقل بالموظف,code,1,1,u_5556cb70
+اسم الجهة الحكومية من حقل بالموظف,ref,1,1,u_a81563eb
+رقم الإدارة الفعلية من حقل بالموظف,code,1,1,u_680a3783
+اسم الإدارة الفعلية من حقل بالموظف,ref,1,1,u_5195ff0e
+نوع جدول أكواد التزام (Eltezam Lookup Type(,select,1,1,u_cd3e355e
+قالب كود الوزارة MCS Code( )Template,code,1,1,u_3bce60fe
+كود المستند، الفترة المالية، التاريخ,date,1,1,u_7e20fba2
+عدد الطلبات الناجحة، عدد الطلبات الفاشلة,num,1,1,u_bb7242f9
+HR Year Code.7–4 ،Code HR Period،Date To،Date From,text,1,1,u_1100a4eb
+حالة الإرسال لالتزام,select,1,1,u_c160c14e
+العمليات الناجحة,text,1,1,u_291beb44
+العمليات الفاشلة,text,1,1,u_0fe1b00e
+آخر خطأ من التزام,text,1,1,u_15383158
+رابط الحصول على التوكن Token( )URL,text,1,1,u_80b688c1
+عدد الفواتير في كل دفعة,num,1,1,u_826a6a5b
+عدد سجلات البيانات الأساسية في كل دفعة,textarea,1,1,u_510a938e
+نوع البيانات الأساسية,textarea,1,1,u_e2ac9715
+السجل المرسل,text,1,1,u_27284886
+المعرف لدى الوطنية تاريخ الإرسال,date,1,1,u_2b6bb58c
+ناجح,text,1,1,u_049e74f9
+نوع الفاتورة,select,1,1,u_1670fc15
+رقم الفاتورة,code,1,1,u_b6e71278
+Tool Type,text,1,1,u_75ddf7ed
+Alt Code,text,1,1,u_a5a37257
+Tool Name (Must Be Unique(,text,1,1,u_bfcf238c
+In Active,text,1,1,u_cea65c80
+Param Id,text,1,1,u_4b5a316c
+Parameter Description,text,1,1,u_f801fc1a
+Required,text,1,1,u_4850b174
+Allowed Values / Allowed Values Ar / Allowed Values En,text,1,1,u_4a39472f
+Supported Reference Type,text,1,1,u_b4287ca3
+Cloud Provider,text,1,1,u_77e936d9
+Model Name,text,1,1,u_a501a70a
+Model URL,text,1,1,u_9e382c41
+API Key,text,1,1,u_23189d55
+Top P,text,1,1,u_c7a8872a
+Open AI Embedding Key,text,1,1,u_5049a92a
+Text Embedding Model,text,1,1,u_7782e8fe
+Vector Store URI,text,1,1,u_ed19209c
+Vector Store Token,text,1,1,u_20d0ce2f
+Vector Store Username / Password,text,1,1,u_44e86e4e
+معرف المخزن الإلكتروني Ecommerce Store( )ID,ref,1,1,u_4f1f980a
+معرف مخزن الموقع,ref,1,1,u_745f4e6a
+operation,text,1,1,u_9bf5a24e
+siteCode,text,1,1,u_8e43f6ec
+user، pass,text,1,1,u_9c5bafc5
+User Name,text,1,1,u_a969d04e
+Password,text,1,1,u_e7cf3ef4
+Seller Code,text,1,1,u_315c8c7c
+Webhook Secret Key,text,1,1,u_2fb89979
+Tenant API Username,text,1,1,u_49b32615
+Tenant API Password,text,1,1,u_d352a0ea
+Omniful Reference Field For Orders,text,1,1,u_c726144a
+Omniful Reference Field For Issue Stock Transfer,text,1,1,u_0158f47e
+Omniful Reference Field For Receipt Stock Transfer,text,1,1,u_177bfe72
+Omniful Reference Field For Purchase Order,text,1,1,u_32d75f7c
+Omniful Reference Field For Stock Transfer Request,text,1,1,u_70ad4fad
+Omniful Reference Field For Stock Receipt,text,1,1,u_e7f9fdb5
+Item Tax Plan Id Or Code,text,1,1,u_e251ce3f
+Discount Location,text,1,1,u_5e284b13
+Shipping Item,text,1,1,u_de8e09e1
+Entity Type,text,1,1,u_89fe7b3f
+Apply When Query,text,1,1,u_bf988b2d
+Book,text,1,1,u_909cb811
+Term,text,1,1,u_c6f3bfd4
+Save Doc With Errors As Draft,text,1,1,u_115da5b9
+معرف السوق في أمازون,text,1,1,u_d873b216
+Amazon SQS Queue ARN,text,1,1,u_39dab8b3
+AWS Access Key,text,1,1,u_3018ec1d
+AWS Secret Key,text,1,1,u_2d454be6
+حقل حالة الطلب Order Status Field( )Id,select,1,1,u_43d7105e
+مطالعة التقارير النظامية View System( )Reports,text,1,1,u_eaf2f627
+السماح بإعادة حفظ الملفات Allow Record( )Recommiting,check,1,1,u_832de299
+السماح بمزامنة الملفات Allow ReReplicate( (Record,check,1,1,u_37427f44
+اقل عدد حروف للبدأ بالبحث Min Search Query( )Length,num,1,1,u_8959cbde
+حذف المسودات Draft Deletion( )Capability,text,1,1,u_face992e
+منع حفظ مسودة Prevent Save( )Draft,check,1,1,u_e42477e3
+المطالعة من المستند المصدر Can View With From( )Doc,ref,1,1,u_11931c8b
+منع مطالعة القيود النظامية Prevent View System( )Transaction,check,1,1,u_1aa42664
+الكود المجموعة,code,1,1,u_54880eba
+مسؤل العهدة الأساسي,text,1,1,u_17ebcd10
+تصنيف أصل ثابت 5..1,ref,1,1,u_924642bb
+موقع الأصل,ref,1,1,u_28f88f3d
+طريقة إهلاك الأصل,select,1,1,u_199a4737
+سيارة / السيارة,ref,1,1,u_022f3cb0
+غير قابل للإهلاك,check,1,1,u_79475dde
+له عدد,num,1,1,u_3baaabc7
+فاتورة المشتريات,ref,1,1,u_914a5bf7
+حساب الإهلاك,ref,1,1,u_ef273d9f
+حساب الإهلاك التراكمي,ref,1,1,u_5fadbb3a
+سند الافتتاح,text,1,1,u_dc193c95
+قيمة الإقتناء,num,1,1,u_0147f132
+قيمة الإهلاك التراكمي الافتتاحية,num,1,1,u_2dbd85cd
+إهلاك السنة الحالية,text,1,1,u_482ff590
+مجمع الإهلاك,text,1,1,u_1de9e507
+إجمالي قيمة الأصل,num,1,1,u_93681ec9
+القيمة الدفترية الحالية,num,1,1,u_ac7043e6
+قيمة الأصل الدفترية قبل التخلص,num,1,1,u_e6573347
+تاريخ اخر إهلاك,date,1,1,u_8a5d25d0
+قيمة التخلص من الأصل,num,1,1,u_529d4c03
+تاريخ التخلص من الأصل,date,1,1,u_4dca63a0
+مستندات استلام الأصول,text,1,1,u_809c6cc7
+حساب الإهلاك حساب الإهلاك التراكمي,ref,1,1,u_accbf211
+العمر الافتراضي قيمة الأصل كخردة,num,1,1,u_bdbe0e9c
+نوع المصادقة الثنائية لتسجيل الدخول,select,1,1,u_9b866b47
+تنبيه OTP للمصادقة الثنائية,text,1,1,u_50444817
+OTP Format,text,1,1,u_3bc4061c
+Estidamah Environment Url,text,1,1,u_79ea5db4
+Estidamah Api Key,text,1,1,u_9178eb7f
+Estidamah Encryption Key,text,1,1,u_c122cb28
+Estidamah Encryption IV,text,1,1,u_7b54ab43
+النوع والوحدة وللنوع,select,1,1,u_1b113364
+موديول البحث عن الخيارات,text,1,1,u_1ad81f04
+قائمة الإعدادات,text,1,1,u_772cbe2b
+الشركة الأم,ref,1,1,u_67f22b29
+يدوي عدم الإضافة الي قائمة مزيد,check,1,1,u_0b4cb887
+حقل الادخال,text,1,1,u_c572c6bc
+لا تستعمل مع التطبيق,check,1,1,u_2f2c2b9e
+مرفق … 1 مرفق 5,text,1,1,u_85a92d60
+Author,text,1,1,u_d95082a2
+فئة المورد,ref,1,1,u_4427fdc1
+مندوب مشتريات,ref,1,1,u_d0c6da22
+شروط التعاقد,textarea,1,1,u_357a52fd
+سياسة السداد,text,1,1,u_a9d72f41
+مدة الإستبدال,num,1,1,u_ee497164
+مدة الإرجاع,num,1,1,u_2910eb8f
+هامش الربح,num,1,1,u_ceb4ee89
+نطاق أعمال مقدم الخدمة,ref,1,1,u_c2da596c
+خط ملاحى,ref,1,1,u_a1db3237
+معلومات الأتصال,text,1,1,u_bfbe4469
+عميل السداد,ref,1,1,u_df881547
+نسبة الدفعة المقدمة,num,1,1,u_c0ed58f3
+السماح بالأئتمان / السماح بالأئتمان بدون حد أقصى,check,1,1,u_cabb6b84
+أقصي إئتمان,text,1,1,u_ca10bd76
+دفتر الحسابات,ref,1,1,u_cfcea82f
+السنة المالية والفترة,text,1,1,u_50681a5a
+سعر الشراء وسعر البيع,num,1,1,u_04fa87fa
+مصدر الحساب / الحساب Account( )source,ref,1,1,u_b4eaa96e
+الحساب من عملة الحافظة,ref,1,1,u_45aeb1c1
+نوع الحافظة Subsidiary( )account type,select,1,1,u_1db2bca1
+مصادر المحددات,check,1,1,u_c8bf0f56
+تجاهل الحقول غير الموجودة,check,1,1,u_faa49e2a
+حقل مصدر العملة / سعر التحويل,num,1,1,u_93d7ce0e
+الشركة، القطاع، الفرع، الإدارة، المجموعة التحليلية,ref,1,1,u_767db5f1
+قائمة فروق,text,1,1,u_0e791e10
+قائمة ثانية,text,1,1,u_6822f1ba
+الكود والاسمان العربي والإنجليزي,code,1,1,u_2bce4977
+طريقة حساب التاريخ Date Calculation( )Method,date,1,1,u_656507f3
+الدفتر / (Book( توجيه المستند )Term),ref,1,1,u_67dc37c8
+مصدر البيانات,textarea,1,1,u_5ed198c1
+ألوان الثيم وحديث,text,1,1,u_a5bcdd2b
+صورة الخلفية,text,1,1,u_13b42850
+رقم جدول التنسيق الشرطي,code,1,1,u_31052915
+ألوان الأداة نفسها,text,1,1,u_37fc89cc
+تلوين السطور سطر وسطر,text,1,1,u_cdf35645
+الاسم١ / الاسم٢,text,1,1,u_16c8e6d2
+الجدول الرئيسي,text,1,1,u_3a372f5d
+عنوان التقرير بالعربي / بالإنجليزي,text,1,1,u_d5a8e322
+صفحة النموذج,ref,1,1,u_05c8d2f0
+طباعة كقائمة,text,1,1,u_1e030e37
+كل الصفحات في نموذج واحد,ref,1,1,u_32be115e
+الصفحة الحالية فقط,check,1,1,u_30d85961
+الصفحة الرئيسية فقط,check,1,1,u_fe822c89
+كل صفحة في نموذج منفصل,ref,1,1,u_f7ff1974
+مخازن الدلتا,text,1,1,u_33a19b3a
+تقرير بمدخلات,text,1,1,u_43d5c96b
+Sub Dashboard,text,1,1,u_068b90fd
+netValue,text,1,1,u_25373239
+crossFilterCode,text,1,1,u_0dee2221
+valueColumn,text,1,1,u_04667792
+idColumn,text,1,1,u_9eaf1bf8
+codeColumn,text,1,1,u_a86a4df7
+name1Column,text,1,1,u_3d75a535
+name2Column,text,1,1,u_2cab2413
+entityTypeColumn,text,1,1,u_4cb16221
+wizardFieldId,text,1,1,u_eaa3bce6
+targetKey,text,1,1,u_fdd06a0b
+linkColumn,text,1,1,u_738a73e9
+linkToEntityTypeColumn,text,1,1,u_2667063d
+linkToIdColumn,text,1,1,u_cae88892
+openMode,text,1,1,u_6ab200ce
+labelColumn,text,1,1,u_f38fa8c2
+decimals,text,1,1,u_ee80fd2f
+compact,text,1,1,u_b6b54201
+paramType,text,1,1,u_b41ba296
+listParam,text,1,1,u_b21f004b
+listDisplayType,text,1,1,u_76311ffe
+referencedEntityType,text,1,1,u_5cb28b95
+arTitl,text,1,1,u_bb533b19
+eenTitle,text,1,1,u_1eca8c22
+sqlLeftHandSide,text,1,1,u_73b886f1
+operator,text,1,1,u_06e55b63
+customWhereCla,text,1,1,u_6707504e
+require,text,1,1,u_c4d0cf24
+defaultValue,text,1,1,u_b5bd866e
+allowedValues,text,1,1,u_25568f65
+hidden,text,1,1,u_e564b408
+requiredGroup,text,1,1,u_68eda664
+criteriaExpression,text,1,1,u_ff9374f5
+suggestionQuery,text,1,1,u_2afaf047
+comparisonConfig,text,1,1,u_1bda78cf
+showAsDateRange,text,1,1,u_267b7ffc
+autoCreateWidget,text,1,1,u_985e2eef
+عقد:Operator/listParam,ref,1,1,u_18cfe19b
+Contains / =< / < / => / > / NotEqual / EqualStartsWith,text,1,1,u_3d73cdd3
+In,text,1,1,u_8bc1d53c
+chartTitl / eenglishChartTitle,text,1,1,u_69365215
+dataSource,text,1,1,u_c0b600ed
+chartConfigJSON,text,1,1,u_84eb4b4e
+wizardDataSource,text,1,1,u_2ccfd309
+horizontalMode,text,1,1,u_1d5546b4
+metricsCardConfig,text,1,1,u_431d6a40
+crossFilterRef,text,1,1,u_97d194cd
+enableComparison,text,1,1,u_5b11d5e4
+mergeComparisonByColumns,text,1,1,u_00461917
+comparisonDataMapping,text,1,1,u_ce39555a
+tableType,text,1,1,u_6a612fdb
+mainTable,text,1,1,u_6ba1a1af
+fields[].fieldId,text,1,1,u_a283ddba
+fields[].chartUsageType,text,1,1,u_b767ebb3
+fields[].sqlAggregationType,text,1,1,u_c330c67b
+kind,text,1,1,u_0b27c158
+rowsCo / untcolsCount,text,1,1,u_ca4691af
+charts,text,1,1,u_38edf99f
+subDashboards,text,1,1,u_85cdb638
+totalDashboardRowsCount,text,1,1,u_acde7257
+mobileMaxRowsCount,text,1,1,u_6e851e55
+refreshDashboardPer,text,1,1,u_b2b02eeb
+name2 / name1,text,1,1,u_b3d72a72
+subtractedPeriod,text,1,1,u_877e71e4
+periodColumnArNameperiodColumnEnName,text,1,1,u_f8ff71a4
+currentPeriodArValu / ecurrentPeriodEnValue,text,1,1,u_25472a8e
+previousPeriodArVal / uepreviousPeriodEnValue,text,1,1,u_049f95f8
+عملة التقارير,ref,1,1,u_618993ca
+نوع شجره الحسابات,select,1,1,u_a245cb58
+السنة الحالية,text,1,1,u_04a42a2f
+الإنجليزي والمجموعة الكود والاسم العربي,code,1,1,u_6d81f24b
+خالمست مد,text,1,1,u_c3632da5
+طبيعة الحركة,text,1,1,u_84646396
+نوع الذمة,select,1,1,u_bc689550
+كود الحساب,code,1,1,u_45131a6d
+الحسابات حسب العملة,ref,1,1,u_bc81917b
+نوع حافظة وعملة,select,1,1,u_7e526caf
+العملة ونوع الحساب,ref,1,1,u_b5de59fd
+خزينة كاشير,ref,1,1,u_b0f1db0b
+الخزينة الرئيسية,ref,1,1,u_f36d13b4
+النسبة والكود الإنجليزي,num,1,1,u_a63d19fb
+معلومات الاتصال,text,1,1,u_4dc3fe0a
+مستخدم الكاشير,ref,1,1,u_cf438328
+الأرصدة الافتتاحية,text,1,1,u_5b913d12
+المبلغ المعدود,num,1,1,u_7dc05b29
+الفرق مدين /دائن,text,1,1,u_99dd7554
+المحول مدين /دائن,text,1,1,u_a4fca907
+عدد الاسهم,num,1,1,u_8e79fc19
+نسبة الإداره من الربح,num,1,1,u_a3034095
+مجموع الاسهم,text,1,1,u_e127f1ef
+نسبة الاسهم,num,1,1,u_544cbe16
+نسب الشركاء,text,1,1,u_87c1a6e7
+نسب الإداره,text,1,1,u_3fe39e55
+الإيرادات والتكاليف,text,1,1,u_7fc8b675
+مصروفات عمومية,text,1,1,u_104bfbfc
+صافي الربح,num,1,1,u_cceeb6ff
+مصروفات إضافية,text,1,1,u_d13766cc
+رأس مال,text,1,1,u_9320d070
+حسابات الذمم,ref,1,1,u_9b1cc532
+التجميع اليومي,text,1,1,u_6d138f6c
+ربط الحسابات,check,1,1,u_1ee6406a
+كود فرع البنك,code,1,1,u_861a5755
+حساب وديعة,ref,1,1,u_44d4c936
+طرق دفع,text,1,1,u_91f733f1
+تجميع سندات,text,1,1,u_9919003d
+مدين /دائن قيمة القرض,num,1,1,u_b09b52e2
+مدين /دائن قيمة الرسوم,num,1,1,u_9d71ddbd
+مدين /دائن قيمة الفائدة,num,1,1,u_59bbfd22
+تاريخ بدء التناقص,date,1,1,u_96e4cf3f
+القيمة الاسمية,num,1,1,u_7d94e837
+خصم الإصدار,num,1,1,u_3cfea736
+علاوة الإصدار,text,1,1,u_427f5121
+سعر السوق,num,1,1,u_a236b374
+خصم الإصدار وعلاوة الإصدار,num,1,1,u_b47b5ebc
+أحادي البعد,text,1,1,u_9cdfbfe0
+ثنائي الأبعاد,text,1,1,u_bfcb97a5
+ثلاثي الأبعاد,text,1,1,u_e01cb1d7
+ط وع ور,text,1,1,u_c0c7d09b
+العملة (Currency( الأولوية )Priority),select,1,1,u_cc8a544e
+تصنيف الفاتورة Invoice( )Classification,ref,1,1,u_a88cc95b
+طريقة التجميع والكمية,select,1,1,u_5c827a27
+نوع الأجرة,select,1,1,u_73e3e0b6
+عدد الحاويات,num,1,1,u_88f63f48
+قائمة أسعار شراء,ref,1,1,u_f7805ebb
+تجميع العناصر,text,1,1,u_4773d0cc
+موقع شحن,ref,1,1,u_f8c06a9f
+الشحنات الموجودة حاليا بالموقع,ref,1,1,u_068ade0f
+السعة والطول والعرض,num,1,1,u_e236a02a
+الارتفاع,num,1,1,u_c2da4a9c
+فئة الموقع,ref,1,1,u_f630ab83
+نوع الموقع,select,1,1,u_e51245b5
+تجميع أوامر التشغيل,text,1,1,u_6efd5d5c
+رقم الكيس أو المادة,code,1,1,u_193de3f3
+اخر حالة للمادة,select,1,1,u_4d6468e1
+عدد محاولات,num,1,1,u_d3ccbdc9
+تاريخ الحدث وتاريخ التنفيذ ومحرر الطلب,date,1,1,u_6400eeaf
+IPS Url,check,1,1,u_817a99b5
+IPS Token,check,1,1,u_d28837ab
+دفتر إذن الصرف / توجيه إذن الصرف,ref,1,1,u_4f24e486
+كمية الصنف,num,1,1,u_34b29bcb
+الكمية النهائية,num,1,1,u_96aa2d22
+الإنجليزي والصنف,ref,1,1,u_3d24e4e2
+اسم العملية,text,1,1,u_186c6725
+مدة العملية,num,1,1,u_33258700
+التحميل الآلي,text,1,1,u_59d071a8
+قائمة الفحص الرقابي,text,1,1,u_c3865807
+ضمان الجودة,text,1,1,u_2461f31e
+رقم العملية واسم العملية,code,1,1,u_6d918b65
+التكلفة والكمية أو عدد,num,1,1,u_5e254aa9
+رقم عملية,code,1,1,u_9ec1f802
+س من,text,1,1,u_a7806ce0
+يساوي ص من,text,1,1,u_919ca156
+التوجيه وتاريخ القيمة,num,1,1,u_6e3a1ec9
+قائمة المكونات ومسار التشغيل,text,1,1,u_963ee91d
+تجميع طلبات أوامر الإنتاج,text,1,1,u_a1eb4b60
+دمج السطور المتشابهة,check,1,1,u_5772448f
+فرد سطور الكميات المطلوبة,text,1,1,u_577dbe7f
+الكميات المطلوبة,text,1,1,u_ee084cc2
+الخامات القابلة للتصنيع,text,1,1,u_3fe5a90b
+المواد الخام النهائية,text,1,1,u_eb5dc61f
+إلي كمية,num,1,1,u_0b08ac4f
+السماح بالكمية,check,1,1,u_324925dc
+المسلسل الثاني,text,1,1,u_943af3fe
+الخامة البديلة,text,1,1,u_ad2e5122
+تجميع المكونات,text,1,1,u_162f3fbd
+الدفتر والتوجيه وتاريخ القيمة,num,1,1,u_7f5f75db
+الصافي بعد الضرائب,num,1,1,u_6a07d3e7
+رقم العملية والعملية,code,1,1,u_b1cb39bc
+الكمية أو عدد اللوط,num,1,1,u_38cf3828
+ضريبة الصنف,num,1,1,u_3cd9a2ef
+قيمة الضريبة,num,1,1,u_c8828816
+الرقم المسلسل والصندوق,code,1,1,u_4507bac3
+الكمية الفعلية,num,1,1,u_1ac1da27
+Code,text,1,1,u_340f4630
+Value Date,text,1,1,u_4c7c4a34
+From Date,text,1,1,u_61288e82
+To Date,text,1,1,u_8f44d1ea
+Aggregation Period Type,text,1,1,u_99b2fbdc
+Req Qty Method Type,text,1,1,u_9020cb95
+Scenario,text,1,1,u_2fcb5d37
+Previous MRP Document,text,1,1,u_9abdfbcb
+Purchase Doc Type,text,1,1,u_cea2e894
+Production Doc Type,text,1,1,u_f4e75b1f
+Dimensions,text,1,1,u_914182d5
+Total Available,text,1,1,u_7e4bbbe4
+Predicted Purchase,text,1,1,u_efc2e983
+Predicted Sales,text,1,1,u_f08c6b7a
+Order On,text,1,1,u_f68c025b
+Available,text,1,1,u_e6744473
+Potential Available,text,1,1,u_e5af74eb
+Safety Stock,text,1,1,u_f2883a83
+Total Required,text,1,1,u_56f08b47
+Net Required,text,1,1,u_38f71864
+Net Required After Edit,text,1,1,u_a47eb4e6
+Batch Size,text,1,1,u_c4857cd1
+Batches Count,text,1,1,u_e6e1aab1
+Remaining,text,1,1,u_f3e4352a
+Supplier,text,1,1,u_72e2f033
+عدد القطع,num,1,1,u_7839ac5a
+عدد الضربيات,num,1,1,u_f5130148
+الطول المتري,num,1,1,u_5c9ee0ba
+أقل عدد قطعيات للرول,num,1,1,u_ab31b4a7
+أقل طول للرول,num,1,1,u_bee45f00
+أقل تريم,text,1,1,u_7dc3586f
+الثانوي للتريم,text,1,1,u_24c77a15
+أقصى وقت بالدقائق للبحث,time,1,1,u_1d0d8aa0
+عدد خيوط المعالج,num,1,1,u_bafc273d
+تاريخ التحرير والتاريخ,date,1,1,u_445c42b9
+الفعلي والفترة,text,1,1,u_453782c7
+البيانات الأساسية,textarea,1,1,u_a50e5bee
+علامة على مجرى صرف,text,1,1,u_b134bc51
+فترة رواتب + صرفية,text,1,1,u_4b7fddde
+التقويم الاساسي (للضرائب ),text,1,1,u_09ddfbeb
+هيكل راتب التفاصيل,num,1,1,u_db54954b
+بدل مواصلات / بدل سكن,text,1,1,u_11144daf
+مدة العقد بالشهور,num,1,1,u_a50bd1f3
+نوع مكافأة,select,1,1,u_1e25737b
+أنواع المفردات,text,1,1,u_579c3c9a
+تاريخ التحرير / التاريخ الفعلي,date,1,1,u_911acc9d
+الفترة / الذمة,ref,1,1,u_b5e8a197
+يجب تحديد مجال الإصدار Salary Range Must be( )Specified,check,1,1,u_e1e30d5d
+نوع تأثيره,select,1,1,u_25a53894
+مفردات السند,text,1,1,u_aa183654
+الأقساط المدفوعة,text,1,1,u_76140053
+القيمة (عربي ← إنجليزي),num,1,1,u_da4fb568
+وقت الحضور من / إلى ساعة Start Time / End( )Time,time,1,1,u_3f755bf8
+Cron Expression,text,1,1,u_26e53b6c
+اسم المستخدم / كلمة المرور Username /( )Password,ref,1,1,u_715c7dc6
+Database Port,text,1,1,u_974dad4a
+Database Name,text,1,1,u_15f0fd55
+SQL Query,text,1,1,u_9a4f1370
+Read For Period Query,text,1,1,u_5b361f61
+Response Field,text,1,1,u_20b271c8
+Column Index,text,1,1,u_9b1dd572
+Column Alias,text,1,1,u_78baea50
+بناءا على From( )Document,ref,1,1,u_25e8f965
+من تاريخ / إلى تاريخ، من ساعة / إلي ساعة,date,1,1,u_f9c6e06f
+قيمة البدلات Allowance( )Value,num,1,1,u_a91b6777
+مهمه يوم كامل Full Day( )Mission,text,1,1,u_d53b54dc
+نطاق الموظفين,ref,1,1,u_3c858f6f
+طريقة جدوله الاقساط,select,1,1,u_907f0bfc
+الاقساط المعاد جدولتها,text,1,1,u_7b392f4c
+الاقساط الموزع عليها,text,1,1,u_e2f42177
+إنشاء قسط جديد,check,1,1,u_55e64ec9
+هياكل الراتب,num,1,1,u_af28a086
+مفردات رواتب,text,1,1,u_06ca359b
+شئون الموظفين,ref,1,1,u_9fa9dc0b
+حالة الموظف,select,1,1,u_a38e4a47
+العمود (عربي),text,1,1,u_59448395
+نطاق موظفين,ref,1,1,u_a1e6b5b5
+مادة لائحة إدارية,text,1,1,u_49a96dd9
+المخالفة,text,1,1,u_9c5dd9cf
+الخصم من الراتب,num,1,1,u_5f5490bc
+من الراتب | %,num,1,1,u_d080a30d
+مجموعة مفردات راتب / المفرد المستعمل…,num,1,1,u_b90db74f
+فترة الرواتب,text,1,1,u_cd5a75b8
+مادة لائحة إدارية / بند مخالفة,ref,1,1,u_68435469
+إجمالى الغرامة المالية,num,1,1,u_f4a31b97
+عدد مرات التكرار,num,1,1,u_f672fb33
+خلال,text,1,1,u_b002b4aa
+الغرامة المالية / الخصم من الراتب / من الراتب %,num,1,1,u_cd8dad9f
+NearPay Settings,text,1,1,u_a01fd9ee
+طول للكود,num,1,1,u_5d11a803
+اجزاء العرض,text,1,1,u_febbc740
+عدد الحروف,num,1,1,u_a01dc453
+الفاصل,text,1,1,u_35f02cb6
+مضروب في ومقسوما علي,text,1,1,u_0833d319
+السجلات المرتبطة,text,1,1,u_55dc49f6
+إنشاء المربعات,check,1,1,u_1fd7fe6e
+سكني تجاري,text,1,1,u_c702a141
+الطول والعرض,num,1,1,u_e05d5d58
+المستند المصدر,ref,1,1,u_0f5a8c67
+العقار المحَّول,text,1,1,u_ab700d86
+السعر والعملة,num,1,1,u_9e0bd64d
+تاريخ ووقت,date,1,1,u_dc519586
+نسخة من العقد الحالي,check,1,1,u_86bb054b
+تواريخ جديدة,text,1,1,u_7dbdbe6d
+إزاحة الأقساط,text,1,1,u_e301c2c4
+مسح سجل السداد,text,1,1,u_5e3cee10
+فشل الحفظ,text,1,1,u_b0dbba00
+قسط,num,1,1,u_8dcd4ec0
+القيمة المعفاه,num,1,1,u_206fbf41
+قيمة السعي,num,1,1,u_f568be41
+Grace Period,text,1,1,u_ba7533bb
+Add Grace Period To Fine,text,1,1,u_bddfbaa7
+Fine Is Value Not Percent,text,1,1,u_7ffca305
+Fine Percent/Value Per,text,1,1,u_fdca6b3f
+Fine Percent/Value,text,1,1,u_6a9fefd0
+Fine Calculation Query,text,1,1,u_2e4bb261
+Contracts To Search In,text,1,1,u_cafa7c62
+ضريبة / 1 ضريبة 2 (نسبة وقيمة ),num,1,1,u_a426d29e
+تحمل العميل (نسبة وقيمة ),num,1,1,u_a2fc6dbf
+تحمل الشركة (نسبة وقيمة ),num,1,1,u_11f6945f
+تصنيف العقد,ref,1,1,u_f5a880a6
+المشتري,ref,1,1,u_d90ebac1
+العقار,text,1,1,u_d0966744
+قيمة العقد,num,1,1,u_7d4824a0
+الأقساط تبدأ من,text,1,1,u_148f9abc
+مسئول المبيعات,ref,1,1,u_51fb018f
+الوسيط,text,1,1,u_ae7f0a14
+مرفق 5 … 1,text,1,1,u_dfb70caf
+مدير المشروع,ref,1,1,u_5c713925
+سعر الوحدة الافتراضي,num,1,1,u_662e4ff9
+الصنف الافتراضيات التجارية,ref,1,1,u_1cc73b5c
+ضريبة مبيعات 1، ضريبة مبيعات 2,num,1,1,u_8231970f
+سياسة الضريبة بند مستخلص ضريبي,num,1,1,u_ada71a7c
+أقل كمية بيع، أقل كمية بالمضاعفات,num,1,1,u_faeeb5cb
+مجموعة الشروط القياسية,textarea,1,1,u_963f5272
+بناًء على,text,1,1,u_0353236c
+المقايسة عقد مشروع,ref,1,1,u_d02ea858
+نموذج العقد,ref,1,1,u_1863c154
+تصنيف البند، تصنيف البند 2,ref,1,1,u_2bcfd5dc
+الكمية الفعلية التكلفة الفعلية,num,1,1,u_816eb21a
+كمية أمر الشراء,num,1,1,u_9db3e94b
+مصدر سطور المعادلة المخصصة,text,1,1,u_3ab6502b
+نوع أقصى قيمة / أقصى قيمة,select,1,1,u_2ade3501
+تصنيف سجل,ref,1,1,u_8696ee71
+تعطيل,text,1,1,u_6d0a1e21
+عقد يستخدمها. اضبط الحساب في المجموعة ولن تقع في المشكلة أصلًا,ref,1,1,u_86ef06a8
+إحلال البنود والشروط,textarea,1,1,u_6da232bd
+تكويد البنود تلقائيًا,check,1,1,u_843d6609
+عدم نسخ البنود,check,1,1,u_c9082852
+الاتصال,text,1,1,u_1726223b
+فئة المقاول,ref,1,1,u_d1308839
+المكتب الهندسي الاستشاري,ref,1,1,u_2e0acd16
+ذمة محاسبية إجبارية,text,1,1,u_5e3865b1
+مجموعة اتصال,ref,1,1,u_b88e130e
+سعر مقاول باطن,num,1,1,u_343b5072
+نوع التحديث (Update Type(,select,1,1,u_81076d6c
+المقاول المراد تعديله Referenced( )Contractor,ref,1,1,u_153cc195
+اسم المقاول العربي / اسم المقاول الإنجليزي,ref,1,1,u_78853165
+مورد، فئة المقاول,ref,1,1,u_09a8b8d0
+تجاهل الطول، تجاهل العرض، تجاهل الارتفاع,check,1,1,u_1a2e3f46
+عدد خانات الكسر,num,1,1,u_59b1ecfc
+M متر,text,1,1,u_31f22a61
+M2 متر مربع,text,1,1,u_1baf6c0d
+M3 متر مكعب,text,1,1,u_e6edf6e7
+NO عدد,num,1,1,u_537ca372
+سعر الشراء الافتراضي,num,1,1,u_eecb0872
+الجانب الدائن,text,1,1,u_82f7df0e
+نوع الحافظة، الذمة,select,1,1,u_cb67c2ca
+بند الشراء,ref,1,1,u_2fe0dded
+الوحدة، وحدة بند التكلفة,num,1,1,u_34a522a6
+حقل نوع الوحدة,select,1,1,u_a05e5e99
+العقد الرئيسي,ref,1,1,u_cbb4dcf8
+افتتاحي أرقام المستخلصات,text,1,1,u_77028a27
+تكلفة الوحدة,num,1,1,u_86df419e
+إجمالي التكلفة,num,1,1,u_3e520ba5
+العدد والطول والعرض والارتفاع,num,1,1,u_8a3536ef
+نسبة التنفيذ التراكمية,num,1,1,u_70a22c28
+البند القياسي ومنطقة العمل وتصنيف البند,ref,1,1,u_9621fdd5
+كود بند الموازنة التنفيذية ووصفه,code,1,1,u_053fc0ce
+كمية المقايسة والإجمالي اليدوي وملاحظات,textarea,1,1,u_121ad34a
+الكمية | سابق وإجمالي ونسبة الإتمام,num,1,1,u_c3dddf74
+العدد وأبعاده والكمية المخصومة,num,1,1,u_7640840d
+الكمية المنفذة والمنفذ | %,num,1,1,u_cb6ed27a
+سعر الوحدة الأصلي,num,1,1,u_2b04c26e
+نسبة المرحلة من السعر,num,1,1,u_4da1927f
+السعر الكلي والصافي,num,1,1,u_d56ac523
+قيمة الأعمال,num,1,1,u_87ba928b
+خصم % | 1 والقيمة وضريبة مبيعات | % والقيمة,num,1,1,u_2f899981
+الصافي / القيمة المستحقة في المستخلصات السابقة,num,1,1,u_c4a80725
+تكلفة الوحده واجمالى التكلفة,num,1,1,u_9261435b
+الكمية المكلفة والتكلفة الفعلية,num,1,1,u_350ca94e
+مبلغ الدفعة,num,1,1,u_4bbf3e3f
+البند القياسي ووصف البند ومنطقة العمل,textarea,1,1,u_f95c5276
+كود بند الموازنة التنفيذية والتقديرية ووصفاهما,code,1,1,u_8193f244
+تصنيف البند وتصنيف البند 2,ref,1,1,u_26f82dc6
+مرفق 1 و2 وملاحظات,textarea,1,1,u_eea1efa3
+الاستقطاع المخطط,ref,1,1,u_517106c4
+نسخة مماثلة,check,1,1,u_0050c455
+قائمة الاختيار,text,1,1,u_bcfd1c30
+صورة التراجع,text,1,1,u_bb5fbe37
+حقلان إضافيان في الترويسة,text,1,1,u_a383a8b2
+مقاول الباطن والمشروع,ref,1,1,u_5e7c66d6
+بناءا علي,ref,1,1,u_7880f781
+تجميع البنود بدون كميات,text,1,1,u_12bcb189
+إظهار جدول بنود المراحل,check,1,1,u_ee41b468
+بنود المراحل,text,1,1,u_97a79649
+دفعات مقاول الباطن المقدمة,ref,1,1,u_44b26fd3
+دفعاته الأخرى,text,1,1,u_d2ebdadc
+الخامات المصروفة له,text,1,1,u_eeddd0d6
+سبب الغرامة,num,1,1,u_b52c63a3
+كود بند الموازنة التنفيذية / التقديرية,code,1,1,u_8154e5ea
+البند القياسي، تصنيف البند، وصف البند، منطقة العمل,textarea,1,1,u_80d3a6e6
+الموازنة التنفيذية,text,1,1,u_2129424a
+نوع العقد والعقد الرئيسي,select,1,1,u_14d35262
+حساب السعر من الربح عند الحفظ,check,1,1,u_fe9e1ef2
+كود بند الموازنة التنفيذية,code,1,1,u_7b14bec7
+وصف بند الموازنة التنفيذية,textarea,1,1,u_7fe6f9cd
+كود بند الموازنة التقديرية,code,1,1,u_378e9e74
+الكمية الفعلية / التكلفة الفعلية,num,1,1,u_1bcd1b04
+الكمية | من حصر الكميات,num,1,1,u_0c898b69
+المشروع وعقد مشروع,ref,1,1,u_5b32a1df
+مورد والطلب,ref,1,1,u_295e55bc
+صالح من / صالح حتي,text,1,1,u_8a370f3e
+اعتماد العميل للصنف,ref,1,1,u_6bd0986a
+وصف البند,textarea,1,1,u_4ed01343
+مجموعة تكويد المراحل,ref,1,1,u_cf96a527
+التكلفة الحالية,num,1,1,u_5cd38435
+إجمالي الوقت المخطط بالساعة,time,1,1,u_eacebb54
+إجمالي الوقت الفعلي,time,1,1,u_9c35a155
+نسبة التنفيذ الحالية,num,1,1,u_5de1dd01
+حالة المشروع,select,1,1,u_3f1df6ed
+القطاع والفرع والإدارة ومجموعة التحليل,ref,1,1,u_28fef5a5
+حافظة الحسابات,ref,1,1,u_bb5974f0
+المدير ونائب المدير,text,1,1,u_8582030f
+البداية والنهاية,text,1,1,u_6b2262b9
+الوقت الإجمالي للمشروع,time,1,1,u_cd0daa38
+الحسابات والمحددات,ref,1,1,u_5860221d
+تشطيبات داخلية,text,1,1,u_9215d80c
+العدد المستهدف لأيام المرحلة,num,1,1,u_57e71ef6
+عدد أيام عدم العمل,num,1,1,u_cdef4fc5
+التاريخ المستهدف للبداية,date,1,1,u_ad2a2c9b
+التاريخ المستهدف للنهاية,date,1,1,u_6d06f9f6
+عدد أيام التأخير,num,1,1,u_37814f69
+الكود والمجموعة,code,1,1,u_c9d97373
+تاريخ الاجراء,date,1,1,u_bd5baa44
+حالة الاجراء,select,1,1,u_1778e138
+الوصف وملاحظات 1 حتى ملاحظات 4,textarea,1,1,u_704036f8
+التخصص,text,1,1,u_b8247a67
+نوع المشروع ونوع المشروع الفرعى,select,1,1,u_3f454516
+عرض السعر,check,1,1,u_e7aeb8fc
+مدة المهمة,num,1,1,u_f72e890f
+أقصى عدد ساعات لليوم الواحد,num,1,1,u_a4fe32a7
+أقصى عدد ساعات شهري الوقت بالساعات ǀ مخطط,time,1,1,u_ec03301a
+الوقت بالساعات ǀ الوقت المسجل,time,1,1,u_0568e3ac
+الوقت بالساعات ǀ فعلي,time,1,1,u_9f6679a3
+أجر الساعة,time,1,1,u_5fcec0e9
+التكلفة ǀ المخططة,num,1,1,u_ae5109b9
+التكلفة ǀ الفعلية,num,1,1,u_a0323ffb
+إنتهى من العمل,text,1,1,u_b0c5669e
+رقم المستند (الدفتر والكود) وتاريخ التحرير,code,1,1,u_ad9a764d
+مشروع والمرحلة والتخصص,ref,1,1,u_cef3b83c
+حالة السجل,select,1,1,u_6ac2703c
+أرسل للموافقه,text,1,1,u_ca6b311c
+ذمة المستند,text,1,1,u_2de9e4ff
+مشروع والعميل ونوع المشروع الفرعى,ref,1,1,u_aa288526
+المرحلة Project( )Milestone والتخصص,ref,1,1,u_fa7ba0e8
+الوقت بالساعات ǀ مخطط وǀ فعلي,time,1,1,u_e27918c1
+اليوم,text,1,1,u_2422f71e
+الوقـت ǀ من والوقـت ǀ إلى,text,1,1,u_b7c1b6be
+الاجراء والاجراء القادم وتاريخ الاجراء القادم,text,1,1,u_0e993386
+مرفق وذمة السطر,text,1,1,u_7cfd995b
+اجمالى الوقت,time,1,1,u_118de68c
+تكلفة الساعة,time,1,1,u_048e7f30
+العملة والمعدل والمبلغ محلي,num,1,1,u_ea4ea1fd
+الموظف والمهمة ومشروع والعميل,ref,1,1,u_fe1580da
+الوقت بالساعات ǀ مخطط,time,1,1,u_4014ee0c
+الوقت الموافق عليه,time,1,1,u_f32e613e
+قبول / رفض,text,1,1,u_3722a346
+ملاحظات الموظف,textarea,1,1,u_01a94cd7
+من مشروع / إلى مشروع,ref,1,1,u_cc12d915
+التجميع علي,text,1,1,u_65f86f44
+تجميع على بند المصروف,ref,1,1,u_90046f88
+تجميع على الموظف,ref,1,1,u_3328739f
+تصنيف أصل ثابت 4..1,ref,1,1,u_616898bf
+تصنيف الأعلى,ref,1,1,u_8c716e9a
+تاريخ بدء الصيانة,date,1,1,u_a7511e07
+تاريخ انتهاء الصيانة,date,1,1,u_41f5eea2
+تاريخ الصيانة التالية المتوقعة,date,1,1,u_d5176a81
+كود الأصل,code,1,1,u_1a8c36bc
+الإسم العربي للأصل / الإسم الإنجليزي للأصل,ref,1,1,u_4f3ae1d6
+المجموعة,ref,1,1,u_a73be01d
+قيمة الاقتناء,num,1,1,u_f46b7b31
+الإهلاك المتراكم,text,1,1,u_858635a7
+القيمة الدفترية,num,1,1,u_ab383fe6
+تاريخ بداية الإهلاك,date,1,1,u_4eb0b82f
+قيمة الخردة,num,1,1,u_182a150f
+القسط الحالي,num,1,1,u_da420efd
+الشركة، الفرع، المجموعة التحليلية، الإدارة، القطاع,ref,1,1,u_9b8f3876
+المحددات الخمسة,text,1,1,u_346e5107
+الحسابات الثلاثة,ref,1,1,u_ebf90c5c
+تصنيف أصل ثابت,ref,1,1,u_50122d87
+موقع أصول,ref,1,1,u_643770d8
+تاريخ الإعادة المتوقع,date,1,1,u_fd9edddc
+العمر المتبقي لا يتغير,num,1,1,u_2069731c
+القسط الشهري يتغير,num,1,1,u_523d5fea
+سند تخلص من الأصل,ref,1,1,u_fad1498c
+قيمة التخلص الذمة المتعلق,num,1,1,u_414fe5f5
+ضريبة % 1 وقيمتها، ضريبة % 2 وقيمتها,num,1,1,u_5d3afe4a
+قائمة اختبارات صيانة Maintenance( )CheckList,text,1,1,u_35dba92f
+تاريخ الصيانة المخطط,date,1,1,u_63efde06
+سجل الصيانة,text,1,1,u_3c6ad30c
+خطة الصيانة,text,1,1,u_21b7c05f
+كود سطر الخطه,code,1,1,u_09503823
+المهندس المسئول,ref,1,1,u_b05a92a3
+اختبارات الصيانة,text,1,1,u_54324adc
+من تاريخ / إلى تاريخ ومن وقت / إلى وقت,date,1,1,u_2cb90806
+تاريخ الصيانة التالية المتوقع,date,1,1,u_b7379eb1
+السؤال,text,1,1,u_734be9b5
+الإجابة,text,1,1,u_e6a4a0dd
+تاريخ الصيانة — من / إلى ووقت الصيانة — من / إلى,date,1,1,u_c3238126
+قطع غيار,text,1,1,u_210f31df
+تجميع الموارد والمواد الخام,text,1,1,u_0caaab70
+الخدمة,ref,1,1,u_728e6087
+عدد,num,1,1,u_a760cfd5
+سعر الساعة,time,1,1,u_5304194e
+العميل / التأمين / الضمان / الشركة، نسبة وقيمة,num,1,1,u_3ea7c8b4
+إنشاء فاتورة العميل,check,1,1,u_4cb94152
+إنشاء فاتورة التأمين,check,1,1,u_b8746f1d
+قراءة العداد السابقة وتاريخها,text,1,1,u_a097ff4f
+قراءة العداد الحالية وتاريخها,text,1,1,u_4d3605e6
+متوسط استهلاك الكيلومتر يوميا,text,1,1,u_74dd0440
+القراءة,text,1,1,u_ace946e4
+"قراءة العداد السابقة 41,600",text,1,1,u_b494e90d
+"قراءة العداد الحالية 45,300",text,1,1,u_dd9bc0a6
+"الفرق 3,700 كم ف ١٦ يومًا ي",text,1,1,u_49c89677
+تاريخ القراءة السابقة,date,1,1,u_5b25a623
+القراءة السابقة,text,1,1,u_61da240d
+القراءة الحالية,text,1,1,u_1b6990ab
+المهمة المستحقة ١ … ٥,ref,1,1,u_35b7abd5
+القراءة عند تنفيذ المهمة,ref,1,1,u_365449b7
+تاريخ المهمة,date,1,1,u_d2a9e7bf
+تكرر كل / كم,text,1,1,u_f5d0d517
+"الكود، الاسم العربي، الاسم الإنجليزي Code,( )Name",text,1,1,u_0bd91177
+تصنيف العميل المرتقب Lead( )Classification,ref,1,1,u_621711b7
+الإحتمالية (Probability( )%),num,1,1,u_eb0ea8f2
+ملاحظات وستة مرفقات,textarea,1,1,u_009540f3
+المتصل به,text,1,1,u_f04afccd
+الموظف المسئول والمسند إليه,ref,1,1,u_dc4d833d
+سجل معاودة الاتصال,text,1,1,u_d1f85b67
+التاريخ المخطط لمعاودة الإتصال,date,1,1,u_fe194c1b
+تم معاودة الاتصال,text,1,1,u_a151bf9a
+المنتج المختار,text,1,1,u_807eef9a
+الشركة المنافسة,ref,1,1,u_c56b69da
+تصعيد الي,text,1,1,u_b51f08df
+إنشاء مهمة خدمة العملاء,check,1,1,u_5e0c527a
+من تاريخ / من وقت، إلى تاريخ / إلى وقت,date,1,1,u_c51ede18
+عدد ساعات العمل | الصافي,num,1,1,u_178da944
+حالة البلاغ، سجل معاودة الاتصال، تم معاودة الاتصال,select,1,1,u_c4b3bc6f
+الموظف المسئول، المسند إليه، الوسيط، تصعيد الي,ref,1,1,u_5612dd0e
+المهمة المرتبطة,ref,1,1,u_a99b71b4
+تاريخ البدء المخطط، الوقت المخطط (من /إلى),date,1,1,u_b47252b8
+تاريخ البدء الفعلي، الوقت الفعلي (من /إلى),date,1,1,u_d70a87af
+الوقـت من,text,1,1,u_77f24ee4
+الوقـت إلى,text,1,1,u_33754f49
+إنشاء اتصال,check,1,1,u_50ab3cbf
+إنشاء زيارة,check,1,1,u_db326a5e
+لديه آلات تابعة Has Dependent( )Machines,text,1,1,u_1ae2e41f
+المبنى / الطابق / الغرفة Building / Floor /( )Room,text,1,1,u_120a774b
+مدة الضمان الافتراضي (Default Warranty Period(,num,1,1,u_f88a0089
+مدة الضمان (Warranty Period(,num,1,1,u_68a5190a
+المستند,text,1,1,u_21c8566f
+نوع فترة الضمان,select,1,1,u_354d8684
+بداية الضمان,text,1,1,u_17cae235
+نهاية الضمان,text,1,1,u_c246f9ec
+الكود والمجموعة والاسمان Code / Name1 /( )Name2,code,1,1,u_0b7f9562
+نوع الزيارة 1,select,1,1,u_ffdab254
+نوع الزيارة 2,select,1,1,u_cb1300f8
+أنواع الزيارة,text,1,1,u_8eea7a27
+تاريخ الأمر المتوقع,date,1,1,u_475e068e
+مجموعة الصيانة والفني,ref,1,1,u_6349dab6
+المبنى والطابق والغرفة,text,1,1,u_0bbc5b4b
+فئة بلاغ الصيانة,ref,1,1,u_9d0b0b8c
+مستوى مشكلة الصيانة,select,1,1,u_9f7f398a
+وصف مشكلة الصيانة,textarea,1,1,u_8d5287bb
+الشروط التعاقدية فيه، فلا يعرض,textarea,1,1,u_1190ea11
+وصفحة تغيير الحالة تعرض,select,1,1,u_7c0e5c4d
+جدول الأصناف المقابلة للصنف المنافس,ref,1,1,u_94da1637
+الرقم المسلسل Serial( )Number,code,1,1,u_0cfe2241
+فترة الضمان Warranty( )Period,text,1,1,u_d5728a27
+وشاشة القائمة تعرض,text,1,1,u_bcffa169
+الدولة / (Country( المدينة )City),text,1,1,u_a5b2b5c2
+تاريخ التحرير / (Issue Date( التاريخ الفعلي )Value Date),date,1,1,u_425d0793
+اسم العميل Agent( )Name,ref,1,1,u_f9093c34
+برنامج الرحلة Tour( )Program,text,1,1,u_100d3ed2
+اسم المجموعة Group( )Name,ref,1,1,u_0d3d7a59
+تاريخ رحلة الوصول / وقت رحلة الوصول,date,1,1,u_47e95f3a
+تاريخ رحلة القيام / وقت رحلة القيام,date,1,1,u_2dd6dbd5
+إدخال / (Check In( إخراج )Check Out),text,1,1,u_04511ba4
+التاريخ / (Date( الوقت )Time),date,1,1,u_f1d60e6c
+التاريخ / الوقت,date,1,1,u_fc338c7c
+SGL,text,1,1,u_1b8955cf
+DBL,text,1,1,u_e80d8b64
+TPL,text,1,1,u_8871b1c0
+BB,text,1,1,u_fc686c31
+HB,text,1,1,u_20ed071c
+FB,text,1,1,u_67719f71
+SAL,text,1,1,u_95ee0d3a
+AL,text,1,1,u_b7aea05a
+المستوى الرئيسي / (Main Level( المستوى الفرعي )Sub Level),ref,1,1,u_383feb39
+طريقة التدريس (Teaching Method(,select,1,1,u_e53b1463
+وصف الدورة (Course Description( ومرفق )Attachment 1..5) 5..1,textarea,1,1,u_9f8ad58a
+من ساعة / (From Hour( إلي ساعة )To Hour),text,1,1,u_2b97de70
+الطالب (student( الحضور )Attendance),ref,1,1,u_6d58b6e3
+العنصر,text,1,1,u_f481835b
+معرف المجموعة,ref,1,1,u_8bbc20ac
+إسم المجموعة العربي / إسم المجموعة الإنجليزي,ref,1,1,u_5b7c5101
+المجموعه الرئيسيه,text,1,1,u_f28ab748
+Currency Code,text,1,1,u_8e8a0c6f
+محدد سعر 1 إلى Price / 5 Classifier 1 إلى 5,num,1,1,u_a2f14e0a
+copyScheduleLinesWithFromDocT oReceiptDoc (بلا عنوان ),check,1,1,u_2d14c966
+Default Payment Method Expression,check,1,1,u_2ee93d92
+Use Web Sockets,check,1,1,u_c0910966
+Mobile Request Timeout In Seconds,check,1,1,u_9994d572
+Mobile Application Action Group,check,1,1,u_0d3c3e7f
+IOS Application Link,check,1,1,u_1445d131
+Andriod Application Link,check,1,1,u_44b3d6a8
+Orders LegalEntity Logo,check,1,1,u_7f984112
+Html Order Formula,check,1,1,u_782268bc
+Html Multi Order Formula,check,1,1,u_28160f43
+Old SDK Printer Form,text,1,1,u_0d32d886
+New SDK Printer Form,text,1,1,u_808f94fe
+Bluetooth Printer Form,text,1,1,u_afbbfef1
+Object HTML Print Formula,text,1,1,u_93578581
+List HTML Print Formula,text,1,1,u_e66d7ef9
+القيمة المسموح بها / 10 … 1 Allowed Value 1 … 10,num,1,1,u_13b68dd5
+الجدول (عربي / إنجليزي),text,1,1,u_7adad70a
+معرّفات الحقول,text,1,1,u_e9cbe1e5
+حين لا يطابق أي سطر,text,1,1,u_4959ea54
+كود/اسم جهاز الجرد,text,1,1,u_3fe67dd8
+ربط الأصناف,check,1,1,u_ea0cc786
+بموقع ماجنتو,ref,1,1,u_1a527bd9
+بلمفات الربط,text,1,1,u_c9d113e7
+نوع إرسال كميات الأصناف,select,1,1,u_40f6bc92
+استيراد كـ,text,1,1,u_e9c88f8a
+نوع التطبيق على المخازن,select,1,1,u_52a3775a
+أول سطر مطابق,text,1,1,u_00b40397
+مزود الخدمة,ref,1,1,u_883ef0e5
+Public IDs by Sender,text,1,1,u_6af83c14
+استعلام تصحيح رقم الهاتف,code,1,1,u_a76dd93c
+إرسال مرة واحدة فقط,check,1,1,u_03c4e2db
+Message Type,text,1,1,u_808ba09a
+Text Message,text,1,1,u_885f4dd0
+Media Message,text,1,1,u_620012d0
+الوقت المسموح لتكرار الرسالة بالثوانى,time,1,1,u_94260194
+تنبيه تغير حالة الرسالة,select,1,1,u_2fe25fe0
+منع البيع,check,1,1,u_561fda25
+الحد الأقصى للعميل,num,1,1,u_9329e351
+الخصم | النوع,select,1,1,u_539a066f
+نسبة مركبة,num,1,1,u_b601fa0a
+نسبة ثابتة,num,1,1,u_a3b2f0be
+قيمة الخصم,num,1,1,u_9820f006
+يحتسب من,text,1,1,u_d2390eb3
+السعر الإساسي,num,1,1,u_2f512542
+سعر مرجع,num,1,1,u_374a2081
+صافي بعد خصم,num,1,1,u_d4d6a5e1
+تحديث السعر,num,1,1,u_1b9dde45
+تحديث الخصم العادي,num,1,1,u_d284d34c
+تحديث الخصم 1,num,1,1,u_1a8bd281
+تحديث خصم 2,num,1,1,u_b2639acd
+الكمية للعبوة الواحدة,num,1,1,u_f36bb1c1
+كمية التعبئه,num,1,1,u_e36a087c
+الأصناف المسحوبة,text,1,1,u_805b7ebe
+تعبئة خام,text,1,1,u_021df3c4
+تصنيف الغرفة Room( )Classification,ref,1,1,u_d106e769
+درجة الغرفة Room( )Degree,text,1,1,u_c4598761
+تحتوي أسرة (Have a Bed( وعدد الأسرة )Beds Count),num,1,1,u_8d976f8a
+الفرق في الوقت بين الحجز والحجز التالي لنفس الغرفة,time,1,1,u_c951ae69
+عدم إنشاء فاتورة إشراف على الغرفة,check,1,1,u_78c624cf
+متاحة دائمًا Always( )Available,text,1,1,u_c3655c66
+سياسة ضريبة,num,1,1,u_1a3a9585
+فئة التأمين,ref,1,1,u_dba29256
+فئة المريض,ref,1,1,u_53c88f19
+صالح من,text,1,1,u_7cc6a1a4
+صالح حتى,text,1,1,u_817b190b
+السعر والأولوية,num,1,1,u_1082c65d
+القسم الطبي,ref,1,1,u_08cc5ca9
+نوع الخبرة,select,1,1,u_3f0d1ba0
+عدد سنوات الخبرة,num,1,1,u_e37b170a
+مؤشر لكل موظف,ref,1,1,u_3e3df3b4
+عشرين خانة,text,1,1,u_e33f69bf
+مدير التدريب والمنسق,text,1,1,u_a259b77c
+التقديرية والتكلفة الفعلية,num,1,1,u_8bf9af29
+مخطط,text,1,1,u_945e326c
+فعلي,text,1,1,u_f147201e
+تجميع الدورات,text,1,1,u_4173a779
+تاريخ نهاية,date,1,1,u_59129af5
+البداية الفعلي,text,1,1,u_52f2955b
+مجموعة نقاط,num,1,1,u_9c58277d
+مخطط · فعلي · الانحراف، اثنتي عشرة مرة,text,1,1,u_29da3e07
+DPT-SLS,text,1,1,u_e8cf19c5
+DPT-MNT,text,1,1,u_da544322
+التصدير والتحليل في إكسل,text,1,1,u_877f2370
+الاختيار والرقم,text,1,1,u_126b71e3
+نوع العرض,select,1,1,u_7749dc53
+اسم القائمة في التطبيق,text,1,1,u_5e199327
+قالب … 1 قالب 10,ref,1,1,u_b26190a4
+اسم الشاشة,text,1,1,u_c06ff902
+النوع و/أو قائمة الأنواع,select,1,1,u_0b7c9717
+تجاهل صلاحية المطالعة,check,1,1,u_5983ce3e
+تطبيق التجاهل على مطالعة السجلات,check,1,1,u_d0efd7f1
+تطبيق التجاهل على استعمال السجلات,check,1,1,u_22f2872d
+الكود والأسماء,code,1,1,u_7de8c33f
+(الإجابات ),text,1,1,u_889bc5ee
+جدول الحسابات,ref,1,1,u_f5e4fd58
+عرض السجلات الممنوعة من الاستعمال في البحث,check,1,1,u_2c200f56
+عدم عرض السجلات الممنوعة من الاستعمال في القوائم,check,1,1,u_ac023f54
+السماح باستعمال السجلات الممنوعة من الاستعمال في الادخال,check,1,1,u_1d253532
+السماح باستعمال السجلات الممنوعة من الاستعمال في التعديل,check,1,1,u_5ffe082f
+عرض السجلات الممنوعة من الاستعمال (لكل نوع كيان ),check,1,1,u_966f473f
+السماح باستعمال السجلات الممنوعة من الاستعمال (لكل حقل),check,1,1,u_5e6e9ce6
+تفعيل منع مستند بناءا على من الاستعمال عند حفظ المسودة,check,1,1,u_6a85d250
+الشريط العلوي — بحث بكود - اسم الملف,text,1,1,u_20662722
+القائمة الجانبية,text,1,1,u_9af6c171
+المساعدة عربى / المساعدة إنجليزى,text,1,1,u_f364f412
+نوع المحتوي Content( )Type,select,1,1,u_60affcbf
+عرض المساعدة السريعة اليا مع تغيير قيمة الحقل,check,1,1,u_433efff9
+تعطيل مع شاشة التحرير,text,1,1,u_790a684e
+تعمل مع عرض القائمة / تعمل مع البحث,text,1,1,u_d2bbba18
+تعمل تلقائيا في تطبيق الهاتف / لا تطبيق مع الموبايل,text,1,1,u_471fbcb4
+رسالة الخطأ,text,1,1,u_ee81747f
+المساعدة العربية / المساعدة الإنجليزية,text,1,1,u_f9c6e578
+نوع المحتوى,select,1,1,u_bbfede38
+فلترة الحقول,text,1,1,u_3b663b4d
+صلاحية المطالعة / التعديل / الاستخدام,text,1,1,u_54f700eb
+المراجعة مع الحفظ كود مصلحة الضرائب,code,1,1,u_01ee807c
+حقول الحفظ الآلي,text,1,1,u_d6ee456a
+تطبق أيًضا على Apply( )Also To,text,1,1,u_68d1115a
+مطبق على Applicable( )For,text,1,1,u_16e24216
+عندما / يجب أن,text,1,1,u_f0cc59c9
+استعلام عندما / استعلام يجب أن,text,1,1,u_bd455c4e
+يجب مطابقة السطور,check,1,1,u_880f4f82
+رسالة الخطأ (عربي / إنجليزي ),text,1,1,u_547f72ce
+استعلام لمحتوى رسالة الخطأ,text,1,1,u_c1951fe4
+حقل الخطأ / تحديد الخطأ برقم السطر,text,1,1,u_489fdcf9
+نوع المعيار,select,1,1,u_9ab26cfe
+يجب مطابقة السطور Lines Should( )Match,check,1,1,u_8ba470f4
+الفترة / السنة المالية,text,1,1,u_89ef05b7
+السماح ل,check,1,1,u_4bf10485
+الشركة، المجموعة التحليلية، القطاع، الفرع، الإدارة,ref,1,1,u_cbb84bf7
+IP,text,1,1,u_bf550517
+More Info,text,1,1,u_d0407f5d
+القيمة القديمة / القيمة الجديدة,num,1,1,u_99cd7363
+الرقم القديم / الرقم الجديد,code,1,1,u_ee9d5868
+المرجع القديم / المرجع الجديد,text,1,1,u_8408c6ce
+التاريخ القديم / التاريخ الجديد,date,1,1,u_d889c61c
+تاريخ الحدث,date,1,1,u_ee2b935c
+سطر جديد / سطر محذوف,text,1,1,u_2e65b9b6
+الأعمدة الظاهرة + نوع التعديل على الأعمدة الظاهرة,select,1,1,u_118ce41b
+حقول المعايير + نوع تعديلها,select,1,1,u_f85cf821
+حقول الترتيب + نوع تعديلها,select,1,1,u_1905a0e8
+نوع الترتيب الافتراضى,select,1,1,u_cc0e2519
+نوع الترتيب الافتراضى (لنافذة الاختيار),select,1,1,u_5e334c83
+الفلترة السريعة,check,1,1,u_983975a1
+الاعمدة المحسوبة,num,1,1,u_0b67f4b7
+عدد السجلات الافتراضي لكل صفحة في جدول القائمة,num,1,1,u_9f5f7300
+عرض جدول القائمة,check,1,1,u_305d46ad
+المعايير الافتراضية للقائمة,check,1,1,u_63cd95a8
+تطبيق المعايير الافتراضية دائما للقائمة,check,1,1,u_73fafa44
+منع البحث التلقائي في جدول القائمة,check,1,1,u_b6bcba0d
+الأعمدة الظاهرة للبحث + نوع تعديلها,select,1,1,u_4f918792
+حقول معايير البحث + نوع تعديلها,select,1,1,u_213a492f
+حقول ترتيب البحث + نوع تعديلها,select,1,1,u_5c730d04
+حقول البحث (تستعمل لحقل البحث عن ) + نوع تعديلها,select,1,1,u_3c55931e
+الفلترة السريعة لقائمة الإختيار,check,1,1,u_f51ada9a
+الاعمدة المحسوبة لقائمة البحث,num,1,1,u_de3489c1
+عدد السجلات الافتراضي لكل صفحة في جدول البحث,num,1,1,u_20f2312d
+عرض جدول البحث,check,1,1,u_4b883118
+المعايير الافتراضية للبحث,check,1,1,u_eea7d7b0
+منع البحث التلقائي في جدول البحث,check,1,1,u_7e4378a4
+اتجاه النص (Text Direction(,select,1,1,u_79c9e767
+اتجاه الاقتراحات (Suggestion Direction(,select,1,1,u_f50307d1
+اتجاه عمود القائمة (List Column Direction(,select,1,1,u_4ee697bb
+قائمة الأنواع Entity( )List,text,1,1,u_24abd390
+نوع الرابط Link( (Type,select,1,1,u_9e6de480
+Enum Type,text,1,1,u_14e9982c
+كود اللون في الوضع النهاري Light Color( )Code,code,1,1,u_0213bd84
+استعلام لون خلفية السطر Row Background Colour( )Query,text,1,1,u_3211d385
+صيغة حساب الاسم العربي,ref,1,1,u_d193d951
+صيغة حساب الاسم الإنجليزي,ref,1,1,u_a44d1997
+فُينشأ الصنف,ref,1,1,u_4a442de1
+لقوائم أنواع (For Type List( الحقل )On Field),text,1,1,u_60dea234
+تجاهل المجموعة التحليلية Ignore Analysis( )Set,check,1,1,u_3f986fa8
+URL User ID,text,1,1,u_a15b70bb
+URL Password,text,1,1,u_6e36ed88
+Authenticate From URL User and Pass,text,1,1,u_63be27e6
+Authenticate From Session,text,1,1,u_7f52d698
+Created Type Parameter,text,1,1,u_8ba849bb
+Run Entity Flow,text,1,1,u_779934a5
+Export Integrator,text,1,1,u_9a111f64
+URL User ID / URL Password,text,1,1,u_251e9da1
+Authenticate From URL User and Pass / Authenticate From Session,text,1,1,u_9bacd091
+OQl,text,1,1,u_b2b13058
+نوع المستند (في الرأس),select,1,1,u_e7b504ab
+الرقم (رابط للمستند),code,1,1,u_ccc77d76
+تاريخ ووقت الإنشاء,date,1,1,u_f8de5533
+منشئ السجل (رابط),text,1,1,u_1fad06f0
+الملحوظة (تظهر فقط إن ُوجدت ),text,1,1,u_4838e570
+تطبق عند: جديد / تعديل / مسودة,text,1,1,u_63a7e074
+منع ادراج سطر / منع حذف سطر / منع نسخ سطر,check,1,1,u_6d364e5a
+تخزين المرفقات خارج قاعدة البيانات,textarea,1,1,u_f27c990a
+مجلد تخزين المرفقات,check,1,1,u_ee0ef71e
+إنشاء نسخة مطالعة للمرفقات,check,1,1,u_2265200e
+مراقبة المساحة الحرة,check,1,1,u_742fbac7
+الماسح الضوئي وملف الإعدادات,ref,1,1,u_b1dd63b8
+السماح بتحميل المرفقات دون الحاجة الي التسجيل في نما,check,1,1,u_8a754e0d
+Column Name,text,1,1,u_186b1f01
+Full Name,text,1,1,u_8e00cdf7
+Reference To,text,1,1,u_42c40c8e
+Arabic Name / English Name,text,1,1,u_7555fba7
+يشمل المسودات,text,1,1,u_2ec3f375
+مستخدم لنقاط البيع النص المضاف بعد SELECT في الاستعلام,num,1,1,u_8c90bd51
+Foreground Color,text,1,1,u_88339d15
+Background Color,text,1,1,u_b48bc969
+Transparent,text,1,1,u_aac7e89f
+Blank When Null,text,1,1,u_823d7991
+Pattern,text,1,1,u_4288ade7
+Fill,text,1,1,u_033955d4
+Border Radius,text,1,1,u_e758d7db
+Horizontal Text Align,text,1,1,u_9b0fb8d0
+Vertical Text Align,text,1,1,u_0f3ef484
+Rotation,text,1,1,u_57b5e2fc
+Scale Image,text,1,1,u_3dd06105
+Horizontal Image Align,text,1,1,u_91116fde
+Vertical Image Align,text,1,1,u_e3bbf40e
+Font,text,1,1,u_64d0b3ad
+Font Size,text,1,1,u_4dd6ff92
+Toggle Bold,text,1,1,u_300e6edc
+Toggle Italic,text,1,1,u_475facd2
+Toggle Underline,text,1,1,u_686168be
+Line Through,text,1,1,u_73374e10
+MarkUp,text,1,1,u_aa067cf5
+First LineIndent,text,1,1,u_0d241d5e
+Left Indent,text,1,1,u_acdaebf4
+Right Indent,text,1,1,u_987348ef
+Spacing Before,text,1,1,u_6d3ca19a
+Spacing After,text,1,1,u_44e96ba9
+Tab Stop Width,text,1,1,u_f5b9785b
+Line Color,text,1,1,u_beb9c733
+Border Style,text,1,1,u_4c9c15e8
+Line Width,text,1,1,u_18f17850
+Use The Same Value For Every Padding,text,1,1,u_cc22ab7d
+Padding,text,1,1,u_ee0d7af0
+assigned,text,1,1,u_2ebb9294
+consumed,text,1,1,u_8082d8aa
+remainder,text,1,1,u_9fad7c57
+yearRemainder,text,1,1,u_23ec485e
+balance,text,1,1,u_5751e048
+assignedTillEndOfYear,text,1,1,u_7970b2c9
+remainderTillEndOfYear,text,1,1,u_b5397017
+headerTempoEn / headerTempoAr,text,1,1,u_633fcfa3
+headerColumnEn / headerColumnAr,text,1,1,u_43ace243
+valueColumn / valueTempo,text,1,1,u_8e45ea5e
+iconCode,text,1,1,u_9cca1e92
+badgePercentColumn / badgePercentTempo,text,1,1,u_31d2972b
+linkColumn / linkTempo,text,1,1,u_73272a03
+numberFormat,text,1,1,u_78936ba9
+suffix,text,1,1,u_a1b7c6f1
+static Material icon // OR per-row column with icon code,text,1,1,u_61d245e5
+inline mode — CSV / JSON-array column on a single row,text,1,1,u_5bcd6a67
+none | xs | sm | md | lg,text,1,1,u_71b9fe34
+Title,check,1,1,u_7e8cd205
+FromDateTime,check,1,1,u_947e80eb
+ToDateTime,check,1,1,u_4b6282b5
+LinkToType وLinkToID,check,1,1,u_b6105f7f
+URL,check,1,1,u_e7a241de
+minTime وmaxTime,check,1,1,u_e96d224b
+ResourceID,check,1,1,u_430ca152
+ResourceNa me,check,1,1,u_78f350fd
+ParentReso urceID,check,1,1,u_473dd2f7
+النوع وأعمدة الهدف,select,1,1,u_b6070d59
+كود الأيقونة,code,1,1,u_3c10b5ca
+الحقل ( fieldId ),text,1,1,u_63b606c2
+المعايير ( criteria ),text,1,1,u_5685a9fa
+( dynamicFilter ) Dynamic Filter,text,1,1,u_cab4870e
+( useTempo ) Use Tempo,text,1,1,u_e7892fc2
+تطبيق الفلتر مع النوع ( filteredType ),check,1,1,u_526dc4bc
+valueDate,text,1,1,u_4ec4c1b9
+creationDate,text,1,1,u_ac042805
+owner,text,1,1,u_4c102969
+target,text,1,1,u_34a04005
+paymentLocalAmount,text,1,1,u_97975a4a
+paymentAmount,text,1,1,u_f2bbadf0
+receiptLocalAmount,text,1,1,u_3c40a6a2
+receiptAmount,text,1,1,u_9ea66a73
+cloned,text,1,1,u_e7ecaa09
+اسم المستخدم ( ),ref,1,1,u_7c5e1475
+كلمة المرور ( ),text,1,1,u_2c6af3af
+رقم التسجيل الضريبى ( ),code,1,1,u_c3b3bf04
+نوع النشاط للفرع ( ),select,1,1,u_ad7fcfc5
+دائما فاتورة (وهو أيًضا معنى الحقل الفارغ ),check,1,1,u_4150c1f3
+دائما إيصال,check,1,1,u_c1d93c2d
+إيصال في حالة إصدارها لفرد,select,1,1,u_a4a47795
+النوع، قائمة الأنواع,text,1,1,u_c133768d
+الدفتر، توجيه المستند,ref,1,1,u_202be5e4
+تطبيق عندما، عدم التطبيق عندما,check,1,1,u_6064f33c
+Purchase Order Preference Template,text,1,1,u_0d12b637
+Purchase Order Description Template,text,1,1,u_fb5368af
+Sales Order Preference Template,text,1,1,u_cc20ebc5
+Sales Order Description Template,text,1,1,u_95ce5314
+Proforma Invoice Number Template,text,1,1,u_9664568e
+خزينة,ref,1,1,u_b768b252
+رقم حساب البنك,code,1,1,u_6f04c147
+إستخدام طريقة الدفع,check,1,1,u_c7a6fafd
+منع إدخال قيم مختلفة عن الموجودة في التوجيه…,check,1,1,u_1dd78312
+الحساب بناًء على العملة,ref,1,1,u_93691b47
+محدد,check,1,1,u_68304231
+حساب بنكي,ref,1,1,u_4130f689
+موظف,ref,1,1,u_45372718
+سند تفصيلي,check,1,1,u_4577b2bf
+إستخدام الأوراق التجارية,check,1,1,u_ef0935e9
+السماح بالاوراق المالية الملغاه,check,1,1,u_427072d4
+تغيير الحالة بحافظة بنكية,select,1,1,u_77a25f6f
+عدم نسخ الذمة إلى الجهة المختصة بجدول الأوراق التجارية,check,1,1,u_919741b5
+السماح بتظهير الشيكات الواردة المرفوضة مؤقتًا / بشكل نهائي,check,1,1,u_9d0cd9c4
+السماح بطرق الدفع المتعددة,check,1,1,u_53e6b432
+إستخدام الفواتير,check,1,1,u_e21fe9c8
+استعمال بناءا على لأعمار الديون,ref,1,1,u_ba0cb337
+وضع مبلغ السطور في الإعتبار عند تجميع الفواتير,select,1,1,u_f0b8cfce
+Affect On Invoices Payment Value From Field,check,1,1,u_82d9c3c4
+تطبيق تاثير الاقساط / عدم تطبيق تاثير الاقساط,check,1,1,u_f99e016d
+عدم التأكد من إجمالى الدفعات مع إجمالى السند,check,1,1,u_2db75531
+مدين خصم التحصيل / دائن خصم التحصيل (مجموعة خصم التحصيل),num,1,1,u_3d6ea1d5
+تطبيق التأثير في سند بناًء على الأعلى…,check,1,1,u_d4a3b331
+التأثير علي المتبقي بطلب القبض أو الصرف,check,1,1,u_d64db077
+عدم نسخ المبلغ مع بناءا علي,check,1,1,u_1aac8f0c
+منع تحديث المبلغ عند اختيار بناءا على والاحتفاظ بالقيمة الموجودة,check,1,1,u_2426d1e3
+حساب المدفوع و ليس المتبقي من مستند بناًء على,ref,1,1,u_cfc905ff
+إعتبار المبلغ عند نسخ الأقساط…,check,1,1,u_3417f415
+عدم تغيير حقل المبلغ مع اختيار سند الراتب في السطر,check,1,1,u_2df74562
+جلب حسابات السطور من الذمم حسب التوجيه مع اختيار التوجيه,ref,1,1,u_f2c5dbd4
+فلترة حقل الحساب بالعملة,ref,1,1,u_c25e108b
+استعمال عملة رأس السند بديلا من عملة الحساب فالسطور,ref,1,1,u_e8ca1fd0
+تحديث المعدل في السطور التي لها نفس عملة رأس السند…,num,1,1,u_4c50166f
+مدين / دائن ضريبة 1 و2,num,1,1,u_813bd50e
+ضريبة / 1 ضريبة 2 خصم,num,1,1,u_83c1d0d6
+إضافة ضريبة 2 / 1 الى إجمالى المدين / الدائن,num,1,1,u_84eb9d66
+تكرار الجانب الدائن في سند الصرف او الجانب المدين في سند القبض,check,1,1,u_a3497f67
+قيمة الرسوم لمصدر المحددات و المراجع فقط,num,1,1,u_beddc0c4
+يعامل مثل سند القبض / الصرف بكل تأثيراته,check,1,1,u_78149780
+الحساب الوسيط المستعمل لمعالجة الفرق بين المدين و الدائن,ref,1,1,u_31e08aec
+عدم نسخ المحددات مع إضافة سطر جديد,check,1,1,u_b553d8e3
+مدين / دائن ضريبة 1 و2 (تبويب التأثير),num,1,1,u_e4344973
+إضافة ضريبة 2 / 1 الى إجمالى المدين / الدائن (تبويب التأثير),num,1,1,u_455b57c8
+تضمين حسابات قائمة الدخل والأخري,ref,1,1,u_5d3f85e3
+تجاهل المحددات عند معالجة تغيير سعر الصرف,date,1,1,u_a4aa5f66
+ترحيل حساب الأرباح والخسائر إلى بداية العام التالي,check,1,1,u_d353726a
+دفتر سندات القيد المرحلة / توجيه سندات القيد المرحلة,ref,1,1,u_5612ce0e
+حساب الأرباح والخسائر المرحلة,ref,1,1,u_f8f5cba9
+تسوية فروق التقريب,check,1,1,u_45d83026
+حساب فروق التقريب,ref,1,1,u_0544142a
+استخدام بناء على لاعمار الديون,check,1,1,u_9b944d6c
+احتساب قيمة القيد من قيمة رأس السند وليس السطور,check,1,1,u_044b14e4
+عدم احتساب ضريبة / 4…1 خصم / 8…1 الخصم في قيمة الفاتورة,check,1,1,u_1e698b5b
+إضافة الإشعارات الدائنة و المدينة الي سندات دفع الفاتورة,check,1,1,u_8733f0b9
+احتساب القيمة شاملة الضريبة كسند دفع للفاتورة,check,1,1,u_0a4ac07b
+تعامل في أعمار الديون ومصاريف طرق الدفع مثل,check,1,1,u_afc8516c
+حساب قيمة مبالغ الفواتير من نسبة الفاتورة عند تجميع الفواتير,num,1,1,u_31f14911
+مدين / دائن ضريبة 1، مدين / دائن ضريبة 2,num,1,1,u_85d16e2a
+يمكن تعديل الضريبة الصنف الضريبي,num,1,1,u_2dccb8a8
+السماح بدفع مبلغ أكبر من قيمة الفاتورة,check,1,1,u_27a75b03
+حقل الحساب البنكي / شروط الدفع في الفاتورة الإلكترونية,textarea,1,1,u_c8810e24
+تطبيق تاثير الاقساط,check,1,1,u_80fb43ad
+عكس تأثير الاقساط,select,1,1,u_fa48c210
+منع الحفظ إذا كانت حالة الورقة المالية رفض نهائي,check,1,1,u_8df5a1d9
+استخدام أوراق الدفع التجارية بدلًا من أوراق القبض,check,1,1,u_ce6d2486
+يستعمل مع الشيكات المنشاءة فقط,check,1,1,u_bfb70336
+إلغاء جزئي,check,1,1,u_c2ad99e8
+مدين / دائن رسوم ضريبة 1 (سجل),num,1,1,u_cd19b334
+مدين / دائن رسوم ضريبة 2 (سجل),num,1,1,u_d72f98e8
+سياسة الضريبة الضريبة قابلة للتعديل,num,1,1,u_810598ca
+مدين / دائن، مدين / دائن الخصم، مدين / دائن الضريبة,num,1,1,u_3a9b5ca6
+دفتر / توجيه قيود المصروفات المقدمة,ref,1,1,u_650491e7
+دفتر / توجيه سداد المصروفات المقدمة,ref,1,1,u_ebcfd9d2
+استخدام القيمة الشهرية الثابتة,check,1,1,u_1baa6c69
+تكرار الأقساط شهرًيا وفق يوم تاريخ بداية العقد,date,1,1,u_d7911c36
+حذف المستندات المرتبطة مع حذف العقد,ref,1,1,u_eec330a8
+سياسة الضريبة، الضريبة قابلة للتعديل (مجموعة تأثير الضريبة ),select,1,1,u_af7a1026
+عدم اقتراح أي أبعاد في حالة عدم وجود كميات,check,1,1,u_c8d2ff33
+عدم اقتراح أي صناديق في حالة عدم وجود كميات,check,1,1,u_a1cca578
+عدم اقتراح أي شحنات في حالة عدم وجود كميات,check,1,1,u_16b9f203
+عدم اقتراح أي إصدارات في حالة عدم وجود كميات,check,1,1,u_fd813ac1
+عدم اقتراح أي مقاسات أو ألوان في حالة عدم وجود كميات,check,1,1,u_ab632eb1
+تجميع بالإصدار,check,1,1,u_e910f650
+تجميع بالمقاس,check,1,1,u_3b2650f6
+تجميع بالصندوق,check,1,1,u_b8a6d8fd
+تجميع باللون,check,1,1,u_3038cf85
+تجميع بالشحنة,check,1,1,u_c763867c
+تجميع بالنسبة الفّعالة,num,1,1,u_f3a45c8a
+تجميع بالنسبة غير الفّعالة,num,1,1,u_dad84005
+تجميع بالصنف الفرعي,ref,1,1,u_9613fd63
+تجميع بمحدد السعر 1,num,1,1,u_c189c807
+تجميع بمحدد السعر 2,num,1,1,u_623337de
+تجميع بمحدد السعر 3,num,1,1,u_8791a6c5
+تجميع بمحدد السعر 4,num,1,1,u_68a861d1
+تجميع بمحدد السعر 5,num,1,1,u_f5f4ff86
+المجموعة التحليلية على مستوى السطر,select,1,1,u_656c486a
+الفرع على مستوى السطر,select,1,1,u_a29a8d1f
+القطاع على مستوى السطر,select,1,1,u_6e4eb2a0
+الإدارة على مستوى السطر,select,1,1,u_ee2c14b1
+المواصفة 1,text,1,1,u_f0b2b5e2
+المواصفة 2,text,1,1,u_5bd22a81
+المواصفة 3,text,1,1,u_b783d042
+المواصفة 4,text,1,1,u_0683beef
+المواصفة 5,text,1,1,u_4f8e29ea
+نوع المستند المنشأ,select,1,1,u_783b5476
+عندما,text,1,1,u_a13d62e0
+الحقول الإضافية عند النسخ,text,1,1,u_bd651c2a
+تجميع سطور السندات المخزنية المتشابهة,ref,1,1,u_f6ac2122
+اعتبار مرجع 1,check,1,1,u_1bda15bc
+اعتبار مرجع 2,check,1,1,u_574106d2
+اعتبار مرجع 3,check,1,1,u_7e94bbe8
+اعتبار السائق,check,1,1,u_34aa9cd5
+اعتبار سعر الوحدة بالسطر أو ببناًء على,check,1,1,u_f65eae7a
+يجب تطابق كمية الفاتورة مع المستندات المخزنية المرتبطة,check,1,1,u_baa3bc84
+فك الارتباط بالسندات المخزنية التي ُربطت يدويًا آليًا عند حذفها,ref,1,1,u_f7e114c3
+الفلترة بالقطاع,ref,1,1,u_7c94375b
+الفلترة بالفرع,ref,1,1,u_357eeb4b
+الفلترة بالإدارة,ref,1,1,u_ff41ef29
+الفلترة بالمجموعة التحليلية,ref,1,1,u_5f3eff22
+تتبع الكميات,text,1,1,u_dd503559
+حقول متابعة الكميات,text,1,1,u_68372be9
+منع تعديل سعر أمر الشراء,date,1,1,u_fdabcb7e
+منع تعديل تخفيض إجمالي أمر الشراء,date,1,1,u_22b458c3
+منع تعديل تخفيض أمر الشراء,date,1,1,u_cf1cf2e0
+منع تعديل خصم 1 أمر الشراء,date,1,1,u_72e7c0a6
+منع تعديل خصم 2 أمر الشراء,date,1,1,u_42305e1f
+عدم تطبيق خصم 1 للموردين,check,1,1,u_15e6ca9a
+عدم تطبيق خصم 2 للموردين,check,1,1,u_bb1affa5
+عدم تطبيق خصم 3 للموردين,check,1,1,u_2ea792b5
+عدم تطبيق خصم 4 للموردين,check,1,1,u_fae08905
+عدم تطبيق خصم 5 للموردين,check,1,1,u_7d62f255
+عدم تطبيق خصم 6 للموردين,check,1,1,u_1bc66fac
+عدم تطبيق خصم 7 للموردين,check,1,1,u_0c804289
+عدم تطبيق خصم 8 للموردين,check,1,1,u_20b6daa8
+عدم إضافة ضريبة 1 للتكلفة,check,1,1,u_6c7d9841
+عدم إضافة ضريبة 2 للتكلفة,check,1,1,u_9648692a
+عدم إضافة ضريبة 3 للتكلفة,check,1,1,u_2b87d080
+عدم إضافة ضريبة 4 للتكلفة,check,1,1,u_529e9bcc
+عدم احتساب خصم 1 للتكلفة,check,1,1,u_323ea728
+عدم احتساب خصم 2 للتكلفة,check,1,1,u_379d2dd6
+عدم احتساب خصم 3 للتكلفة,check,1,1,u_b7a7cbad
+عدم احتساب خصم 4 للتكلفة,check,1,1,u_992fe9ca
+عدم احتساب خصم 5 للتكلفة,check,1,1,u_ae810301
+عدم احتساب خصم 6 للتكلفة,check,1,1,u_9fd58429
+عدم احتساب خصم 7 للتكلفة,check,1,1,u_50283be5
+عدم احتساب خصم 8 للتكلفة,check,1,1,u_c76e371e
+اقتراح السعر الافتراضي للصنف للصنف كسعر للسطر,num,1,1,u_eeddf5d5
+عدم تحديث الأسعار بعد بناًء على,check,1,1,u_aca28208
+عدم تحديث أسعار وخصومات الأصناف المنسوخة من بناًء على,check,1,1,u_bd9c1692
+عدم تحديث الأسعار عند وجود سند بيع في بناًء على,check,1,1,u_a258972f
+عدم تحديث الأسعار بعد تغيير التوجيه,check,1,1,u_f63d03a6
+عدم تحديث الأسعار بعد تغيير التاريخ,date,1,1,u_42f8aa2c
+مصدر الحساب,ref,1,1,u_309e51cb
+دفتر / توجيه سند التوريد Stock Receipt( Document Book / )Term,ref,1,1,u_bf93bc11
+بيانات الفرزة Farza( — Dimensions termConfig.farzaDim ) ensions,check,1,1,u_52118934
+بيانات الهالك Stale( — Dimensions termConfig.halekDim ) ensions,check,1,1,u_4de960c9
+الإصدارات ذات التكلفة المثبتة Fixed Cost( )Revisions,num,1,1,u_109148c0
+Purchase Order Fields Map,check,1,1,u_573e1c3b
+Run Fields Map on First Origin Doc from Details,check,1,1,u_6059dca5
+دفتر / توجيه المواد الخام (مجموعة المواد الخام ),ref,1,1,u_39887b57
+دفتر / توجيه الأصناف المستلمة (مجموعة المخرجات ),ref,1,1,u_c0e7585f
+مدين / دائن (تبويب التأثير),check,1,1,u_f5271d9b
+دفتر طلب الصرف Stock Issue Request( )Book,ref,1,1,u_327514f8
+الحاوية ونوعها وعددها,num,1,1,u_96b65372
+مقدم الخدمة,ref,1,1,u_c95a2de9
+CheckIn Time,check,1,1,u_6020e8b0
+CheckOut Time,check,1,1,u_ad32b55b
+صالح من / صالح حتى,text,1,1,u_c7b1b1f4
+تصنيف طبي للمستند,ref,1,1,u_181a03ad
+نسبة تحمل المريض / نسبة تحمل الشركة,num,1,1,u_985c762d
+استمارة دخول المريض,ref,1,1,u_9dd52aa0
+التأمين › أقصى قيمة,num,1,1,u_5d73829c
+محدد سعر 5–1,num,1,1,u_0bc5d26f
+دفتر مستند التسكين / توجيه مستند التسكين,ref,1,1,u_3ad28d47
+السماح بتداخل الإقامة في نفس الغرفة,check,1,1,u_070190cf
+عدم حذف الفواتير المنشأة تلقائيًا مع حذف السند,check,1,1,u_9f6efd84
+الفرق مدين / دائن,text,1,1,u_a41f22c8
+فرق الإيراد مدين / دائن,text,1,1,u_18afb21b
+مدين / دائن خصم الفاتورة,num,1,1,u_2a759f74
+إظهار جميع استمارات الدخول,check,1,1,u_0a0702a7
+دفتر سند تجميع / توجيه سند تجميع,ref,1,1,u_5666dd7d
+دفتر سند صرف مخزني / توجيه سند صرف مخزني,ref,1,1,u_51cf04a8
+طريقة السحب الافتراضية,select,1,1,u_e4b9de4c
+"السماح بإدراج ""المتج "" النهائي في مكوناته",check,1,1,u_5b394d47
+السماح بترك الصنف فارغًا في مكونات المنتج,check,1,1,u_85d871d6
+عدم نسخ المخزن من رأس مكونات المنتج عند الإدخال,check,1,1,u_798bd5fa
+الوحدة المستخدمة لإجمالي كميات أمر الإنتاج,num,1,1,u_299e6adf
+قلب نسبة الفعالية,num,1,1,u_a6823265
+قلب نسبة الانتاجية,num,1,1,u_db15f938
+السماح لعمليات التشغيل بتخطي عدد المورد الموجود في صاله التشغيل,check,1,1,u_7c394c94
+إدراج الصنف المصنع عند اختيار تم النسخ من أو بناء على,ref,1,1,u_7f2769d2
+نسخ السطور اليدوي فقط عند عمل سند بناءا على أمر إنتاج,check,1,1,u_295bfe13
+السماح بسحب مواد خام اكبر من الموجوده بأمر الإنتاج,check,1,1,u_2ab136f9
+عدم إنشاء سطور المواد خام من أمر الإنتاج,check,1,1,u_4165ccf3
+استخدام مستندات المواد الخام مع أمر الإنتاج المبدئي,check,1,1,u_d122fcad
+عدم السماح بارتجاع مواد خام لم تصرف على أمر الإنتاج,check,1,1,u_7678ae67
+نسخ المخزن من سطور أمر الإنتاج إلي سطور ارتجاع المواد الخام,check,1,1,u_9f94aa67
+Use Production Movement System Entry,check,1,1,u_fdf3fd4d
+استعمال الي كمية في التنفيذ,num,1,1,u_90f1258f
+استعمال الي عملية في احتساب معامل التحويل,check,1,1,u_88fdd02a
+عدم اقتراح من وقت في سطور سند التنفيذ عند إدخال سطر,time,1,1,u_bc79ab01
+احتساب مده عمل المورد من وقت سند التفيذ,time,1,1,u_1ecd0d72
+خصم كميات السطور من الكمية المحسوبة من العملية,num,1,1,u_9fc00424
+Allow Saving Multiple Production Executions At The Same Time,check,1,1,u_365ac985
+مكونات المنتج مطلوبة Required( )Bom,check,1,1,u_0c7bf945
+عملية التشغيل مطلوبة Required( )Routing,check,1,1,u_783c77e9
+السماح بتعديل الكمية بعد البدء في تنفيذ أمر الإنتاج,check,1,1,u_5bfe2f69
+التكاليف الغير مباشرة Overhead( (,check,1,1,u_040aa980
+Cost Per Batch,check,1,1,u_f19dad36
+دفتر طلب صرف مواد خام / توجيه طلب صرف مواد خام,ref,1,1,u_62df13ae
+معايير إنشاء طلب صرف مواد خام,check,1,1,u_d24c75bd
+إعادة تحميل التكلفة الافتراضية,check,1,1,u_f17582a6
+إجمالي أسهم التكلفة %100,num,1,1,u_b87842f9
+نوع مستند الشراء المنشأ,select,1,1,u_28e3e4f1
+نوع مستند الإنتاج المنشأ,select,1,1,u_2f0a7a7f
+دفتر أمر شراء / توجيه أمر شراء,ref,1,1,u_0b96bd9a
+دفتر أمر شراء تخطيط / توجيه أمر شراء تخطيط,ref,1,1,u_dc054377
+دفتر طلب شراء / توجيه طلب شراء,ref,1,1,u_420e1971
+دفتر طلب أمر الإنتاج,ref,1,1,u_db0159b1
+حقول تاريخ سندات الطلب,date,1,1,u_0a6d4e35
+نوع فحص الجودة المنشأ,select,1,1,u_9f9e3c8c
+دفنر مستند فحص جودة / توجيه مستند فحص جودة,ref,1,1,u_1f6e4172
+منع تسليم المنتج مع عدم وجود مستند فحص جودة,check,1,1,u_2ad55168
+منع تسليم المنتج مع عدم وجود مستند تأكيد جودة,check,1,1,u_999a49eb
+عدم تحديث المخزن على السطور من المخزن الرئيسى,check,1,1,u_9be238a7
+عدم استخدام قيود حركة الإنتاج,check,1,1,u_e8a687e3
+الإنشاء التلقائي,text,1,1,u_d74ac5fc
+دفتر المستند وتوجيه,ref,1,1,u_64e9f28c
+مدين ضريبة … 1 دائن ضريبة 4,num,1,1,u_668cf4d1
+عدم إضافة ضريبة 1 للتكلفة … عدم إضافة ضريبة 4 للتكلفة,check,1,1,u_67c9760f
+تقويم رواتب,text,1,1,u_403a1d76
+الحد الأدنى / الأقصى للأساسي التأميني الثابت,num,1,1,u_e5114c3c
+الحد الأدنى / الأقصى للأساسي التأميني المتغير,num,1,1,u_660ccc92
+أقصى عدد إذون انصراف شهريا,num,1,1,u_8002ef3b
+أقصى عدد ساعات إذون انصراف شهريا,num,1,1,u_5aebabcf
+أقصى عدد ساعات للإذن الواحد,num,1,1,u_b5ba6d92
+أقصى عدد لإذون الانصراف يكون لفترة الرواتب وليس للفترات المالية,num,1,1,u_3c87c588
+أقصي عدد أذون شهريا لكل سبب على حدة,num,1,1,u_2e0173a5
+عدد أيام السنة,num,1,1,u_71e110e1
+عدد أيام السنة لنهاية الخدمة,num,1,1,u_26a620a4
+استعمال عدد أيام الفترة الفعلية للمؤثرات,num,1,1,u_cf7063b4
+بداية سندالراتب يحسب من تاريخ اخر مباشرة,date,1,1,u_a38ce856
+سياسة استحقاق الأجازة,check,1,1,u_7919d5a7
+احتساب رصيد الاجازات بناء على تاريخ مباشرة العمل,date,1,1,u_22cff5c3
+التحقق من الرصيد عند طلب الاجازة,check,1,1,u_41c22e31
+حساب رصيد الأجازات المستحق بناءًا على تاريخ العودة,date,1,1,u_19be78e9
+السماح بتجاهل أرصدة السنوات السابقة في اجازات الخليج,check,1,1,u_cbec12ae
+سياسة تقريب عدد سنوات الخدمة عند ترحيل الاجازات,num,1,1,u_3ad7bab0
+أقصى عدد أيام أجازات بدون خصم من مده العمل,num,1,1,u_00b4fdb3
+نوع الاجازة ١ / ٢ / ٣,select,1,1,u_7675838f
+السماح بحفظ مستند تحديث بيانات عند تعدي رصيد الأجازات,check,1,1,u_0342ee0c
+السماح بحفظ مستند إنهاء الخدمة عند تعدي رصيد الأجازات,check,1,1,u_82c8246e
+عدم التأكد من الرصيد المستهلك مع سند تحديث بيانات موظف,check,1,1,u_f2fb417a
+منع حفظ سند التصفية اذا كان بناءا على سند اجازة نوعها غير سنوي,check,1,1,u_9aed9c5c
+تحديث بيانات الموظف مع بداية الفترة فقط,ref,1,1,u_09fe5469
+طريقة معالجة أكثر من سند تحديث بيانات موظف لنفس المّدة,select,1,1,u_1b16ef41
+منع تعديل العروض الوظيفية وسندات التحديث اذا تم إنشاء مستند بعده,check,1,1,u_6a6e9027
+منع إنشاء أكثر من مستند تصفية في نفس تاريخ التصفية,date,1,1,u_9a79ea31
+إضافةالمستقطعات والإضافات الافتراضية لمستند التصفية,check,1,1,u_3e523a28
+Always Create Salary Document For Dues Liquidation,check,1,1,u_917712bc
+السماح لقيمة الراتب سالبة,check,1,1,u_8b501ca4
+منع إصدار سند راتب بتاريخ خارج فترة الرواتب,check,1,1,u_30aaa3c4
+منع اصدار الراتب قبل انشا مؤشرات الاداء,check,1,1,u_78d2b39b
+منع اصدار سند الراتب إذا كان مجموع السلف اكبر من المرتب,check,1,1,u_1e6add5e
+عدم سداد السلف ّاليا إذا لم توجد اي مفردات إضافة في سند الراتب,check,1,1,u_12b7f01f
+"تجميع الموظفين الذين حالتهم ""علي رأس العمل"" فقط في سجل الراتب",check,1,1,u_4a4bf7a0
+عدم تجميع الموظفين بدون سند مباشرة عمل بعد الاجازه,check,1,1,u_baeadf2a
+عدم تجميع الموظفين الذين لهم سجل رواتب على نفس الفترة,check,1,1,u_e8ca9742
+السماح بإصدار الراتب إذا تضمنت الإجازة عطلة رسمية,check,1,1,u_70b3ddc3
+اولوية المأموريات عند التداخل,check,1,1,u_6fed72f9
+اولوية الحضور و الانصراف عند التداخل,check,1,1,u_5c64803e
+اولوية الأذون عند التداخل,check,1,1,u_04cce93c
+اولوية الاجازات الجزئية عند التداخل,check,1,1,u_67648d93
+تجاهل فقط سندات الحضور الإلكتروني التي ينطبق عليها المعيار,check,1,1,u_b310e439
+تجاهل فقط سندات الحضور الإلكتروني التي ينطبق عليها الاستعلام,check,1,1,u_8a50314e
+تجاهل الحضور الإلكتروني للموظفين الذين ينطبق عليهم المعيار,check,1,1,u_5c692fa5
+تجاهل الحضور الإلكتروني للموظفين الذين ينطبق عليهم الاستعلام,check,1,1,u_68d1cc61
+تاريخ بداية إعادة حساب مخصصات الموظف,date,1,1,u_5b596f58
+اعتبار سند الإجازات الافتتاحي في أول مستند تصفية,check,1,1,u_391cb62a
+حساب نهاية الخدمة على المدة كلها,num,1,1,u_915e6997
+عدم اعتبار العطلات الاسبوعية في ايام العمل,check,1,1,u_969a67cc
+استخدام موقع عمل الموظف في خطط الدوام,check,1,1,u_4193eb72
+إجازات مصر غير المرّحلة بالنظام الجديد,check,1,1,u_e1e3d363
+بدون تاثير محاسبي,check,1,1,u_5ff80ea0
+حذف السطور التي ليس لها تأثير,select,1,1,u_ee658b76
+يجب تحديد مجال الإصدار,check,1,1,u_30894539
+عدم تكرار المفردات اذا لم تختلف المحددات,check,1,1,u_5f496131
+أقصى عدد أقساط سلفة يتم سدادها في السند,num,1,1,u_ebfb51d7
+دفع أول قسط غير مدفوع دائما بغض النظر عن تاريخ القسط,date,1,1,u_8df26e54
+السماح بالحفظ بشكل نهائي إذا كان سجل الراتب مسودة,check,1,1,u_aa0027c4
+تحديث قيمة معدل العملة مع الحفظ,num,1,1,u_fdad866b
+تجميع سندات المخالفة التي لها مفرد في سطور الراتب,num,1,1,u_eaf2d4aa
+إنشاء سند تفويض,check,1,1,u_9745d9dc
+دفتر سند التفويض,ref,1,1,u_d5922d09
+تغير حالة الموظف عند تطابق تاريخ البديه مع تاريخ اليوم فقط,date,1,1,u_6994546e
+دفتر / توجيه سند إعادة الجدولة المنشأ,ref,1,1,u_d515c663
+له تأثير محاسبي,select,1,1,u_111d8243
+احتساب المدين والدائن من نوع المكافأة,check,1,1,u_d9a7382e
+طريقة صرف المكافأة / الجزاء,select,1,1,u_cbd215ad
+مجموعة الخصومات — دائن التخفيض ومدين التخفيض,ref,1,1,u_21a01e88
+مجموعة قيمة الرسوم — دائن الرسوم ومدين الرسوم,num,1,1,u_9511c758
+يمكن تعديل الضريبة termConfig.modifiableTax,num,1,1,u_1aa7cb81
+سلسلة قيد إثبات القسط (أدناه),num,1,1,u_703b52d8
+إنشاء قيد إثبات استحقاق قسط تأمين السيارة,check,1,1,u_3aa8d8f0
+دفتر / توجيه قيد إثبات استحقاق قسط تأمين السيارة,num,1,1,u_be17eb95
+حفظ قيد إثبات استحقاق قسط تأمين السيارة المنشأ كمسودة,num,1,1,u_9764f85a
+حذف السطور قبل/بعد تاريخ Remove Lines Before/After( )Date,date,1,1,u_47a7f054
+Check In/Out Zone Distance,text,1,1,u_4d577138
+Check In/Out At,text,1,1,u_edf8d685
+Fake Attendance/Departure Location,text,1,1,u_921a0f68
+Attendance/Departure Accuracy,text,1,1,u_c9a34373
+إدارة موظف,ref,1,1,u_79aa0119
+مجموعة موظفين,ref,1,1,u_289b78ec
+القسم الوظيفي,ref,1,1,u_f049b32b
+إخفاء السندات بعد تسجيل الحضور (بدون تسجيل خروج ),check,1,1,u_141dfca1
+عدد الساعات المسموح بها قبل منع تسجيل الانصراف من خلال التطبيق,num,1,1,u_c8d02095
+الكود / المجموعة / الاسم العربي / الاسم الإنجليزي نوع فرصة عمل,select,1,1,u_ce637d76
+الدرجة الوظيفية / إدارة موظف,ref,1,1,u_f87b5e41
+الراتب الشهري,num,1,1,u_010c03da
+عدد الوظائف الشاغرة,num,1,1,u_dffeeb9a
+الوظيفة الحالية,ref,1,1,u_19325d33
+هيكل راتب,num,1,1,u_5a5eceb9
+حالة المتقدم,select,1,1,u_4f3070f1
+مجموع درجات الإختبارات / حالتة بعد الإختبار,text,1,1,u_a8dd57b8
+تاريخ المقابلة / موعد المقابلة,date,1,1,u_00c3fc30
+حالة المقابلة,select,1,1,u_c1c8f9c9
+مرفق السيرة الذاتية,text,1,1,u_4e842d91
+بيانات الفاتورة,text,1,1,u_068133b8
+إضافة عمود كود الصنف,code,1,1,u_4a2ba77b
+مقاسات أزرار,text,1,1,u_710bb0df
+المفضلات والطاولات,text,1,1,u_ac454ca4
+الشاشات الأخرى,text,1,1,u_10345856
+حقول شاشتي الصرف,text,1,1,u_a06d6df0
+الإجراءات المفضلة,text,1,1,u_f566891d
+نافذة العميل,ref,1,1,u_d50df94b
+الإعدادات الافتراضية,text,1,1,u_5a090af8
+عدم إضافة زر الدفع,check,1,1,u_9c5f572e
+عدم إضافة زر الحفظ,check,1,1,u_a8afb8db
+عدم إضافة زر الإرسال,check,1,1,u_08c27acc
+عدم إضافة زر الحذف,check,1,1,u_5a744204
+بدون علاقه,text,1,1,u_9917a99d
+عدم التطبيق مع التعليق,check,1,1,u_9289f86f
+إنشاء تأثير محاسبى لمستندات التسليم فقط,check,1,1,u_ba0e85ca
+حساب وديعة الصيانة من السطور,ref,1,1,u_665dec22
+دمج سطور الدفعات المتشابهة,check,1,1,u_2ff27db3
+عدم إنشاء قيد محاسبي لسطور رسوم أخرى,check,1,1,u_9b2159bb
+الالتزام بقوائم الأسعار,check,1,1,u_b1b075a3
+اعتبار المدفوع من الحجز مسدد من الأقساط,check,1,1,u_00b931bc
+حقل قيمة العقار,num,1,1,u_45512d2a
+دفتر سند إلغاء عقد الايجار,ref,1,1,u_7d801bc4
+توجيه سند إلغاء عقد الايجار,ref,1,1,u_b160be66
+عقد استئجار,ref,1,1,u_d060f227
+السماح بتأجير الوحدات المباعة,check,1,1,u_2c5c5c40
+صيانة بقيمة ثابتة,num,1,1,u_1cb48b81
+السياسة الضريبية,check,1,1,u_c5a6db76
+ويظهر خياران آخران في الصفحة 0 في عروض,check,1,1,u_159fa08c
+إنشاء قيد إثبات استحقاق قسط إيجار أليا,check,1,1,u_5938aa57
+نوع فترة قيد إثبات استحقاق الأقساط,select,1,1,u_c3d7f6e2
+إنشاء قيد إثبات استحقاق قسط إيجار بالسطر,check,1,1,u_7d688e4f
+حفظ قيد إثبات استحقاق قسط الإيجار المنشأ كمسودة,num,1,1,u_cdf3eaeb
+دفتر قيد إثبات استحقاق قسط الإيجار المنشأ,num,1,1,u_5ffab2d0
+توجيه قيد إثبات استحقاق قسط الإيجار المنشأ,num,1,1,u_a6860d28
+قيمة الايجار تشمل السعي,num,1,1,u_0241d702
+السماح بانهاء عقد الايجار مع وجود اقساط غير مسددة,check,1,1,u_b116daab
+احتساب المتبقي من الإيجار بناًء على الإيجارات المدفوعة نظاميًا,check,1,1,u_7c05514f
+دفتر سند تحصيل,ref,1,1,u_5474dd6c
+توجيه سند تحصيل,ref,1,1,u_6bc4a3f0
+استثناء الأقساط التي تم تجميعها سابقا في سند قبض مجمع,text,1,1,u_d54144fd
+السماح بالتحصيل من عقود منتهية,check,1,1,u_f7af6d63
+تجاهل دفع الأقساط بالترتيب,check,1,1,u_e2ad4bfc
+عدم نسخ الأقساط مع اختيار يرتبط بـ,check,1,1,u_a775a4e8
+يرسل ك,check,1,1,u_7f58d88e
+عدم إضافة ضريبة 4 … 1 للتكلفة,check,1,1,u_562d79b3
+عدم إضافة خصم 8 … 1 إلى التكلفة,check,1,1,u_81796388
+قيمة القسط / نسبة القسط,num,1,1,u_649ae3fb
+عدد الاقساط,num,1,1,u_62cfc101
+فترة الاقساط,text,1,1,u_406483a3
+تاريخ بداية التقسيط,date,1,1,u_416bb3e2
+قيمة أول قسط / قيمة أخر قسط,num,1,1,u_27e2f79a
+جعل الأقساط مضاعفات للرقم + طريقة تقريب المضاعفات,select,1,1,u_988666ca
+سياسة معالجة المبلغ المتبقي,num,1,1,u_81ce406e
+توزيع كامل القيمة المتبقية على عدد الأقساط,num,1,1,u_7d316e3d
+قيمة القسط إجمالية وليست لكل قسط,num,1,1,u_50c55c93
+العمل بالتاريخ الهجري,text,1,1,u_94c6d6c8
+وصف القسط,textarea,1,1,u_c4faedfe
+نسبة الخصم / قيمة الخصم,num,1,1,u_71a892ae
+خصم التحصيل,num,1,1,u_b6c5ffed
+غرامة,num,1,1,u_e343e4a4
+نوع رسم استثمار عقاري,select,1,1,u_40ff7c53
+تاريخ الاستحقاق,date,1,1,u_206afce1
+مدفوع بالكامل,text,1,1,u_973ac580
+الورقة التجارية,text,1,1,u_0789fe21
+سعر التحويل,num,1,1,u_c38ae35f
+قيمة مدمجة 5 … 1,num,1,1,u_f7d25927
+سعر الوحدة والسعر وثمانية مستويات خصم وأربع ضرائب,num,1,1,u_b8623550
+نوع قيمة المصروف (Expense Value Type(,select,1,1,u_4bf9da5f
+نسبة المصروف (Expense Percentage( و قيمة المصروف )Expense Value),num,1,1,u_d2b1db83
+اساس النسبة (Percentage Basis(,num,1,1,u_a5bf6a83
+مدين المصروف / دائن المصروف (Expense Debit/Credit(,text,1,1,u_a1806774
+عدم إنشاء قسط إذا كان المصروف منسوخ من العقد السابق,check,1,1,u_bfd3da46
+عدم ضرب قيمة المصروف في الفترة,check,1,1,u_fc406e05
+تكويد البنود يدويًا في العقود والمقايسات,check,1,1,u_37194cd8
+الأنواع التي يتم تكويد البنود يدويًا بها,check,1,1,u_589c212f
+معرفة كود البند الأعلى من خلال طريقة التكويد,select,1,1,u_7014af1d
+منع التكويد الآلي لكود البند التحليلي,check,1,1,u_6f328aee
+إضافة أكواد البنود الرئيسية عند اقتراح البنود,check,1,1,u_8f914e7f
+اعتبار ملاحظات المشروع في سطور البنود عند اقتراح كود البند,textarea,1,1,u_c033e0f7
+عرض البنود الرئيسية,check,1,1,u_4092e96a
+عرض البنود الرئيسية في حصر الكميات,check,1,1,u_a17381ee
+السماح بتعدي نسب اتمام المراحل لـ %100,check,1,1,u_83773bce
+إظهار جدول بنود,check,1,1,u_6499388b
+استعمال نسبة المحاسبة,num,1,1,u_3056854e
+السماح بخفض نسبة المحاسبة,check,1,1,u_620903ba
+احتساب الأسعار بناًء على إجمالي الكمية,check,1,1,u_79b97821
+احتساب فرق الأسعار من المستخلص السابق فقط,check,1,1,u_87fc42e2
+استخدام فرق سعر الوحدة,check,1,1,u_cb2691e5
+عدم تضمين البنود التي لا يوجد لها كمية حالية,check,1,1,u_c100d952
+نسخ الإجمالي اليدوي من السابق مع بناًء على,check,1,1,u_774a3272
+الأخذ في الاعتبار دفتر,ref,1,1,u_27b46117
+المستند عند احتساب أرقام المستخلصات والغرامات,check,1,1,u_5c9a56aa
+السماح بعمل مستندات لعقود لها مستخلص ختامي,check,1,1,u_1a200820
+منع التعديل في حصر الكميات إذا تم عليه مستخلص,check,1,1,u_cfc8f4f3
+السماح بتجاوز نسبة الكمية الحالية للنسبة المسموح بها,check,1,1,u_9a7ec5f5
+السماح بتعديل الأسعار والكميات في عقد المشروع بعد عمل مستخلصات,check,1,1,u_119a9964
+السماح بالتعديل في عقد مقاول باطن بعد عمل مستخلص مقاول باطن عليه,check,1,1,u_c37ea172
+السماح بالحفظ بدون إدخال الكمية,check,1,1,u_c438df23
+يمكن ترك كود بند المشروع فارغًا في عقود مقاول باطن,code,1,1,u_efa9a90b
+السماح لكميات عقود مقاولي الباطن بتعدي كمية العقد الرئيسي,check,1,1,u_fb275d05
+حساب السعر من نسبة هامش الربح مع الحفظ,num,1,1,u_c7fbbf05
+عدم نسخ البيانات في عقد مقاول باطن عند اختيار المصدر,textarea,1,1,u_b543e018
+عدم نسخ وصف البند من عقد المشروع لعقد مقاول باطن,textarea,1,1,u_9f97f962
+دمج جداول كارت التحليل في جدول واحد,check,1,1,u_e10149f9
+السماح بإنشاء كارت تحليل بدون عقد أو مقايسة,check,1,1,u_c50a852c
+حقل التكلفة المنسوخ من كارت التحليل لبناًء على,num,1,1,u_c85f1476
+نسخ السطور من كارت التحليل إلى سطور فاتورة شراء مستلزمات مقاولات,check,1,1,u_651fb8ea
+إظهار بنود الكارت التحليلي التي بها صنف فقط,check,1,1,u_4e2c65dc
+عرض الأصناف الموجودة بالكارت التحليلي فقط,check,1,1,u_17b4a429
+إنشاء بند الشراء آليًا مع حفظ البند التحليلي,check,1,1,u_7f735df1
+عدم نقل البيانات في أمر وطلب شراء المقاولات عند اختيار العقد,textarea,1,1,u_c755bebc
+إستخدام محدد السعر 1 حتى إستخدام محدد السعر 5 …,check,1,1,u_db4a9271
+عدم احتساب العدد بناء على الأبعاد,check,1,1,u_1d379e19
+إنشاء سند اعتماد عميل للصنف لكل سطر به صنف,check,1,1,u_655c0b17
+توجيه الاعتماد المنشأ,ref,1,1,u_bd7d315d
+دفتر الاعتماد المنشأ,ref,1,1,u_53a49fe0
+تحديث كمية البند في الموازنة من مستخلصات مقاول باطن,num,1,1,u_14c9f959
+السماح باحتساب الضرائب من خلال إعدادات الضرائب,check,1,1,u_2d5ce20b
+التوجيه المستخدم لحساب الضرائب في عقد مشروع,ref,1,1,u_20e4cd60
+التوجيه المستخدم لحساب الضرائب في عقد مقاول باطن,ref,1,1,u_f1535382
+حساب نسبة الشروط من إجمالي العقد قبل الضرائب,textarea,1,1,u_9e1d70f0
+حساب التكلفة التقديرية مع,num,1,1,u_7831132e
+حساب تكلفة الوحدة التقديرية بناًء على,num,1,1,u_b36c385a
+كود البند مطلوب في سند تسكين موظفين ومعدات لمشروع,code,1,1,u_658dea75
+السماح بتداخل الفترات في مستند تسكين موظفين ومعدات على مشروع,check,1,1,u_04f2abfb
+مفردات الرواتب المساهمة في تكاليف المقاولات,ref,1,1,u_37b8642f
+نسخ آخر مشروع إلى ملف الموظف / ملف الأصل / ملف السيارة في حقل,check,1,1,u_77afc2ba
+نسخ آخر فرع إلى ملف الموظف / ملف الأصل / ملف السيارة في حقل,check,1,1,u_cd5f2677
+دفتر المستند الموَّلد وتوجيه المستند الموَّلد,ref,1,1,u_f4269510
+السماح بأن تكون الكمية المردودة أكبر من الكمية المصروفة للعقد,check,1,1,u_7118c23a
+الضريبة - مدين والضريبة - دائن,num,1,1,u_ea6b42ed
+السماح لقيمة المتبقي سالبة,check,1,1,u_5b282afb
+حساب التأثير المحاسبى من الشرط,ref,1,1,u_1fa6c53a
+تجميع مستندات التكلفة يدويا,num,1,1,u_06f2effb
+دفتر سند غرامة عقد مقاول باطن,num,1,1,u_73470aaf
+توجيه سند غرامة عقد مقاول باطن,num,1,1,u_75638c57
+منع الحفظ اذا تعدت الكمية الفعلية الكمية المخططة في كارت التحليل,check,1,1,u_5830504d
+توزيع التكلفة تلقائيًا على البنود,num,1,1,u_4a5c3e24
+توزيع التكلفة على البنود بتناسب,num,1,1,u_6fd21e4e
+تطبيق تأثير تكاليف وكميات المقاولات,check,1,1,u_a84a9416
+السماح بتخطي الكمية الموافق عليها من العميل,check,1,1,u_9f60936e
+السماح بتخطي السعر المتفق عليه مع العميل,check,1,1,u_d1f5b978
+إختصار القيود (في مجموعة الدائن ),ref,1,1,u_6c3e808a
+بيع لا شراء,check,1,1,u_db1a8eae
+فاتورة مردودة (على الفاتورة وحدها),check,1,1,u_fbc4b574
+فرد سطور لإصدارات الصنف,ref,1,1,u_fd4f6173
+فرد سطور لمقاسات والوان الصنف,ref,1,1,u_4e84af3f
+Call Post Action Of Field After Spreading Revisions Or Sizes,check,1,1,u_0b8fc0cb
+عدم نسخ التفاصيل من بناءا علي,check,1,1,u_ce07cf00
+السعر قبل التخفيض وحقلا التخفيض والإجمالي واجمالى التكلفة,num,1,1,u_0f8881c5
+تاريخ التعاقد ويبدأ في وينتهى ومدة المشروع بالأيام,date,1,1,u_113be5ac
+الموازنة,text,1,1,u_9014b954
+المهندس المسئول ومسئول المبيعات,ref,1,1,u_30fc5af0
+الإجمالي والصافي,num,1,1,u_e08b1a04
+العدد والكمية من الأبعاد والكمية المخصومة,num,1,1,u_26b4130f
+الكمية الحالية,num,1,1,u_cefa6ccf
+كمية المقايسة والوحدة,num,1,1,u_148fc2a6
+وصف البند وملاحظات,textarea,1,1,u_d3f36177
+التكلفة من الصرف,num,1,1,u_de3f971d
+التكلفة من الفواتير,num,1,1,u_f034f9c3
+التكلفة من المقاولين,num,1,1,u_3d49905b
+تكلفة العمالة,num,1,1,u_a3a1528d
+الغرامات المرتبات,text,1,1,u_1421c742
+الإهلاكات,text,1,1,u_83a21efb
+كود بند الموازنة التنفيذية، كود بند الموازنة التقديرية,code,1,1,u_97fe2483
+كود البند التحليلى، كارت التحليل,code,1,1,u_e094d6a8
+البند القياسي، تصنيف البند، تصنيف البند 2، وصف البند,textarea,1,1,u_1bfd48e2
+بند تكلفة مقاولات,num,1,1,u_ff9a27c2
+الصنف والكود والأبعاد والكمية,num,1,1,u_e8b2fc7f
+المخزن والموقع واللون والمقاس والشحنة والإصدار,ref,1,1,u_8d060a3e
+تكلفة الوحده، اجمالى التكلفة,num,1,1,u_6847371f
+البند القياسي، تصنيف البند، تصنيف البند 2، وأعمدة الوصف الثلاثة,textarea,1,1,u_cfcf444e
+اسم العامل,text,1,1,u_b98f20d3
+طبيعة العمل، التصنيف,ref,1,1,u_6d72fd18
+الوقت من، الوقت إلى,time,1,1,u_a7b9d038
+الإضافي,text,1,1,u_3b9214bc
+إجمالى عدد الأيام,num,1,1,u_27d5cc21
+الأجر اليومي,num,1,1,u_f0aa9407
+تكلفة العامل,num,1,1,u_b33651ea
+تكلفة الآلة,num,1,1,u_adb52fe7
+لا توجد قراءات عّدادات. فالآلة سطر نّص,check,1,1,u_44697663
+مطفأ — وهو الافتراضي,check,1,1,u_cedcff84
+حساب تكلفة العقارات الفعلية من الكارت التحليلي مفَّعل,num,1,1,u_c8360a38
+نعم / لا,check,1,1,u_40b22c03
+مقبول / مقبول بملاحظات / غير مقبول,textarea,1,1,u_8f3e7433
+لا شيء مطلوب / يحتاج معالجة,check,1,1,u_4e99095d
+Activity Description,text,1,1,u_e1968952
+Inspection Requirements,text,1,1,u_6401ebb4
+Reference Document,text,1,1,u_037a5c08
+Report Reference No,text,1,1,u_4090798b
+ITP,text,1,1,u_998763df
+Revision,text,1,1,u_2e516d68
+Type,text,1,1,u_baaddf70
+Approved,text,1,1,u_87b42e40
+Status,text,1,1,u_920e413c
+Status Date,text,1,1,u_dd3f3a09
+Approved For Client,text,1,1,u_362dd0fc
+To (إلى),text,1,1,u_3c611893
+Area (المنطقة ),text,1,1,u_50e4d999
+Building (المبنى),text,1,1,u_07e65545
+Specificatio n No,text,1,1,u_d80ac3ad
+Drawing No,text,1,1,u_f294bed3
+Activity (نشاط),text,1,1,u_c61a1524
+Attach,text,1,1,u_d406ade2
+PSCA No,text,1,1,u_c7dcab26
+BC No,text,1,1,u_13aec6d2
+Vendor,text,1,1,u_f8aa82b4
+FEIN,text,1,1,u_4a679bfa
+Location,text,1,1,u_15b61974
+Receiving Date,text,1,1,u_cd3d88c9
+Quantit y,text,1,1,u_8fb7fb5d
+Article,text,1,1,u_29d94922
+Outcome Of Activity,text,1,1,u_73486787
+Sent Date,text,1,1,u_db885170
+Receive Date,text,1,1,u_357fe360
+Remarks,text,1,1,u_b5025c73
+المشروع المنشأ,ref,1,1,u_052bc5bd
+الفترة، تاريخ التحرير، التاريخ الفعلي,date,1,1,u_c7f35cf3
+مرفق، ملاحظات,textarea,1,1,u_f9a59a6f
+بند مصروف مشروع,ref,1,1,u_e9c7f277
+القيمة، العملة، المعدل، المبلغ محلي,num,1,1,u_985a28ce
+مرفق,text,1,1,u_6a4bd605
+المجموعة الأعلى,ref,1,1,u_87746bed
+الوصف / 1 الوصف 2,textarea,1,1,u_b8804cf3
+السطر,text,1,1,u_ae8adcc1
+الأصل,ref,1,1,u_d4d14c89
+السعر,num,1,1,u_259862e8
+الوزن,num,1,1,u_99a5fe99
+الكود والاسم العربي والاسم الإنجليزي,code,1,1,u_dc838ac4
+التوزيع على الأصناف — مطلوب,text,1,1,u_b82b916e
+بند مصروف — مطلوب,ref,1,1,u_32814b33
+قيمة المصروف — القيمة والعملة والمعدل والقيمة المحلية,num,1,1,u_822533ed
+ضريبة مبيعات 1 إلى 4، لكل منها نسبة وقيمة,num,1,1,u_85339876
+الضرائب المحتسبة في التكلفة,num,1,1,u_71996e73
+خصم — 1 نسبة وقيمة,num,1,1,u_78baf96b
+الذمة ونوع الحافظة والحساب,ref,1,1,u_697c2c31
+مرجع 1 ومرجع 2 وملاحظات,textarea,1,1,u_feb92e1e
+الكود (الدفتر / الكود),code,1,1,u_c13b3f0c
+الذمة ومندوب المشتريات,ref,1,1,u_ed3aa6c9
+الموقع المخزني,ref,1,1,u_3aa7ae95
+مرفق 5 – 1 وملاحظات,textarea,1,1,u_957b5850
+حساب وسيط الشركة 1,ref,1,1,u_52a77a2e
+حساب وسيط الشركة 2,ref,1,1,u_7c84eed4
+خالد المطيري,text,1,1,u_41fb9588
+تعديل ضريبة الرأس في التفاصيل,num,1,1,u_f7656b56
+منع إضافة الضريبة 1 إلى 4,check,1,1,u_2e1ccb1e
+الربط مع أسطر الفاتورة في المستند المحاسبي,check,1,1,u_28fc23ec
+شركة التأمين,ref,1,1,u_03c66fbe
+م / كود / اسم الاصل,code,1,1,u_3ef117c0
+الحساب الرئيسى,ref,1,1,u_ab65882a
+عمر افتراضى / اقساط متبقية / قسط الاهلاك,num,1,1,u_aa8a4eba
+اجمالي الاصل الثابت,num,1,1,u_c89a052d
+العمر / المتبقي / القسط,num,1,1,u_0e058428
+اجمالي الاصل الثابت (التكلفة الختامية ),num,1,1,u_3fad9673
+أمر الشغل المخزن والموقع,ref,1,1,u_659d1ed7
+مخزن التشغيل وموقع مخزن التشغيل,ref,1,1,u_94f3941d
+تحويل لا صرف,text,1,1,u_794e2c5f
+الكمية وسعر الوحدة والإجمالي,num,1,1,u_6cf3dbc1
+الخصومات 8–1 والضرائب 4–1 والصافي,num,1,1,u_50d69822
+الذمة ونوع حساب الذمة,ref,1,1,u_1b07ae22
+مختار المستند الُمسَّلم,text,1,1,u_229cbfee
+فاتورة المبيعات,text,1,1,u_c3d1d0ae
+المندوب,ref,1,1,u_4059aaa0
+جهة التسليم,ref,1,1,u_b6843c14
+تاريخ ووقت الوصول,date,1,1,u_50196fa0
+العنوان ١، المنطقة الفرعية، الموقع على الخريطة، المنطقة,ref,1,1,u_65691262
+التعبئة ١ … التعبئة ٧,text,1,1,u_a2c7e27f
+المسّوق، الفرع,ref,1,1,u_bcecbd9b
+المرفق الصوتي، ملاحظات المندوب، الملاحظات,textarea,1,1,u_a25ff639
+صافي القيمة، الوصف، العملة، السعر,textarea,1,1,u_acfda13a
+تمت معالجتها بواسطة,text,1,1,u_ceebd464
+الحالة المادية,select,1,1,u_8c627fe9
+حالة السداد,select,1,1,u_fef053ac
+حالة الوثيقة,select,1,1,u_642a623f
+تاريخ الاستلام وتم الاستلام,date,1,1,u_ad4cb94b
+تاريخ التسليم وتم التسليم,date,1,1,u_7a08e5ce
+تم الشراء,text,1,1,u_7d3b909e
+تاريخ الإلغاء و«ملغاة من مستند»,date,1,1,u_840e954e
+السيارة والبنك,ref,1,1,u_0e0e0a80
+خصم سعر سيارة,num,1,1,u_3e8c6876
+خصم مصاريف إدارية,num,1,1,u_6c45be1f
+خصم التأمين,num,1,1,u_0e7c019a
+الإجمالي والقيمة الصافية,num,1,1,u_9dc25f28
+قيمة القسط الشهري,num,1,1,u_8d3f0ea9
+إجمالي الخصومات,num,1,1,u_6baf0d22
+دفع الأقساط بالترتيب Pay Installments In( )Order,check,1,1,u_61be15e0
+يطبق عند توافق مستند الدفع مع المعيار,check,1,1,u_c56579b3
+يطبق عند توافق مستند الدفع مع الاستعلام,check,1,1,u_d0e25f1f
+إنشاء مصاريف استلام بأصناف خدمية,check,1,1,u_ace000bd
+دفتر وتوجيه مستند المصاريف الإضافية,ref,1,1,u_33e99ad1
+توزيع التكلفة على أساس كمية الاستلام,select,1,1,u_a7d1b4be
+مطابقة كمية الفاتورة للمستند المخزني,num,1,1,u_2ebb59a0
+Save Leads As,text,1,1,u_abe01043
+تم تحويلة إلي عميل,ref,1,1,u_fb741c50
+حذف العميل يمسح العلامة,ref,1,1,u_40ed3ad3
+مدة الضمان Warranty( )Period,num,1,1,u_4e707a38
+الكود والأسماء والمجموعة,code,1,1,u_36aee17d
+معاد فتحه,text,1,1,u_6d59508d
+إنشاء فاتورة صيانة,check,1,1,u_419eba33
+من عميل,ref,1,1,u_f5f32ff7
+إلى عميل,ref,1,1,u_fba39007
+من جهة اتصال,ref,1,1,u_a5682c89
+إلى جهة اتصال,ref,1,1,u_951c91f0
+خصم مصاريف خدمة … 1 خصم مصاريف,num,1,1,u_9a700bac
+إلى تاريخ,date,1,1,u_217caed1
+ملف الدوام,ref,1,1,u_4177886f
+مدة الفترة بالدقائق,num,1,1,u_4af4e5d4
+وإضافة سطر يدويًا موَّجهة كذلك: فمنتقي الصنف يعرض,ref,1,1,u_cc6f5ebe
+departmentSection,text,1,1,u_fb751f11
+technicianProcedure,text,1,1,u_69304f2d
+fromDocCodeOrId + fromDocType,text,1,1,u_32288e83
+خدمة فنية,text,1,1,u_5a467725
+المدة (دقيقة ),num,1,1,u_c3e8e29d
+خدمة فنية لا تعرض,text,1,1,u_bd64efdb
+الفني لا يعرض إلا أعضاء فريق الموعد,text,1,1,u_4dffb50a
+من الفريق,text,1,1,u_c953ce7e
+إلى الفريق,text,1,1,u_068db920
+تم النقل,text,1,1,u_991a7331
+وإلى الفريق لا يعرض,text,1,1,u_19e4f000
+رقم الحساب البنكي / 5-1 العملة 5-1,code,1,1,u_b6e5fe1e
+حساب – 01 حساب Account( 05 )01-05,ref,1,1,u_37bd5be8
+منع متابعة أعمار الديون لهذه الذمة,check,1,1,u_d006f122
+الجهة الأعلى (البديل المحاسبي ( )Parent Party),ref,1,1,u_915ebeb0
+اللغة 1 و2 و3 Language( )1-3,text,1,1,u_51f2cf49
+رقم الحساب البنكي / العملة,code,1,1,u_c2601137
+الجانب المحاسبي,text,1,1,u_e447fdac
+نوع المرجع / حقل المصدر,select,1,1,u_675e9fcd
+نوع الحافظة,select,1,1,u_0c4bb6cd
+حساب الحقيبة / معّرف الحقل,ref,1,1,u_e285f584
+حساب الحقيبة حسب العملة,ref,1,1,u_79c5e64b
+قالب البيان / استعلام البيان، وقالب البيان / 2 استعلام البيان 2,textarea,1,1,u_9c4aedcb
+إختصار القيود,check,1,1,u_2b9edcf0
+دفتر أمر شراء فندق / توجيه أمر شراء فندق,ref,1,1,u_584e1900
+خدمة الفندق,check,1,1,u_782f4c0b
+دفتر أمر شراء رحلة طيران / توجيه أمر شراء رحلة طيران,ref,1,1,u_6f990b93
+خدمة رحلة الطيران,check,1,1,u_38a2ad00
+دفتر أمر شراء خدمة سياحية / توجيه أمر شراء خدمة سياحية,ref,1,1,u_b28e7049
+دفتر أمر شراء مرشد سياحي / توجيه أمر شراء مرشد سياحي,ref,1,1,u_77e2434d
+دفتر أمر شراء مطعم / توجيه أمر شراء مطعم,ref,1,1,u_0fa9ac4d
+الخدمة السياحية,ref,1,1,u_cb2bd6e8
+ذمة السطر,text,1,1,u_3b327b0a
+سعر الوحدة / السعر الكلي,num,1,1,u_aa863a0e
+ضريبة مبيعات، ضريبة مبيعات ٢، ضريبة ٣، ضريبة ٤,num,1,1,u_ab55aa95
+النقدية المدفوعة / النقدية المتبقية,text,1,1,u_d98bad50
+قيمة الرسوم، قيمة ضريبة الرسوم، المبلغ بعد الرسوم,num,1,1,u_5935dfef
+اختيار، وصف القسط، ملاحظات,textarea,1,1,u_f3cbd9f3
+نسبة الدفعة والمبلغ,num,1,1,u_2835848e
+القيمة المدفوعة، المحصل نظاميا، المتبقي، ُمسددة,num,1,1,u_763eb959
+تاريخ نهاية عمل البند المخططة,date,1,1,u_e98cb4f8
+تاريخ نهاية عمل البند بعد التمديد,date,1,1,u_ec0dc6cb
+تاريخ التحقق,date,1,1,u_49dd1adc
+مجموع غرامات التمديد,text,1,1,u_f30a44dc
+القيمة المدفوعة,num,1,1,u_a930e903
+المحصل نظاميا المتبقي,text,1,1,u_ec5b2b77
+مسددة,text,1,1,u_c1b0c951
+نوع المرجع / الحقل مصدر المرجع,select,1,1,u_c8c97d22
+كود الحساب من الحقيبة / حقل الحساب,code,1,1,u_802ffcb7
+احتساب الحساب حسب العملة من الحقيبة,check,1,1,u_55c6e083
+قالب البيان / استعلام البيان، وقالب البيان ٢ / استعلامه,textarea,1,1,u_c53159db
+نوع مصدر المجموعة التحليلية، نوع المرجع / على الحقل,select,1,1,u_edd52f06
+اسم أيقونة المجموعة,ref,1,1,u_9f0dcc1c
+كود المجموعة,code,1,1,u_f7c422b0
+Link Target,text,1,1,u_cf583b5e
+اختصار التطبيق,text,1,1,u_9f4fd029
+بديل الصفحة الرئيسية,text,1,1,u_61c60987
+إرسال بيانات الموظف Send Employee( )Info,check,1,1,u_6624ff43
+إرسال بيانات الإجازات Send Vacation( )Info,check,1,1,u_1cb0f9bb
+page,text,1,1,u_3660315a
+pageSize,text,1,1,u_8a00a4a8
+collections,text,1,1,u_00699f60
+limit,text,1,1,u_55ea09e5
+mode,text,1,1,u_e642b129
+fields,text,1,1,u_bfe5d697
+recordsJson,text,1,1,u_cb56f15d
+importMode,text,1,1,u_4cac8193
+saveAsDraft,text,1,1,u_4ed46882
+appendDetailLines,text,1,1,u_c62639f1
+fileName,text,1,1,u_163ae561
+lineNumber,text,1,1,u_671326b9
+attachmentId,text,1,1,u_1c5a14b0

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The only part of the Identity module other modules may use (constitution 10). -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Contracts.Abstractions\Estr.Contracts.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

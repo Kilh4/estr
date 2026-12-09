@@ -1,6 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <!-- Walking-skeleton module (delivery-plan §3, phase 0 slice 2). Domain depends on Estr.Kernel only. -->
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
-  </ItemGroup>
-</Project>

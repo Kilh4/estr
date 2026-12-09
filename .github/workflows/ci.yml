@@ -1,55 +1,271 @@
-# ESTR CI (slice 0.1). Runs on every push and pull request.
-# Test projects use the in-repo harness until xUnit is available (TD-001): each is an executable whose exit code is the verdict.
+# ESTR CI: build and test on Linux and Windows (owner rule, AGENTS.md). Every job prints its commands' real output;
+# STATE.md records a result only with the run that produced it.
+#
+# Minutes (GitHub Actions quota, 2026-12): a pull request runs once per commit (push runs only on main), a newer commit cancels the
+# older run of the same pull request, and a commit that changes only docs/ or root *.md files skips the four costly jobs (windows,
+# e2e, android, compose) ONLY when the run of the commit before it succeeded; linux (all .NET tests and fitness functions, T14 among
+# them), web and contracts always run. Anything else (opened, reopened, force push, code change, a base run that failed or was
+# cancelled, main, manual run) runs everything. The scope job prints why.
 name: ci
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
 jobs:
-  build-and-test:
+  scope:
+    name: scope (full run, or a docs-only commit on a green base)
     runs-on: ubuntu-24.04
-    services:
-      postgres:
-        image: postgres:16
+    permissions: { contents: read, actions: read }
+    outputs:
+      full: ${{ steps.decide.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: decide
         env:
-          POSTGRES_PASSWORD: ci-only-not-a-secret
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      DOTNET_NOLOGO: "1"
-      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.pull_request.head.sha }}
+        run: |
+          full=true; reason="event '$EVENT/$ACTION' always runs everything"
+          if [ "$EVENT" = pull_request ] && [ "$ACTION" = synchronize ] && [ -n "$BEFORE" ] && [ -n "$AFTER" ]; then
+            if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              reason="the previous head $BEFORE is not in the history (force push)"
+            else
+              other=$(git diff --name-only "$BEFORE" "$AFTER" | grep -Ev '^docs/|^[^/]+\.md$' || true)
+              if [ -n "$other" ]; then
+                reason="non-docs files changed since $BEFORE: $(printf '%s ' $other | cut -c1-300)"
+              else
+                prev=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$BEFORE&event=pull_request&per_page=50" \
+                  --jq '[.workflow_runs[] | select(.path == ".github/workflows/ci.yml" and .status == "completed")] | sort_by(.created_at) | last | .conclusion // "none"')
+                if [ "$prev" = success ]; then full=false; reason="only docs changed since $BEFORE, whose run succeeded"
+                else reason="only docs changed since $BEFORE, but its run is '$prev'"; fi
+              fi
+            fi
+          fi
+          echo "full=$full: $reason"
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+
+  linux:
+    name: linux (build, unit, fitness, integration on PostgreSQL 18)
+    runs-on: ubuntu-24.04
+    # Integration tests start their own postgres:18 container with Testcontainers (Docker is preinstalled on ubuntu runners).
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
-        with:
-          global-json-file: global.json
+        with: { global-json-file: global.json }
+      - name: Build (warnings are errors; the WPF project compiles with Windows targeting)
+        run: dotnet build Estr.sln -warnaserror -p:EnableWindowsTargeting=true
+      - name: Unit tests
+        run: dotnet test --no-build --project tests/Estr.UnitTests
+      - name: Fitness functions
+        run: dotnet test --no-build --project tests/Estr.ArchitectureTests
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/openapi-codegen/package-lock.json
+      - name: OpenAPI contract and generated clients are current (P0-3; red when an endpoint changes without regenerating)
+        run: |
+          npm ci --prefix tools/openapi-codegen
+          dotnet tool restore
+          node tools/openapi-codegen/build.mjs --check
+      - name: Integration tests (real PostgreSQL 18 in a Testcontainers container)
+        run: dotnet test --no-build --project tests/Estr.IntegrationTests --output Detailed
+      - name: Golden coverage and case schema (blocking)
+        # Every rule in scope has a case file, every case file is valid against golden/schema/case.schema.json, scope = recorded index.
+        run: dotnet test --no-build --project tests/Estr.GoldenTests --output Detailed -- --filter-class Estr.GoldenTests.GoldenCoverageTests
+      - name: Golden cases against the system (expected to fail until their slices are built)
+        run: dotnet test --no-build --project tests/Estr.GoldenTests -- --filter-class Estr.GoldenTests.GoldenSuite
+        continue-on-error: true
+
+  windows:
+    name: windows (build incl. WPF, unit, fitness, integration)
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - name: PostgreSQL 18 (native Windows service)
+        shell: pwsh
+        run: |
+          $pw = [guid]::NewGuid().ToString('N')
+          "ESTR_TEST_PG_PASSWORD=$pw" >> $env:GITHUB_ENV
+          "ESTR_TEST_PG=Host=localhost;Port=5432;Username=postgres" >> $env:GITHUB_ENV
+          # GitHub's Windows runner cannot run Linux containers: use this native server, explicitly (the fixture logs the mode).
+          "ESTR_TEST_PG_EXTERNAL=1" >> $env:GITHUB_ENV
+          choco install postgresql18 --params "/Password:$pw" -y --no-progress
       - name: Build (warnings are errors)
         run: dotnet build Estr.sln -warnaserror
       - name: Unit tests
+        run: dotnet test --no-build --project tests/Estr.UnitTests
+      - name: Fitness functions
+        run: dotnet test --no-build --project tests/Estr.ArchitectureTests
+      - name: Integration tests (real PostgreSQL 18, external server mode)
+        run: dotnet test --no-build --project tests/Estr.IntegrationTests --output Detailed
+
+  web:
+    name: web (Angular lint, tests, build)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  contracts:
+    name: contracts (design tokens, screens, reference calculator)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Design tokens are generated and current
+        run: node tools/design-tokens/build.mjs --check
+      - name: Screen definitions and golden files match the reference calculator
         run: |
-          dotnet run --no-build --project tests/Estr.Kernel.Tests
-          dotnet run --no-build --project src/Platform/Ping/Estr.Ping.Tests
-      - name: Fitness functions FF-01..FF-04, FF-17
-        run: dotnet run --no-build --project tests/Estr.ArchitectureTests
-      - name: Reference calculator agrees with golden cases
+          pip install pyyaml jsonschema
+          python tools/screens/verify.py
+          python tools/screens/verify_legacy.py
+          python tools/reference-calcs/verify_cases.py
+      - name: Golden cases are what the generators write from the recordings (no hand-typed value)
         run: |
-          python3 -m pip install --user pyyaml==6.0.2
-          python3 tools/reference-calcs/verify_golden.py
-      - name: Golden runner (phase 0 — every case must fail with "not built yet", none may pass or crash)
+          node --test tools/golden-extractor/*.test.cjs
+          node tools/golden-extractor/scope-sync.cjs --check
+          node tools/golden-extractor/emit-cases.cjs --check
+          node tools/golden-extractor/emit-docs.cjs --check
+          python tools/reference-calcs/gen_mny05.py --check
+      - name: No secret in the recorded legacy traces
         run: |
-          set +e
-          dotnet run --no-build --project tests/Estr.GoldenTests > golden.out; rc=$?
-          cat golden.out
-          set -e
-          test "$rc" -eq 1
-          grep -q "^golden: 0 passed, " golden.out
-          ! grep -E "^FAIL" golden.out | grep -v "not built yet"
-      - name: Isolation spike (write skew) on real PostgreSQL
+          node tools/golden-extractor/scrub.cjs golden/_recorded --check
+          python tools/secrets/test_scan_recorded.py
+          python tools/secrets/scan_recorded.py golden/_recorded
+
+  e2e:
+    name: e2e (Playwright on Chromium against the real Compose stack)
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # P0-4: sign-in, ping, replay, wrong password, 401, two-tab sign-out and the approvals flow, in a real browser, against PostgreSQL 18,
+    # the Migrator, the API and the Worker built from this commit (deploy/e2e-browser.sh). No mocks.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --prefix web
+      - name: Read the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('./web/node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.playwright.outputs.version }}
+      - name: Chromium and its system libraries
+        run: npx --prefix web playwright install --with-deps chromium
+      - name: Browser tests against the real stack
         env:
-          PGHOST: localhost
-          PGUSER: postgres
-          PGPASSWORD: ci-only-not-a-secret
-        run: bash tools/spikes/isolation/run.sh
+          ESTR_TEST_CHROME_CHANNEL: chromium
+        run: bash deploy/e2e-browser.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-browser
+          path: artifacts/web-browser/
+          retention-days: 14
+
+  android:
+    name: android (Capacitor debug APK, release hardening checked in the built manifests)
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # P0-5: the same web build wrapped by Capacitor 8.6.2. The runner's preinstalled Android SDK gets exactly the platform and
+    # build-tools the Capacitor major asks for; Gradle comes from the project's wrapper (8.14.3), JDK 21 from setup-java.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            mobile/package-lock.json
+      - name: Android SDK platform 36 and build-tools 36.1.0
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-36" "build-tools;36.1.0" > /dev/null
+      - name: Web build, Capacitor sync
+        run: |
+          npm ci --prefix web
+          npm run build --prefix web
+          npm ci --prefix mobile
+          (cd mobile && npx cap sync android)
+      - name: Debug and release APKs
+        working-directory: mobile/android
+        run: ./gradlew --no-daemon assembleDebug assembleRelease
+      - name: Release hardening, read from the built manifests (not from the sources)
+        run: bash mobile/check-apk.sh mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+
+  compose:
+    name: compose (images, full stack smoke on Linux)
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # Owner rule: the deployment is the full Docker Compose stack (API, Worker, Migrator, PostgreSQL). This job builds the three images and runs
+    # deploy/smoke.sh: secrets are files (absent from compose config and docker inspect), no secret in the build context or the images,
+    # roles without superuser (estr_owner / estr_migrator / estr_app), sign in, ping, outbox delivered by the worker container, audit
+    # integrity with a signed anchor, worker health of both loops, restart, tear down.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }   # make-secrets.sh makes the audit anchor key and the SCRAM verifier with the Migrator
+      - name: Secrets as files (0700 folder, 0640 files owned by the container groups 999/1654) and no secret in the repository
+        run: |
+          bash deploy/compose/make-secrets.sh
+          docker compose -f deploy/compose/compose.yaml config -q
+          ! git ls-files deploy | grep -E '(^|/)\.env$|secrets/|\.password$|\.scram$|\.pem$' || { echo "a secret file is tracked"; exit 1; }
+      - name: Build context keeps planted decoy secrets out
+        run: bash deploy/check-build-context.sh context
+      - name: Build the images and run the smoke test
+        run: bash deploy/smoke.sh
+      - name: Image sizes, digests and users
+        if: always()
+        run: |
+          docker image ls 'estr/*'
+          for i in api worker migrator; do docker image inspect "estr/$i:local" --format "$i: user={{.Config.User}} id={{.Id}}" || true; done

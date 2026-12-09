@@ -1,0 +1,85 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/control5.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-F04
+title: "كل تعديل للموازنة إصدار مرقّم بسبب إلزامي، والمبلغ الأصلي يبقى ظاهرًا بجانب المعتمد"
+status: recorded
+source:
+  rule: "docs/business-rules/project-cost.md#BR-F04"
+  test: legacy/test/control5.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-12-02"
+approved_by: "PENDING: بالمعنى لا بالاسم؛ يراجعها المحاسب أولًا ثم مدير المشروع (awaiting accountant signature, then project manager review)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/control5.jsonl
+  test: "BR-F04: budget changes are numbered versions with a reason; the original stays visible"
+  lines: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]
+  expectations:
+    - { where: "when[1]", line: 42, kind: error }
+    - { where: "when[4]", line: 45, kind: error }
+    - where: "when[3]"
+      line: 44
+      kind: value
+      project: { budget_version: budgetVersion, first_reason: "versions[0].reason" }
+    - where: "when[5]"
+      line: 46
+      kind: value
+      project:
+        original_03_100: "lines[code=03-100].original"
+        budget_03_100: "lines[code=03-100].budget"
+        budget_version: budgetVersion
+        latest_total: "versions[0].total"
+  legacy_only_fields_not_carried: ["البند القياسي (column)", "العميل (field)", "الكمية (column)", "الكود (column)", "الوحدة (column)"]
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+given:
+  - unit_of_measure: { code: M3, name: "متر مكعب" }
+  - unit_of_measure: { code: EA, name: "عدد" }
+  - warehouse: { code: WH-1, name: "المستودع" }
+  - item: { code: RMC, name: "خرسانة", unit_of_measure: EA }
+  - supplier: { code: SUP-1, name: "مورد", tax_number: "300111222300003" }
+  - client: { code: C-1, name: "المالك" }
+  - standard_item: { code: EXC, name: "حفر" }
+  - cost_code: { code: "03-100", name: "الخرسانة" }
+  - cost_code: { code: "03-200", name: "الحديد" }
+  - project: { code: P-7, name: "مشروع المثال", start_date: "2026-01-01" }
+when:
+  - as: admin
+    do: contracting.project_contract.create
+    with:
+      code: CT-7
+      name: "عقد المثال"
+      project: P-7
+      lines:
+        - { unit_price: "1000.000000" }
+    save_as: project_contract_1
+  - as: admin
+    do: contracting.project_contract.activate
+    with: { document: "$project_contract_1" }
+    expect_error: { status: 409, reason: invalid_state }
+  - as: admin
+    do: project_control.cost_budget.set
+    with:
+      project: P-7
+      lines:
+        - { cost_code: "03-100", amount: "400000.00" }
+        - { cost_code: "03-200", amount: "220000.00" }
+  - as: admin
+    do: project_control.project_cost.get
+    with: { project: P-7 }
+    expect: { budget_version: 1, first_reason: "الموازنة الأصلية" }
+  - as: admin
+    do: project_control.cost_budget.set
+    with:
+      project: P-7
+      lines:
+        - { cost_code: "03-100", amount: "450000.00" }
+    expect_error: { status: 400, reason: text_length }
+  - as: admin
+    do: project_control.cost_budget.set
+    with:
+      project: P-7
+      reason: "زيادة كميات الخرسانة"
+      lines:
+        - { cost_code: "03-100", amount: "450000.00" }
+    expect: { original_03_100: "400000.00", budget_03_100: "450000.00", budget_version: 2, latest_total: "670000.00" }
+then: []

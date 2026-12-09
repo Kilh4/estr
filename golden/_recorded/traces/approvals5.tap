@@ -1,0 +1,68 @@
+TAP version 13
+# 2026-11-25T09:40:34.457Z 403 POST /api/screens/s6b615f7/records/7/action 3.1ms fin-mgr
+# 2026-11-25T09:40:34.465Z 403 POST /api/screens/s6b615f7/records/7/action 1.8ms eng101
+# Subtest: BR-P01/P02 a chain opens the steps that cover the amount, in order, and the last approval posts
+ok 1 - BR-P01/P02 a chain opens the steps that cover the amount, in order, and the last approval posts
+  ---
+  duration_ms: 994.5963
+  type: 'test'
+  ...
+# Subtest: BR-P03 a rejection at any step rejects the document; sending again starts a new chain
+ok 2 - BR-P03 a rejection at any step rejects the document; sending again starts a new chain
+  ---
+  duration_ms: 730.4229
+  type: 'test'
+  ...
+# 2026-11-25T09:40:35.780Z 403 POST /api/screens/s6b615f7/records/7/action 1.9ms both
+# Subtest: BR-P04 one person does not approve two steps of the same document
+ok 3 - BR-P04 one person does not approve two steps of the same document
+  ---
+  duration_ms: 532.9171
+  type: 'test'
+  ...
+# 2026-11-25T09:40:36.656Z 403 POST /api/screens/s6b615f7/records/7/action 1.4ms deputy
+# 2026-11-25T09:40:36.660Z 400 POST /api/approvals/delegations 1.3ms deputy
+# 2026-11-25T09:40:36.780Z 403 DELETE /api/approvals/delegations/1 1.6ms deputy
+# 2026-11-25T09:40:36.810Z 403 POST /api/screens/s6b615f7/records/9/action 2.6ms deputy
+# Subtest: BR-P05 a delegation carries the authority for its period, on chains and single approvals, and is recorded
+ok 4 - BR-P05 a delegation carries the authority for its period, on chains and single approvals, and is recorded
+  ---
+  duration_ms: 1030.8157
+  type: 'test'
+  ...
+# 2026-11-25T09:40:37.661Z 403 PUT /api/approvals/settings 1.1ms pm101
+# 2026-11-25T09:40:37.682Z 403 POST /api/screens/s6b615f7/records/7/action 1.6ms pm101
+# Subtest: BR-P06 with the policy on, nobody approves a document they created
+ok 5 - BR-P06 with the policy on, nobody approves a document they created
+  ---
+  duration_ms: 879.1233
+  type: 'test'
+  ...
+# 2026-11-25T09:40:38.410Z 409 POST /api/access/assignments 1.1ms admin
+# 2026-11-25T09:40:38.414Z 403 GET /api/approvals/sod/report 0.8ms buyer
+# Subtest: BR-P07 conflicting jobs are not assigned together; the report finds pairs assigned before the rule
+ok 6 - BR-P07 conflicting jobs are not assigned together; the report finds pairs assigned before the rule
+  ---
+  duration_ms: 721.624
+  type: 'test'
+  ...
+# 2026-11-25T09:40:38.682Z 400 POST /api/approvals/routes 1.2ms admin
+# 2026-11-25T09:40:38.684Z 400 POST /api/approvals/routes 0.7ms admin
+# 2026-11-25T09:40:38.687Z 400 POST /api/approvals/routes 1ms admin
+# 2026-11-25T09:40:38.692Z 409 POST /api/approvals/routes 1.1ms admin
+# 2026-11-25T09:40:38.950Z 409 PUT /api/approvals/routes/1 0.7ms admin
+# Subtest: BR-P08 a route edited mid-chain does not change the chain in progress; routes are validated
+ok 7 - BR-P08 a route edited mid-chain does not change the chain in progress; routes are validated
+  ---
+  duration_ms: 545.5593
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5567.0107

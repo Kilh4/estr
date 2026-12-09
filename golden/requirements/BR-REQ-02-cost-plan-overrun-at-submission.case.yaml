@@ -1,0 +1,28 @@
+# حالة من متطلبات المالك (§2 و§16). المبالغ محسوبة بـ estr_ref.py (cost_plan_position). مثال المالك: بند «أغراض السفتي» 100,000.
+id: BR-REQ-02
+title: طلب الشراء يُقاس ببند خطة التكلفة عند الإرسال؛ التجاوز ينبّه المشتريات قبل الصرف لا بعد الاعتماد
+status: new_behaviour
+source: {rule: docs/business-rules/requirements.md#BR-REQ-02, test: docs/requirements-v2.md#2}
+approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-1)'
+actors:
+  procurement: {job: procurement_officer, place: 'project:P-SAFTI'}
+given:
+- cost_plan_line: {project: P-SAFTI, line: أغراض السفتي, estimate: '100000.00', committed: '70000.00', actual: '20000.00'}
+when:
+- as: procurement
+  do: procurement.purchase_request.submit
+  with: {project: P-SAFTI, cost_plan_line: أغراض السفتي, amount: '25000.00'}
+  save_as: request
+then:
+- as: procurement
+  query: project_control.cost_plan_line.position
+  with: {request: $request}
+  expect: {used_after: '115000.00', remaining_after: '-15000.00', overrun: '15000.00', overrun_percent: '15.00', alert_at_submission: true}
+difference:
+  legacy_actual: {note: لا مقابل في إستر 5.0 لخطة التكلفة بهذه الصيغة (BR-F06 في إستر 5.0 يقيس أمر الشراء المعتمد لا الطلب المرسل)}
+  reason: '§2: التنبيه «فورًا عند الإرسال، لا بعد الاعتماد». §16: «تحت عتبة أولى تنبيه، وفوق الثانية منع حتى الاعتماد، والعتبتان لكل إدارة».'
+  expected_new:
+    then[0]: {used_after: '115000.00', remaining_after: '-15000.00', overrun: '15000.00', overrun_percent: '15.00', alert_at_submission: true}
+  approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-1)'
+notes: ['§16 لا يقول ماذا يحدث بين العتبتين، ولا من يُنبَّه في كل شدة (§2: المشتريات ومدير المشروع والإدارة الإقليمية «حسب شدة التجاوز»). مثال للاعتماد أو التعديل: العتبة الأولى 10% والثانية 20%؛ تجاوز
+    15% ← تنبيه للمشتريات ومدير المشروع والإقليمية دون منع؟ ومن 0 إلى 10% ← المشتريات وحدها؟']

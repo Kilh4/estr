@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Walking-skeleton module: ping.create crosses every layer (delivery plan phase 0, slice 2). -->
+  <ItemGroup>
+    <EmbeddedResource Include="$(RepoRoot)contracts/screens/diagnostics.ping.screen.json" LogicalName="diagnostics.ping.screen.json" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Application\Estr.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Persistence\Estr.Persistence.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Web\Estr.Web.csproj" />
+    <ProjectReference Include="..\Estr.Platform.Diagnostics.Contracts\Estr.Platform.Diagnostics.Contracts.csproj" />
+  </ItemGroup>
+</Project>

@@ -42,10 +42,10 @@
 | **المجموع** | | **307** | **335** | **336** | **978** |
 
 ## الحقول
-- الحقول المحوَّلة: 18807. لها اسم من المسرد بمطابقة تامة: 4. بلا اسم (للمراجعة): 18803، بـ4371 تسمية مختلفة في `catalog-unnamed-fields.csv`.
+- الحقول المحوَّلة: 18807. لها اسم من المسرد بمطابقة تامة: 37. بلا اسم (للمراجعة): 18770، بـ4368 تسمية مختلفة في `catalog-unnamed-fields.csv`.
 - حقول مرجعية: 8930، كلها `source: null` حتى يُربط كل مرجع بكيان جديد؛ `legacySource` يحفظ هدفها في `server/links.cjs` حيث وُجد.
 - حقول `num` قُسمت إلى money/quantity/percent/number بتخمين من التسمية: 1658، كلها معلَّمة `typeGuessed: true`.
 
 ## الملفات
-- التعريفات: `contracts/screens/_legacy-catalog/<module>/<id>.screen.json` (حالتها `converted-unreviewed`).
+- التعريفات: `contracts/screens/_legacy-catalog/<module>/<id>.screen.json` (حالتها `converted-unreviewed`)، ومخططها الصارم `contracts/screens/legacy-screen.schema.json`، والتحقق `python tools/screens/verify_legacy.py`.
 - الجدول الكامل لكل شاشة: `docs/rebuild/catalog-tiers.csv`.

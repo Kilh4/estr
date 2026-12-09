@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Typed client shared by WPF and tools. EstrApiClient.cs is the hand-written walking-skeleton client; Generated/ is the Kiota client from contracts/openapi/estr-v1.json (tools/openapi-codegen/build.mjs). -->
+  <PropertyGroup>
+    <RootNamespace>Estr.ApiClient</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Runtime for the Kiota-generated client in Generated/ (P0-3, TD-002). -->
+    <PackageReference Include="Microsoft.Kiota.Bundle" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Library code shared with WPF: every await uses ConfigureAwait(false) (target-architecture §15). -->
+    <EditorConfigFiles Include="ConfigureAwait.editorconfig" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,109 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/bank5.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-BK05
+title: "التسوية البنكية لا تُعتمد وفيها فرق غير مفسَّر: كشف افتتاحه 500 لم يعرفها الأستاذ يترك فرقًا 500 فيُرفض الاعتماد"
+status: new_behaviour
+source:
+  rule: "docs/business-rules/close.md#BR-BK05"
+  test: legacy/test/bank5.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-11-26"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/bank5.jsonl
+  test: "BR-BK05 an unexplained difference is never finalised"
+  lines: [92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103]
+  expectations:
+    - { where: "when[6]", line: 103, kind: error }
+    - where: "when[5]"
+      line: 102
+      kind: value
+      project:
+        bank_balance: text.bankBalance
+        gl_balance: text.glBalance
+        deposits_in_transit: text.depositsInTransit
+        outstanding_payments: text.outstandingPayments
+        bank_only: text.bankOnly
+        difference: text.difference
+    - where: "when[2]"
+      line: 100
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: admin, decided_by: admin }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+  difference_lines: [99, 100]
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  admin-2: { job: system_administrator, place: "company:C-1", substitute_for: admin }
+given:
+  - account: { code: "1102", name: "البنك الأهلي" }
+  - account: { code: "1103", name: "العملاء" }
+  - account: { code: "2101", name: "الموردون" }
+  - account: { code: "3101", name: "رأس المال" }
+  - account: { code: "6101", name: "الرواتب" }
+  - account: { code: "6112", name: "مصروفات بنكية" }
+  - approval_route:
+      document_type: journal_entry
+      name: "سند قيد"
+      steps:
+        - name: "سند قيد"
+          jobs: [system_administrator]
+      declared_for: BR-WF03
+when:
+  - as: admin
+    do: ledger.journal_entry.create
+    with:
+      date: "2026-11-01"
+      lines:
+        - { account: "1102", debit: "1000.00", credit: "0.00" }
+        - { account: "3101", debit: "0.00", credit: "1000.00" }
+    save_as: journal_entry_1
+  - as: admin
+    do: ledger.journal_entry.submit
+    with: { document: "$journal_entry_1" }
+  - as: admin
+    do: ledger.journal_entry.approve
+    with: { document: "$journal_entry_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: admin-2
+    do: ledger.journal_entry.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$journal_entry_1" }
+  - as: admin
+    do: banking.bank_statement.import
+    with:
+      account: "1102"
+      opening: "500"
+      lines:
+        - { date: "2026-11-02", description: "إيداع", reference: "", amount: "1000" }
+  - as: admin
+    do: banking.bank_reconciliation.get
+    with: { account: "1102", as_of: "2026-11-30" }
+    expect:
+      bank_balance: "1500.00"
+      gl_balance: "1000.00"
+      deposits_in_transit: "0.00"
+      outstanding_payments: "0.00"
+      bank_only: "0.00"
+      difference: "500.00"
+  - as: admin
+    do: banking.bank_reconciliation.finalize
+    with: { account: "1102", as_of: "2026-11-30" }
+    expect_error: { status: 409, reason: unexplained_difference }
+then: []
+difference:
+  legacy_actual:
+    self_decisions:
+      - { line: 100, by: admin, do: ledger.journal_entry.approve, http_status: 200, document_status: approved }
+    submits_without_a_route:
+      - { line: 99, by: admin, http_status: 200, document_status: pending }
+  expected_new:
+    creator_decision: { status: 422, code: workflow.self_approval }
+    substitutes: { admin: admin-2 }
+    declared_routes: [journal_entry]
+  reason: "قرار المالك 2026-11-26 (مُلزِم): BR-WF04 «لا يقرر صاحب الطلب في طلبه، ولا مسؤول النظام» يسري على كل اعتماد، ومنه القيود وأوامر الشراء والاستلام وفواتير المشتريات والمصروف المقدم وإغلاق العهدة. في إستر 5.0 قرر منشئ المستند فيه (self_decisions، السطور 100). في إستر الجديد تُرفض محاولته (workflow.self_approval، من estr_ref.py)، ويقرر بدله معتمد ثانٍ معلَن (substitute_for) بوظيفته ومكانه، فتبقى نتيجة القرار كما سُجّلت | BR-WF03: لا اعتماد بلا مسار. في إستر 5.0 أُرسل المستند بلا مسار فاعتُمد اعتمادًا واحدًا بصلاحية الشاشة (submits_without_a_route)؛ في إستر الجديد تعلن الحالة في given مسارًا بخطوة واحدة بوظيفة من قرر في التسجيل (approval_route، declared_for: BR-WF03)"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+notes:
+  - "سؤال مفتوح للمحاسب (لم يُجب): المعرّف BR-BK05 مستعمل في legacy/docs/business-rules.md لقاعدتين مختلفتين: (أ) التسوية البنكية لا تُعتمد إلا والفرق غير المفسَّر صفر، وفحص «التسوية البنكية» في الإقفال (اختبارا bank5 وclose5)؛ (ب) الوديعة وأرباحها البسيطة أو المركبة بالأيام: 100,000 بـ5% لسنة = 5,000 (اختبار bankops8، مسجَّل الآن في golden/_recorded/traces/bankops8.jsonl). هذه الحالة للمعنى (أ) كما في نطاق المرحلة 2. هل يُفصل المعنى (ب) بمعرّف جديد، وفي أي مرحلة؟ (والمعرّف BR-BK04 مكرر بالطريقة نفسها: الرسوم في bank5 والقرض في bankops8.)"
+  - "الشطر الثاني من القاعدة (فحص «التسوية البنكية» في الإقفال: حساب له كشف بلا تسوية نهائية يمنع، وحساب نقدية بحركة بلا كشف تنبيه) مسجَّل في اختبار «BR-BK04/BK05» من bank5 (السطور 58-90) وفي close5 السطر 21، ولم يُكتب في هذه الحالة؛ يُضاف بحالة ثانية إن أراده المحاسب جزءًا من BR-BK05."

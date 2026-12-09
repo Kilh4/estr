@@ -1,0 +1,10 @@
+#!/bin/sh
+# Not skipped by --no-verify. In a delegated worktree only ext/* and night/* branches may move.
+[ "$1" = prepared ] || exit 0
+while read -r old new ref; do
+  case "$ref" in
+    refs/heads/ext/*|refs/heads/night/*|HEAD|ORIG_HEAD|FETCH_HEAD|MERGE_HEAD|CHERRY_PICK_HEAD|REVERT_HEAD|REBASE_HEAD|AUTO_MERGE|BISECT_*|refs/stash|refs/remotes/*|refs/bisect/*|refs/rewritten/*|refs/worktree/*) ;;
+    *) echo "estr: a delegated worktree may only change ext/* or night/* branches, not $ref" >&2; exit 1 ;;
+  esac
+done
+exit 0

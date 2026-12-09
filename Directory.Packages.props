@@ -1,9 +1,41 @@
 <Project>
-  <!-- Central package versions. Every package added here needs a line in the PR saying why and its licence (constitution, constraints). -->
+  <!-- One version per package. Every package has a line saying why (constitution: every dependency is justified).
+       Versions checked against nuget.org on 2026-11-17 with `dotnet package search` (exact match). -->
   <PropertyGroup>
-    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Empty on purpose: nuget.org is not reachable from the build environment of session 1 (TD-001). -->
+    <!-- PostgreSQL driver (decision 2: PostgreSQL only). MIT/PostgreSQL licence. -->
+    <PackageVersion Include="Npgsql" Version="10.0.3" />
+    <!-- Analyzer that fails the build on banned APIs: .Result, .Wait(), GetAwaiter().GetResult() (target-architecture §15). MIT. -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+    <!-- Roslyn API for eng/Estr.Analyzers (ESTR0001: no default(Money), AGENTS.md) and its snippet tests. Build/test time only, never shipped. MIT.
+         4.14.0 is not newer than the compiler in SDK 10.0.404 (Roslyn 5.9), which an analyzer must not exceed. Owner-approved 2026-11-24. -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
+    <!-- Inclusive C14N for the ZATCA invoice hash (ADR-zatca-egs-units). Microsoft, MIT. Same servicing line as the runtime. -->
+    <PackageVersion Include="System.Security.Cryptography.Xml" Version="10.0.15" />
+    <!-- Golden cases are YAML (golden/schema/case.schema.json). MIT. -->
+    <PackageVersion Include="YamlDotNet" Version="18.1.0" />
+    <!-- Desktop MVVM source generators for WPF view models. MIT. -->
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <!-- OpenAPI 3.1 document for the API (P0-3, TD-002): Microsoft.AspNetCore.OpenApi generates it, ApiDescription.Server writes it at build
+         to contracts/openapi/ (build time only, PrivateAssets). Microsoft, MIT. .NET 10 LTS servicing line. Owner-approved 2026-12-03. -->
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.ApiDescription.Server" Version="10.0.15" />
+    <!-- Runtime of the C# client that Microsoft Kiota generates into Estr.ApiClient (abstractions, HttpClient adapter, JSON/text/form/multipart
+         serializers). Microsoft, MIT. Owner-approved 2026-12-03. -->
+    <PackageVersion Include="Microsoft.Kiota.Bundle" Version="2.2.0" />
+    <!-- Tests. MIT / Apache-2.0. -->
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <!-- In-process API host for walking-skeleton and golden tests against the real pipeline. MIT. Pinned to the .NET 10 LTS line. -->
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
+    <!-- Real PostgreSQL 18 in a throwaway Docker container for every integration test run (owner rule, AGENTS.md); test support only, never referenced by production projects. MIT. Owner-approved 2026-11-24. -->
+    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
+    <!-- Layer-dependency rules inside a module (FF-03), reads IL so method bodies count. MIT. -->
+    <PackageVersion Include="NetArchTest.Rules" Version="1.3.2" />
+    <!-- Mono.Cecil 0.11.3 is the IL reader NetArchTest.Rules 1.3.2 already pulls in; pinned here at that exact version so the self-tests, which hand NetArchTest an in-memory module, cannot drift with it (see docs/engineering/dependencies.md). MIT. Not a new dependency. -->
+    <PackageVersion Include="Mono.Cecil" Version="0.11.3" />
   </ItemGroup>
 </Project>

@@ -1,8 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
-    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Application\Estr.Application.csproj" />
-    <ProjectReference Include="..\Estr.Ping.Domain\Estr.Ping.Domain.csproj" />
-    <ProjectReference Include="..\Estr.Ping.Contracts\Estr.Ping.Contracts.csproj" />
-  </ItemGroup>
-</Project>

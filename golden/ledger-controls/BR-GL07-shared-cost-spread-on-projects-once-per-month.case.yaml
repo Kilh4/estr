@@ -1,0 +1,168 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/gl9.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-GL07
+title: "الحساب المشترك يُوزَّع على المشاريع بنسب مجموعها 100% مرة واحدة في الشهر"
+status: new_behaviour
+source:
+  rule: "docs/business-rules/ledger-controls.md#BR-GL07"
+  test: legacy/test/gl9.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-11-25"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/gl9.jsonl
+  test: "BR-GL07 shared overhead spread on projects 50/30/20 once per month"
+  lines:
+    - 138
+    - 139
+    - 140
+    - 141
+    - 142
+    - 143
+    - 144
+    - 145
+    - 146
+    - 147
+    - 148
+    - 149
+    - 150
+    - 151
+    - 152
+    - 153
+    - 154
+    - 155
+    - 156
+    - 157
+    - 158
+    - 159
+    - 160
+    - 161
+    - 162
+  expectations:
+    - { where: "when[0]", line: 153, kind: error }
+    - { where: "when[10]", line: 162, kind: error }
+    - where: "when[6]"
+      line: 158
+      kind: value
+      project: { run_amount: "runs[0].amount" }
+    - where: "when[7]"
+      line: 159
+      kind: value
+      project: { actual: "lines[code=01-200].actual" }
+    - where: "when[8]"
+      line: 160
+      kind: value
+      project: { actual: "lines[code=01-200].actual" }
+    - where: "when[9]"
+      line: 161
+      kind: value
+      project: { actual: "lines[code=01-200].actual" }
+    - where: "when[4]"
+      line: 157
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: admin, decided_by: admin }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+  difference_lines: [156, 157]
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  admin-2: { job: system_administrator, place: "company:C-1", substitute_for: admin }
+given:
+  - account: { code: "1101", name: "الصندوق" }
+  - account: { code: "1102", name: "البنك" }
+  - account: { code: "1107", name: "مصروفات مدفوعة مقدمًا" }
+  - account: { code: "1110", name: "محتجزات لدى العملاء" }
+  - account: { code: "2101", name: "الموردون" }
+  - account: { code: "3101", name: "رأس المال" }
+  - account: { code: "3103", name: "الأرباح المبقاة" }
+  - account: { code: "3104", name: "جاري الشركاء" }
+  - account: { code: "6104", name: "الإيجارات" }
+  - account: { code: "6105", name: "الكهرباء والمياه" }
+  - account: { code: "6117", name: "التأمين" }
+  - project: { code: P-A, name: "أ" }
+  - project: { code: P-B, name: "ب" }
+  - project: { code: P-C, name: "ج" }
+  - cost_code: { code: "01-200", name: "الإشراف والإدارة" }
+  - approval_route:
+      document_type: journal_entry
+      name: "سند قيد"
+      steps:
+        - name: "سند قيد"
+          jobs: [system_administrator]
+      declared_for: BR-WF03
+when:
+  - as: admin
+    do: ledger.cost_distribution.create
+    with:
+      name: "كهرباء المكتب"
+      account: "6105"
+      cost_code: "01-200"
+      lines:
+        - { project: P-A, bp: 5000 }
+        - { project: P-B, bp: 3000 }
+        - { project: P-C, bp: 1000 }
+    expect_error: { status: 400, reason: shares_not_100 }
+  - as: admin
+    do: ledger.cost_distribution.create
+    with:
+      name: "كهرباء المكتب"
+      account: "6105"
+      cost_code: "01-200"
+      lines:
+        - { project: P-A, bp: 5000 }
+        - { project: P-B, bp: 3000 }
+        - { project: P-C, bp: 2000 }
+    save_as: distribution_1
+  - as: admin
+    do: ledger.journal_entry.create
+    with:
+      date: "2026-03-20"
+      lines:
+        - { account: "6105", debit: "9000.00" }
+        - { account: "1101", credit: "9000.00" }
+    save_as: journal_entry_1
+  - as: admin
+    do: ledger.journal_entry.submit
+    with: { document: "$journal_entry_1" }
+  - as: admin
+    do: ledger.journal_entry.approve
+    with: { document: "$journal_entry_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: admin-2
+    do: ledger.journal_entry.approve
+    substitute: { for: admin, rule: BR-WF04 }
+    with: { document: "$journal_entry_1" }
+  - as: admin
+    do: ledger.cost_distribution.run
+    with: { distribution: "$distribution_1", month: "2026-03" }
+    expect: { run_amount: "9000.00" }
+  - as: admin
+    do: project_control.project_cost.get
+    with: { project: P-A }
+    expect: { actual: "4500.00" }
+  - as: admin
+    do: project_control.project_cost.get
+    with: { project: P-B }
+    expect: { actual: "2700.00" }
+  - as: admin
+    do: project_control.project_cost.get
+    with: { project: P-C }
+    expect: { actual: "1800.00" }
+  - as: admin
+    do: ledger.cost_distribution.run
+    with: { distribution: "$distribution_1", month: "2026-03" }
+    expect_error: { status: 409, reason: already_distributed }
+then: []
+difference:
+  legacy_actual:
+    self_decisions:
+      - { line: 157, by: admin, do: ledger.journal_entry.approve, http_status: 200, document_status: approved }
+    submits_without_a_route:
+      - { line: 156, by: admin, http_status: 200, document_status: pending }
+  expected_new:
+    creator_decision: { status: 422, code: workflow.self_approval }
+    substitutes: { admin: admin-2 }
+    declared_routes: [journal_entry]
+  reason: "قرار المالك 2026-11-26 (مُلزِم): BR-WF04 «لا يقرر صاحب الطلب في طلبه، ولا مسؤول النظام» يسري على كل اعتماد، ومنه القيود وأوامر الشراء والاستلام وفواتير المشتريات والمصروف المقدم وإغلاق العهدة. في إستر 5.0 قرر منشئ المستند فيه (self_decisions، السطور 157). في إستر الجديد تُرفض محاولته (workflow.self_approval، من estr_ref.py)، ويقرر بدله معتمد ثانٍ معلَن (substitute_for) بوظيفته ومكانه، فتبقى نتيجة القرار كما سُجّلت | BR-WF03: لا اعتماد بلا مسار. في إستر 5.0 أُرسل المستند بلا مسار فاعتُمد اعتمادًا واحدًا بصلاحية الشاشة (submits_without_a_route)؛ في إستر الجديد تعلن الحالة في given مسارًا بخطوة واحدة بوظيفة من قرر في التسجيل (approval_route، declared_for: BR-WF03)"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Applies and verifies numbered migrations, creates tenants. Runs as the schema owner. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="..\..\BuildingBlocks\Estr.Persistence\Estr.Persistence.csproj" />
+    <ProjectReference Include="..\..\Platform\Identity\Estr.Platform.Identity\Estr.Platform.Identity.csproj" />
+    <ProjectReference Include="..\..\Platform\Access\Estr.Platform.Access\Estr.Platform.Access.csproj" />
+  </ItemGroup>
+</Project>

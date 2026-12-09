@@ -1,0 +1,163 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/approvals5.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-P02
+title: "يتصرف في الخطوة من يحمل دورها في موقع يغطي المستند؛ غيره يُرفض ولا يرى الخطوة في صندوقه"
+status: new_behaviour
+source:
+  rule: "docs/business-rules/workflow.md#BR-P02"
+  test: legacy/test/approvals5.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-11-25"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/approvals5.jsonl
+  test:
+    - "BR-P01/P02 a chain opens the steps that cover the amount, in order, and the last approval posts"
+    - "BR-P05 a delegation carries the authority for its period, on chains and single approvals, and is recorded"
+  lines: [2, 3, 4, 5, 6, 7, 8, 9, 11, 14, 16, 17, 19, 21, 22, 23, 25, 26, 28, 30, 31, 32]
+  expectations:
+    - { where: "when[3]", line: 19, kind: error }
+    - { where: "when[4]", line: 21, kind: error }
+    - where: "when[5]"
+      line: 22
+      kind: value
+      project: { total: total }
+    - where: "when[6]"
+      line: 23
+      kind: value
+      project: { total: total, step_name: "items[0].step" }
+    - where: "when[9]"
+      line: 26
+      kind: value
+      project: { total: total }
+    - where: "when[10]"
+      line: 28
+      kind: value
+      project: { status: status }
+    - where: "when[7]"
+      line: 25
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: pm101, decided_by: pm101 }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+  difference_lines: [23, 25, 32, 86, 93]
+  reference_calls:
+    - function: submit_refusal
+      args: { steps: null, amount: null }
+      result: { allowed: false, status: 422, code: workflow.no_route }
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  pm101: { job: project_manager, place: "project:P-101" }
+  fin-mgr: { job: finance_manager, place: "company:C-1" }
+  eng101: { job: site_engineer, place: "project:P-101" }
+  pm101-2: { job: project_manager, place: "project:P-101", substitute_for: pm101 }
+given:
+  - unit_of_measure: { code: EA, name: "عدد" }
+  - warehouse: { code: WH-1, name: "المستودع" }
+  - item: { code: CEM, name: "أسمنت", unit_of_measure: EA }
+  - supplier: { code: SUP-1, name: "مورد", tax_number: "300111222300003" }
+  - branch: { code: BR-RUH, name: "فرع الرياض" }
+  - project: { code: P-101, name: "برج الرياض", branch: BR-RUH, start_date: "2026-01-01" }
+when:
+  - as: admin
+    do: approvals.route.create
+    with:
+      document_type: purchase_order
+      name: "اعتماد أوامر الشراء"
+      steps:
+        - name: "مدير المشروع"
+          jobs: [project_manager]
+        - name: "المدير المالي"
+          jobs: [finance_manager]
+          min_amount: "50000.00"
+        - name: "المدير العام"
+          jobs: [general_manager]
+          min_amount: "500000.00"
+  - as: pm101
+    do: procurement.purchase_order.create
+    with:
+      supplier: SUP-1
+      project: P-101
+      warehouse: WH-1
+      date: "2026-11-02"
+      lines:
+        - { item: CEM, quantity: "120.000000", unit_price: "1000.000000" }
+    save_as: purchase_order_1
+  - as: pm101
+    do: procurement.purchase_order.submit
+    with: { document: "$purchase_order_1" }
+  - as: fin-mgr
+    do: procurement.purchase_order.approve
+    with: { document: "$purchase_order_1" }
+    expect_error: { status: 403, reason: not_your_step }
+  - as: eng101
+    do: procurement.purchase_order.approve
+    with: { document: "$purchase_order_1" }
+    expect_error: { status: 403, reason: not_your_step }
+  - as: fin-mgr
+    do: approvals.inbox.list
+    expect: { total: 0 }
+  - as: pm101-2
+    do: approvals.inbox.list
+    substitute: { for: pm101, rule: BR-WF08 }
+    expect: { total: 1, step_name: "مدير المشروع" }
+  - as: pm101
+    do: procurement.purchase_order.approve
+    with: { document: "$purchase_order_1", comment: "الكميات مطابقة للمخطط" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: pm101-2
+    do: procurement.purchase_order.approve
+    substitute: { for: pm101, rule: BR-WF04 }
+    with: { document: "$purchase_order_1", comment: "الكميات مطابقة للمخطط" }
+  - as: fin-mgr
+    do: approvals.inbox.list
+    expect: { total: 1 }
+  - as: fin-mgr
+    do: procurement.purchase_order.approve
+    with: { document: "$purchase_order_1" }
+    expect: { status: approved }
+  - as: pm101
+    do: procurement.purchase_order.create
+    with:
+      supplier: SUP-1
+      project: P-101
+      warehouse: WH-1
+      date: "2026-11-02"
+      lines:
+        - { item: CEM, quantity: "10.000000", unit_price: "1000.000000" }
+    save_as: purchase_order_2
+  - as: pm101
+    do: procurement.purchase_order.submit
+    with: { document: "$purchase_order_2" }
+  - as: pm101-2
+    do: procurement.purchase_order.approve
+    substitute: { for: pm101, rule: BR-WF04 }
+    with: { document: "$purchase_order_2" }
+then: []
+difference:
+  legacy_actual:
+    self_decisions:
+      - { line: 25, by: pm101, do: procurement.purchase_order.approve, http_status: 200, document_status: pending }
+      - { line: 32, by: pm101, do: procurement.purchase_order.approve, http_status: 200, document_status: approved }
+    reads_by_the_creator:
+      - line: 23
+        as: pm101
+        do: approvals.inbox.list
+        http_status: 200
+        project: { total: total, step_name: "items[0].step" }
+        expect: { total: 1, step_name: "مدير المشروع" }
+    submit_without_a_route:
+      line: 86
+      test: "BR-P05 a delegation carries the authority for its period, on chains and single approvals, and is recorded"
+      document_status: pending
+    one_approval_without_a_route:
+      line: 93
+      test: "BR-P05 a delegation carries the authority for its period, on chains and single approvals, and is recorded"
+      document_status: approved
+  expected_new:
+    creator_decision: { status: 422, code: workflow.self_approval }
+    substitutes: { pm101: pm101-2 }
+    submit_without_a_route: { status: 422, code: workflow.no_route }
+  reason: "قرار المالك 2026-11-26 (مُلزِم): BR-WF04 «لا يقرر صاحب الطلب في طلبه، ولا مسؤول النظام» يسري على كل اعتماد، ومنه القيود وأوامر الشراء والاستلام وفواتير المشتريات والمصروف المقدم وإغلاق العهدة. في إستر 5.0 قرر منشئ المستند فيه (self_decisions، السطور 25، 32). في إستر الجديد تُرفض محاولته (workflow.self_approval، من estr_ref.py)، ويقرر بدله معتمد ثانٍ معلَن (substitute_for) بوظيفته ومكانه، فتبقى نتيجة القرار كما سُجّلت | BR-WF08: صاحب الطلب لا يرى طلبه في صندوق القرار؛ القراءة التي أرته طلبه في إستر 5.0 يقوم بها المعتمد البديل (reads_by_the_creator) | BR-WF03 (docs/business-rules/workflow.md): لا اعتماد صامت. نص BR-P02 في إستر 5.0 يقبل الإرسال بلا مسار ويكتفي باعتماد واحد على صلاحية الشاشة؛ التسجيل في اختبار BR-P05 (السطران 86 و93، قبل أن يُنشأ أي مسار). في إستر الجديد يُرفض ذلك الإرسال (workflow.no_route)، وحالة BR-P05 تقول الشيء نفسه في متنها"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

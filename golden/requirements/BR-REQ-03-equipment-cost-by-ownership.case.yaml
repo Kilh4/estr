@@ -1,0 +1,27 @@
+# حالة من متطلبات المالك (§3). بحاجة إلى مثال: المستندات لا تذكر معدل الإهلاك ولا سعر الإيجار ولا فائدة التمويل.
+id: BR-REQ-03
+title: 'تكلفة المعدة على المشروع حسب ملكيتها: إيجار، أو إهلاك وتشغيل، أو فائدة وإهلاك'
+status: needs_example
+source: {rule: docs/business-rules/requirements.md#BR-REQ-03, test: docs/requirements-v2.md#3}
+approved_by: 'PENDING: بانتظار مثال من المالك والمحاسب'
+actors:
+  equipment_manager: {job: equipment_manager, place: 'project:P-SAFTI'}
+when:
+- as: equipment_manager
+  do: fleet.equipment_cost.charge
+  with:
+    project: P-SAFTI
+    period: 2026-11
+    units: [rented, owned_paid, owned_financed]
+then:
+- as: equipment_manager
+  query: project_control.project_cost.get
+  with: {project: P-SAFTI, period: 2026-11}
+  expect: {equipment_cost_by_ownership: needs an example}
+difference:
+  legacy_actual: {note: لا مقابل في إستر 5.0}
+  reason: §3 يحدد طريقة التحميل لكل ملكية، ولا يحدد أرقامها.
+  expected_new: {status: needs_example, question: see notes}
+  approved_by: 'PENDING: بانتظار مثال من المالك والمحاسب'
+notes: ['مثال واحد بأرقام لكل ملكية في شهر: (1) مستأجرة: سعر اليوم أو الساعة وأيام العمل والتوقف وخصم التوقف؛ (2) مملوكة مدفوعة: التكلفة والعمر وطريقة الإهلاك (قسط ثابت؟ بالساعات؟) والقيمة المتبقية وتكلفة
+    التشغيل؛ (3) ممولة: القسط والفائدة وطريقة توزيعها (ثابتة؟ متناقصة؟) والإهلاك. ما يُحمَّل على المشروع في الشهر لكل واحدة؟']

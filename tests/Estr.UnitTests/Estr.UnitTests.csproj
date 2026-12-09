@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Fast tests of pure code (kernel values, policies) and the ZATCA spike evidence. No database. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="System.Security.Cryptography.Xml" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Estr.Testing\Estr.Testing.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Identity\Estr.Platform.Identity\Estr.Platform.Identity.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Organization\Estr.Platform.Organization\Estr.Platform.Organization.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Access\Estr.Platform.Access\Estr.Platform.Access.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Audit\Estr.Platform.Audit\Estr.Platform.Audit.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Lists\Estr.Platform.Lists\Estr.Platform.Lists.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Workflow\Estr.Platform.Workflow\Estr.Platform.Workflow.csproj" />
+    <ProjectReference Include="..\..\src\Hosts\Estr.Worker\Estr.Worker.csproj" />
+  </ItemGroup>
+</Project>

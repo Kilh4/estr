@@ -1,0 +1,41 @@
+# §12. محسوبة بـ estr_ref.py (holder_at). العُهد مدخلات الحالة.
+id: BR-REQ-12
+title: المخالفة المرورية تُنسب تلقائيًا لحامل عهدة السيارة وقت المخالفة، ثم يُقرَّر من يتحملها
+status: new_behaviour
+source: {rule: docs/business-rules/requirements.md#BR-REQ-12, test: docs/requirements-v2.md#12}
+approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-2)'
+actors:
+  admin_office: {job: admin_officer, place: 'company:C-1'}
+given:
+- vehicle:
+    plate: A-1234
+    fuel_policy: company
+    custody:
+    - {holder: سعد, from: '2026-09-01T00:00', to: '2026-10-15T00:00'}
+    - {holder: خالد, from: '2026-10-15T00:00', to: null}
+when:
+- as: admin_office
+  do: fleet.violation.record
+  with: {plate: A-1234, number: V-77, amount: '300.00', at: '2026-10-14T22:30'}
+  save_as: late
+- as: admin_office
+  do: fleet.violation.record
+  with: {plate: A-1234, number: V-78, amount: '150.00', at: '2026-10-15T08:00'}
+  save_as: early
+then:
+- as: admin_office
+  query: fleet.violation.get
+  with: {violation: $late}
+  expect: {holder: سعد, awaiting_decision: true}
+- as: admin_office
+  query: fleet.violation.get
+  with: {violation: $early}
+  expect: {holder: خالد, awaiting_decision: true}
+difference:
+  reason: '§12: «النظام يحدد حامل العهدة في ذلك الوقت تلقائيًا، ثم يُقرَّر من يتحمّلها». الخصم من الراتب يمر بالموارد البشرية ويُراجَع قانونيًا قبل التفعيل.'
+  legacy_actual: {note: لا مقابل في إستر 5.0 (متطلب جديد من المالك)}
+  expected_new:
+    then[0]: {holder: سعد, awaiting_decision: true}
+    then[1]: {holder: خالد, awaiting_decision: true}
+  approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-2)'
+notes: ['الاستهلاك «غير الطبيعي» للوقود لكل كيلومتر: ما الحد؟ (مثلًا أكثر من 20% فوق متوسط السيارة في آخر 3 أشهر؟)', حدود الخصم من الراتب في نظام العمل تُراجَع قانونيًا قبل التفعيل (§12).]

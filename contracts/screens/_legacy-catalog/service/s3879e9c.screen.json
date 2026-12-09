@@ -137,7 +137,7 @@
               }
             },
             {
-              "name": "actualCost (AC)",
+              "name": "actualCost",
               "type": "money",
               "typeGuessed": true,
               "label": {

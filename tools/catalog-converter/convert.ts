@@ -40,6 +40,10 @@ const glossary = new Map<string, string>();
 for (const line of readFileSync(join(estrDir, 'docs', 'glossary.md'), 'utf8').split('\n')) {
   const cells = line.split('|').map((c) => c.trim());
   if (cells.length >= 4 && cells[1] && cells[2] && !cells[1].startsWith('---') && cells[1] !== 'العربي') {
+    if (!/^[A-Z][A-Za-z0-9]*$/.test(cells[2])) {
+      console.error(`glossary.md: code "${cells[2]}" for "${cells[1]}" is not a PascalCase identifier; fix the Code column`);
+      process.exit(1);
+    }
     glossary.set(cells[1], cells[2].charAt(0).toLowerCase() + cells[2].slice(1));
   }
 }
@@ -50,7 +54,7 @@ function filesUnder(dir: string): string[] {
     d.isDirectory() ? filesUnder(join(dir, d.name)) : d.name.endsWith('.cjs') ? [join(dir, d.name)] : []);
 }
 const logicFiles = [...filesUnder(join(legacyDir, 'server')), join(legacyDir, 'calc.js')];
-const logicText = logicFiles.map((f) => ({ f: f.slice(legacyDir.length + 1), text: readFileSync(f, 'utf8') }));
+const logicText = logicFiles.map((f) => ({ f: f.slice(legacyDir.length + 1).replaceAll('\\', '/'), text: readFileSync(f, 'utf8') }));
 function logicHits(name: string): string[] {
   const quoted = [`'${name}'`, `"${name}"`, `\`${name}\``];
   return logicText.filter((x) => quoted.some((q) => x.text.includes(q))).map((x) => x.f);
@@ -175,7 +179,7 @@ ${tableRows.join('\n')}
 - حقول \`num\` قُسمت إلى money/quantity/percent/number بتخمين من التسمية: ${totalGuessed}، كلها معلَّمة \`typeGuessed: true\`.
 
 ## الملفات
-- التعريفات: \`contracts/screens/_legacy-catalog/<module>/<id>.screen.json\` (حالتها \`converted-unreviewed\`).
+- التعريفات: \`contracts/screens/_legacy-catalog/<module>/<id>.screen.json\` (حالتها \`converted-unreviewed\`)، ومخططها الصارم \`contracts/screens/legacy-screen.schema.json\`، والتحقق \`python tools/screens/verify_legacy.py\`.
 - الجدول الكامل لكل شاشة: \`docs/rebuild/catalog-tiers.csv\`.
 `;
 writeFileSync(join(reb, 'catalog-tiers.md'), md);

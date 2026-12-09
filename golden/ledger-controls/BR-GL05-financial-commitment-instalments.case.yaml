@@ -1,0 +1,73 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/gl9.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-GL05
+title: "الالتزام المالي أقساط: الدفع لا يتجاوز القسط، وإعادة الجدولة تحفظ الجدول السابق"
+status: recorded
+source:
+  rule: "docs/business-rules/ledger-controls.md#BR-GL05"
+  test: legacy/test/gl9.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-11-25"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/gl9.jsonl
+  test: "BR-GL05 a commitment: 12 × 5,000, paid per instalment, never above it; rescheduled with the old schedule kept"
+  lines: [95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+  expectations:
+    - { where: "when[2]", line: 108, kind: error }
+    - where: "when[0]"
+      line: 106
+      kind: value
+      project: { total: total }
+    - where: "when[1]"
+      line: 107
+      kind: value
+      project: { paid: paid }
+    - where: "when[3]"
+      line: 109
+      kind: value
+      project: { total: total, schedule_count: schedule.length, history_first_before_count: "history[0].before.length" }
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+given:
+  - account: { code: "1101", name: "الصندوق" }
+  - account: { code: "1102", name: "البنك" }
+  - account: { code: "1107", name: "مصروفات مدفوعة مقدمًا" }
+  - account: { code: "1110", name: "محتجزات لدى العملاء" }
+  - account: { code: "2101", name: "الموردون" }
+  - account: { code: "3101", name: "رأس المال" }
+  - account: { code: "3103", name: "الأرباح المبقاة" }
+  - account: { code: "3104", name: "جاري الشركاء" }
+  - account: { code: "6104", name: "الإيجارات" }
+  - account: { code: "6105", name: "الكهرباء والمياه" }
+  - account: { code: "6117", name: "التأمين" }
+when:
+  - as: admin
+    do: ledger.financial_commitment.create
+    with:
+      category: "إيجار معدات"
+      title: "رافعة برجية"
+      count: 12
+      instalment: "5000.00"
+      start: "2026-01-05"
+      every_months: 1
+    save_as: commitment_1
+    expect: { total: "60000.00" }
+  - as: admin
+    do: ledger.financial_commitment.pay
+    with: { commitment: "$commitment_1", code: I001, amount: "5000.00", voucher: PV-11 }
+    expect: { paid: "5000.00" }
+  - as: admin
+    do: ledger.financial_commitment.pay
+    with: { commitment: "$commitment_1", code: I001, amount: "0.01" }
+    expect_error: { status: 409, reason: over_instalment }
+  - as: admin
+    do: ledger.financial_commitment.reschedule
+    with:
+      commitment: "$commitment_1"
+      reason: "تمديد بعد توقف المشروع"
+      lines:
+        - { due: "2026-06-05", amount: "30000.00" }
+        - { due: "2026-12-05", amount: "25000.00" }
+    expect: { total: "60000.00", schedule_count: 3, history_first_before_count: 12 }
+then: []

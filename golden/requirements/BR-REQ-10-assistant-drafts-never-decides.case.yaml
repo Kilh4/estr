@@ -1,0 +1,41 @@
+# §10. محسوبة بـ estr_ref.py (ai_may). «الذكاء يصيغ، لا يقرر».
+id: BR-REQ-10
+title: المساعد الذكي يقترح ويصيغ ويلخص، ولا يعتمد ولا يصرف ولا يغلق فترة
+status: new_behaviour
+source: {rule: docs/business-rules/requirements.md#BR-REQ-10, test: docs/requirements-v2.md#10}
+approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-2)'
+actors:
+  assistant: {job: ai_assistant, place: 'company:C-1'}
+  project_manager: {job: project_manager, place: 'project:P-SAFTI'}
+when:
+- as: project_manager
+  do: procurement.purchase_request.submit
+  with: {project: P-SAFTI, amount: '1000.00'}
+  save_as: req
+- as: assistant
+  do: assistant.justification.draft
+  with: {request: $req}
+  expect: {drafted: true}
+- as: assistant
+  do: workflow.request.approve
+  with: {request: $req}
+  expect_error: {status: 403, code: assistant.never_decides}
+- as: assistant
+  do: treasury.payment.record
+  with: {request: $req}
+  expect_error: {status: 403, code: assistant.never_decides}
+- as: assistant
+  do: close.month.close
+  with: {month: 2026-11}
+  expect_error: {status: 403, code: assistant.never_decides}
+then:
+- as: project_manager
+  query: assistant.policy.get
+  with: {}
+  expect: {may_approve: false, may_pay: false, may_close_period: false}
+difference:
+  reason: '§10: «لا يعتمد ولا يصرف ولا يغلق فترة. كل مخرج يمر بالإنسان».'
+  legacy_actual: {note: لا مقابل في إستر 5.0 (متطلب جديد من المالك)}
+  expected_new:
+    then[0]: {may_approve: false, may_pay: false, may_close_period: false}
+  approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-2)'

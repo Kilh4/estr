@@ -1,0 +1,156 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/approvals5.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-P08
+title: "تعديل المسار بعد بدء مستند لا يغيّر خطة المستند، والمسارات تُفحص عند الحفظ"
+status: new_behaviour
+source:
+  rule: "docs/business-rules/workflow.md#BR-P08"
+  test: legacy/test/approvals5.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-11-25"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/approvals5.jsonl
+  test: "BR-P08 a route edited mid-chain does not change the chain in progress; routes are validated"
+  lines: [148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 161, 163, 164, 165, 166, 168, 170]
+  expectations:
+    - { where: "when[0]", line: 154, kind: error }
+    - { where: "when[1]", line: 155, kind: error }
+    - { where: "when[2]", line: 156, kind: error }
+    - { where: "when[4]", line: 158, kind: error }
+    - { where: "when[8]", line: 166, kind: error }
+    - where: "when[10]"
+      line: 168
+      kind: value
+      project: { status: status }
+    - where: "when[11]"
+      line: 170
+      kind: value
+      project: { status: status }
+    - where: "when[9]"
+      line: 168
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: pm101, decided_by: pm101 }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+  difference_lines: [168]
+actors:
+  admin: { job: system_administrator, place: "company:C-1" }
+  pm101: { job: project_manager, place: "project:P-101" }
+  fin-mgr: { job: finance_manager, place: "company:C-1" }
+  pm101-2: { job: project_manager, place: "project:P-101", substitute_for: pm101 }
+given:
+  - unit_of_measure: { code: EA, name: "عدد" }
+  - warehouse: { code: WH-1, name: "المستودع" }
+  - item: { code: CEM, name: "أسمنت", unit_of_measure: EA }
+  - supplier: { code: SUP-1, name: "مورد", tax_number: "300111222300003" }
+  - branch: { code: BR-RUH, name: "فرع الرياض" }
+  - project: { code: P-101, name: "برج الرياض", branch: BR-RUH, start_date: "2026-01-01" }
+when:
+  - as: admin
+    do: approvals.route.create
+    with:
+      document_type: purchase_order
+      name: "اعتماد أوامر الشراء"
+      steps:
+        - { name: "بلا أحد" }
+    expect_error: { status: 400, reason: step_role }
+  - as: admin
+    do: approvals.route.create
+    with:
+      document_type: purchase_order
+      name: "اعتماد أوامر الشراء"
+      steps:
+        - name: "دور مجهول"
+          jobs: [nobody]
+    expect_error: { status: 400, reason: role_unknown }
+  - as: admin
+    do: approvals.route.create
+    with:
+      document_type: purchase_order
+      name: "اعتماد أوامر الشراء"
+      steps:
+        - name: "نطاق"
+          jobs: [finance_manager]
+          min_amount: "5.00"
+          max_amount: "1.00"
+    expect_error: { status: 400, reason: step_range }
+  - as: admin
+    do: approvals.route.create
+    with:
+      document_type: purchase_order
+      name: "اعتماد أوامر الشراء"
+      steps:
+        - name: "مدير المشروع"
+          jobs: [project_manager]
+        - name: "المدير المالي"
+          jobs: [finance_manager]
+          min_amount: "50000.00"
+        - name: "المدير العام"
+          jobs: [general_manager]
+          min_amount: "500000.00"
+    save_as: route_1
+  - as: admin
+    do: approvals.route.create
+    with:
+      document_type: purchase_order
+      name: "اعتماد أوامر الشراء"
+      steps:
+        - name: "مدير المشروع"
+          jobs: [project_manager]
+        - name: "المدير المالي"
+          jobs: [finance_manager]
+          min_amount: "50000.00"
+        - name: "المدير العام"
+          jobs: [general_manager]
+          min_amount: "500000.00"
+    expect_error: { status: 409, reason: route_exists }
+  - as: pm101
+    do: procurement.purchase_order.create
+    with:
+      supplier: SUP-1
+      project: P-101
+      warehouse: WH-1
+      date: "2026-11-02"
+      lines:
+        - { item: CEM, quantity: "120.000000", unit_price: "1000.000000" }
+    save_as: purchase_order_1
+  - as: pm101
+    do: procurement.purchase_order.submit
+    with: { document: "$purchase_order_1" }
+  - as: admin
+    do: approvals.route.update
+    with:
+      route: "$route_1"
+      expected_version: 1
+      steps:
+        - name: "المدير العام"
+          jobs: [general_manager]
+  - as: admin
+    do: approvals.route.update
+    with: { route: "$route_1", expected_version: 1, name: "قديم" }
+    expect_error: { status: 409, reason: stale_version }
+  - as: pm101
+    do: procurement.purchase_order.approve
+    with: { document: "$purchase_order_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: pm101-2
+    do: procurement.purchase_order.approve
+    substitute: { for: pm101, rule: BR-WF04 }
+    with: { document: "$purchase_order_1" }
+    expect: { status: pending }
+  - as: fin-mgr
+    do: procurement.purchase_order.approve
+    with: { document: "$purchase_order_1" }
+    expect: { status: approved }
+then: []
+difference:
+  legacy_actual:
+    self_decisions:
+      - { line: 168, by: pm101, do: procurement.purchase_order.approve, http_status: 200, document_status: pending }
+  expected_new:
+    creator_decision: { status: 422, code: workflow.self_approval }
+    substitutes: { pm101: pm101-2 }
+  reason: "قرار المالك 2026-11-26 (مُلزِم): BR-WF04 «لا يقرر صاحب الطلب في طلبه، ولا مسؤول النظام» يسري على كل اعتماد، ومنه القيود وأوامر الشراء والاستلام وفواتير المشتريات والمصروف المقدم وإغلاق العهدة. في إستر 5.0 قرر منشئ المستند فيه (self_decisions، السطور 168). في إستر الجديد تُرفض محاولته (workflow.self_approval، من estr_ref.py)، ويقرر بدله معتمد ثانٍ معلَن (substitute_for) بوظيفته ومكانه، فتبقى نتيجة القرار كما سُجّلت"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

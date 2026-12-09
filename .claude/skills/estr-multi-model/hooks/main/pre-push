@@ -1,0 +1,7 @@
+#!/bin/sh
+# Main repository. Delegated tools never push, and ext/* branches never leave this machine.
+if [ "${ESTR_EXT_AGENT:-}" = 1 ]; then echo "estr: delegated tools may not push." >&2; exit 1; fi
+while read -r lref lsha rref rsha; do
+  case "$lref$rref" in *refs/heads/ext/*) echo "estr: ext/* branches are local only ($lref)." >&2; exit 1 ;; esac
+done
+exit 0

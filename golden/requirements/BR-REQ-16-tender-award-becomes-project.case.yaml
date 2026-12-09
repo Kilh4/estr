@@ -1,0 +1,52 @@
+# §16 دورة حياة المشروع. محسوبة بـ estr_ref.py (tender_outcome). الكميات والتكلفة مدخلات الحالة.
+id: BR-REQ-16
+title: 'المناقصة قبل العقد: «رسا علينا» يحوّلها إلى عقد ومشروع ببنودها وخطة تكلفتها، والخاسرة تُحفظ بسبب الخسارة'
+status: new_behaviour
+source: {rule: docs/business-rules/requirements.md#BR-REQ-16, test: docs/requirements-v2.md#16}
+approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-3)'
+actors:
+  estimator: {job: estimator, place: 'company:C-1'}
+given:
+- tender:
+    number: T-1
+    lines:
+    - {item: حفر, quantity: '1200', unit_cost: '35.00'}
+    - {item: خرسانة, quantity: '300', unit_cost: '420.00'}
+- tender_lost:
+    number: T-2
+    lines:
+    - {item: حفر, quantity: '1200', unit_cost: '35.00'}
+when:
+- as: estimator
+  do: tendering.tender.award
+  with: {tender: T-1}
+  save_as: won
+- as: estimator
+  do: tendering.tender.mark_lost
+  with: {tender: T-2, reason: price_higher}
+  save_as: lost
+then:
+- as: estimator
+  query: tendering.tender.get
+  with: {tender: $won}
+  expect:
+    status: awarded
+    project_created: true
+    project_lines: [حفر, خرسانة]
+    cost_plan_total: '168000.00'
+- as: estimator
+  query: tendering.tender.get
+  with: {tender: $lost}
+  expect: {status: lost, loss_reason: price_higher, project_created: false}
+difference:
+  reason: '§16 «دورة حياة المشروع»: المناقصة تُضاف قبل العقد بجدول الكميات والتكلفة؛ «رسا علينا» تحوّلها إلى عقد ومشروع ببنودها وخطة تكلفتها؛ وإن لم يوافق العميل تُحفظ بسبب الخسارة.'
+  legacy_actual: {note: لا مقابل في إستر 5.0 (متطلب جديد من المالك)}
+  expected_new:
+    then[0]:
+      status: awarded
+      project_created: true
+      project_lines: [حفر, خرسانة]
+      cost_plan_total: '168000.00'
+    then[1]: {status: lost, loss_reason: price_higher, project_created: false}
+  approved_by: 'PENDING: بانتظار مراجعة المالك (owner review, br-req-pack-3)'
+notes: ['أسباب الخسارة قائمة (§9): السعر أعلى، المدة، المواصفات، علاقة العميل، أخرى؟ اعتمد القائمة أو عدّلها.']

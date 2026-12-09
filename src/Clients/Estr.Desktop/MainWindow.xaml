@@ -1,0 +1,173 @@
+<Window x:Class="Estr.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:engine="clr-namespace:Estr.Desktop.ScreenEngine"
+        Title="إستر — فحص الاتصال" Width="760" Height="720"
+        FlowDirection="RightToLeft" FontFamily="{StaticResource Estr.Font.Ui}" FontSize="{StaticResource Estr.Size.Body}"
+        Background="{StaticResource Estr.Bg}" WindowStartupLocation="CenterScreen">
+  <Grid Margin="32">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Text="فحص الاتصال بالخادم" FontFamily="{StaticResource Estr.Font.Display}" FontSize="{StaticResource Estr.Size.Headline}" FontWeight="Bold" Foreground="{StaticResource Estr.Ink}" />
+    <TextBlock Grid.Row="1" Margin="0,6,0,20" TextWrapping="Wrap" Foreground="{StaticResource Estr.Muted}"
+               Text="سجّل الدخول، ثم أرسل إشارة تمر بالخادم وقاعدة البيانات وسجل التدقيق وصندوق الصادر." />
+
+    <StackPanel Grid.Row="2" Visibility="{Binding SignInVisibility}">
+      <TextBlock Text="اسم المستخدم" Foreground="{StaticResource Estr.Muted}" />
+      <TextBox x:Name="Username" Margin="0,4,0,12" Padding="10,8" BorderBrush="{StaticResource Estr.Line}"
+               Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="اسم المستخدم" />
+      <TextBlock Text="كلمة المرور" Foreground="{StaticResource Estr.Muted}" />
+      <PasswordBox x:Name="Password" Margin="0,4,0,12" Padding="10,8" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.Name="كلمة المرور" />
+      <Button HorizontalAlignment="Left" Padding="20,8" Content="دخول" Click="OnSignIn" IsDefault="True"
+              Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.Name="دخول" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="3" Visibility="{Binding PingVisibility}">
+      <TextBlock Text="{Binding SignedInAs}" Margin="0,0,0,12" Foreground="{StaticResource Estr.Ink}" />
+      <TextBox Text="{Binding Message, UpdateSourceTrigger=PropertyChanged}" Padding="10,8" BorderBrush="{StaticResource Estr.Line}"
+               MaxLength="200" AutomationProperties.Name="نص الإشارة" />
+      <Button Margin="0,16,0,0" HorizontalAlignment="Left" Padding="20,8" Content="أرسل الإشارة"
+              Command="{Binding SendCommand}" Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.Name="أرسل الإشارة" />
+    </StackPanel>
+
+    <!-- The company tree (slice 9) and the choice lists (slice 12), read only. -->
+    <TabControl Grid.Row="4" Margin="0,24,0,0" Visibility="{Binding PingVisibility}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.AutomationId="MainTabs">
+      <TabItem Header="هيكل الشركة" AutomationProperties.AutomationId="TreeTab">
+        <DockPanel Margin="0,12,0,0">
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Button DockPanel.Dock="Left" Padding="14,6" Content="حدّث الشجرة" Command="{Binding RefreshTreeCommand}"
+                    Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.Name="حدّث الشجرة" />
+            <TextBlock Text="هيكل الشركة" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Estr.Ink}" VerticalAlignment="Center" />
+          </DockPanel>
+          <TextBlock DockPanel.Dock="Top" Text="{Binding RecentActivity}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{Binding RecentActivityBrush}" AutomationProperties.AutomationId="RecentActivity" />
+          <TextBlock DockPanel.Dock="Top" Text="{Binding MyAccess}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Muted}" AutomationProperties.AutomationId="MyAccess" />
+          <TextBlock DockPanel.Dock="Top" Text="{Binding TreeWarning}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Danger}" AutomationProperties.AutomationId="TreeWarning" />
+          <TreeView ItemsSource="{Binding Tree}" BorderBrush="{StaticResource Estr.Line}" Padding="4" AutomationProperties.AutomationId="OrgTree">
+            <TreeView.ItemContainerStyle>
+              <Style TargetType="TreeViewItem">
+                <Setter Property="IsExpanded" Value="True" />
+                <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+              </Style>
+            </TreeView.ItemContainerStyle>
+            <TreeView.ItemTemplate>
+              <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                <StackPanel Margin="0,3">
+                  <TextBlock Text="{Binding Title}" Foreground="{StaticResource Estr.Ink}" />
+                  <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{StaticResource Estr.Muted}" />
+                </StackPanel>
+              </HierarchicalDataTemplate>
+            </TreeView.ItemTemplate>
+          </TreeView>
+        </DockPanel>
+      </TabItem>
+      <TabItem Header="القوائم" AutomationProperties.AutomationId="ListsTab">
+        <DockPanel Margin="0,12,0,0">
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Button DockPanel.Dock="Left" Padding="14,6" Content="حدّث القوائم" Command="{Binding RefreshListsCommand}"
+                    Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.Name="حدّث القوائم" />
+            <TextBlock Text="القائمة" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource Estr.Muted}" />
+            <ComboBox ItemsSource="{Binding Lists}" SelectedItem="{Binding SelectedList}" DisplayMemberPath="Title" Padding="8,6"
+                      AutomationProperties.Name="القائمة" AutomationProperties.AutomationId="ListPicker" />
+          </DockPanel>
+          <CheckBox DockPanel.Dock="Top" Margin="0,0,0,8" Content="اعرض المنتهية والقادمة أيضًا" IsChecked="{Binding ShowAllItems}"
+                    Foreground="{StaticResource Estr.Ink}" AutomationProperties.AutomationId="ShowAllItems" />
+          <TextBlock DockPanel.Dock="Top" Text="{Binding ListNote}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Muted}" AutomationProperties.AutomationId="ListNote" />
+          <ListBox ItemsSource="{Binding Items}" BorderBrush="{StaticResource Estr.Line}" Padding="4" AutomationProperties.AutomationId="ListItems">
+            <ListBox.ItemContainerStyle>
+              <Style TargetType="ListBoxItem">
+                <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+              </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Margin="0,4">
+                  <TextBlock Text="{Binding Title}" Foreground="{StaticResource Estr.Ink}" />
+                  <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{StaticResource Estr.Muted}" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </TabItem>
+      <TabItem Header="الاعتمادات" AutomationProperties.AutomationId="ApprovalsTab">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="0,12,0,0">
+            <DockPanel Margin="0,0,0,8">
+              <Button DockPanel.Dock="Left" Padding="14,6" Content="حدّث الاعتمادات" Command="{Binding RefreshApprovalsCommand}"
+                      Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.Name="حدّث الاعتمادات" />
+              <TextBlock Text="بانتظار قرارك" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource Estr.Ink}" />
+            </DockPanel>
+            <TextBlock Text="{Binding ApprovalsNote}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Muted}" AutomationProperties.AutomationId="ApprovalsNote" />
+            <TextBlock Text="{Binding MyExceptions}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource Estr.Danger}" AutomationProperties.AutomationId="MyExceptions" />
+            <ListBox ItemsSource="{Binding Inbox}" SelectedItem="{Binding SelectedInbox}" MaxHeight="160" BorderBrush="{StaticResource Estr.Line}" Padding="4" AutomationProperties.AutomationId="Inbox">
+              <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                  <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+                </Style>
+              </ListBox.ItemContainerStyle>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Margin="0,4">
+                    <TextBlock Text="{Binding Title}" Foreground="{StaticResource Estr.Ink}" />
+                    <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{StaticResource Estr.Muted}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Text="{Binding ApprovalDetail}" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{StaticResource Estr.Ink}" AutomationProperties.AutomationId="ApprovalDetail" />
+            <StackPanel Margin="0,12,0,0">
+              <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding DecisionForm}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                    <DataTrigger Binding="{Binding SubmitDecisionCommand.IsRunning}" Value="True"><Setter Property="IsEnabled" Value="False" /></DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </StackPanel.Style>
+              <engine:ScreenRenderer DataContext="{Binding DecisionForm}" AutomationProperties.AutomationId="DecisionForm" />
+              <Button Content="إرسال القرار" Command="{Binding SubmitDecisionCommand}" HorizontalAlignment="Left" Margin="0,10,0,0" Padding="16,6"
+                      Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.AutomationId="SubmitDecision" />
+            </StackPanel>
+
+            <TextBlock Text="طلب اعتماد عام جديد" FontWeight="SemiBold" Margin="0,20,0,8" Foreground="{StaticResource Estr.Ink}" />
+            <TextBlock Text="الوحدة" Margin="0,0,0,4" Foreground="{StaticResource Estr.Muted}" />
+            <ComboBox ItemsSource="{Binding Units}" SelectedItem="{Binding NewRequestUnit}" DisplayMemberPath="Title" Padding="8,6" AutomationProperties.Name="الوحدة" AutomationProperties.AutomationId="NewRequestUnit" />
+            <TextBlock Text="الموضوع" Margin="0,8,0,4" Foreground="{StaticResource Estr.Muted}" />
+            <TextBox Text="{Binding NewRequestSubject, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" AutomationProperties.Name="الموضوع" AutomationProperties.AutomationId="NewRequestSubject" />
+            <TextBlock Text="المبلغ بالريال (مثل 1500.00)" Margin="0,8,0,4" Foreground="{StaticResource Estr.Muted}" />
+            <TextBox Text="{Binding NewRequestAmount, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" FlowDirection="LeftToRight" AutomationProperties.Name="المبلغ" AutomationProperties.AutomationId="NewRequestAmount" />
+            <TextBlock Text="التفاصيل" Margin="0,8,0,4" Foreground="{StaticResource Estr.Muted}" />
+            <TextBox Text="{Binding NewRequestDetails, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" MinHeight="48" TextWrapping="Wrap" AcceptsReturn="True" AutomationProperties.Name="التفاصيل" AutomationProperties.AutomationId="NewRequestDetails" />
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+              <Button Padding="16,6" Content="أرسل للاعتماد" Command="{Binding SendRequestCommand}" Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.AutomationId="SendRequest" />
+              <Button Padding="16,6" Margin="8,0,0,0" Content="تحقق قبل الإرسال" Command="{Binding PreviewRequestCommand}" Background="Transparent" Foreground="{StaticResource Estr.Cobalt}" BorderBrush="{StaticResource Estr.Line}" AutomationProperties.AutomationId="PreviewRequest" />
+            </StackPanel>
+
+            <TextBlock Text="طلباتي" FontWeight="SemiBold" Margin="0,20,0,8" Foreground="{StaticResource Estr.Ink}" />
+            <ListBox ItemsSource="{Binding MyRequests}" SelectedItem="{Binding SelectedMine}" MaxHeight="200" BorderBrush="{StaticResource Estr.Line}" Padding="4" AutomationProperties.AutomationId="MyRequests">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Margin="0,4">
+                    <TextBlock Text="{Binding Title}" Foreground="{StaticResource Estr.Ink}" />
+                    <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{StaticResource Estr.Muted}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Text="ردك على طلب مُرجَع إليك" Margin="0,8,0,4" Foreground="{StaticResource Estr.Muted}" />
+            <TextBox Text="{Binding ResponseText, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="40" AutomationProperties.Name="الرد" AutomationProperties.AutomationId="ResponseText" />
+            <Button HorizontalAlignment="Left" Padding="16,6" Margin="0,8,0,0" Content="أرسل الرد" Command="{Binding RespondCommand}" Background="{StaticResource Estr.Cobalt}" Foreground="White" BorderThickness="0" AutomationProperties.AutomationId="Respond" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+
+    <TextBlock Grid.Row="5" Margin="0,20,0,0" TextWrapping="Wrap" Text="{Binding Status}" Foreground="{Binding StatusBrush}" AutomationProperties.AutomationId="Status" />
+  </Grid>
+</Window>

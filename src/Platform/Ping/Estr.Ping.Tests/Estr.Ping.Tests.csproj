@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-  </PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\..\tests\Estr.TestHarness\Estr.TestHarness.csproj" />
-    <ProjectReference Include="..\Estr.Ping.Application\Estr.Ping.Application.csproj" />
-  </ItemGroup>
-</Project>

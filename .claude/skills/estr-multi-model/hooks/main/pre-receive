@@ -1,0 +1,4 @@
+#!/bin/sh
+# Nothing pushes into the local main repository. Claude fetches ext/* branches from worktrees instead.
+echo "estr: pushing into the local main repository is refused; Claude fetches from the worktree." >&2
+exit 1

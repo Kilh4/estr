@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://estr.example/contracts/screens/legacy-screen.schema.json",
+  "title": "Legacy catalog screen (converted-unreviewed)",
+  "description": "Exact shape written by tools/catalog-converter/convert.ts into contracts/screens/_legacy-catalog/. NOT the live screen contract (screen.schema.json). Lives outside _legacy-catalog because the converter wipes that folder. Every object is closed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "module",
+    "kind",
+    "tier",
+    "title",
+    "group",
+    "status",
+    "tabs",
+    "legacy",
+    "extraFields"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^legacy\\.[a-z]+\\.s[0-9a-f]{7}$"
+    },
+    "module": {
+      "enum": [
+        "accounting",
+        "admin",
+        "ai",
+        "assets",
+        "banks",
+        "basic",
+        "cars",
+        "contracting",
+        "crm",
+        "ecommerce",
+        "education",
+        "freight",
+        "gov",
+        "hospital",
+        "hr",
+        "inventory",
+        "manufacturing",
+        "mobile",
+        "payroll",
+        "pos",
+        "projects",
+        "purchasing",
+        "realestate",
+        "sales",
+        "service",
+        "travel"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "master",
+        "document",
+        "settings",
+        "report",
+        "transaction"
+      ]
+    },
+    "tier": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "title": {
+      "$ref": "#/$defs/arEn"
+    },
+    "group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "converted-unreviewed"
+    },
+    "tabs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/tab"
+      }
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "file",
+        "logicFiles"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^s[0-9a-f]{7}$"
+        },
+        "file": {
+          "const": "data.js"
+        },
+        "logicFiles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(server/.+\\.cjs|calc\\.js)$"
+          }
+        }
+      }
+    },
+    "extraFields": {
+      "const": true
+    }
+  },
+  "$defs": {
+    "arEn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar",
+        "en"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "ar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "tab": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "sections",
+        "grids"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/ar"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/section"
+          }
+        },
+        "grids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/grid"
+          }
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "fields"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/ar"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "columns"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/ar"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "label"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "^[a-z][A-Za-z0-9]*$"
+        },
+        "type": {
+          "enum": [
+            "check",
+            "code",
+            "date",
+            "money",
+            "number",
+            "percent",
+            "quantity",
+            "ref",
+            "select",
+            "text",
+            "textarea",
+            "time"
+          ]
+        },
+        "typeGuessed": {
+          "const": true
+        },
+        "source": {
+          "type": "null"
+        },
+        "legacySource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "const": true
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "help": {
+          "$ref": "#/$defs/ar"
+        }
+      },
+      "dependentRequired": {
+        "legacySource": [
+          "source"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ref"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "source"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "source"
+                  ]
+                },
+                {
+                  "required": [
+                    "legacySource"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "typeGuessed"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "money",
+                  "number",
+                  "percent",
+                  "quantity"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "money",
+                  "number",
+                  "percent",
+                  "quantity"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "typeGuessed"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

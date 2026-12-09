@@ -1,0 +1,17 @@
+-- One-time bootstrap of the ESTR database roles (TD-040). Run by the cluster superuser, once, on an empty data directory, through the
+-- official postgres image's init mechanism (/docker-entrypoint-initdb.d/10-estr-roles.sh). Nothing after this step uses the superuser.
+-- psql variables: migrator_verifier (a SCRAM-SHA-256 verifier, never a password) and db (the database name).
+-- Estr.IntegrationTests/DeploymentRolesTests runs this same file on a fresh database and migrates it as estr_migrator.
+--
+--   estr_owner     NOLOGIN, owns the database and, through the migrator, every schema and table. CREATEROLE so that the migrator can
+--                  create and re-key the application role (the only role it creates). No SUPERUSER, BYPASSRLS, CREATEDB, REPLICATION:
+--                  FORCE ROW LEVEL SECURITY binds it like any other role.
+--   estr_migrator  LOGIN, no attribute at all. It is a member of estr_owner with SET only (no INHERIT, no ADMIN) and its sessions
+--                  start as estr_owner (ALTER ROLE ... SET role), so the objects it creates belong to estr_owner, not to a login.
+--   estr_app       created later by `Estr.Migrator apply` (LOGIN, NOINHERIT, nothing else); RLS applies to it.
+\set ON_ERROR_STOP on
+CREATE ROLE estr_owner NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB CREATEROLE NOREPLICATION NOINHERIT;
+CREATE ROLE estr_migrator LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT PASSWORD :'migrator_verifier';
+GRANT estr_owner TO estr_migrator WITH INHERIT FALSE, SET TRUE, ADMIN FALSE;
+ALTER ROLE estr_migrator SET role = 'estr_owner';
+ALTER DATABASE :"db" OWNER TO estr_owner;

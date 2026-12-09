@@ -1,0 +1,89 @@
+# مولَّد بـ tools/golden-extractor/emit-cases.cjs من golden/_recorded/traces/approvals5.jsonl. لا تُعدَّل القيم المتوقعة يدويًا: القاعدة أن تُقرأ من التسجيل (evidence) أو من estr_ref.py.
+id: BR-P06
+title: "لا يعتمد المستخدم مستندًا أنشأه بنفسه، ولا يظهر في صندوقه"
+status: new_behaviour
+source:
+  rule: "docs/business-rules/workflow.md#BR-P06"
+  test: legacy/test/approvals5.test.cjs
+  legacy_version: "5.0.0"
+  recorded_at: "2026-11-25"
+approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"
+evidence:
+  kind: recorded
+  trace: golden/_recorded/traces/approvals5.jsonl
+  test: "BR-P06 with the policy on, nobody approves a document they created"
+  lines: [112, 113, 114, 115, 116, 117, 118, 120, 124, 125, 127, 128, 130]
+  expectations:
+    - where: "when[3]"
+      line: 128
+      kind: value
+      project: { total: total }
+    - where: "when[4]"
+      line: 130
+      kind: value
+      project: { status: status }
+    - where: "when[2]"
+      line: 127
+      kind: reference
+      call:
+        function: decision_refusal
+        args: { created_by: pm101, decided_by: pm101 }
+        result: { allowed: false, status: 422, code: workflow.self_approval }
+  difference_lines: [122, 123, 125, 127]
+actors:
+  pm101: { job: project_manager, place: "project:P-101" }
+  pm101b: { job: project_manager, place: "project:P-101" }
+given:
+  - unit_of_measure: { code: EA, name: "عدد" }
+  - warehouse: { code: WH-1, name: "المستودع" }
+  - item: { code: CEM, name: "أسمنت", unit_of_measure: EA }
+  - supplier: { code: SUP-1, name: "مورد", tax_number: "300111222300003" }
+  - branch: { code: BR-RUH, name: "فرع الرياض" }
+  - project: { code: P-101, name: "برج الرياض", branch: BR-RUH, start_date: "2026-01-01" }
+  - approval_route:
+      document_type: purchase_order
+      name: "أمر شراء"
+      steps:
+        - name: "أمر شراء"
+          jobs: [project_manager]
+      declared_for: BR-WF03
+when:
+  - as: pm101
+    do: procurement.purchase_order.create
+    with:
+      supplier: SUP-1
+      project: P-101
+      warehouse: WH-1
+      date: "2026-11-02"
+      lines:
+        - { item: CEM, quantity: "10.000000", unit_price: "1000.000000" }
+    save_as: purchase_order_1
+  - as: pm101
+    do: procurement.purchase_order.submit
+    with: { document: "$purchase_order_1" }
+  - as: pm101
+    do: procurement.purchase_order.approve
+    with: { document: "$purchase_order_1" }
+    expect_error: { status: 422, code: workflow.self_approval }
+  - as: pm101
+    do: approvals.inbox.list
+    expect: { total: 0 }
+  - as: pm101b
+    do: procurement.purchase_order.approve
+    with: { document: "$purchase_order_1" }
+    expect: { status: approved }
+then: []
+difference:
+  legacy_actual:
+    self_decisions:
+      - { line: 127, by: pm101, do: procurement.purchase_order.approve, http_status: 403, reason: self_approval }
+    submits_without_a_route:
+      - { line: 125, by: pm101, http_status: 200, document_status: pending }
+    creator_cannot_approve_setting:
+      refused_to_the_creator: { line: 122, http_status: 403 }
+      turned_on: { line: 123, http_status: 200, value: true }
+  expected_new:
+    creator_decision: { status: 422, code: workflow.self_approval }
+    declared_routes: [purchase_order]
+  reason: "قرار المالك 2026-11-26 (مُلزِم): BR-WF04 «لا يقرر صاحب الطلب في طلبه، ولا مسؤول النظام» يسري على كل اعتماد، ومنه القيود وأوامر الشراء والاستلام وفواتير المشتريات والمصروف المقدم وإغلاق العهدة. في إستر 5.0 قرر منشئ المستند فيه (self_decisions، السطور 127). في إستر الجديد تُرفض محاولته (workflow.self_approval، من estr_ref.py)، ويقرر بدله معتمد ثانٍ معلَن (substitute_for) بوظيفته ومكانه، فتبقى نتيجة القرار كما سُجّلت | BR-WF03: لا اعتماد بلا مسار. في إستر 5.0 أُرسل المستند بلا مسار فاعتُمد اعتمادًا واحدًا بصلاحية الشاشة (submits_without_a_route)؛ في إستر الجديد تعلن الحالة في given مسارًا بخطوة واحدة بوظيفة من قرر في التسجيل (approval_route، declared_for: BR-WF03) | في إستر 5.0 «لا يعتمد المنشئ» إعداد يُفعّله مدير النظام (السطران 122 و123، والافتراضي مطفأ)؛ في إستر الجديد القاعدة دائمة بلا إعداد، فلا يحمل متن الحالة خطوة الإعداد"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

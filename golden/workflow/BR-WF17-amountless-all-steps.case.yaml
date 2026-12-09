@@ -1,0 +1,64 @@
+# محسوبة بـ estr_ref.py (step_selection, full_approval_amount). قرار المالك W2 (2026-11-25): الطلب بلا مبلغ يمر بكل خطوات المسار. بانتظار توقيع المحاسب.
+id: BR-WF17
+title: الطلب بلا مبلغ يمر بكل خطوات المسار ويُعتمد كاملًا بمبلغ صفر، والطلب ذو المبلغ يتبع النطاقات
+status: new_behaviour
+source:
+  rule: docs/business-rules/workflow.md#BR-WF17
+  test: legacy/server/approvals.cjs
+  legacy_version: 5.0.0
+actors:
+  requester: { job: requester, place: "project:P-1" }
+  manager: { job: approver, place: "project:P-1" }
+  finance: { job: approver, place: "company:C-1" }
+given:
+  - route:
+      document_type: workflow.general_request
+      scope: "company:C-1"
+      steps:
+        - { no: 1, name: "الأول", role: approver, min: "0.00", max: "5000.00" }
+        - { no: 2, name: "الثاني", role: approver, min: "5000.00", max: null }
+when:
+  - as: requester
+    do: workflow.general_request.create
+    with: { unit: "project:P-1", subject: "memo", amount: "0.00" }
+    save_as: memo
+  - as: requester
+    do: workflow.general_request.create
+    with: { unit: "project:P-1", subject: "small", amount: "3000.00" }
+    save_as: small
+  - as: requester
+    do: workflow.general_request.create
+    with: { unit: "project:P-1", subject: "boundary", amount: "5000.00" }
+    save_as: boundary
+  - as: requester
+    do: workflow.general_request.create
+    with: { unit: "project:P-1", subject: "over", amount: "5000.01" }
+    save_as: over
+  - as: manager
+    do: workflow.request.decide
+    with: { request: $memo, decision: approve }
+  - as: finance
+    do: workflow.request.decide
+    with: { request: $memo, decision: approve }
+then:
+  - as: requester
+    query: workflow.request.get
+    with: { request: $memo }
+    expect: { plan_at_submission: [pending, waiting], approved_amount_after_full_approval: "0.00" }
+  - as: requester
+    query: workflow.request.get
+    with: { request: $small }
+    expect: { plan_at_submission: [pending, skipped] }
+  - as: requester
+    query: workflow.request.get
+    with: { request: $boundary }
+    expect: { plan_at_submission: [pending, waiting] }
+  - as: requester
+    query: workflow.request.get
+    with: { request: $over }
+    expect: { plan_at_submission: [skipped, pending] }
+difference:
+  legacy_actual: {"amount 0 on 0-5000 and 5000+": "step 1 only; step 2 skipped (applies: amount >= min && amount <= max)"}
+  expected_new: {"amount 0 on 0-5000 and 5000+": "both steps; approved_amount 0.00"}
+  reason: "قرار المالك W2 (2026-11-25): الطلب بلا مبلغ (مذكرة مثلًا) يمر بكل خطوات المسار، فلا يتجاوز بقية الخطوات لأن مبلغه صفر. إستر 5.0 كان يطبّق النطاق على الصفر فيتخطى الخطوات التي حدها الأدنى فوق الصفر"
+  approved_by: "PENDING: لم يوقّع المحاسب بعد (awaiting accountant signature)"

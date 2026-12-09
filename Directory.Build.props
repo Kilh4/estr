@@ -1,17 +1,21 @@
 <Project>
-  <!-- Shared settings for every C# project in ESTR. Rules: AGENTS.md, target-architecture §15. -->
-  <Import Project="$(MSBuildThisFileDirectory)eng/analyzers.props" />
+  <!-- Shared settings for every C# project (AGENTS.md, target-architecture §15). -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework Condition="'$(UseWPF)' != 'true'">net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningsAsErrors>$(WarningsAsErrors);nullable</WarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Required for IDE0005 (unused usings) on build; missing XML comments are not an error. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
     <InvariantGlobalization>false</InvariantGlobalization>
     <Deterministic>true</Deterministic>
-    <RootNamespace>$(MSBuildProjectName)</RootNamespace>
-    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <RepoRoot>$(MSBuildThisFileDirectory)</RepoRoot>
   </PropertyGroup>
-  <!-- Test projects: descriptive underscore names and instance test methods are the convention. -->
-  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('Tests'))">
-    <NoWarn>$(NoWarn);CA1707;CA1822</NoWarn>
-  </PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory)eng/analyzers.props" />
 </Project>

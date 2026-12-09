@@ -1,0 +1,44 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+[*.{json,yml,yaml,props,targets,csproj,xaml,ts,html,scss}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_using_directive_placement = outside_namespace:warning
+dotnet_sort_system_directives_first = true
+csharp_prefer_braces = when_multiline:silent
+dotnet_style_qualification_for_field = false:warning
+# async APIs take a CancellationToken (target-architecture §15)
+dotnet_diagnostic.CA2016.severity = error
+# no async void outside UI event handlers
+dotnet_diagnostic.VSTHRD100.severity = error
+# Arabic messages are intended; culture-specific formatting is explicit where it matters
+dotnet_diagnostic.CA1303.severity = none
+dotnet_diagnostic.CA1305.severity = error
+dotnet_diagnostic.CA1307.severity = error
+dotnet_diagnostic.CA1309.severity = error
+dotnet_diagnostic.CA1310.severity = error
+# tests and handlers name things for the domain
+dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.CA1062.severity = none
+dotnet_diagnostic.CA1812.severity = none
+dotnet_diagnostic.CA2007.severity = none
+# SQL is written in the persistence layer only, always with parameters; identifiers are validated before use
+dotnet_diagnostic.CA2100.severity = none
+dotnet_diagnostic.IDE0005.severity = warning
+
+# Windows PowerShell 5.1 needs a BOM to read UTF-8 scripts with Arabic text
+[*.ps1]
+charset = utf-8-bom

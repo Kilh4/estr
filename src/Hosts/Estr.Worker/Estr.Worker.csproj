@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The background host: outbox dispatch and the daily audit integrity check (and later the daily watch runner). No HTTP endpoints, no Estr.Api reference. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\BuildingBlocks\Estr.Persistence\Estr.Persistence.csproj" />
+    <ProjectReference Include="..\..\Platform\Access\Estr.Platform.Access\Estr.Platform.Access.csproj" />
+    <ProjectReference Include="..\..\Platform\Audit\Estr.Platform.Audit\Estr.Platform.Audit.csproj" />
+  </ItemGroup>
+</Project>

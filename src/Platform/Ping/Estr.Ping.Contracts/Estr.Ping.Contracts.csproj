@@ -1,6 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <!-- Public surface of the Ping module: what other modules and clients may use. -->
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\BuildingBlocks\Estr.Kernel\Estr.Kernel.csproj" />
-  </ItemGroup>
-</Project>
